@@ -9,7 +9,7 @@ let current='';try{current=await readFile('.dev.vars','utf8')}catch(e){if(e.code
 current=current.replace(/^STAFF_PASSWORD_HASH=.*(?:\n|$)/gm,'');
 await writeFile('.dev.vars',current.trimEnd()+'\nSTAFF_PASSWORD_HASH='+JSON.stringify(hash)+'\n',{mode:0o600});await chmod('.dev.vars',0o600);
 if(process.argv.includes('--remote')){
- const result=spawnSync(process.execPath,['../../m31-line-bot/node_modules/wrangler/bin/wrangler.js','secret','put','STAFF_PASSWORD_HASH','--config','wrangler.json'],{input:hash,encoding:'utf8',env:{...process.env,WRANGLER_LOG_PATH:'/private/tmp/myengga-staff-secret.log'}});
+ const result=spawnSync(process.execPath,['node_modules/wrangler/bin/wrangler.js','secret','put','STAFF_PASSWORD_HASH','--config','wrangler.json'],{input:hash,encoding:'utf8',env:{...process.env,WRANGLER_LOG_PATH:'/private/tmp/myengga-staff-secret.log'}});
  if(result.status!==0)throw Error('Staff secret provisioning failed.');
 }
 console.log('Staff password hash configured; administrator/session secrets unchanged.');

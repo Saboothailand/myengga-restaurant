@@ -1,0 +1,53 @@
+# 다른 컴퓨터의 Codex에서 명가 작업 이어가기
+
+## 먼저 확인
+
+- 저장소: https://github.com/Saboothailand/myengga-restaurant.git · main
+- 운영: https://myengga.m31.app · 관리자 `/admin` · 주문 `/order` · 캐시어 `/cashier`
+- 기존 회사·Worker·D1·R2·도메인은 `wrangler.json` 기준으로 유지. 신규 리소스를 만들지 않는다.
+- 이전 기능 배포: d451c5c, 운영 검증 aed362a, Worker `51e6eaac-c782-4481-a99f-1d62fe672fde`. 이 설치 패키지의 정확한 소스 커밋·마지막 배포 정보는 패키지의 `MANIFEST.json`을 읽는다.
+
+## 현재 동작과 사용자 지시
+
+1. 태국어 중심 명가 식당 사이트, 한국어·영어 공개 페이지와 금색 로고·파비콘·메뉴북·Google Maps·매거진 유지.
+2. 관리자: 주문 관리(예약·주문·테이블), 직원 관리(출퇴근·직원·급여), 사이트 관리·백업. 한글 왼쪽·영어 오른쪽, 모바일 햄버거, White/Black.
+3. 주문은 모든 기기에서 반응형. 언어 → 공용 직원 로그인 → 개인 직원번호 → 층 → 테이블 → 메뉴/수량 → 바구니 → 접수. 직원 사진은 주문 로그인 조건이 아님.
+4. 기기 등록은 비활성. 공용 직원 아이디는 `staff`, 요청된 운영 비밀번호는 Cloudflare의 `STAFF_PASSWORD_HASH`에 해시로만 설정됨. 비밀번호는 이 문서/패키지에 포함하지 않음. 관리자 계정·암호화 키 유지.
+5. 일반 직원은 접수·추가만. 캐시어/매니저는 확정·처리완료·수동 결제 장부 기록. 수정·취소에는 승인 암호와 사유. 실제 결제 청구/송금은 활성화하지 않음.
+6. 저장/삭제 전 공통 확인창, 처리 후 성공/실패 알림. 추가·수정·삭제 후 자동 갱신. 상단 '다시 불러오기' 제거 및 빈 공간 축소.
+7. 삭제는 복원 가능한 보관함/문서 이전 버전. 감사·백업은 지우지 않음. 진행 중 주문이 있는 테이블은 삭제 차단 및 사유 표시.
+8. HR 사진/확대, 월급·일급·근무시각, 퇴사월 분류, 별도Payroll, 관리자OT 및 원본 ERP 인쇄. 인쇄 로고는 설정 가능.
+
+## 엔진과 검증
+
+- Web 공통 엔진 원본 ad9cb94e: `server/vendor/web-commerce`. ERP 원본: `server/vendor/erp-source`. GMP/Accounts 출처: `POS-ENGINE-PROVENANCE.json`.
+- 원본 해시 검증/재현 빌드: `npm run build:engines`.
+- 자동 테스트48개 통과. `docs/WORKFLOW-QA-20261130.md`에 실제 브라우저/서버 검증 범위와 한계가 있음.
+- 최근 브라우저에서 QA직원 등록·수정·삭제·복원, QA테이블 등록·삭제, 최초1500+추가850=2350THB 주문 접수·확정·완료·자동 갱신, 공용 로그인/로그아웃 확인. 로컬 QA직원/테이블은 종료 후 보관함으로 이동. 운영에는 테스트 자료를 넣지 않음.
+- 사진 업로드/조회/권한은 실제 JPG바이트로 API 검증. 파일선택 UI는 자동화 연결중단 때문에 미완료. 이후 확인할 때 이 한계를 숨기지 않음.
+
+## 새 컴퓨터 실행
+
+Node.js22.13 이상과 Git 필요. 설치 패키지의 Install.command(macOS) 또는 Install.cmd(Windows)를 실행하거나, 저장소에서:
+
+```sh
+npm ci --ignore-scripts
+npm run setup:local
+npm run db:local
+npm test
+npm run dev
+```
+
+`http://localhost:8147/admin`은 루프백 전용 로컬 관리자. 새 로컬 DB의 직원·테이블은 비어 있음. 기존 컴퓨터의 .wrangler/.dev.vars/실제 데이터를 옮기지 않으므로 정상임.
+
+로컬 주문 테스트용 공용 암호는 설치 과정에서 직접 정한다. 수동 설정은 `node scripts/configure-staff.mjs`에 암호를 표준입력으로 전달한다. 이는 로컬 `.dev.vars`만 설정하며 `--remote`를 붙이지 않는다. 운영 암호를 바꾸거나 다시 만들 필요 없음.
+
+## 운영 수정/배포
+
+`npm run cloudflare:login`에서 기존 Cloudflare 계정으로 로그인(새 컴퓨터의 사용자 직접 인증 필요). 그 뒤 `npm run deploy:check` → 필요한 영향 테스트 → `npm run deploy`. 배포는 설치 과정에서 자동 실행하지 않는다.
+
+운영 비밀 설정은 Cloudflare에 보존되어 새 컴퓨터에서 복사할 필요 없음. `scripts/configure-admin.mjs --remote`는 관리자 암호/세션 키를 바꾸므로 이어가기 목적으로 실행하지 않는다. 실제 직원/예약/주문/급여 DB export나 이관은 별도의 구체적 요청 없이 하지 않는다.
+
+## Codex에 붙여 넣을 문구
+
+> 이 폴더의 AGENTS.md와 CODEX_HANDOFF.md, docs/WORKFLOW-QA-20261130.md를 읽고 명가 작업을 이어가줘. 기존 myengga.m31.app 회사·배포 연결을 유지하고, 새 프로젝트나 새 DB를 만들지 마. 현재 코드와 Git 상태부터 확인하고 내가 추가로 요청한 수정만 진행해줘.

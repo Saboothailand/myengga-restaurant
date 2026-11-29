@@ -29,7 +29,7 @@
 
 ## 로컬 검증
 
-기존 Wrangler 실행 파일: `../../m31-line-bot/node_modules/wrangler/bin/wrangler.js`.
+프로젝트 내부 Wrangler4.165.0 사용: `npm run setup:local` → `npm run db:local` → `npm run dev`. 별도 형제 프로젝트가 필요하지 않습니다.
 별도 gitignored `wrangler.local.json`으로 로컬 D1/R2를 사용합니다. `LOCAL_ADMIN=true`는 루프백에서만 동작하며 운영 설정에는 없습니다. `.dev.vars`·`.local`·`.wrangler`는 커밋하지 않습니다.
 
 - 코드/권한 검증: `node --test test-worker.mjs`
@@ -67,3 +67,5 @@
 현재 `templates/restaurant-v1`은 이전 기능 스냅샷입니다. 최신 기능은 이 저장소의 server/dist/migrations 및 출처 문서 기준입니다.
 
 직원 공용 계정 설정은 `scripts/configure-staff.mjs`에 비밀번호를 표준입력으로 전달합니다. `--remote`는 명가 Worker의 STAFF_PASSWORD_HASH만 갱신하며 기존 관리자/암호화 키는 변경하지 않습니다. 운영 비밀번호는 코드·문서에 기록하지 않습니다.
+
+다른 컴퓨터에서 이어가기는 `CODEX_HANDOFF.md`와 `handoff/README-KO.md`를 참조합니다. Mac/Windows 설치기는 Git bundle로 코드를 복원하고 운영 데이터를 제외한 로컬 환경을 준비합니다.

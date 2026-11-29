@@ -3,12 +3,22 @@
   "private": true,
   "scripts": {
     "build:engines": "node scripts/build-engines.mjs",
-    "test": "MYEONGGA_TEST_ENGINE=web-v1 node --test test-*.mjs"
+    "test": "node scripts/run-tests.mjs",
+    "setup:local": "node scripts/prepare-local.mjs",
+    "db:local": "node scripts/wrangler.mjs d1 migrations apply m31-myengga --local --config wrangler.local.json",
+    "dev": "node scripts/wrangler.mjs dev --config wrangler.local.json --ip 127.0.0.1 --port 8147",
+    "deploy:check": "node scripts/wrangler.mjs deploy --dry-run --config wrangler.json",
+    "deploy": "node scripts/wrangler.mjs deploy --config wrangler.json",
+    "cloudflare:login": "node scripts/wrangler.mjs login"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "wrangler": "4.165.0"
   },
   "dependencies": {
     "@noble/hashes": "2.4.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }
