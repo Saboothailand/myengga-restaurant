@@ -1,4 +1,4 @@
-(()=>{let state,tab='pages',dirty=false,dirtyKeys=new Set(),filterPage='index.html',query='',selectedCategory=-1;
+(()=>{let state,tab='bookings',dirty=false,dirtyKeys=new Set(),filterPage='index.html',query='',selectedCategory=-1;
 const $=s=>document.querySelector(s),node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n},edit=$('#editor'),status=$('#status');
 async function api(path,options={}){const r=await fetch(path,{...options,headers:{...(options.body instanceof Uint8Array?{}:{'Content-Type':'application/json'}),...options.headers}});const d=await r.json();if(!r.ok){if(r.status===401){$('#workspace').hidden=true;$('#login').hidden=false}throw Error(d.error||'요청을 처리하지 못했습니다.')}return d}
 const change=()=>{dirty=true;dirtyKeys.add(tab==='menu'?'menu':tab==='magazine'?'magazine':'site');status.textContent='저장하지 않은 변경 사항이 있습니다.'};const data=k=>state.documents[k].body;
@@ -18,16 +18,17 @@ async function bookings(){const {mountReservationCalendar}=await import('./reser
 async function stats(){
  try{
   edit.append(node('p','muted','방문 기록을 불러오는 중…'));
-  const [list,traffic]=await Promise.all([api('/api/admin/stats'),api('/api/admin/traffic')]);if(tab!=='stats')return;
+  const [list,traffic,exports]=await Promise.all([api('/api/admin/stats'),api('/api/admin/traffic'),import('./admin-export.mjs')]);if(tab!=='stats')return;
   edit.replaceChildren();
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
-  const controls=node('div','filters'),result=node('div');let days=30;
-  controls.append(select('조회 기간',[['1','오늘'],['7','최근 7일'],['30','최근 30일']],'30',v=>{days=Number(v);draw()}),button('방문 기록 새로고침',()=>render()));
+  const controls=node('div','filters'),result=node('div');let days=30,csvRows=[];
+  controls.append(select('조회 기간',[['1','오늘'],['7','최근 7일'],['30','최근 30일']],'30',v=>{days=Number(v);draw()}),button('방문 기록 새로고침',()=>render()),button('CSV 다운로드',()=>exports.downloadCSV('myengga-traffic-'+today+'-'+days+'days.csv',['집계 종류','날짜','페이지','국가','기기','횟수'],csvRows)),button('인쇄',()=>window.print()));
   edit.append(controls,node('p','muted','기본 접속은 동의 여부와 관계없이 공개 페이지 요청 횟수만 집계합니다. 새로고침·검색봇이 포함되며 방문자 수가 아닙니다. 국가·기기 상세 통계는 동의한 방문만 별도로 집계하며 두 수치를 더하지 않습니다. 개인 식별 정보·IP·쿠키는 기본 집계에 저장하지 않습니다. 보관 30일, 태국 시간 기준입니다.'),result);
   function draw(){
    result.replaceChildren();
    const cutoff=new Date(today+'T12:00:00+07:00');cutoff.setUTCDate(cutoff.getUTCDate()-days+1);
    const basic=traffic.filter(r=>r.day>=cutoff.toISOString().slice(0,10));
+   csvRows=[...basic.map(r=>['전체 접속',r.day,r.page,'','',r.requests]),...list.filter(r=>r.day>=cutoff.toISOString().slice(0,10)).map(r=>['동의한 방문',r.day,r.page,r.country,r.device,r.views])];
    const basicSummary=node('div','summary');for(const [value,label]of [[traffic.filter(r=>r.day===today).reduce((n,r)=>n+Number(r.requests),0),'오늘 전체 페이지 접속'],[basic.reduce((n,r)=>n+Number(r.requests),0),'선택 기간 전체 페이지 접속']]){const card=node('div','card');card.append(node('strong',null,value.toLocaleString('ko-KR')),node('span',null,label));basicSummary.append(card)}
    result.append(node('h2',null,'전체 접속 기록 · 기본 요청 횟수'),basicSummary);
    if(basic.length){const table=node('table'),head=node('tr');for(const text of ['날짜','페이지','접속 횟수'])head.append(node('th',null,text));table.append(head);for(const r of basic){const tr=node('tr');for(const text of [r.day,r.page,Number(r.requests).toLocaleString('ko-KR')])tr.append(node('td',null,String(text)));table.append(tr)}const wrap=node('div','table-wrap');wrap.append(table);result.append(wrap)}else result.append(node('p','muted','아직 전체 접속 기록이 없습니다. 기능 적용 이후의 공개 페이지 접속부터 집계합니다.'));

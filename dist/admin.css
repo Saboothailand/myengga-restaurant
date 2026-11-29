@@ -30,3 +30,56 @@
 /* Allow the administrator sidebar and calendar to shrink on narrow screens. */
 .layout>aside{min-width:0;}
 @media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr);}}
+
+/* Reservation period controls and date/status drill-down lists. */
+.booking-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.booking-navigation{align-items:center;gap:8px;}
+.booking-navigation>.booking-choice{margin:0;min-width:100px;max-width:165px;}
+.booking-navigation>.booking-choice select,.booking-navigation>button{height:44px;margin:0;line-height:1.2;padding:10px 14px;}
+.booking-views{margin-top:14px;}
+.booking-controls>.muted{margin:12px 0 0;}
+.booking-summary-link{text-align:left;display:block;}
+.booking-summary-link:hover{background:#282117;border-color:#c5a365;}
+.booking-day{background:#15120e;border:1px solid #403523;padding:7px;gap:4px;}
+.booking-day-select{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:30px;border:0;background:transparent;padding:0 3px;border-radius:0;}
+.booking-day-select span{font-size:12px;color:#bcb19e;}
+.booking-status-link{font-size:12px;min-height:26px;padding:3px 5px;line-height:1.3;background:#211c14;border-color:#51422c;text-align:left;width:100%;}
+.booking-status-link.confirmed{color:#a9dfb8;}.booking-status-link.pending{color:#f0c56d;}.booking-status-link.cancelled{color:#dda6a6;}
+.booking-list-title{scroll-margin-top:24px;line-height:1.5;}
+.booking-list-tools{display:flex;align-items:center;gap:12px;margin:14px 0;}
+.booking-list-tools input{width:180px;margin:0;height:44px;}
+.booking-list-row td{vertical-align:middle;}
+.booking-detail-row td{white-space:normal;background:#1b1711;padding:22px;}
+.booking-detail-row h3{font-size:18px;margin:0 0 14px;}
+.booking-detail-row p{margin:8px 0;overflow-wrap:anywhere;line-height:1.6;}
+@media(max-width:760px){
+ .booking-navigation>.booking-choice{min-width:95px;max-width:150px;}
+ .booking-navigation>.booking-choice select,.booking-navigation>button{padding:9px 11px;}
+ .booking-day{padding:4px 2px;}.booking-day-select{padding:0 2px;}.booking-day-select span{font-size:10px;}
+ .booking-status-link{font-size:10px;padding:3px 2px;min-height:26px;}
+ .booking-list thead{display:none;}.booking-list,.booking-list tbody{display:block;width:100%;}
+ .booking-list-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #51422c;border-radius:6px;margin:12px 0 0;padding:10px;}
+ .booking-list-row td{display:block;white-space:normal;border:0;padding:8px;overflow-wrap:anywhere;}
+ .booking-list-row td::before{content:attr(data-label);display:block;font-size:11px;color:#a29681;margin-bottom:4px;}
+ .booking-detail-row{display:block;}.booking-detail-row td{display:block;padding:18px;width:100%;border:1px solid #51422c;border-top:0;}
+ .booking-list-title{font-size:20px;}.booking-list-tools{flex-wrap:wrap;}
+}
+
+/* Reservation statistics, exports and paper layout. */
+.booking-export-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.booking-stat-bars{display:grid;gap:10px;margin:20px 0;}
+.booking-stat-bar{display:grid;grid-template-columns:55px minmax(0,1fr) 55px;gap:12px;align-items:center;font-size:13px;}
+.booking-stat-track{display:block;height:12px;background:#332b1f;border-radius:3px;overflow:hidden;}
+.booking-stat-fill{display:block;height:100%;background:#c5a365;min-width:2px;}
+@media print{
+ :root{color-scheme:light;background:#fff;color:#111;}body{background:#fff;color:#111;font-size:11pt;}
+ body>header,aside,.toolbar>div,#status,.booking-controls,.booking-export-controls,.booking-list-tools,.filters,.actions,.booking-detail-toggle{display:none!important;}
+ .layout{display:block;}main{padding:0;}h1,h2,h3,p,small,td,th,.muted,.pending,.confirmed,.cancelled{color:#111!important;}
+ .card,.booking-detail-row td,.booking-day{background:#fff!important;border-color:#aaa!important;box-shadow:none!important;}
+ .table-wrap{overflow:visible;}table{width:100%;font-size:10pt;}td,th{padding:8px;white-space:normal!important;border-color:#aaa;}
+ thead{display:table-header-group!important;}.booking-list,.booking-list tbody{display:table;width:100%;}.booking-list tbody{display:table-row-group;}
+ .booking-list-row,.booking-detail-row{display:table-row!important;break-inside:avoid;}.booking-list-row td,.booking-detail-row td{display:table-cell!important;}
+ .booking-list-row td::before{display:none;}.booking-detail-row[hidden]{display:table-row!important;}
+ .booking-summary{grid-template-columns:repeat(5,minmax(0,1fr));}.summary strong{font-size:22px;}
+ .booking-stat-fill{background:#777;print-color-adjust:exact;}
+}
