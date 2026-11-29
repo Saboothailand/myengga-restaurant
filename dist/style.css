@@ -65,3 +65,17 @@ nav{gap:32px}.space-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28
 .brand .brand-logo{display:block;width:164px;height:auto;object-fit:contain;flex:none;}
 @media(max-width:760px){.site-header .brand .brand-logo{width:124px;}}
 @media(max-width:380px){.site-header .brand .brand-logo{width:108px;}}
+
+/* Keep the mobile logo centered independently of the side controls. */
+@media(max-width:1100px){
+ body .site-header{grid-template-columns:1fr;}
+ .site-header>.brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;}
+ .site-header .header-actions{grid-column:1;grid-row:1;margin-left:auto;}
+ .site-header .mobile-toggle{position:absolute;left:calc(5% - 10px);top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;margin:0;}
+}
+@media(max-width:480px){
+ .site-header .language-switch>span{display:none;}
+ .site-header .language-switch select{width:76px;}
+}
+
+@media(max-width:1100px){.site-header>nav{width:100%;justify-self:stretch;}}
