@@ -1,0 +1,1 @@
+(()=>{let id;try{id=localStorage.getItem('myengga-device-id')}catch{}if(!/^[a-f0-9]{8}-[a-f0-9-]{27}$/i.test(id||'')){id=crypto.randomUUID();try{localStorage.setItem('myengga-device-id',id)}catch{}}window.__MG_DEVICE={id,number:'MGD-'+id.slice(0,8).toUpperCase()}})();

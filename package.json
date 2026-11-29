@@ -1,0 +1,11 @@
+{
+  "name": "myengga-restaurant",
+  "private": true,
+  "scripts": {
+    "build:engines": "node scripts/build-engines.mjs",
+    "test": "MYEONGGA_TEST_ENGINE=web-v1 node --test test-*.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

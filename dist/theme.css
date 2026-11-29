@@ -1,0 +1,28 @@
+.theme-switch{display:inline-flex;align-items:center;flex:none;gap:2px;padding:3px;border:1px solid #8f7d5c;border-radius:7px;background:#17140f;color:#e9d8b7;line-height:1}
+.theme-switch button{font:500 11px/1.2 system-ui!important;min-height:28px!important;height:28px!important;padding:5px 8px!important;margin:0!important;border:0!important;border-radius:4px!important;background:transparent;color:inherit;white-space:nowrap}
+.theme-switch button[aria-pressed=true]{background:#c5a365;color:#17120a}
+html[data-theme=white]{color-scheme:light;--bg:#faf8f3;--panel:#fff;--gold:#835e25;--pale:#765322;--text:#25231f;--muted:#655f53;--border:#b6a48266;background:#faf8f3;color:#25231f}
+html[data-theme=white] body{background:#faf8f3;color:#25231f}
+html[data-theme=white] .site-header,html[data-theme=white] body>header,html[data-theme=white] #order-app header{background:#faf8f3f5;color:#25231f;border-color:#c9b99b}
+html[data-theme=white] .site-header>nav,html[data-theme=white] aside,html[data-theme=white] .row,html[data-theme=white] .card,html[data-theme=white] .booking-controls,html[data-theme=white] .booking-day,html[data-theme=white] .pos-dialog,html[data-theme=white] dialog,html[data-theme=white] #order-app,html[data-theme=white] .order-categories,html[data-theme=white] .cart-bar,html[data-theme=white] .cookie-banner{background:#fffdf8;color:#25231f;border-color:#c9b99b}
+html[data-theme=white] input,html[data-theme=white] select,html[data-theme=white] textarea{background:#fff;color:#25231f;border-color:#bca984}
+html[data-theme=white] label,html[data-theme=white] small,html[data-theme=white] .muted,html[data-theme=white] aside p{color:#655f53}
+html[data-theme=white] button,html[data-theme=white] .button{background:#f2ecdf;color:#392c18;border-color:#bca984}
+html[data-theme=white] button.primary,html[data-theme=white] button.active,html[data-theme=white] .button.gold,html[data-theme=white] button[aria-pressed=true],html[data-theme=white] .cookie-accept{background:#b38b47;color:#15110a}
+html[data-theme=white] a,html[data-theme=white] #status,html[data-theme=white] .dish-price,html[data-theme=white] .bill-total{color:#765322}
+html[data-theme=white] .hero,html[data-theme=white] .hero a,html[data-theme=white] .hero h1,html[data-theme=white] .hero p{color:#fff}
+html[data-theme=white] .hero .eyebrow{color:#e1c58f}
+html[data-theme=white] .theme-switch{background:#f2ecdf;color:#392c18}
+@media(max-width:1100px){.site-header .theme-switch{position:absolute;right:5%;bottom:3px;padding:1px}.site-header .theme-switch button{font-size:9px!important;height:21px!important;min-height:21px!important;padding:3px 6px!important}.site-header .language-switch{transform:translateY(-9px)}}
+@media print{.theme-switch{display:none!important}}
+html .confirmed,html .booking-status-link.confirmed{color:#92bcff}
+html .cancelled,html .booking-status-link.cancelled,html .danger{color:#ff9999}
+html[data-theme=white] .confirmed,html[data-theme=white] .booking-status-link.confirmed{color:#174aa3}
+html[data-theme=white] .cancelled,html[data-theme=white] .booking-status-link.cancelled,html[data-theme=white] .danger{color:#ac2020}
+html[data-theme=white] .pending,html[data-theme=white] .booking-status-link.pending{color:#765322}
+html[data-theme=white] .mega-menu,html[data-theme=white] .menu,html[data-theme=white] .event-feature,html[data-theme=white] .event-soon,html[data-theme=white] .gallery,html[data-theme=white] .greeting,html[data-theme=white] .news-lead,html[data-theme=white] footer,html[data-theme=white] .restaurant-guide-table{background:#faf8f3;color:#25231f}
+html[data-theme=white] .menu-card .photo-wrap,html[data-theme=white] .gallery-tile,html[data-theme=white] .restaurant-guide-table th,html[data-theme=white] .guide-menu-links a{background:#f1ecdf;color:#392c18}
+html[data-theme=white] .menu-page .menu-toolbar{background:#faf8f3f5}
+html[data-theme=white] .language-switch option,html[data-theme=white] .policy select,html[data-theme=white] #booking-form input,html[data-theme=white] #booking-form select,html[data-theme=white] #booking-form textarea{background:#fff;color:#25231f}
+html[data-theme=white] .hero em{color:#e1c58f}
+html[data-theme=white] .brand-logo,html[data-theme=white] #order-app header>img{filter:brightness(.65) contrast(1.05)}

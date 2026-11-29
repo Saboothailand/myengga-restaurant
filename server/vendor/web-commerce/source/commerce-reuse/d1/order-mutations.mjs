@@ -1,0 +1,14 @@
+import {planCancelledCheckoutPoints} from './cancel-checkout-points.mjs';
+import {guardTrialOrder} from './trial-admin.mjs';
+import {planCancelledInventory} from './cancel-inventory.mjs';
+import {schema} from './schema.mjs';import {encodeValue,decodeRow} from './repository.mjs';import {atomicBatch,insertStatement} from './transactions.mjs';
+export async function updateScopedOrder(context,{companyId,orderId,patch,events=null,extraStatements=[],extraGuards=[],expectedStatus,expectedPaymentStatus,expectedUpdatedAt}){
+ if(!context.writesEnabled||!context.principal?.companyIds.includes(companyId))throw Error('Staff order permission required');
+ const db=context.db;const raw=await db.prepare('SELECT * FROM m31_shop_orders WHERE id=? AND company_id=?').bind(orderId,companyId).first();if(!raw||context.scope&&raw.site_id!==context.scope.siteId)throw Error('Order not found');const current=decodeRow('m31_shop_orders',raw);await guardTrialOrder(context,current);if(expectedStatus!==undefined&&current.status!==expectedStatus||expectedPaymentStatus!==undefined&&current.payment_status!==expectedPaymentStatus||expectedUpdatedAt!==undefined&&current.updated_at!==expectedUpdatedAt)throw Error('Order changed concurrently');
+ if(context.trialAdmin&&Object.hasOwn(patch,'metadata'))patch={...patch,metadata:{...(patch.metadata||{}),m31_trial:current.metadata.m31_trial}};
+ const allowed=['status','payment_status','metadata','customer_note','payment_confirmed_at','payment_confirmed_by_user_id','payment_confirmed_by_email'];const keys=Object.keys(patch);if(!keys.length||keys.some(k=>!allowed.includes(k)))throw Error('Unsupported staff order patch');
+ const inventoryStatements=[],inventoryGuards=[];let clearStock=false;if(patch.status==='cancelled'&&current.status!=='cancelled'){await planCancelledInventory(db,current,inventoryGuards,inventoryStatements);await planCancelledCheckoutPoints(db,current,inventoryGuards,inventoryStatements);clearStock=!!current.stock_deducted_at;}
+ const now=new Date().toISOString();const next={...current,...patch,...(clearStock?{stock_deducted_at:null}:{}),updated_at:now};const rows=events?.(next,now);const statements=[db.prepare('UPDATE m31_shop_orders SET '+keys.map(k=>'"'+k+'"=?').join(',')+(clearStock?',stock_deducted_at=NULL':'')+',updated_at=? WHERE company_id=? AND id=?').bind(...keys.map(k=>encodeValue(schema.m31_shop_orders.columns[k],patch[k])),now,companyId,orderId),...inventoryStatements,...extraStatements];
+ if(rows?.paymentEvent)statements.push(insertStatement(db,'m31_shop_payment_events',rows.paymentEvent));if(rows?.auditEvent)statements.push(insertStatement(db,'m31_order_audit_events',rows.auditEvent));
+ await atomicBatch(db,[...inventoryGuards,...extraGuards,{sql:'EXISTS(SELECT 1 FROM m31_shop_orders WHERE id=? AND company_id=? AND status=? AND payment_status=? AND updated_at=?)',values:[orderId,companyId,current.status,current.payment_status,current.updated_at]}],statements);return next;
+}

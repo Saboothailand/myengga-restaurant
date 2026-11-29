@@ -34,7 +34,8 @@
   "vars": {
     "APP_ORIGIN": "https://myengga.m31.app",
     "COMPANY_ID": "6a7b1abe-505f-466f-abd5-a1c5f8b3e8ea",
-    "OWNER_EMAIL": "poweryongin@gmail.com"
+    "OWNER_EMAIL": "poweryongin@gmail.com",
+    "MYEONGGA_COMMERCE_ENGINE": "web-v1"
   },
   "triggers": {
     "crons": [
@@ -43,5 +44,8 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
 }

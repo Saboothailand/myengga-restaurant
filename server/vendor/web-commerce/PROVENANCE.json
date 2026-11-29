@@ -1,0 +1,310 @@
+{
+  "source": "M31_GPT/web-m31",
+  "commit": "ad9cb94e",
+  "files": [
+    {
+      "file": "commerce-reuse/d1/checkout-invoice.mjs",
+      "sha256": "7db6415060fe7462021b01fef56df76e9329f703d6bf70aa27387cd586bbb880"
+    },
+    {
+      "file": "commerce-reuse/d1/additional-schema.mjs",
+      "sha256": "cbf4796d11853da14ad09dcd5b866fc6f45e7f52c07a745d0b17b8a1fa270b2b"
+    },
+    {
+      "file": "commerce-reuse/d1/analytics-schema.mjs",
+      "sha256": "b00d90af91c6907927242c224754245045063b8193c6a2e66d19978587f0b051"
+    },
+    {
+      "file": "commerce-reuse/d1/schema.mjs",
+      "sha256": "683a3cedfa2e8131a96c042549891673da48f39ef38293d409e4520c37887bc5"
+    },
+    {
+      "file": "commerce-reuse/d1/native-stripe-order.mjs",
+      "sha256": "d82396d908c39d0ffa1b64baceddea2194182a937a808243d4ffff7d98f9d209"
+    },
+    {
+      "file": "commerce-reuse/d1/trial-writes.mjs",
+      "sha256": "f564d16017eb783210b2ac22ba619368ecbe2018829e7570f338c4c0618d175e"
+    },
+    {
+      "file": "commerce-reuse/d1/trial-admin.mjs",
+      "sha256": "de41d8ddd8109e1b54b1b09d6211397238e088b620d0d96e775302834b675913"
+    },
+    {
+      "file": "commerce-reuse/d1/copy-journal-codec.mjs",
+      "sha256": "e329e92f74e13fb57d2333340948192a0f1a7d7ff51c3f776a507722ea652736"
+    },
+    {
+      "file": "commerce-reuse/d1/shipping-settings.mjs",
+      "sha256": "ba3f294e2b9a186c1ec17866df45394b48d770fe44441927bb4991fed112e35e"
+    },
+    {
+      "file": "commerce-reuse/d1/web-catalog-bridge.mjs",
+      "sha256": "e8d9f7387ea1c3fd6977848725dfcc8ff05ea1c4de5194fd5d88cb456b1fcde4"
+    },
+    {
+      "file": "commerce-reuse/d1/web-content-bridge.mjs",
+      "sha256": "58181164c10f2d5d7c19c1cd0bf2b44ebb899ead8b44b0969202aee7316c14ab"
+    },
+    {
+      "file": "commerce-reuse/d1/copy-editor.mjs",
+      "sha256": "81b5abbf1577d4da72e0cf44afb05132ce4557d885663bc09c2d30a750e8a655"
+    },
+    {
+      "file": "commerce-reuse/d1/m31-sso-client.mjs",
+      "sha256": "08123ebadf106d77cc9866f74f5b036b9e5cbdb5bb8f56dc36445e3e0b0704dd"
+    },
+    {
+      "file": "commerce-reuse/d1/context.mjs",
+      "sha256": "7a93f7d5938c99530fb3714d6a9ba5dac7fd037dd3cf88b814d757ede2b8a6fb"
+    },
+    {
+      "file": "commerce-reuse/d1/repository.mjs",
+      "sha256": "193de0964a43f75d8f1993ae8b299136eb566686c2743924c6a160e7c1714803"
+    },
+    {
+      "file": "commerce-reuse/d1/transactions.mjs",
+      "sha256": "78a2c467f1aae33721036260f74cd683b75d0f416a6dc32e57e3a10a1b5eb63b"
+    },
+    {
+      "file": "commerce-reuse/d1/deposit-model.mjs",
+      "sha256": "81e6c2b305a5f9d9d140e6417c30e684c79172f607b352d91e7c40de83307aa3"
+    },
+    {
+      "file": "commerce-reuse/d1/copy-site-links.mjs",
+      "sha256": "b2c32c792d4c56866b6b9bd10e235799b8ea3d0dfad8e78bac945d0be0d2b7c6"
+    },
+    {
+      "file": "commerce-reuse/d1/media-links.mjs",
+      "sha256": "e8d4cc3709faa55b5d3a6f3a824ae988d78cc81f1c275deee4920c2b8d3a1422"
+    },
+    {
+      "file": "commerce-reuse/d1/loyalty.mjs",
+      "sha256": "4578c2cf3356d11712b514f26cfd5ee4d7e8d595a367eefcd7480b35dd7efaf3"
+    },
+    {
+      "file": "commerce-reuse/d1/media.mjs",
+      "sha256": "652b1e35f5da1b6b818b2698219b36c688dd2593647bbef7434494f70548f3ed"
+    },
+    {
+      "file": "commerce-reuse/d1/relationships.mjs",
+      "sha256": "41bb296ba6a09daf48827d2a34d8332f2e601c9fb6371478495af7b18c7eed38"
+    },
+    {
+      "file": "commerce-reuse/d1/query-client.mjs",
+      "sha256": "19909a2337fca6f68858957a38628f1d559edd26f7729c4fe01dbe9d4840aa70"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/assert-scope.ts",
+      "sha256": "dcd1c998ac25e851b63f3a52e76ad77c7a1f66405313729180167070c871e422"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/cart-errors.ts",
+      "sha256": "d33c5608580d818bfa62332f171499fd722fe09e9c1f0bbf7cf143bf6ee8a22f"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/metadata-contract.ts",
+      "sha256": "a2e44f2c4e45151f05f23ca5fc3b62a01b55b1e0c64130c1f4a8ce63a6525239"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/cart-service.ts",
+      "sha256": "76a26d1078df339fa9e4b263da04ceff54bf21137eb0251a813bf5deeb45fe70"
+    },
+    {
+      "file": "commerce-reuse/d1/cancel-checkout-points.mjs",
+      "sha256": "928c4f9fbd5724a06b842127bfcbb403ac7d2fcbccc57d9d631d2a58d935f4e0"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-order-core/src/inventory-math.ts",
+      "sha256": "604694a41fb45de6d392f87df5df9b5b8dbfbe4c6fcbf03fa00d25ea9f71ddcc"
+    },
+    {
+      "file": "commerce-reuse/d1/cancel-inventory.mjs",
+      "sha256": "b7635a2e61a2991762d8271dd9775d9a6c2dfd7810709928adb0d8e5e33afa83"
+    },
+    {
+      "file": "commerce-reuse/d1/order-mutations.mjs",
+      "sha256": "eda6351dc4fe186444e2151e61ec559811b90c942eae43ad7c48d221470dcdd3"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/carrier-tariff.mjs",
+      "sha256": "1943c1e87a4f841104e84de8c53c85d496c87593815837edcffe908fba2133d1"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/packing.mjs",
+      "sha256": "d4031b8f149e1149358e72d5f8db3b559ec254a88d49f9808969221a20c8ce13"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/shipping-config.ts",
+      "sha256": "6eac3cb2d68e02ddb0435e8954527a40c6c1c4b99fe88d1cb7e9eb54d90d7161"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/discount-money.ts",
+      "sha256": "3278016bed2cd313b482a4d0732faf829a3eb7f99489c502f6a65c11b3a7fe90"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/member-points.ts",
+      "sha256": "9eb3a94dd96bf2411c693e971e83cceb4c133134d363561237eaed627f257d65"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/shop-quote.ts",
+      "sha256": "06a8c6b834d465f9787ebded6eeaf90eba0ab013eb7474500ae655fd703267b1"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/discount-allocation-plan.ts",
+      "sha256": "4037c00c9f8fbc23d92ea135dfd850950d503e92cb0575d8e8dc4a72c1c2ea1f"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/quote-integrity.ts",
+      "sha256": "81e13c5e56b98bbf49caaa8cd72ee5bcacc30274ea11696c1c8cefffeb523084"
+    },
+    {
+      "file": "commerce-reuse/cloudflare/packages/m31-commerce-core/src/build-checkout-persist.ts",
+      "sha256": "09c804789e5a24e764d6727fafedb6ad1f8f48d65e1b50e369dea3d0d2370722"
+    },
+    {
+      "file": "web-site/dist/assets/academy-courses.js",
+      "sha256": "ab9e3ff70deaede5ec208b8c4ce48c533b2361a7c9758203a862a029712ee49d"
+    },
+    {
+      "file": "web-site/src/localized-paths.mjs",
+      "sha256": "91b4835a1fc2d264125846b7812c8c5ec34da2be5133fa1caeb6b8e3d64c76df"
+    },
+    {
+      "file": "web-site/src/content-localization.mjs",
+      "sha256": "dcf23334b671156d37679e0cdc095292fafbcca6c64f11834053ed1c515e3ca7"
+    },
+    {
+      "file": "web-site/dist/assets/public-site-runtime.js",
+      "sha256": "aeb877de28a7ada9379a05bf9e5b8f7392fbc2815f7afd540be55311563ca805"
+    },
+    {
+      "file": "web-site/src/booking-blueprints.mjs",
+      "sha256": "66efba5d4418a0886408f3fdd4152b20a3d650f958445ad6b88ac3818be12656"
+    },
+    {
+      "file": "web-site/dist/assets/contact-contract.js",
+      "sha256": "17f6e41009eeb26b18d7a92495c42466e41373634be7c5cb6bb5d288c4602370"
+    },
+    {
+      "file": "commerce-reuse/storefront-runtime/public-presentation-cache.mjs",
+      "sha256": "c3a325c79b8f363284515669b64f9f96e359c1db5d185ace6237d6d045e4fa63"
+    },
+    {
+      "file": "commerce-reuse/storefront-runtime/seo-indexing.mjs",
+      "sha256": "3e3a2832f07bef811d1593cf4c05a2b67a577512ab6ce51078a76f55c76e01c6"
+    },
+    {
+      "file": "web-site/src/generated/responsive-library.mjs",
+      "sha256": "afc2ff1ba2e9555bd15225d1574a5dd2a8e2758b332be6cd4be8f27052887393"
+    },
+    {
+      "file": "web-site/src/responsive-library.mjs",
+      "sha256": "a03f5049dc65e064640ec8abd9fa9f163068008dc1e00165ae692cd8b7787756"
+    },
+    {
+      "file": "web-site/src/template-copy-data.mjs",
+      "sha256": "986bd05053523661b16e9e1bd6d5efe306d9702c74320c55eed5c490a6c97b72"
+    },
+    {
+      "file": "web-site/src/generated/template-copy-additions.mjs",
+      "sha256": "6e3692bf2becff0b649e99e74f7a64b23c8f3f91b767ae97fb34a07b264a8d60"
+    },
+    {
+      "file": "web-site/src/publication-content.mjs",
+      "sha256": "507281aee560332c3b9d29daec2a3a9650b1d2d9bdeab4b9e301acc5af55f972"
+    },
+    {
+      "file": "web-site/product-media/description-layout.mjs",
+      "sha256": "53c0cf121a4fe4c8c2ba29593fdd18489218e29f93c040a441dadac1ed1035c7"
+    },
+    {
+      "file": "web-site/product-media/image-sizes.mjs",
+      "sha256": "d24f7b9b300d332574eb9110ea211d5c606f1f9847e1160ca864511fd2c8e2d0"
+    },
+    {
+      "file": "web-site/src/release-asset-links.mjs",
+      "sha256": "97040e84ff5c9e916ddd7d69d1f39e9491d13ed3ed2c731f1cf44edcd30521e5"
+    },
+    {
+      "file": "web-site/dist/assets/seo.js",
+      "sha256": "8ae7e4f03bab3ccef3ddda338c4a48ceebf87119dfab46b83cfa2adb6b8793dd"
+    },
+    {
+      "file": "web-site/src/seo.mjs",
+      "sha256": "9cd2bd2eb8c92f99681c6ef8de8f21f7ee50e32c833cb0bd8e9d94c995b5580a"
+    },
+    {
+      "file": "web-site/dist/assets/site-branding.js",
+      "sha256": "d9377f9a79e608876b48ef9aec626fdc75e1c73e2fe7b8aaa0c3b6730ec8a0f5"
+    },
+    {
+      "file": "web-site/dist/assets/menu-source.js",
+      "sha256": "20c9527ae984279763061961a449b5aaff64a1a312f0eb1c9baa64a36796b3c1"
+    },
+    {
+      "file": "web-site/dist/assets/map-editor.js",
+      "sha256": "43320f1c6e582403043c257a48b4522ab47840eba1d5c6085ef645a2aa7e0eeb"
+    },
+    {
+      "file": "web-site/dist/assets/carousel-editor.js",
+      "sha256": "09df22ebbcb79482fdeaca7bdfc5af2baee3f555c6274efd0f20991dfc738e5e"
+    },
+    {
+      "file": "web-site/dist/assets/image-slots.js",
+      "sha256": "4caca8ff8ddd0d51fbd08ab51d50b9596f9d44e03a76a2a0dca8d925376d26e5"
+    },
+    {
+      "file": "web-site/dist/assets/section-colors.js",
+      "sha256": "2dfeb25ebfeb6fdcb8fbe157888eebb205666fa66749a8f56410c6dce93e1401"
+    },
+    {
+      "file": "web-site/dist/assets/banner-layout.js",
+      "sha256": "bef9880a9719ebfa214c23e54267751f38202287f1197f3627ebe3cc964ddee5"
+    },
+    {
+      "file": "web-site/dist/assets/language-switcher.js",
+      "sha256": "fd86e50e919b088a922f6c0557fbb29bf8d67b2dcc3d0eb6b5fa709453699bb1"
+    },
+    {
+      "file": "web-site/dist/library/footers/footer-contract.js",
+      "sha256": "44cb473fa24d03b9019f055e241442dd11bfca063354de882b67f3252e9e2319"
+    },
+    {
+      "file": "web-site/dist/assets/site-effects.js",
+      "sha256": "b32942b21fd7d2007d6b58cbf100830a15dc102b2f93189f8a022efffb1bc5dd"
+    },
+    {
+      "file": "web-site/src/text-settings.mjs",
+      "sha256": "e52dc44deb6a6108b57cde3b52b05aa185b7d770c9b2753b48dca3677666454e"
+    },
+    {
+      "file": "web-site/dist/assets/font-catalog.js",
+      "sha256": "0c37921b6c1a41931d3cea10a9f844786d6cd7ec8695558726a06243f1022968"
+    },
+    {
+      "file": "web-site/src/design.mjs",
+      "sha256": "deec72546a09d6377fc163d4c4549c28ec22c210c953e34760ef863b73b30809"
+    },
+    {
+      "file": "web-site/src/schema.mjs",
+      "sha256": "93b6251a3288995f80ff30bd6708787be246d47f8b75464c74c28f5de7ab24d2"
+    },
+    {
+      "file": "web-site/src/studio-options.mjs",
+      "sha256": "d2fa84b91dd63255aead51700c9a1f5493b3bd1a3fa3e51e5d3c9e8b9b661942"
+    },
+    {
+      "file": "web-site/src/validation.mjs",
+      "sha256": "93831a7b83d0555e624cb97bc0f0c96f9d4e57e59a72b1c38116b6edc4816394"
+    },
+    {
+      "file": "web-site/src/order-invoice-confirmation.mjs",
+      "sha256": "72c4c33e309330f3d136d1c83af6bea38f24b98efff2ac713bd71772259e478f"
+    },
+    {
+      "file": "web-site/src/order-report.mjs",
+      "sha256": "ed561d07597d881d1ca8c8a979a387dd351b238dc567d8fe22169b88c9377f85"
+    }
+  ]
+}

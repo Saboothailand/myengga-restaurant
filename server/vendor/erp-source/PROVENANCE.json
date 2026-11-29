@@ -1,0 +1,150 @@
+{
+  "source": "ERP",
+  "commit": "375973e6905ca967e1daba80a5bc740be3630a15",
+  "files": [
+    {
+      "file": "src/data/bank-colors.ts",
+      "sha256": "4fcca46fd54d78ac9a8ee4bf50ad19043543b4b3965589d5e4dab0f12d006e8a"
+    },
+    {
+      "file": "src/lib/auth/company-id-aliases.ts",
+      "sha256": "be5ba7bbc30ec1e9a1981262cc96ad7409eee368109d7a2b4405bd81e88ef98b"
+    },
+    {
+      "file": "src/lib/company-logo.ts",
+      "sha256": "96255826c80e6b4a4dbfcba0dab3de8152ad02729fa263b922e4b4dabdd1d646"
+    },
+    {
+      "file": "src/lib/env.ts",
+      "sha256": "fd5653026219da89df9aa065f10611212c382c8b17c64d4bab0e76599044fb20"
+    },
+    {
+      "file": "src/lib/format-iso-date.ts",
+      "sha256": "f94198667f843ddd771d9ac792e287c98d99a58b22b154791531993780222174"
+    },
+    {
+      "file": "src/lib/hr/attendance-holidays.ts",
+      "sha256": "36145992724de163c6349a585ae5e591f76e40c87b35b5ccb62d25cc539bfc39"
+    },
+    {
+      "file": "src/lib/hr/attendance-utils.ts",
+      "sha256": "a675239338a9f31bd4ebdf3cbf90b7a4cc939e7fbc6092b7119dc03401f9873f"
+    },
+    {
+      "file": "src/lib/hr/employee-company-scope.ts",
+      "sha256": "55d07eb71272cab8e16b9756d6016c70dc1eb12c32f163639f4eaf12726ae816"
+    },
+    {
+      "file": "src/lib/hr/employee-display.ts",
+      "sha256": "4ffe7fc7c73454c731ed40270b9130f44df3bf59145a562f1b0720d4cbb39151"
+    },
+    {
+      "file": "src/lib/hr/employee-list-filters.ts",
+      "sha256": "1eca09167973afe0be1064ac19dac7ee2ab67d46ede9d106e660a1cc900c924b"
+    },
+    {
+      "file": "src/lib/hr/format-bank-account-number.ts",
+      "sha256": "a6a5281d5ec6af81cd036d32bc1ebdf12ede2cb70a3eb9fa26cf6a6342e6e815"
+    },
+    {
+      "file": "src/lib/hr/overtime-pay-estimate.ts",
+      "sha256": "59b8585cccb04d0cb282faf6c3106bab099df43ecfd690f25363a238fe223c00"
+    },
+    {
+      "file": "src/lib/hr/parse-termination-date.ts",
+      "sha256": "d07909407a85c01eb0706bee3b51cda8b0037ef139c7371bc1acf49a756efb81"
+    },
+    {
+      "file": "src/lib/hr/pay-period-types.ts",
+      "sha256": "193b8661e968f306268cdf61c9812d84b7d32331d62faf4baf2b9e389ac986e4"
+    },
+    {
+      "file": "src/lib/hr/payroll-adjustments.ts",
+      "sha256": "4e13a02d067d27a9ba260602758b6590780dc0bf93d9a5481de884fe963bf736"
+    },
+    {
+      "file": "src/lib/hr/payroll-attendance-deductions.ts",
+      "sha256": "8bd55cda67bd4642cdf64de0caaff4fbeab63e2333a57d92bc5fd8769a5c81f4"
+    },
+    {
+      "file": "src/lib/hr/payroll-attendance-merge.ts",
+      "sha256": "678b3b60c355ff77b07c5a9ffa01ccd1a91018a8424ee73bf287e90aad3e5fc5"
+    },
+    {
+      "file": "src/lib/hr/payroll-bank-transfer.ts",
+      "sha256": "b19e9d1d4430996925f99c08e7cce72a5f8911961075f58cba6ec1a62963c1c9"
+    },
+    {
+      "file": "src/lib/hr/payroll-list-buckets.ts",
+      "sha256": "fdcae2a8e07f90cd14b10b609dd1e34cc313996af8c335234a291a79edc85b24"
+    },
+    {
+      "file": "src/lib/hr/payroll-list-line.ts",
+      "sha256": "e0a7a6f1036e6ab914238b530154a76432132b02122207e124f9de83b97ba209"
+    },
+    {
+      "file": "src/lib/hr/payroll-list-print-settings.ts",
+      "sha256": "bc9d3b766fc2ed696e9e390d57466ef9419c9475f26f18f4e2905f4f4b7407e8"
+    },
+    {
+      "file": "src/lib/hr/payroll-list-print.ts",
+      "sha256": "a594f714c81551ab0e005663056fbdb254b9f2f0b8e515de17f3b502f2e706c1"
+    },
+    {
+      "file": "src/lib/hr/payroll-period-bounds.ts",
+      "sha256": "9f47d0dba63ab285376034cce5190227450d57cde3458da3dac3fa673cc59fd3"
+    },
+    {
+      "file": "src/lib/hr/salary-hold.ts",
+      "sha256": "671db811ac35e2656af3a8f37931558c010b55dfa230857c81008ed4e9b5ab3c"
+    },
+    {
+      "file": "src/lib/hr/salary-period-record-lookup.ts",
+      "sha256": "bd4193066aa20c2cd8ee6291be3a94e86b953953c8985079a8f16d43c3a5a4ce"
+    },
+    {
+      "file": "src/lib/payroll/estimate-sso.ts",
+      "sha256": "6e65d4d18b738e00485bea32d2bfd8f0645410863bf0f68054bd3f572683d3fc"
+    },
+    {
+      "file": "src/lib/payroll/sso-thailand.ts",
+      "sha256": "16039e6ad81afa7f1f6fc554d5361b685dd206ba242a5d81be8f8bac7012f7e3"
+    },
+    {
+      "file": "src/lib/print/M31PrintTheme.ts",
+      "sha256": "f9f7ac08dc982fe262ac429ca89e42755ab1e2e3abbd49b29a10ff28bbfc93ad"
+    },
+    {
+      "file": "src/lib/print/a4-document-preview.ts",
+      "sha256": "fb277bf024968dd819d32d3520e70afdaba8a1edd4d987f8c29a4842efafbbeb"
+    },
+    {
+      "file": "src/lib/print/printUtils.ts",
+      "sha256": "ffa1b6643e5705ff22c0097636dad545c8ce723617ffc0f68872bca4d5a17d1a"
+    },
+    {
+      "file": "src/lib/print/thermal-80mm-receipt-css.ts",
+      "sha256": "2152c6530d0aa389144fe052b8be4fc1bde26160bd5ca63f2e735cb1a2408ed1"
+    },
+    {
+      "file": "src/lib/supabase-refresh-guard.ts",
+      "sha256": "f120fdfa3afb132da33365c1c90eec3a4b8086744ac74524375a0d4850a49a24"
+    },
+    {
+      "file": "src/lib/supabase/client.ts",
+      "sha256": "5767b6d91d3fbd636497588a09a28816fca60db816b181f3ab7e2c1e01e86294"
+    },
+    {
+      "file": "src/utils/print-a4.ts",
+      "sha256": "a21ef99b2441abcf008d6cef55bcb16a9a4f3bb5465cf9b796c1e2bf737f5665"
+    },
+    {
+      "file": "src/utils/print-popup.ts",
+      "sha256": "74ab9cd1978787ff776ab45f1a540013f74fbcef293452cb99353040bd0abb64"
+    },
+    {
+      "file": "src/utils/sanitize.ts",
+      "sha256": "6110791bfdc28f9d580ecf80924fb5348eeefcff8e638af5a6a125fb3769edd4"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+CREATE TABLE myengga_backups(id TEXT PRIMARY KEY,company_id TEXT NOT NULL,site_id TEXT NOT NULL,object_key TEXT NOT NULL,created_at TEXT NOT NULL,created_by TEXT NOT NULL,counts TEXT NOT NULL CHECK(json_valid(counts)),sha256 TEXT NOT NULL);
+CREATE INDEX myengga_backups_scope ON myengga_backups(company_id,site_id,created_at);
+CREATE TRIGGER myengga_backups_no_delete BEFORE DELETE ON myengga_backups BEGIN SELECT RAISE(ABORT,'Backups are immutable'); END;
+CREATE TRIGGER myengga_backups_no_update BEFORE UPDATE ON myengga_backups BEGIN SELECT RAISE(ABORT,'Backups are immutable'); END;
+CREATE TRIGGER myengga_pos_no_delete BEFORE DELETE ON pos_records BEGIN SELECT RAISE(ABORT,'Use soft deletion'); END;
+CREATE TRIGGER myengga_booking_no_delete BEFORE DELETE ON reservations BEGIN SELECT RAISE(ABORT,'Use soft deletion'); END;
+CREATE TRIGGER myengga_document_history_no_delete BEFORE DELETE ON revisions BEGIN SELECT RAISE(ABORT,'Document history is immutable'); END;
+CREATE TRIGGER myengga_document_history_no_update BEFORE UPDATE ON revisions BEGIN SELECT RAISE(ABORT,'Document history is immutable'); END;
+CREATE TRIGGER myengga_commerce_no_delete BEFORE DELETE ON m31_shop_orders BEGIN SELECT RAISE(ABORT,'Use soft deletion'); END;
+CREATE TRIGGER myengga_order_lines_no_delete BEFORE DELETE ON m31_shop_order_items BEGIN SELECT RAISE(ABORT,'Use soft deletion'); END;
+CREATE TRIGGER myengga_cart_no_delete BEFORE DELETE ON m31_commerce_carts BEGIN SELECT RAISE(ABORT,'Archive cart revisions'); END;
+CREATE TRIGGER myengga_cart_lines_no_delete BEFORE DELETE ON m31_commerce_cart_lines BEGIN SELECT RAISE(ABORT,'Archive cart revisions'); END;
+CREATE TRIGGER myengga_payment_history_no_delete BEFORE DELETE ON m31_shop_payment_events BEGIN SELECT RAISE(ABORT,'Payment history is immutable'); END;
+CREATE TRIGGER myengga_payment_history_no_update BEFORE UPDATE ON m31_shop_payment_events BEGIN SELECT RAISE(ABORT,'Payment history is immutable'); END;
+CREATE UNIQUE INDEX myengga_attendance_day ON pos_records(company_id,site_id,json_extract(body,'$.employeeId'),json_extract(body,'$.date')) WHERE kind='attendance' AND deleted_at IS NULL;
