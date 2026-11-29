@@ -1,0 +1,12 @@
+# 명가 예약 일정 어댑터
+- 원본: web.m31.app 저장소 web-site/src/booking-blueprints.mjs.
+- massage / beauty / spa / restaurant 예약 유형을 정의하는 기존 모듈에서 예약 모델 부분을 그대로 가져왔습니다.
+- 보관 위치: server/vendor/m31-booking-blueprints.mjs. 원본 시설 안내 모듈 이전까지의 코드와 동일합니다.
+- 명가는 projectBookingBlueprint({sitePurpose: "restaurant"})로 table 모델을 사용합니다.
+- 기존 명가 D1 reservations 기록을 그대로 조회합니다. 다른 회사의 데이터·메일·결제 연결은 복사하지 않았습니다.
+- 기존 app/web 전체 재고·결제 엔진을 이관한 것은 아닙니다. 이 작업은 예약 기록의 연·월·일·시간별 관리 화면과 현재 데이터 어댑터를 연결합니다.
+- 관리자 전용 /api/admin/reservation-calendar?period=YYYY 또는 YYYY-MM. Asia/Bangkok 기준.
+- 선택한 기간의 모든 예약을 방문 날짜·시간순으로 조회하며 이전 최근 300건 제한의 영향을 받지 않습니다.
+- 취소 예약은 별도 표시하고 방문 인원 합계에서 제외합니다. 같은 시간의 여러 팀을 합치거나 덮어쓰지 않습니다.
+- 고객의 예약 요청은 기존과 같이 D1 저장 후 이메일 큐로 전달합니다. 운영 확인 메일·취소 처리 API는 유지합니다.
+- 테스트: test-reservation-calendar.mjs (실제 SQLite 기간 조회·사이트 분리·삭제 제외·311건 조회·정렬·윤년·방콕 자정·인증).

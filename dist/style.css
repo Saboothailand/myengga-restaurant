@@ -145,3 +145,15 @@ body .site-header{z-index:50;}
 
 /* Preserve original event-photo framing and publisher marks. */
 .news-card .news-photo img,.magazine-article .news-photo img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;}
+
+/* Thai restaurant search information and crawlable category links. */
+.thai-search-guide{max-width:1100px;margin:auto;}
+.thai-search-guide h2{font-size:clamp(24px,4vw,38px);line-height:1.5;}
+.thai-search-guide h3{margin:28px 0 10px;}
+.thai-search-guide p{line-height:1.9;color:#d5cdbf;margin:16px 0;}
+.thai-search-guide nav,.menu-category-links{display:flex;flex-wrap:wrap;gap:12px 22px;}
+.thai-search-guide nav{margin:24px 0;}
+
+/* Place seating enquiries directly after each description. */
+.space-grid article>p{margin:0;}
+.space-grid article>.under-link{margin-top:4px;padding-top:4px;}

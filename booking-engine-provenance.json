@@ -1,0 +1,6 @@
+{
+  "source": "../m31-web-saboo-corporate/web-site/src/booking-blueprints.mjs",
+  "sourceSha256": "66efba5d4418a0886408f3fdd4152b20a3d650f958445ad6b88ac3818be12656",
+  "reused": "예약 업종·모델 결정 모듈 원본 (마사지·뷰티·식당 모델)",
+  "adapter": "기존 명가 D1 예약 데이터를 방콕 시간 기준 연·월·일·시간 목록으로 조회. 타사 예약 데이터와 공유하지 않음."
+}
