@@ -20,3 +20,15 @@
 - 로컬 언어별 slug·SSR 가격·canonical·hreflang·JSON-LD·sitemap·네 검색봇 응답·진짜 404 검증. PC/390px 모바일 확인.
 - Cloudflare 기존 도메인 충돌 없음. Zone AI Bot/WAF 상세 조회는 현재 OAuth 권한의 403으로 미확인; 설정 변경하지 않음. 공개 UA 응답은 배포 후 별도 확인.
 - Google/Bing 등록은 Google 계정 본인 로그인 후 진행 가능. 비밀번호/인증 코드는 입력하지 않음.
+
+## 공개 배포
+
+2026-11-29 공개 배포 완료: `03387cf7-0206-440c-bd17-1adedc8da1be`.
+- https://myengga.m31.app/ko
+- https://myengga.m31.app/admin
+- https://myengga.m31.app/ko/menu-book
+- 코드 커밋 e5d74bb. push 없음. 코드 공개 배포 1회.
+- 공개 HTTPS·SSR·관리자 차단·Accounts redirect·민감 설정 비노출 확인. 브라우저 JS 오류 없음.
+- IndexNow 63 URL / 202 Accepted. Google/Bing 본인 로그인 단계 남음.
+- GA4 ID와 매장 이메일/발신 주소/Resend 연결은 사용자 요청대로 관리자에서 나중에 입력. 실제 예약 메일 수신 확인은 아직 안 함.
+- 전용 템플릿: templates/restaurant-v1.zip. 회사 운영 데이터·연결·비밀 제외.
