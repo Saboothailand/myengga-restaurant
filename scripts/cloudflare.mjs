@@ -1,0 +1,3 @@
+import {readFile} from 'node:fs/promises';import {homedir} from 'node:os';
+export const account='c73345b1d9bca980449cdd21c1cc9e49';
+export async function cf(path,options={}){let token=process.env.CLOUDFLARE_API_TOKEN;if(!token){const s=await readFile(homedir()+'/Library/Preferences/.wrangler/config/default.toml','utf8');token=s.match(/^oauth_token\s*=\s*"([^"]+)"/m)?.[1]}if(!token)throw Error('Cloudflare authorization missing');const r=await fetch('https://api.cloudflare.com/client/v4'+path,{...options,headers:{Authorization:'Bearer '+token,...options.headers},signal:AbortSignal.timeout(30000)});const d=await r.json();if(!r.ok||d.success===false)throw Error('Cloudflare '+r.status+': '+(d.errors?.map(e=>e.message).join('; ')||'request failed'));return d.result}

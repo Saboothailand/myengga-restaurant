@@ -1,0 +1,52 @@
+{
+  "name": "REPLACE_SITE_SLUG",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "routes": [
+    {
+      "pattern": "REPLACE_DOMAIN",
+      "custom_domain": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "REPLACE_SITE_DATABASE",
+      "database_id": "REPLACE_NEW_D1_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "REPLACE_SITE_BUCKET"
+    }
+  ],
+  "services": [
+    {
+      "binding": "ACCOUNTS",
+      "service": "m31-account"
+    }
+  ],
+  "vars": {
+    "APP_ORIGIN": "https://REPLACE_DOMAIN",
+    "ACCOUNTS_CLIENT_ID": "REPLACE_SITE_CLIENT_ID",
+    "COMPANY_ID": "REPLACE_COMPANY_ID",
+    "OWNER_EMAIL": ""
+  },
+  "triggers": {
+    "crons": [
+      "15 20 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

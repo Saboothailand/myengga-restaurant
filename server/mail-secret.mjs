@@ -1,0 +1,5 @@
+import {need,hex} from './security.mjs';import {privateMail,setPrivateMail} from './dal.mjs';
+const enc=new TextEncoder(),decode=s=>Uint8Array.from(s.match(/../g)||[],x=>parseInt(x,16));
+async function key(env){need(/^[a-f0-9]{64}$/i.test(env.ACCOUNTS_SESSION_WRAP_KEY||''),503,'서버 암호화 설정이 필요합니다.');return crypto.subtle.importKey('raw',decode(env.ACCOUNTS_SESSION_WRAP_KEY),'AES-GCM',false,['encrypt','decrypt'])}
+export async function saveMailKey(env,value,actor){need(typeof value==='string'&&/^re_[A-Za-z0-9_-]{16,180}$/.test(value),400,'Resend API 키 형식을 확인해 주세요.');const iv=crypto.getRandomValues(new Uint8Array(12)),b=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('myengga-resend')},await key(env),enc.encode(value));await setPrivateMail(env,{iv:hex(iv),cipher:hex(new Uint8Array(b))},actor)}
+export async function mailKey(env){if(env.RESEND_API_KEY)return env.RESEND_API_KEY;const value=await privateMail(env);if(!value)return '';try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(value.iv),additionalData:enc.encode('myengga-resend')},await key(env),decode(value.cipher)))}catch{return ''}}

@@ -1,0 +1,12 @@
+.local/
+.env*
+__pycache__/
+.wrangler/
+.dev.vars*
+wrangler.local.json
+generated-food/
+originals/
+revision-before-separate-pages/
+preview*.jpg
+qa-menu-*.jpg
+templates/*.zip

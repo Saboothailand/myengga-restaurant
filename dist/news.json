@@ -1,0 +1,91 @@
+[
+  {
+    "id": "songpyeon-2026",
+    "date": "2026-09-24",
+    "publishedAt": "2026-09-30",
+    "year": 2026,
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1055641",
+    "publisher": {
+      "ko": "주태국 한국문화원",
+      "en": "Korean Cultural Center in Thailand",
+      "th": "ศูนย์วัฒนธรรมเกาหลีประจำประเทศไทย"
+    },
+    "title": {
+      "ko": "추석맞이 송편 만들기 워크숍",
+      "en": "A Chuseok songpyeon-making workshop",
+      "th": "เวิร์กช็อปทำซงพยอนต้อนรับชูซอก"
+    },
+    "summary": {
+      "ko": "윤대숙 강사가 송편에 담긴 풍요와 번영의 의미를 소개하고 만드는 법을 시연했습니다. 참가자들은 반달 모양의 송편을 빚으며 한국의 명절 문화를 경험했습니다.",
+      "en": "Yoon Dae-sook introduced the meaning of abundance and prosperity in songpyeon and demonstrated how to make it. Participants shaped the rice cakes and experienced Korean Chuseok traditions.",
+      "th": "คุณยุนแดซุกอธิบายความหมายแห่งความอุดมสมบูรณ์ของซงพยอนและสาธิตวิธีทำ ผู้เข้าร่วมปั้นขนมทรงพระจันทร์เสี้ยวและสัมผัสวัฒนธรรมชูซอกของเกาหลี"
+    },
+    "video": "https://www.youtube.com/watch?v=cYhubjrLd4o"
+  },
+  {
+    "id": "local-kimchi-2025",
+    "date": "2025-03-07",
+    "publishedAt": "2025-03-31",
+    "year": 2025,
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1051048",
+    "publisher": {
+      "ko": "주태국 한국문화원",
+      "en": "Korean Cultural Center in Thailand",
+      "th": "ศูนย์วัฒนธรรมเกาหลีประจำประเทศไทย"
+    },
+    "title": {
+      "ko": "현지 재료로 만드는 김치와 돼지고기 수육",
+      "en": "Local-ingredient kimchi and boiled pork",
+      "th": "กิมจิจากวัตถุดิบท้องถิ่นและหมูต้ม"
+    },
+    "summary": {
+      "ko": "문화원 한식 강좌에서 연근대 김치와 돼지고기 수육을 함께 만들며 현지 재료와 한식의 만남을 나눴습니다.",
+      "en": "A Cultural Center cooking class paired Swiss chard kimchi with boiled pork, connecting local ingredients with Korean cooking.",
+      "th": "คลาสอาหารของศูนย์วัฒนธรรมจับคู่กิมจิสวิสชาร์ดกับหมูต้ม เชื่อมวัตถุดิบท้องถิ่นกับอาหารเกาหลี"
+    }
+  },
+  {
+    "id": "kimchi-2024",
+    "date": "2024-08-09",
+    "publishedAt": "2024-08-12",
+    "year": 2024,
+    "source": "https://peopletv.co.kr/2637",
+    "publisher": {
+      "ko": "피플TV",
+      "en": "PeopleTV",
+      "th": "PeopleTV"
+    },
+    "title": {
+      "ko": "8도 김치와 한국요리 강좌",
+      "en": "Regional kimchi and Korean cooking",
+      "th": "คลาสกิมจิภูมิภาคและอาหารเกาหลี"
+    },
+    "summary": {
+      "ko": "윤대숙 대표가 태국인 수강생들과 배추김치와 김치전을 만들며 한국의 맛을 전했습니다.",
+      "en": "Yoon Dae-sook shared cabbage kimchi and kimchi pancakes with Thai participants.",
+      "th": "คุณยุนแดซุกแบ่งปันวิธีทำกิมจิผักกาดขาวและแพนเค้กกิมจิกับผู้เรียนชาวไทย"
+    }
+  },
+  {
+    "id": "pattaya-2022",
+    "date": "2022-05-18",
+    "publishedAt": "2022-05-23",
+    "year": 2022,
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1041599",
+    "publisher": {
+      "ko": "주태국 한국문화원",
+      "en": "Korean Cultural Center in Thailand",
+      "th": "ศูนย์วัฒนธรรมเกาหลีประจำประเทศไทย"
+    },
+    "title": {
+      "ko": "파타야 시민과 함께한 김치와 한식",
+      "en": "Kimchi and Korean food with Pattaya residents",
+      "th": "กิมจิและอาหารเกาหลีกับชาวพัทยา"
+    },
+    "summary": {
+      "ko": "파타야 시민 대상 강좌에서 배추김치, 김치전, 해물파전과 꼬마김밥 만드는 법을 소개했습니다.",
+      "en": "A class introduced cabbage kimchi, kimchi pancakes, seafood pancakes and mini gimbap.",
+      "th": "คลาสแนะนำกิมจิผักกาดขาว แพนเค้กกิมจิ แพนเค้กทะเล และมินิคิมบับ"
+    }
+  }
+]

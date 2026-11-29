@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "kind": "restaurant",
+  "features": [
+    "responsive-trilingual-site",
+    "cms",
+    "menu-prices-images",
+    "hero-slides",
+    "magazine",
+    "reservations-dual-email",
+    "D1",
+    "R2",
+    "Accounts-SSO",
+    "site-admin",
+    "consent",
+    "country-stats",
+    "GA4-opt-in",
+    "A4-menu-PDF",
+    "localized-slugs",
+    "SSR-SEO"
+  ],
+  "requires_new_connections": [
+    "company_id",
+    "Accounts client/callback",
+    "D1 database",
+    "R2 bucket",
+    "domain",
+    "administrator credentials",
+    "Resend configuration"
+  ],
+  "contains_credentials": false,
+  "contains_live_company_records": false
+}

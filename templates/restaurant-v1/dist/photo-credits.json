@@ -1,0 +1,27 @@
+[
+  {
+    "file": "soju-brand-v2.jpg",
+    "title": "File:Bottle soju.jpg",
+    "artist": "https://pixabay.com/es/users/gteddy-6775613/",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Bottle_soju.jpg",
+    "changes": "Reference bottle photograph used for background and lighting generation. Brand marks belong to their owners."
+  },
+  {
+    "file": "coca-cola-v2.jpg",
+    "title": "Coca-Cola product reference",
+    "artist": "Coca-Cola",
+    "license": "Product reference",
+    "source": "https://www.shopping-d.com/cdn/shop/files/CocaColaOriginalTaste325ml6000.png?v=1733727728",
+    "license_url": "https://www.coca-cola.com/"
+  },
+  {
+    "file": "sprite-v2.jpg",
+    "title": "Sprite product reference",
+    "artist": "Coca-Cola Thailand",
+    "license": "Product reference",
+    "source": "https://www.cokeshopth.com/",
+    "license_url": "https://www.coca-cola.com/"
+  }
+]

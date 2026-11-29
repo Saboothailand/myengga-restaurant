@@ -1,0 +1,2530 @@
+{
+  "fields": [
+    {
+      "id": "text-eaf356bb1811",
+      "page": "index.html",
+      "type": "text",
+      "label": "본문 바로가기",
+      "value": {
+        "ko": "본문 바로가기",
+        "en": "본문 바로가기",
+        "th": "본문 바로가기"
+      }
+    },
+    {
+      "id": "text-fc71637f89ed",
+      "page": "index.html",
+      "type": "text",
+      "label": "名",
+      "value": {
+        "ko": "名",
+        "en": "名",
+        "th": "名"
+      }
+    },
+    {
+      "id": "text-db0a534e3ad5",
+      "page": "index.html",
+      "type": "text",
+      "label": "家",
+      "value": {
+        "ko": "家",
+        "en": "家",
+        "th": "家"
+      }
+    },
+    {
+      "id": "text-8a938eebc661",
+      "page": "index.html",
+      "type": "text",
+      "label": "Restaurant",
+      "value": {
+        "ko": "Restaurant",
+        "en": "Restaurant",
+        "th": "Restaurant"
+      }
+    },
+    {
+      "id": "text-08a03a6ec224",
+      "page": "index.html",
+      "type": "text",
+      "label": "KOREAN CUISINE",
+      "value": {
+        "ko": "KOREAN CUISINE",
+        "en": "KOREAN CUISINE",
+        "th": "KOREAN CUISINE"
+      }
+    },
+    {
+      "id": "text-1b3e6d43a660",
+      "page": "index.html",
+      "type": "text",
+      "label": "홈",
+      "value": {
+        "ko": "홈",
+        "en": "홈",
+        "th": "홈"
+      }
+    },
+    {
+      "id": "text-73e65f002da6",
+      "page": "index.html",
+      "type": "text",
+      "label": "Menu",
+      "value": {
+        "ko": "Menu",
+        "en": "Menu",
+        "th": "Menu"
+      }
+    },
+    {
+      "id": "text-e56bc1238e75",
+      "page": "index.html",
+      "type": "text",
+      "label": "공간 안내",
+      "value": {
+        "ko": "공간 안내",
+        "en": "공간 안내",
+        "th": "공간 안내"
+      }
+    },
+    {
+      "id": "text-409dbf50f0fe",
+      "page": "index.html",
+      "type": "text",
+      "label": "Portfolio",
+      "value": {
+        "ko": "Portfolio",
+        "en": "Portfolio",
+        "th": "Portfolio"
+      }
+    },
+    {
+      "id": "text-240e9ab5fa6c",
+      "page": "index.html",
+      "type": "text",
+      "label": "찾아오시는 길",
+      "value": {
+        "ko": "찾아오시는 길",
+        "en": "찾아오시는 길",
+        "th": "찾아오시는 길"
+      }
+    },
+    {
+      "id": "text-46a7370f9f74",
+      "page": "index.html",
+      "type": "text",
+      "label": "RESERVATION",
+      "value": {
+        "ko": "RESERVATION",
+        "en": "RESERVATION",
+        "th": "RESERVATION"
+      }
+    },
+    {
+      "id": "text-0a6f1a5b23cf",
+      "page": "index.html",
+      "type": "text",
+      "label": "☰",
+      "value": {
+        "ko": "☰",
+        "en": "☰",
+        "th": "☰"
+      }
+    },
+    {
+      "id": "text-c9d269d16115",
+      "page": "index.html",
+      "type": "text",
+      "label": "◎",
+      "value": {
+        "ko": "◎",
+        "en": "◎",
+        "th": "◎"
+      }
+    },
+    {
+      "id": "image-17a8807d62ec",
+      "page": "index.html",
+      "type": "image",
+      "label": "식당의 다채로운 한식 차림",
+      "value": {
+        "ko": "assets/table-v2.jpg",
+        "en": "assets/table-v2.jpg",
+        "th": "assets/table-v2.jpg"
+      }
+    },
+    {
+      "id": "text-b986e01694b2",
+      "page": "index.html",
+      "type": "text",
+      "label": "名家 · 韓國의 맛을 담다",
+      "value": {
+        "ko": "名家 · 韓國의 맛을 담다",
+        "en": "名家 · 韓國의 맛을 담다",
+        "th": "名家 · 韓國의 맛을 담다"
+      }
+    },
+    {
+      "id": "text-13ba320a03e1",
+      "page": "index.html",
+      "type": "text",
+      "label": "01",
+      "value": {
+        "ko": "01",
+        "en": "01",
+        "th": "01"
+      }
+    },
+    {
+      "id": "text-672e77df8a9a",
+      "page": "index.html",
+      "type": "text",
+      "label": "02",
+      "value": {
+        "ko": "02",
+        "en": "02",
+        "th": "02"
+      }
+    },
+    {
+      "id": "text-c010e294b186",
+      "page": "index.html",
+      "type": "text",
+      "label": "03",
+      "value": {
+        "ko": "03",
+        "en": "03",
+        "th": "03"
+      }
+    },
+    {
+      "id": "text-e030ba634ffc",
+      "page": "index.html",
+      "type": "text",
+      "label": "Ⅱ",
+      "value": {
+        "ko": "Ⅱ",
+        "en": "Ⅱ",
+        "th": "Ⅱ"
+      }
+    },
+    {
+      "id": "text-21ee886c9a43",
+      "page": "index.html",
+      "type": "text",
+      "label": "SCROLL TO DISCOVER",
+      "value": {
+        "ko": "SCROLL TO DISCOVER",
+        "en": "SCROLL TO DISCOVER",
+        "th": "SCROLL TO DISCOVER"
+      }
+    },
+    {
+      "id": "text-69ae2012eac2",
+      "page": "index.html",
+      "type": "text",
+      "label": "익숙한 맛의 깊이.",
+      "value": {
+        "ko": "익숙한 맛의 깊이.",
+        "en": "익숙한 맛의 깊이.",
+        "th": "익숙한 맛의 깊이."
+      }
+    },
+    {
+      "id": "text-f8eefb52212e",
+      "page": "index.html",
+      "type": "text",
+      "label": "소중한 만남의 온기.",
+      "value": {
+        "ko": "소중한 만남의 온기.",
+        "en": "소중한 만남의 온기.",
+        "th": "소중한 만남의 온기."
+      }
+    },
+    {
+      "id": "text-2f55c8893e0d",
+      "page": "index.html",
+      "type": "text",
+      "label": "노릇하게 구운 소갈비 한 점,",
+      "value": {
+        "ko": "노릇하게 구운 소갈비 한 점,",
+        "en": "노릇하게 구운 소갈비 한 점,",
+        "th": "노릇하게 구운 소갈비 한 점,"
+      }
+    },
+    {
+      "id": "text-d81ef3c7ee35",
+      "page": "index.html",
+      "type": "text",
+      "label": "따뜻한 국물 한 숟갈에 담긴 마음.",
+      "value": {
+        "ko": "따뜻한 국물 한 숟갈에 담긴 마음.",
+        "en": "따뜻한 국물 한 숟갈에 담긴 마음.",
+        "th": "따뜻한 국물 한 숟갈에 담긴 마음."
+      }
+    },
+    {
+      "id": "text-71390a897961",
+      "page": "index.html",
+      "type": "text",
+      "label": "가족과의 식사, 반가운 사람들과의 모임.",
+      "value": {
+        "ko": "가족과의 식사, 반가운 사람들과의 모임.",
+        "en": "가족과의 식사, 반가운 사람들과의 모임.",
+        "th": "가족과의 식사, 반가운 사람들과의 모임."
+      }
+    },
+    {
+      "id": "text-e211ec3a9448",
+      "page": "index.html",
+      "type": "text",
+      "label": "함께 나누고 싶은 한국의 맛을",
+      "value": {
+        "ko": "함께 나누고 싶은 한국의 맛을",
+        "en": "함께 나누고 싶은 한국의 맛을",
+        "th": "함께 나누고 싶은 한국의 맛을"
+      }
+    },
+    {
+      "id": "text-18080224e82b",
+      "page": "index.html",
+      "type": "text",
+      "label": "음식 하나하나의 이야기를 만나다",
+      "value": {
+        "ko": "음식 하나하나의 이야기를 만나다",
+        "en": "음식 하나하나의 이야기를 만나다",
+        "th": "음식 하나하나의 이야기를 만나다"
+      }
+    },
+    {
+      "id": "text-b424b505f434",
+      "page": "index.html",
+      "type": "text",
+      "label": "차림표는",
+      "value": {
+        "ko": "차림표는",
+        "en": "차림표는",
+        "th": "차림표는"
+      }
+    },
+    {
+      "id": "text-c23386fc9d83",
+      "page": "index.html",
+      "type": "text",
+      "label": "한 장 더.",
+      "value": {
+        "ko": "한 장 더.",
+        "en": "한 장 더.",
+        "th": "한 장 더."
+      }
+    },
+    {
+      "id": "text-fe6c7ad1ede8",
+      "page": "index.html",
+      "type": "text",
+      "label": "숯불구이부터 따뜻한 탕과 정갈한 한식까지.",
+      "value": {
+        "ko": "숯불구이부터 따뜻한 탕과 정갈한 한식까지.",
+        "en": "숯불구이부터 따뜻한 탕과 정갈한 한식까지.",
+        "th": "숯불구이부터 따뜻한 탕과 정갈한 한식까지."
+      }
+    },
+    {
+      "id": "text-965b937bf283",
+      "page": "index.html",
+      "type": "text",
+      "label": "별도 차림표에서 모든 메뉴와 가격을 살펴보세요.",
+      "value": {
+        "ko": "별도 차림표에서 모든 메뉴와 가격을 살펴보세요.",
+        "en": "별도 차림표에서 모든 메뉴와 가격을 살펴보세요.",
+        "th": "별도 차림표에서 모든 메뉴와 가격을 살펴보세요."
+      }
+    },
+    {
+      "id": "text-5eaeeb08c82b",
+      "page": "index.html",
+      "type": "text",
+      "label": "전체 차림표 펼치기 ↗",
+      "value": {
+        "ko": "전체 차림표 펼치기 ↗",
+        "en": "전체 차림표 펼치기 ↗",
+        "th": "전체 차림표 펼치기 ↗"
+      }
+    },
+    {
+      "id": "image-e06cf479c0fb",
+      "page": "index.html",
+      "type": "image",
+      "label": "불판 위에서 구워지는 소갈비",
+      "value": {
+        "ko": "assets/beef-grill-v2.jpg",
+        "en": "assets/beef-grill-v2.jpg",
+        "th": "assets/beef-grill-v2.jpg"
+      }
+    },
+    {
+      "id": "text-1391a528ede0",
+      "page": "index.html",
+      "type": "text",
+      "label": "CRAFTED BY FIRE. SHARED WITH HEART.",
+      "value": {
+        "ko": "CRAFTED BY FIRE. SHARED WITH HEART.",
+        "en": "CRAFTED BY FIRE. SHARED WITH HEART.",
+        "th": "CRAFTED BY FIRE. SHARED WITH HEART."
+      }
+    },
+    {
+      "id": "text-3df98dd22dc2",
+      "page": "index.html",
+      "type": "text",
+      "label": "한 점의 풍미가,",
+      "value": {
+        "ko": "한 점의 풍미가,",
+        "en": "한 점의 풍미가,",
+        "th": "한 점의 풍미가,"
+      }
+    },
+    {
+      "id": "text-7df1699bfa76",
+      "page": "index.html",
+      "type": "text",
+      "label": "한 끼의 기억이 되도록.",
+      "value": {
+        "ko": "한 끼의 기억이 되도록.",
+        "en": "한 끼의 기억이 되도록.",
+        "th": "한 끼의 기억이 되도록."
+      }
+    },
+    {
+      "id": "text-42708f8726b9",
+      "page": "index.html",
+      "type": "text",
+      "label": "함께하는 자리를 위한 공간",
+      "value": {
+        "ko": "함께하는 자리를 위한 공간",
+        "en": "함께하는 자리를 위한 공간",
+        "th": "함께하는 자리를 위한 공간"
+      }
+    },
+    {
+      "id": "text-7e26d6f75964",
+      "page": "index.html",
+      "type": "text",
+      "label": "가족 식사부터 단체 모임까지.",
+      "value": {
+        "ko": "가족 식사부터 단체 모임까지.",
+        "en": "가족 식사부터 단체 모임까지.",
+        "th": "가족 식사부터 단체 모임까지."
+      }
+    },
+    {
+      "id": "text-446a938d26b3",
+      "page": "index.html",
+      "type": "text",
+      "label": "방문 목적에 맞는 자리를 요청해 주세요.",
+      "value": {
+        "ko": "방문 목적에 맞는 자리를 요청해 주세요.",
+        "en": "방문 목적에 맞는 자리를 요청해 주세요.",
+        "th": "방문 목적에 맞는 자리를 요청해 주세요."
+      }
+    },
+    {
+      "id": "image-72f0556393f6",
+      "page": "index.html",
+      "type": "image",
+      "label": "식당 다이닝 홀 공간 이미지",
+      "value": {
+        "ko": "assets/space-room-v2.jpg",
+        "en": "assets/space-room-v2.jpg",
+        "th": "assets/space-room-v2.jpg"
+      }
+    },
+    {
+      "id": "text-9031e3002ea6",
+      "page": "index.html",
+      "type": "text",
+      "label": "독립룸",
+      "value": {
+        "ko": "독립룸",
+        "en": "독립룸",
+        "th": "독립룸"
+      }
+    },
+    {
+      "id": "text-e48a876f4f93",
+      "page": "index.html",
+      "type": "text",
+      "label": "오붓한 식사와 조용한 대화를 위한 자리.",
+      "value": {
+        "ko": "오붓한 식사와 조용한 대화를 위한 자리.",
+        "en": "오붓한 식사와 조용한 대화를 위한 자리.",
+        "th": "오붓한 식사와 조용한 대화를 위한 자리."
+      }
+    },
+    {
+      "id": "text-ce1473cd6ee4",
+      "page": "index.html",
+      "type": "text",
+      "label": "자리 예약 문의",
+      "value": {
+        "ko": "자리 예약 문의",
+        "en": "자리 예약 문의",
+        "th": "자리 예약 문의"
+      }
+    },
+    {
+      "id": "text-9d098c83b632",
+      "page": "index.html",
+      "type": "text",
+      "label": "다이닝 홀",
+      "value": {
+        "ko": "다이닝 홀",
+        "en": "다이닝 홀",
+        "th": "다이닝 홀"
+      }
+    },
+    {
+      "id": "text-ade825868b62",
+      "page": "index.html",
+      "type": "text",
+      "label": "숯불구이를 함께 즐기는 편안한 식사 공간.",
+      "value": {
+        "ko": "숯불구이를 함께 즐기는 편안한 식사 공간.",
+        "en": "숯불구이를 함께 즐기는 편안한 식사 공간.",
+        "th": "숯불구이를 함께 즐기는 편안한 식사 공간."
+      }
+    },
+    {
+      "id": "image-5e5d28f9efb2",
+      "page": "index.html",
+      "type": "image",
+      "label": "단체 모임 공간 콘셉트",
+      "value": {
+        "ko": "assets/space-group-v2.jpg",
+        "en": "assets/space-group-v2.jpg",
+        "th": "assets/space-group-v2.jpg"
+      }
+    },
+    {
+      "id": "text-cbe96fb12c66",
+      "page": "index.html",
+      "type": "text",
+      "label": "단체 모임",
+      "value": {
+        "ko": "단체 모임",
+        "en": "단체 모임",
+        "th": "단체 모임"
+      }
+    },
+    {
+      "id": "text-c0aad3de9c4b",
+      "page": "index.html",
+      "type": "text",
+      "label": "회식과 가족 행사, 여럿이 함께하는 만남.",
+      "value": {
+        "ko": "회식과 가족 행사, 여럿이 함께하는 만남.",
+        "en": "회식과 가족 행사, 여럿이 함께하는 만남.",
+        "th": "회식과 가족 행사, 여럿이 함께하는 만남."
+      }
+    },
+    {
+      "id": "text-ddeb77e4eca8",
+      "page": "index.html",
+      "type": "text",
+      "label": "홀은 매장 공간 이미지이며 독립룸·단체 공간은 콘셉트 이미지입니다. 실제 좌석은 매장에 확인해 주세요.",
+      "value": {
+        "ko": "홀은 매장 공간 이미지이며 독립룸·단체 공간은 콘셉트 이미지입니다. 실제 좌석은 매장에 확인해 주세요.",
+        "en": "홀은 매장 공간 이미지이며 독립룸·단체 공간은 콘셉트 이미지입니다. 실제 좌석은 매장에 확인해 주세요.",
+        "th": "홀은 매장 공간 이미지이며 독립룸·단체 공간은 콘셉트 이미지입니다. 실제 좌석은 매장에 확인해 주세요."
+      }
+    },
+    {
+      "id": "text-a58a028b08a2",
+      "page": "index.html",
+      "type": "text",
+      "label": "Contact",
+      "value": {
+        "ko": "Contact",
+        "en": "Contact",
+        "th": "Contact"
+      }
+    },
+    {
+      "id": "text-3421325ee98e",
+      "page": "index.html",
+      "type": "text",
+      "label": "좋은 사람과 좋은 한 끼.",
+      "value": {
+        "ko": "좋은 사람과 좋은 한 끼.",
+        "en": "좋은 사람과 좋은 한 끼.",
+        "th": "좋은 사람과 좋은 한 끼."
+      }
+    },
+    {
+      "id": "text-8567909eebfb",
+      "page": "index.html",
+      "type": "text",
+      "label": "쿠키 설정",
+      "value": {
+        "ko": "쿠키 설정",
+        "en": "쿠키 설정",
+        "th": "쿠키 설정"
+      }
+    },
+    {
+      "id": "text-5c94ea727458",
+      "page": "index.html",
+      "type": "text",
+      "label": "사진 출처",
+      "value": {
+        "ko": "사진 출처",
+        "en": "사진 출처",
+        "th": "사진 출처"
+      }
+    },
+    {
+      "id": "text-c61c6c6ed272",
+      "page": "index.html",
+      "type": "text",
+      "label": "copyright@restaurant",
+      "value": {
+        "ko": "copyright@restaurant",
+        "en": "copyright@restaurant",
+        "th": "copyright@restaurant"
+      }
+    },
+    {
+      "id": "text-fb98e08401af",
+      "page": "index.html",
+      "type": "text",
+      "label": "개인정보 · 쿠키 정책",
+      "value": {
+        "ko": "개인정보 · 쿠키 정책",
+        "en": "개인정보 · 쿠키 정책",
+        "th": "개인정보 · 쿠키 정책"
+      }
+    },
+    {
+      "id": "text-b166353ece07",
+      "page": "index.html",
+      "type": "text",
+      "label": "관리자",
+      "value": {
+        "ko": "관리자",
+        "en": "관리자",
+        "th": "관리자"
+      }
+    },
+    {
+      "id": "text-0514f931428f",
+      "page": "index.html",
+      "type": "text",
+      "label": "×",
+      "value": {
+        "ko": "×",
+        "en": "×",
+        "th": "×"
+      }
+    },
+    {
+      "id": "text-10d7fcad6c20",
+      "page": "index.html",
+      "type": "text",
+      "label": "만남을 준비하는 시간",
+      "value": {
+        "ko": "만남을 준비하는 시간",
+        "en": "만남을 준비하는 시간",
+        "th": "만남을 준비하는 시간"
+      }
+    },
+    {
+      "id": "text-910cbc3e591b",
+      "page": "index.html",
+      "type": "text",
+      "label": "방문 날짜와 인원을 선택해 예약을 요청해 주세요.",
+      "value": {
+        "ko": "방문 날짜와 인원을 선택해 예약을 요청해 주세요.",
+        "en": "방문 날짜와 인원을 선택해 예약을 요청해 주세요.",
+        "th": "방문 날짜와 인원을 선택해 예약을 요청해 주세요."
+      }
+    },
+    {
+      "id": "text-63c543d7b950",
+      "page": "index.html",
+      "type": "text",
+      "label": "매장의 확인 연락 후 예약이 확정됩니다.",
+      "value": {
+        "ko": "매장의 확인 연락 후 예약이 확정됩니다.",
+        "en": "매장의 확인 연락 후 예약이 확정됩니다.",
+        "th": "매장의 확인 연락 후 예약이 확정됩니다."
+      }
+    },
+    {
+      "id": "text-9446fc661688",
+      "page": "index.html",
+      "type": "text",
+      "label": "‹",
+      "value": {
+        "ko": "‹",
+        "en": "‹",
+        "th": "‹"
+      }
+    },
+    {
+      "id": "text-4ddf00d31887",
+      "page": "index.html",
+      "type": "text",
+      "label": "›",
+      "value": {
+        "ko": "›",
+        "en": "›",
+        "th": "›"
+      }
+    },
+    {
+      "id": "text-98f5c9a98b43",
+      "page": "index.html",
+      "type": "text",
+      "label": "방문 날짜",
+      "value": {
+        "ko": "방문 날짜",
+        "en": "방문 날짜",
+        "th": "방문 날짜"
+      }
+    },
+    {
+      "id": "text-3dba70e55268",
+      "page": "index.html",
+      "type": "text",
+      "label": "방문 시간",
+      "value": {
+        "ko": "방문 시간",
+        "en": "방문 시간",
+        "th": "방문 시간"
+      }
+    },
+    {
+      "id": "text-74111bee0c7b",
+      "page": "index.html",
+      "type": "text",
+      "label": "인원",
+      "value": {
+        "ko": "인원",
+        "en": "인원",
+        "th": "인원"
+      }
+    },
+    {
+      "id": "text-72e980b2e0e7",
+      "page": "index.html",
+      "type": "text",
+      "label": "희망 좌석",
+      "value": {
+        "ko": "희망 좌석",
+        "en": "희망 좌석",
+        "th": "희망 좌석"
+      }
+    },
+    {
+      "id": "text-4b3f0de5ba5a",
+      "page": "index.html",
+      "type": "text",
+      "label": "좌석 미리보기",
+      "value": {
+        "ko": "좌석 미리보기",
+        "en": "좌석 미리보기",
+        "th": "좌석 미리보기"
+      }
+    },
+    {
+      "id": "text-130562fa4123",
+      "page": "index.html",
+      "type": "text",
+      "label": "이 좌석 선택",
+      "value": {
+        "ko": "이 좌석 선택",
+        "en": "이 좌석 선택",
+        "th": "이 좌석 선택"
+      }
+    },
+    {
+      "id": "text-f145f3bb9f7d",
+      "page": "index.html",
+      "type": "text",
+      "label": "예약자 이름",
+      "value": {
+        "ko": "예약자 이름",
+        "en": "예약자 이름",
+        "th": "예약자 이름"
+      }
+    },
+    {
+      "id": "text-2ad3c246751f",
+      "page": "index.html",
+      "type": "text",
+      "label": "연락처",
+      "value": {
+        "ko": "연락처",
+        "en": "연락처",
+        "th": "연락처"
+      }
+    },
+    {
+      "id": "text-a34cd14e51bf",
+      "page": "index.html",
+      "type": "text",
+      "label": "이메일",
+      "value": {
+        "ko": "이메일",
+        "en": "이메일",
+        "th": "이메일"
+      }
+    },
+    {
+      "id": "text-62796c71df50",
+      "page": "index.html",
+      "type": "text",
+      "label": "요청 사항",
+      "value": {
+        "ko": "요청 사항",
+        "en": "요청 사항",
+        "th": "요청 사항"
+      }
+    },
+    {
+      "id": "text-f4eb709d6ef6",
+      "page": "index.html",
+      "type": "text",
+      "label": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다.",
+      "value": {
+        "ko": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다.",
+        "en": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다.",
+        "th": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다."
+      }
+    },
+    {
+      "id": "text-76725d7d8780",
+      "page": "index.html",
+      "type": "text",
+      "label": "예약 요청하기",
+      "value": {
+        "ko": "예약 요청하기",
+        "en": "예약 요청하기",
+        "th": "예약 요청하기"
+      }
+    },
+    {
+      "id": "text-6729e2e59e0e",
+      "page": "index.html",
+      "type": "text",
+      "label": "캘린더에 추가",
+      "value": {
+        "ko": "캘린더에 추가",
+        "en": "캘린더에 추가",
+        "th": "캘린더에 추가"
+      }
+    },
+    {
+      "id": "text-6405a5308b16",
+      "page": "index.html",
+      "type": "text",
+      "label": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
+      "value": {
+        "ko": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
+        "en": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
+        "th": "제품 이미지 제작에 사용한 원본 자료와 출처입니다."
+      }
+    },
+    {
+      "id": "text-c782d7ced156",
+      "page": "index.html",
+      "type": "text",
+      "label": "이전",
+      "value": {
+        "ko": "이전",
+        "en": "이전",
+        "th": "이전"
+      }
+    },
+    {
+      "id": "text-a19355ad879c",
+      "page": "index.html",
+      "type": "text",
+      "label": "다음",
+      "value": {
+        "ko": "다음",
+        "en": "다음",
+        "th": "다음"
+      }
+    },
+    {
+      "id": "text-2768ab3a531c",
+      "page": "index.html",
+      "type": "text",
+      "label": "편안한 방문을 위한 쿠키 안내",
+      "value": {
+        "ko": "편안한 방문을 위한 쿠키 안내",
+        "en": "편안한 방문을 위한 쿠키 안내",
+        "th": "편안한 방문을 위한 쿠키 안내"
+      }
+    },
+    {
+      "id": "text-9721bc636d81",
+      "page": "index.html",
+      "type": "text",
+      "label": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다.",
+      "value": {
+        "ko": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다.",
+        "en": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다.",
+        "th": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다."
+      }
+    },
+    {
+      "id": "text-356cc3cd0e12",
+      "page": "index.html",
+      "type": "text",
+      "label": "필수만 허용",
+      "value": {
+        "ko": "필수만 허용",
+        "en": "필수만 허용",
+        "th": "필수만 허용"
+      }
+    },
+    {
+      "id": "text-020a795a8ba4",
+      "page": "index.html",
+      "type": "text",
+      "label": "설정하기",
+      "value": {
+        "ko": "설정하기",
+        "en": "설정하기",
+        "th": "설정하기"
+      }
+    },
+    {
+      "id": "text-b2128b1c756c",
+      "page": "index.html",
+      "type": "text",
+      "label": "모두 허용",
+      "value": {
+        "ko": "모두 허용",
+        "en": "모두 허용",
+        "th": "모두 허용"
+      }
+    },
+    {
+      "id": "text-b88bc3edd62b",
+      "page": "index.html",
+      "type": "text",
+      "label": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다.",
+      "value": {
+        "ko": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다.",
+        "en": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다.",
+        "th": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다."
+      }
+    },
+    {
+      "id": "text-eb1569b1f86c",
+      "page": "index.html",
+      "type": "text",
+      "label": "필수 설정",
+      "value": {
+        "ko": "필수 설정",
+        "en": "필수 설정",
+        "th": "필수 설정"
+      }
+    },
+    {
+      "id": "text-69aac6c828cf",
+      "page": "index.html",
+      "type": "text",
+      "label": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다.",
+      "value": {
+        "ko": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다.",
+        "en": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다.",
+        "th": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다."
+      }
+    },
+    {
+      "id": "text-c1f278819a88",
+      "page": "index.html",
+      "type": "text",
+      "label": "방문 통계",
+      "value": {
+        "ko": "방문 통계",
+        "en": "방문 통계",
+        "th": "방문 통계"
+      }
+    },
+    {
+      "id": "text-8932709e70c2",
+      "page": "index.html",
+      "type": "text",
+      "label": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
+      "value": {
+        "ko": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
+        "en": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
+        "th": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다."
+      }
+    },
+    {
+      "id": "text-04b4325653e2",
+      "page": "index.html",
+      "type": "text",
+      "label": "외부 지도",
+      "value": {
+        "ko": "외부 지도",
+        "en": "외부 지도",
+        "th": "외부 지도"
+      }
+    },
+    {
+      "id": "text-1940a0d92dd3",
+      "page": "index.html",
+      "type": "text",
+      "label": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
+      "value": {
+        "ko": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
+        "en": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
+        "th": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다."
+      }
+    },
+    {
+      "id": "text-17ab4e08bc8c",
+      "page": "index.html",
+      "type": "text",
+      "label": "선택 저장",
+      "value": {
+        "ko": "선택 저장",
+        "en": "선택 저장",
+        "th": "선택 저장"
+      }
+    },
+    {
+      "id": "text-8d87a7513d2f",
+      "page": "menu.html",
+      "type": "text",
+      "label": "名",
+      "value": {
+        "ko": "名",
+        "en": "名",
+        "th": "名"
+      }
+    },
+    {
+      "id": "text-79d58237a1a0",
+      "page": "menu.html",
+      "type": "text",
+      "label": "家",
+      "value": {
+        "ko": "家",
+        "en": "家",
+        "th": "家"
+      }
+    },
+    {
+      "id": "text-bb7ef0f695db",
+      "page": "menu.html",
+      "type": "text",
+      "label": "Restaurant",
+      "value": {
+        "ko": "Restaurant",
+        "en": "Restaurant",
+        "th": "Restaurant"
+      }
+    },
+    {
+      "id": "text-399573be50b1",
+      "page": "menu.html",
+      "type": "text",
+      "label": "KOREAN CUISINE",
+      "value": {
+        "ko": "KOREAN CUISINE",
+        "en": "KOREAN CUISINE",
+        "th": "KOREAN CUISINE"
+      }
+    },
+    {
+      "id": "text-d7d485aa3b26",
+      "page": "menu.html",
+      "type": "text",
+      "label": "홈",
+      "value": {
+        "ko": "홈",
+        "en": "홈",
+        "th": "홈"
+      }
+    },
+    {
+      "id": "text-6bb6e103de77",
+      "page": "menu.html",
+      "type": "text",
+      "label": "Menu",
+      "value": {
+        "ko": "Menu",
+        "en": "Menu",
+        "th": "Menu"
+      }
+    },
+    {
+      "id": "text-e648cd378be0",
+      "page": "menu.html",
+      "type": "text",
+      "label": "공간 안내",
+      "value": {
+        "ko": "공간 안내",
+        "en": "공간 안내",
+        "th": "공간 안내"
+      }
+    },
+    {
+      "id": "text-f428a1c99040",
+      "page": "menu.html",
+      "type": "text",
+      "label": "Portfolio",
+      "value": {
+        "ko": "Portfolio",
+        "en": "Portfolio",
+        "th": "Portfolio"
+      }
+    },
+    {
+      "id": "text-1774dd6cfad2",
+      "page": "menu.html",
+      "type": "text",
+      "label": "찾아오시는 길",
+      "value": {
+        "ko": "찾아오시는 길",
+        "en": "찾아오시는 길",
+        "th": "찾아오시는 길"
+      }
+    },
+    {
+      "id": "text-96d750d2af71",
+      "page": "menu.html",
+      "type": "text",
+      "label": "RESERVATION",
+      "value": {
+        "ko": "RESERVATION",
+        "en": "RESERVATION",
+        "th": "RESERVATION"
+      }
+    },
+    {
+      "id": "text-964e3c74735c",
+      "page": "menu.html",
+      "type": "text",
+      "label": "☰",
+      "value": {
+        "ko": "☰",
+        "en": "☰",
+        "th": "☰"
+      }
+    },
+    {
+      "id": "text-046950fb3eea",
+      "page": "menu.html",
+      "type": "text",
+      "label": "◎",
+      "value": {
+        "ko": "◎",
+        "en": "◎",
+        "th": "◎"
+      }
+    },
+    {
+      "id": "text-94e354a5c499",
+      "page": "menu.html",
+      "type": "text",
+      "label": "차림표",
+      "value": {
+        "ko": "차림표",
+        "en": "차림표",
+        "th": "차림표"
+      }
+    },
+    {
+      "id": "text-8e4f92730958",
+      "page": "menu.html",
+      "type": "text",
+      "label": "A4 메뉴북 · PDF 다운로드 ↗",
+      "value": {
+        "ko": "A4 메뉴북 · PDF 다운로드 ↗",
+        "en": "A4 메뉴북 · PDF 다운로드 ↗",
+        "th": "A4 메뉴북 · PDF 다운로드 ↗"
+      }
+    },
+    {
+      "id": "text-ccbef808bd4d",
+      "page": "menu.html",
+      "type": "text",
+      "label": "⌕",
+      "value": {
+        "ko": "⌕",
+        "en": "⌕",
+        "th": "⌕"
+      }
+    },
+    {
+      "id": "text-34bfeb7da3c1",
+      "page": "menu.html",
+      "type": "text",
+      "label": "전체메뉴",
+      "value": {
+        "ko": "전체메뉴",
+        "en": "전체메뉴",
+        "th": "전체메뉴"
+      }
+    },
+    {
+      "id": "text-865c63d82420",
+      "page": "menu.html",
+      "type": "text",
+      "label": "THAI BAHT · ฿",
+      "value": {
+        "ko": "THAI BAHT · ฿",
+        "en": "THAI BAHT · ฿",
+        "th": "THAI BAHT · ฿"
+      }
+    },
+    {
+      "id": "text-fbbdc38640f6",
+      "page": "menu.html",
+      "type": "text",
+      "label": "전체 차림표와 가격 보기",
+      "value": {
+        "ko": "전체 차림표와 가격 보기",
+        "en": "전체 차림표와 가격 보기",
+        "th": "전체 차림표와 가격 보기"
+      }
+    },
+    {
+      "id": "text-51288cf8c3f6",
+      "page": "menu.html",
+      "type": "text",
+      "label": "＋",
+      "value": {
+        "ko": "＋",
+        "en": "＋",
+        "th": "＋"
+      }
+    },
+    {
+      "id": "text-6d52541d6c93",
+      "page": "menu.html",
+      "type": "text",
+      "label": "좋은 사람과 좋은 한 끼.",
+      "value": {
+        "ko": "좋은 사람과 좋은 한 끼.",
+        "en": "좋은 사람과 좋은 한 끼.",
+        "th": "좋은 사람과 좋은 한 끼."
+      }
+    },
+    {
+      "id": "text-bf23f648ae50",
+      "page": "menu.html",
+      "type": "text",
+      "label": "쿠키 설정",
+      "value": {
+        "ko": "쿠키 설정",
+        "en": "쿠키 설정",
+        "th": "쿠키 설정"
+      }
+    },
+    {
+      "id": "text-461848de9bc9",
+      "page": "menu.html",
+      "type": "text",
+      "label": "사진 출처",
+      "value": {
+        "ko": "사진 출처",
+        "en": "사진 출처",
+        "th": "사진 출처"
+      }
+    },
+    {
+      "id": "text-dbdab4b69ad4",
+      "page": "menu.html",
+      "type": "text",
+      "label": "copyright@restaurant",
+      "value": {
+        "ko": "copyright@restaurant",
+        "en": "copyright@restaurant",
+        "th": "copyright@restaurant"
+      }
+    },
+    {
+      "id": "text-372f53c33bd0",
+      "page": "menu.html",
+      "type": "text",
+      "label": "개인정보 · 쿠키 정책",
+      "value": {
+        "ko": "개인정보 · 쿠키 정책",
+        "en": "개인정보 · 쿠키 정책",
+        "th": "개인정보 · 쿠키 정책"
+      }
+    },
+    {
+      "id": "text-19d80f793f11",
+      "page": "menu.html",
+      "type": "text",
+      "label": "관리자",
+      "value": {
+        "ko": "관리자",
+        "en": "관리자",
+        "th": "관리자"
+      }
+    },
+    {
+      "id": "text-93c6ad53d3dd",
+      "page": "menu.html",
+      "type": "text",
+      "label": "×",
+      "value": {
+        "ko": "×",
+        "en": "×",
+        "th": "×"
+      }
+    },
+    {
+      "id": "text-a011d362af2c",
+      "page": "menu.html",
+      "type": "text",
+      "label": "만남을 준비하는 시간",
+      "value": {
+        "ko": "만남을 준비하는 시간",
+        "en": "만남을 준비하는 시간",
+        "th": "만남을 준비하는 시간"
+      }
+    },
+    {
+      "id": "text-b6c097226f01",
+      "page": "menu.html",
+      "type": "text",
+      "label": "방문 날짜와 인원을 선택해 예약을 요청해 주세요.",
+      "value": {
+        "ko": "방문 날짜와 인원을 선택해 예약을 요청해 주세요.",
+        "en": "방문 날짜와 인원을 선택해 예약을 요청해 주세요.",
+        "th": "방문 날짜와 인원을 선택해 예약을 요청해 주세요."
+      }
+    },
+    {
+      "id": "text-8f4a24aa92f9",
+      "page": "menu.html",
+      "type": "text",
+      "label": "매장의 확인 연락 후 예약이 확정됩니다.",
+      "value": {
+        "ko": "매장의 확인 연락 후 예약이 확정됩니다.",
+        "en": "매장의 확인 연락 후 예약이 확정됩니다.",
+        "th": "매장의 확인 연락 후 예약이 확정됩니다."
+      }
+    },
+    {
+      "id": "text-8b0b066f5417",
+      "page": "menu.html",
+      "type": "text",
+      "label": "‹",
+      "value": {
+        "ko": "‹",
+        "en": "‹",
+        "th": "‹"
+      }
+    },
+    {
+      "id": "text-1c133ea35436",
+      "page": "menu.html",
+      "type": "text",
+      "label": "›",
+      "value": {
+        "ko": "›",
+        "en": "›",
+        "th": "›"
+      }
+    },
+    {
+      "id": "text-82df0128c152",
+      "page": "menu.html",
+      "type": "text",
+      "label": "방문 날짜",
+      "value": {
+        "ko": "방문 날짜",
+        "en": "방문 날짜",
+        "th": "방문 날짜"
+      }
+    },
+    {
+      "id": "text-d30511f53d14",
+      "page": "menu.html",
+      "type": "text",
+      "label": "방문 시간",
+      "value": {
+        "ko": "방문 시간",
+        "en": "방문 시간",
+        "th": "방문 시간"
+      }
+    },
+    {
+      "id": "text-f1d38785dc6b",
+      "page": "menu.html",
+      "type": "text",
+      "label": "인원",
+      "value": {
+        "ko": "인원",
+        "en": "인원",
+        "th": "인원"
+      }
+    },
+    {
+      "id": "text-9e0314ecb02d",
+      "page": "menu.html",
+      "type": "text",
+      "label": "희망 좌석",
+      "value": {
+        "ko": "희망 좌석",
+        "en": "희망 좌석",
+        "th": "희망 좌석"
+      }
+    },
+    {
+      "id": "text-e46d6d4ffe79",
+      "page": "menu.html",
+      "type": "text",
+      "label": "좌석 미리보기",
+      "value": {
+        "ko": "좌석 미리보기",
+        "en": "좌석 미리보기",
+        "th": "좌석 미리보기"
+      }
+    },
+    {
+      "id": "text-90fd4792f700",
+      "page": "menu.html",
+      "type": "text",
+      "label": "이 좌석 선택",
+      "value": {
+        "ko": "이 좌석 선택",
+        "en": "이 좌석 선택",
+        "th": "이 좌석 선택"
+      }
+    },
+    {
+      "id": "text-6cdef4e66886",
+      "page": "menu.html",
+      "type": "text",
+      "label": "예약자 이름",
+      "value": {
+        "ko": "예약자 이름",
+        "en": "예약자 이름",
+        "th": "예약자 이름"
+      }
+    },
+    {
+      "id": "text-0b8606ab0443",
+      "page": "menu.html",
+      "type": "text",
+      "label": "연락처",
+      "value": {
+        "ko": "연락처",
+        "en": "연락처",
+        "th": "연락처"
+      }
+    },
+    {
+      "id": "text-fc846bcd71b3",
+      "page": "menu.html",
+      "type": "text",
+      "label": "이메일",
+      "value": {
+        "ko": "이메일",
+        "en": "이메일",
+        "th": "이메일"
+      }
+    },
+    {
+      "id": "text-4d34c591baca",
+      "page": "menu.html",
+      "type": "text",
+      "label": "요청 사항",
+      "value": {
+        "ko": "요청 사항",
+        "en": "요청 사항",
+        "th": "요청 사항"
+      }
+    },
+    {
+      "id": "text-a6f163fd088c",
+      "page": "menu.html",
+      "type": "text",
+      "label": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다.",
+      "value": {
+        "ko": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다.",
+        "en": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다.",
+        "th": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다."
+      }
+    },
+    {
+      "id": "text-9bbd04671862",
+      "page": "menu.html",
+      "type": "text",
+      "label": "예약 요청하기",
+      "value": {
+        "ko": "예약 요청하기",
+        "en": "예약 요청하기",
+        "th": "예약 요청하기"
+      }
+    },
+    {
+      "id": "text-5079520c6025",
+      "page": "menu.html",
+      "type": "text",
+      "label": "캘린더에 추가",
+      "value": {
+        "ko": "캘린더에 추가",
+        "en": "캘린더에 추가",
+        "th": "캘린더에 추가"
+      }
+    },
+    {
+      "id": "text-36c597bec206",
+      "page": "menu.html",
+      "type": "text",
+      "label": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
+      "value": {
+        "ko": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
+        "en": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
+        "th": "제품 이미지 제작에 사용한 원본 자료와 출처입니다."
+      }
+    },
+    {
+      "id": "text-911fac8d754f",
+      "page": "menu.html",
+      "type": "text",
+      "label": "이전",
+      "value": {
+        "ko": "이전",
+        "en": "이전",
+        "th": "이전"
+      }
+    },
+    {
+      "id": "text-21845309d261",
+      "page": "menu.html",
+      "type": "text",
+      "label": "다음",
+      "value": {
+        "ko": "다음",
+        "en": "다음",
+        "th": "다음"
+      }
+    },
+    {
+      "id": "text-6f653942b604",
+      "page": "menu.html",
+      "type": "text",
+      "label": "편안한 방문을 위한 쿠키 안내",
+      "value": {
+        "ko": "편안한 방문을 위한 쿠키 안내",
+        "en": "편안한 방문을 위한 쿠키 안내",
+        "th": "편안한 방문을 위한 쿠키 안내"
+      }
+    },
+    {
+      "id": "text-6579611e7c44",
+      "page": "menu.html",
+      "type": "text",
+      "label": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다.",
+      "value": {
+        "ko": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다.",
+        "en": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다.",
+        "th": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다."
+      }
+    },
+    {
+      "id": "text-f3e89b7ce99d",
+      "page": "menu.html",
+      "type": "text",
+      "label": "필수만 허용",
+      "value": {
+        "ko": "필수만 허용",
+        "en": "필수만 허용",
+        "th": "필수만 허용"
+      }
+    },
+    {
+      "id": "text-1cf9245752ab",
+      "page": "menu.html",
+      "type": "text",
+      "label": "설정하기",
+      "value": {
+        "ko": "설정하기",
+        "en": "설정하기",
+        "th": "설정하기"
+      }
+    },
+    {
+      "id": "text-dba06bc8482f",
+      "page": "menu.html",
+      "type": "text",
+      "label": "모두 허용",
+      "value": {
+        "ko": "모두 허용",
+        "en": "모두 허용",
+        "th": "모두 허용"
+      }
+    },
+    {
+      "id": "text-99d175987ef3",
+      "page": "menu.html",
+      "type": "text",
+      "label": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다.",
+      "value": {
+        "ko": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다.",
+        "en": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다.",
+        "th": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다."
+      }
+    },
+    {
+      "id": "text-dbe2d4e8f730",
+      "page": "menu.html",
+      "type": "text",
+      "label": "필수 설정",
+      "value": {
+        "ko": "필수 설정",
+        "en": "필수 설정",
+        "th": "필수 설정"
+      }
+    },
+    {
+      "id": "text-0097c098de4f",
+      "page": "menu.html",
+      "type": "text",
+      "label": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다.",
+      "value": {
+        "ko": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다.",
+        "en": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다.",
+        "th": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다."
+      }
+    },
+    {
+      "id": "text-59cb9f6c1e20",
+      "page": "menu.html",
+      "type": "text",
+      "label": "방문 통계",
+      "value": {
+        "ko": "방문 통계",
+        "en": "방문 통계",
+        "th": "방문 통계"
+      }
+    },
+    {
+      "id": "text-860691673280",
+      "page": "menu.html",
+      "type": "text",
+      "label": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
+      "value": {
+        "ko": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
+        "en": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
+        "th": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다."
+      }
+    },
+    {
+      "id": "text-68ca41743e6b",
+      "page": "menu.html",
+      "type": "text",
+      "label": "외부 지도",
+      "value": {
+        "ko": "외부 지도",
+        "en": "외부 지도",
+        "th": "외부 지도"
+      }
+    },
+    {
+      "id": "text-e74e16a3297c",
+      "page": "menu.html",
+      "type": "text",
+      "label": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
+      "value": {
+        "ko": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
+        "en": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
+        "th": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다."
+      }
+    },
+    {
+      "id": "text-937b6acc6345",
+      "page": "menu.html",
+      "type": "text",
+      "label": "선택 저장",
+      "value": {
+        "ko": "선택 저장",
+        "en": "선택 저장",
+        "th": "선택 저장"
+      }
+    },
+    {
+      "id": "text-b999f3bd3d5b",
+      "page": "events.html",
+      "type": "text",
+      "label": "名",
+      "value": {
+        "ko": "名",
+        "en": "名",
+        "th": "名"
+      }
+    },
+    {
+      "id": "text-3a950cb545e4",
+      "page": "events.html",
+      "type": "text",
+      "label": "家",
+      "value": {
+        "ko": "家",
+        "en": "家",
+        "th": "家"
+      }
+    },
+    {
+      "id": "text-b7ef9967719b",
+      "page": "events.html",
+      "type": "text",
+      "label": "Restaurant",
+      "value": {
+        "ko": "Restaurant",
+        "en": "Restaurant",
+        "th": "Restaurant"
+      }
+    },
+    {
+      "id": "text-120bbae5777e",
+      "page": "events.html",
+      "type": "text",
+      "label": "KOREAN CUISINE",
+      "value": {
+        "ko": "KOREAN CUISINE",
+        "en": "KOREAN CUISINE",
+        "th": "KOREAN CUISINE"
+      }
+    },
+    {
+      "id": "text-5afa987a3c23",
+      "page": "events.html",
+      "type": "text",
+      "label": "홈",
+      "value": {
+        "ko": "홈",
+        "en": "홈",
+        "th": "홈"
+      }
+    },
+    {
+      "id": "text-b25393d75dbc",
+      "page": "events.html",
+      "type": "text",
+      "label": "Menu",
+      "value": {
+        "ko": "Menu",
+        "en": "Menu",
+        "th": "Menu"
+      }
+    },
+    {
+      "id": "text-10a5306fb022",
+      "page": "events.html",
+      "type": "text",
+      "label": "공간 안내",
+      "value": {
+        "ko": "공간 안내",
+        "en": "공간 안내",
+        "th": "공간 안내"
+      }
+    },
+    {
+      "id": "text-a85d0c2d0ef5",
+      "page": "events.html",
+      "type": "text",
+      "label": "Portfolio",
+      "value": {
+        "ko": "Portfolio",
+        "en": "Portfolio",
+        "th": "Portfolio"
+      }
+    },
+    {
+      "id": "text-a318a94b137e",
+      "page": "events.html",
+      "type": "text",
+      "label": "찾아오시는 길",
+      "value": {
+        "ko": "찾아오시는 길",
+        "en": "찾아오시는 길",
+        "th": "찾아오시는 길"
+      }
+    },
+    {
+      "id": "text-7929b041919a",
+      "page": "events.html",
+      "type": "text",
+      "label": "RESERVATION",
+      "value": {
+        "ko": "RESERVATION",
+        "en": "RESERVATION",
+        "th": "RESERVATION"
+      }
+    },
+    {
+      "id": "text-ab2c21f28d20",
+      "page": "events.html",
+      "type": "text",
+      "label": "☰",
+      "value": {
+        "ko": "☰",
+        "en": "☰",
+        "th": "☰"
+      }
+    },
+    {
+      "id": "text-f21fffb0f338",
+      "page": "events.html",
+      "type": "text",
+      "label": "◎",
+      "value": {
+        "ko": "◎",
+        "en": "◎",
+        "th": "◎"
+      }
+    },
+    {
+      "id": "text-0106973656ac",
+      "page": "events.html",
+      "type": "text",
+      "label": "한식으로 이어온 만남",
+      "value": {
+        "ko": "한식으로 이어온 만남",
+        "en": "한식으로 이어온 만남",
+        "th": "한식으로 이어온 만남"
+      }
+    },
+    {
+      "id": "text-a67756213a91",
+      "page": "events.html",
+      "type": "text",
+      "label": "포트폴리오",
+      "value": {
+        "ko": "포트폴리오",
+        "en": "포트폴리오",
+        "th": "포트폴리오"
+      }
+    },
+    {
+      "id": "text-68a67c06e8c7",
+      "page": "events.html",
+      "type": "text",
+      "label": "전체 활동",
+      "value": {
+        "ko": "전체 활동",
+        "en": "전체 활동",
+        "th": "전체 활동"
+      }
+    },
+    {
+      "id": "text-58c4da0d8669",
+      "page": "events.html",
+      "type": "text",
+      "label": "2026",
+      "value": {
+        "ko": "2026",
+        "en": "2026",
+        "th": "2026"
+      }
+    },
+    {
+      "id": "text-71e95687ee3b",
+      "page": "events.html",
+      "type": "text",
+      "label": "지난 활동",
+      "value": {
+        "ko": "지난 활동",
+        "en": "지난 활동",
+        "th": "지난 활동"
+      }
+    },
+    {
+      "id": "text-218241d34dad",
+      "page": "events.html",
+      "type": "text",
+      "label": "최신순",
+      "value": {
+        "ko": "최신순",
+        "en": "최신순",
+        "th": "최신순"
+      }
+    },
+    {
+      "id": "text-ed7bbd72342b",
+      "page": "events.html",
+      "type": "text",
+      "label": "한식을 통해 이어온 교류와 배움의 순간들을 최신순으로 소개합니다.",
+      "value": {
+        "ko": "한식을 통해 이어온 교류와 배움의 순간들을 최신순으로 소개합니다.",
+        "en": "한식을 통해 이어온 교류와 배움의 순간들을 최신순으로 소개합니다.",
+        "th": "한식을 통해 이어온 교류와 배움의 순간들을 최신순으로 소개합니다."
+      }
+    },
+    {
+      "id": "text-e60ff8c73d36",
+      "page": "events.html",
+      "type": "text",
+      "label": "좋은 사람과 좋은 한 끼.",
+      "value": {
+        "ko": "좋은 사람과 좋은 한 끼.",
+        "en": "좋은 사람과 좋은 한 끼.",
+        "th": "좋은 사람과 좋은 한 끼."
+      }
+    },
+    {
+      "id": "text-1382a95a0b81",
+      "page": "events.html",
+      "type": "text",
+      "label": "쿠키 설정",
+      "value": {
+        "ko": "쿠키 설정",
+        "en": "쿠키 설정",
+        "th": "쿠키 설정"
+      }
+    },
+    {
+      "id": "text-6282a1cb8ceb",
+      "page": "events.html",
+      "type": "text",
+      "label": "사진 출처",
+      "value": {
+        "ko": "사진 출처",
+        "en": "사진 출처",
+        "th": "사진 출처"
+      }
+    },
+    {
+      "id": "text-9f2da58400f1",
+      "page": "events.html",
+      "type": "text",
+      "label": "copyright@restaurant",
+      "value": {
+        "ko": "copyright@restaurant",
+        "en": "copyright@restaurant",
+        "th": "copyright@restaurant"
+      }
+    },
+    {
+      "id": "text-18a85e8c7697",
+      "page": "events.html",
+      "type": "text",
+      "label": "개인정보 · 쿠키 정책",
+      "value": {
+        "ko": "개인정보 · 쿠키 정책",
+        "en": "개인정보 · 쿠키 정책",
+        "th": "개인정보 · 쿠키 정책"
+      }
+    },
+    {
+      "id": "text-77adf7aa689f",
+      "page": "events.html",
+      "type": "text",
+      "label": "관리자",
+      "value": {
+        "ko": "관리자",
+        "en": "관리자",
+        "th": "관리자"
+      }
+    },
+    {
+      "id": "text-275878856242",
+      "page": "events.html",
+      "type": "text",
+      "label": "×",
+      "value": {
+        "ko": "×",
+        "en": "×",
+        "th": "×"
+      }
+    },
+    {
+      "id": "text-af9a7879bcab",
+      "page": "events.html",
+      "type": "text",
+      "label": "만남을 준비하는 시간",
+      "value": {
+        "ko": "만남을 준비하는 시간",
+        "en": "만남을 준비하는 시간",
+        "th": "만남을 준비하는 시간"
+      }
+    },
+    {
+      "id": "text-d7587d362456",
+      "page": "events.html",
+      "type": "text",
+      "label": "방문 날짜와 인원을 선택해 예약을 요청해 주세요.",
+      "value": {
+        "ko": "방문 날짜와 인원을 선택해 예약을 요청해 주세요.",
+        "en": "방문 날짜와 인원을 선택해 예약을 요청해 주세요.",
+        "th": "방문 날짜와 인원을 선택해 예약을 요청해 주세요."
+      }
+    },
+    {
+      "id": "text-ce38f2604aa0",
+      "page": "events.html",
+      "type": "text",
+      "label": "매장의 확인 연락 후 예약이 확정됩니다.",
+      "value": {
+        "ko": "매장의 확인 연락 후 예약이 확정됩니다.",
+        "en": "매장의 확인 연락 후 예약이 확정됩니다.",
+        "th": "매장의 확인 연락 후 예약이 확정됩니다."
+      }
+    },
+    {
+      "id": "text-ec1e849a5ba2",
+      "page": "events.html",
+      "type": "text",
+      "label": "‹",
+      "value": {
+        "ko": "‹",
+        "en": "‹",
+        "th": "‹"
+      }
+    },
+    {
+      "id": "text-33ca1d93c04c",
+      "page": "events.html",
+      "type": "text",
+      "label": "›",
+      "value": {
+        "ko": "›",
+        "en": "›",
+        "th": "›"
+      }
+    },
+    {
+      "id": "text-d57daaaea444",
+      "page": "events.html",
+      "type": "text",
+      "label": "방문 날짜",
+      "value": {
+        "ko": "방문 날짜",
+        "en": "방문 날짜",
+        "th": "방문 날짜"
+      }
+    },
+    {
+      "id": "text-7b60030ec016",
+      "page": "events.html",
+      "type": "text",
+      "label": "방문 시간",
+      "value": {
+        "ko": "방문 시간",
+        "en": "방문 시간",
+        "th": "방문 시간"
+      }
+    },
+    {
+      "id": "text-131c7ff417db",
+      "page": "events.html",
+      "type": "text",
+      "label": "인원",
+      "value": {
+        "ko": "인원",
+        "en": "인원",
+        "th": "인원"
+      }
+    },
+    {
+      "id": "text-09b5bc7a3097",
+      "page": "events.html",
+      "type": "text",
+      "label": "희망 좌석",
+      "value": {
+        "ko": "희망 좌석",
+        "en": "희망 좌석",
+        "th": "희망 좌석"
+      }
+    },
+    {
+      "id": "text-d80053b23e06",
+      "page": "events.html",
+      "type": "text",
+      "label": "좌석 미리보기",
+      "value": {
+        "ko": "좌석 미리보기",
+        "en": "좌석 미리보기",
+        "th": "좌석 미리보기"
+      }
+    },
+    {
+      "id": "text-43a62f890bba",
+      "page": "events.html",
+      "type": "text",
+      "label": "이 좌석 선택",
+      "value": {
+        "ko": "이 좌석 선택",
+        "en": "이 좌석 선택",
+        "th": "이 좌석 선택"
+      }
+    },
+    {
+      "id": "text-2ffeb4c34dc8",
+      "page": "events.html",
+      "type": "text",
+      "label": "예약자 이름",
+      "value": {
+        "ko": "예약자 이름",
+        "en": "예약자 이름",
+        "th": "예약자 이름"
+      }
+    },
+    {
+      "id": "text-d3d75bd2c5d5",
+      "page": "events.html",
+      "type": "text",
+      "label": "연락처",
+      "value": {
+        "ko": "연락처",
+        "en": "연락처",
+        "th": "연락처"
+      }
+    },
+    {
+      "id": "text-4c4f739c7433",
+      "page": "events.html",
+      "type": "text",
+      "label": "이메일",
+      "value": {
+        "ko": "이메일",
+        "en": "이메일",
+        "th": "이메일"
+      }
+    },
+    {
+      "id": "text-3b92826e02f3",
+      "page": "events.html",
+      "type": "text",
+      "label": "요청 사항",
+      "value": {
+        "ko": "요청 사항",
+        "en": "요청 사항",
+        "th": "요청 사항"
+      }
+    },
+    {
+      "id": "text-f5ee4347b59f",
+      "page": "events.html",
+      "type": "text",
+      "label": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다.",
+      "value": {
+        "ko": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다.",
+        "en": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다.",
+        "th": "예약 안내를 위한 연락처 수집 및 이용에 동의합니다."
+      }
+    },
+    {
+      "id": "text-1603da5e8124",
+      "page": "events.html",
+      "type": "text",
+      "label": "예약 요청하기",
+      "value": {
+        "ko": "예약 요청하기",
+        "en": "예약 요청하기",
+        "th": "예약 요청하기"
+      }
+    },
+    {
+      "id": "text-10e2f79e61bb",
+      "page": "events.html",
+      "type": "text",
+      "label": "캘린더에 추가",
+      "value": {
+        "ko": "캘린더에 추가",
+        "en": "캘린더에 추가",
+        "th": "캘린더에 추가"
+      }
+    },
+    {
+      "id": "text-e1017d997b48",
+      "page": "events.html",
+      "type": "text",
+      "label": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
+      "value": {
+        "ko": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
+        "en": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
+        "th": "제품 이미지 제작에 사용한 원본 자료와 출처입니다."
+      }
+    },
+    {
+      "id": "text-58479d2c39e8",
+      "page": "events.html",
+      "type": "text",
+      "label": "이전",
+      "value": {
+        "ko": "이전",
+        "en": "이전",
+        "th": "이전"
+      }
+    },
+    {
+      "id": "text-4f367144a577",
+      "page": "events.html",
+      "type": "text",
+      "label": "다음",
+      "value": {
+        "ko": "다음",
+        "en": "다음",
+        "th": "다음"
+      }
+    },
+    {
+      "id": "text-080dc7cd8f4e",
+      "page": "events.html",
+      "type": "text",
+      "label": "편안한 방문을 위한 쿠키 안내",
+      "value": {
+        "ko": "편안한 방문을 위한 쿠키 안내",
+        "en": "편안한 방문을 위한 쿠키 안내",
+        "th": "편안한 방문을 위한 쿠키 안내"
+      }
+    },
+    {
+      "id": "text-1fb9aaa6ae86",
+      "page": "events.html",
+      "type": "text",
+      "label": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다.",
+      "value": {
+        "ko": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다.",
+        "en": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다.",
+        "th": "필수 설정은 사이트 이용에 사용합니다. 선택 방문 통계는 동의한 경우에만 수집합니다."
+      }
+    },
+    {
+      "id": "text-54cd3b780890",
+      "page": "events.html",
+      "type": "text",
+      "label": "필수만 허용",
+      "value": {
+        "ko": "필수만 허용",
+        "en": "필수만 허용",
+        "th": "필수만 허용"
+      }
+    },
+    {
+      "id": "text-00968b350736",
+      "page": "events.html",
+      "type": "text",
+      "label": "설정하기",
+      "value": {
+        "ko": "설정하기",
+        "en": "설정하기",
+        "th": "설정하기"
+      }
+    },
+    {
+      "id": "text-46aa52adbb3f",
+      "page": "events.html",
+      "type": "text",
+      "label": "모두 허용",
+      "value": {
+        "ko": "모두 허용",
+        "en": "모두 허용",
+        "th": "모두 허용"
+      }
+    },
+    {
+      "id": "text-f882500c9238",
+      "page": "events.html",
+      "type": "text",
+      "label": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다.",
+      "value": {
+        "ko": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다.",
+        "en": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다.",
+        "th": "원하는 항목만 선택할 수 있으며 하단에서 언제든 변경할 수 있습니다."
+      }
+    },
+    {
+      "id": "text-ebe73e38865f",
+      "page": "events.html",
+      "type": "text",
+      "label": "필수 설정",
+      "value": {
+        "ko": "필수 설정",
+        "en": "필수 설정",
+        "th": "필수 설정"
+      }
+    },
+    {
+      "id": "text-ab952d01aa49",
+      "page": "events.html",
+      "type": "text",
+      "label": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다.",
+      "value": {
+        "ko": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다.",
+        "en": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다.",
+        "th": "언어 선택과 쿠키 동의 상태를 저장합니다. 동의 상태는 180일간 보관합니다."
+      }
+    },
+    {
+      "id": "text-a87eb141934c",
+      "page": "events.html",
+      "type": "text",
+      "label": "방문 통계",
+      "value": {
+        "ko": "방문 통계",
+        "en": "방문 통계",
+        "th": "방문 통계"
+      }
+    },
+    {
+      "id": "text-5619a414ec3c",
+      "page": "events.html",
+      "type": "text",
+      "label": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
+      "value": {
+        "ko": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
+        "en": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
+        "th": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다."
+      }
+    },
+    {
+      "id": "text-dd66e4bfedcb",
+      "page": "events.html",
+      "type": "text",
+      "label": "외부 지도",
+      "value": {
+        "ko": "외부 지도",
+        "en": "외부 지도",
+        "th": "외부 지도"
+      }
+    },
+    {
+      "id": "text-323bb26979eb",
+      "page": "events.html",
+      "type": "text",
+      "label": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
+      "value": {
+        "ko": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
+        "en": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
+        "th": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다."
+      }
+    },
+    {
+      "id": "text-b8f8b79cd824",
+      "page": "events.html",
+      "type": "text",
+      "label": "선택 저장",
+      "value": {
+        "ko": "선택 저장",
+        "en": "선택 저장",
+        "th": "선택 저장"
+      }
+    },
+    {
+      "id": "text-d066cae53fc0",
+      "page": "privacy.html",
+      "type": "text",
+      "label": "Restaurant",
+      "value": {
+        "ko": "Restaurant",
+        "en": "Restaurant",
+        "th": "Restaurant"
+      }
+    },
+    {
+      "id": "text-ef2a307e8ccd",
+      "page": "privacy.html",
+      "type": "text",
+      "label": "Privacy",
+      "value": {
+        "ko": "Privacy",
+        "en": "Privacy",
+        "th": "Privacy"
+      }
+    },
+    {
+      "id": "text-78221be68771",
+      "page": "privacy.html",
+      "type": "text",
+      "label": "&",
+      "value": {
+        "ko": "&",
+        "en": "&",
+        "th": "&"
+      }
+    },
+    {
+      "id": "text-58e067446cec",
+      "page": "privacy.html",
+      "type": "text",
+      "label": "cookie notice",
+      "value": {
+        "ko": "cookie notice",
+        "en": "cookie notice",
+        "th": "cookie notice"
+      }
+    },
+    {
+      "id": "text-a35fd3575048",
+      "page": "privacy.html",
+      "type": "text",
+      "label": "Provide this restaurant’s controller identity, contact details, purposes, retent",
+      "value": {
+        "ko": "Provide this restaurant’s controller identity, contact details, purposes, retention and reservation terms before launch.",
+        "en": "Provide this restaurant’s controller identity, contact details, purposes, retention and reservation terms before launch.",
+        "th": "Provide this restaurant’s controller identity, contact details, purposes, retention and reservation terms before launch."
+      }
+    },
+    {
+      "id": "text-41f18a98fb41",
+      "page": "book.html",
+      "type": "text",
+      "label": "← 차림표",
+      "value": {
+        "ko": "← 차림표",
+        "en": "← 차림표",
+        "th": "← 차림표"
+      }
+    },
+    {
+      "id": "text-59ec3e633a0b",
+      "page": "book.html",
+      "type": "text",
+      "label": "Restaurant",
+      "value": {
+        "ko": "Restaurant",
+        "en": "Restaurant",
+        "th": "Restaurant"
+      }
+    },
+    {
+      "id": "text-b34424b4ff10",
+      "page": "book.html",
+      "type": "text",
+      "label": "PDF 다운로드",
+      "value": {
+        "ko": "PDF 다운로드",
+        "en": "PDF 다운로드",
+        "th": "PDF 다운로드"
+      }
+    },
+    {
+      "id": "text-76b956a6ce9b",
+      "page": "book.html",
+      "type": "text",
+      "label": "‹",
+      "value": {
+        "ko": "‹",
+        "en": "‹",
+        "th": "‹"
+      }
+    },
+    {
+      "id": "text-011192fa0e04",
+      "page": "book.html",
+      "type": "text",
+      "label": "분류",
+      "value": {
+        "ko": "분류",
+        "en": "분류",
+        "th": "분류"
+      }
+    },
+    {
+      "id": "text-e50df28b74c6",
+      "page": "book.html",
+      "type": "text",
+      "label": "›",
+      "value": {
+        "ko": "›",
+        "en": "›",
+        "th": "›"
+      }
+    },
+    {
+      "id": "text-f9677ac2169d",
+      "page": "book.html",
+      "type": "text",
+      "label": "좌우 화살표 또는 화면을 밀어 책장을 넘겨보세요. A4 크기의 PDF로 저장할 수 있습니다.",
+      "value": {
+        "ko": "좌우 화살표 또는 화면을 밀어 책장을 넘겨보세요. A4 크기의 PDF로 저장할 수 있습니다.",
+        "en": "좌우 화살표 또는 화면을 밀어 책장을 넘겨보세요. A4 크기의 PDF로 저장할 수 있습니다.",
+        "th": "좌우 화살표 또는 화면을 밀어 책장을 넘겨보세요. A4 크기의 PDF로 저장할 수 있습니다."
+      }
+    },
+    {
+      "id": "text-99340c988428",
+      "page": "terms.html",
+      "type": "text",
+      "label": "Restaurant",
+      "value": {
+        "ko": "Restaurant",
+        "en": "Restaurant",
+        "th": "Restaurant"
+      }
+    },
+    {
+      "id": "text-6a93baf95eac",
+      "page": "terms.html",
+      "type": "text",
+      "label": "Reservation terms",
+      "value": {
+        "ko": "Reservation terms",
+        "en": "Reservation terms",
+        "th": "Reservation terms"
+      }
+    },
+    {
+      "id": "text-d8b23db3461b",
+      "page": "terms.html",
+      "type": "text",
+      "label": "Provide this restaurant’s controller identity, contact details, purposes, retent",
+      "value": {
+        "ko": "Provide this restaurant’s controller identity, contact details, purposes, retention and reservation terms before launch.",
+        "en": "Provide this restaurant’s controller identity, contact details, purposes, retention and reservation terms before launch.",
+        "th": "Provide this restaurant’s controller identity, contact details, purposes, retention and reservation terms before launch."
+      }
+    }
+  ],
+  "hero": [
+    {
+      "image": "assets/table-v2.jpg",
+      "eyebrow": {
+        "ko": "",
+        "en": "",
+        "th": ""
+      },
+      "title": {
+        "ko": "식당 이름",
+        "en": "Restaurant name",
+        "th": "ชื่อร้านอาหาร"
+      },
+      "description": {
+        "ko": "",
+        "en": "",
+        "th": ""
+      }
+    }
+  ],
+  "settings": {
+    "brand": {
+      "ko": "식당 이름",
+      "en": "Restaurant name",
+      "th": "ชื่อร้านอาหาร"
+    },
+    "description": {
+      "ko": "",
+      "en": "",
+      "th": ""
+    },
+    "address": "",
+    "phone": "",
+    "restaurantEmail": "",
+    "fromEmail": "",
+    "privacyEmail": "",
+    "gaId": "",
+    "reservationRetentionDays": 180,
+    "mapURL": ""
+  }
+}

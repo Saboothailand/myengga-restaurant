@@ -1,47 +1,60 @@
 [
   {
-    "file": "galbi.jpg",
-    "title": "File:Galbi-gui 1.jpg",
-    "artist": "김태경",
+    "file": "soju-brand-v2.jpg",
+    "title": "File:Bottle soju.jpg",
+    "artist": "https://pixabay.com/es/users/gteddy-6775613/",
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Galbi-gui_1.jpg",
-    "changes": "Resized for web; displayed with CSS crop. Photo license preserved."
+    "source": "https://commons.wikimedia.org/wiki/File:Bottle_soju.jpg",
+    "changes": "Reference bottle photograph used for background and lighting generation. Brand marks belong to their owners."
   },
   {
-    "file": "galbi-detail.jpg",
-    "title": "File:Galbi-gui 2.jpg",
-    "artist": "김태경",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Galbi-gui_2.jpg",
-    "changes": "Resized for web; displayed with CSS crop. Photo license preserved."
+    "file": "coca-cola-v2.jpg",
+    "title": "Coca-Cola product reference",
+    "artist": "Coca-Cola",
+    "license": "Product reference",
+    "source": "https://www.shopping-d.com/cdn/shop/files/CocaColaOriginalTaste325ml6000.png?v=1733727728",
+    "license_url": "https://www.coca-cola.com/"
   },
   {
-    "file": "bibimbap.jpg",
-    "title": "File:Korean cuisine-Bibimbap-06.jpg",
-    "artist": "megan",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Bibimbap-06.jpg",
-    "changes": "Resized for web; displayed with CSS crop. Photo license preserved."
+    "file": "sprite-v2.jpg",
+    "title": "Sprite product reference",
+    "artist": "Coca-Cola Thailand",
+    "license": "Product reference",
+    "source": "https://www.cokeshopth.com/",
+    "license_url": "https://www.coca-cola.com/"
   },
   {
-    "file": "table.jpg",
-    "title": "File:Korean food-Bibim ssambap and various banchan-01.jpg",
-    "artist": "by Jinho Jung from South Korea",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Korean_food-Bibim_ssambap_and_various_banchan-01.jpg",
-    "changes": "Resized for web; displayed with CSS crop. Photo license preserved."
+    "file": "storefront-original.jpg",
+    "title": "명가 매장 전면",
+    "artist": "Wongnai review photo",
+    "license": "원문 저작권자 권리 유지",
+    "source": "https://www.wongnai.com/reviews/e88407e4f0024fcfa93ddff0021d56e6",
+    "license_url": "https://www.wongnai.com/"
   },
   {
-    "file": "pajeon.jpg",
-    "title": "File:2020-08-24 things places in south korea IMG 1159.jpg",
-    "artist": "Choi Kwang-mo",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:2020-08-24_things_places_in_south_korea_IMG_1159.jpg",
-    "changes": "Resized for web; displayed with CSS crop. Photo license preserved."
+    "file": "interior-hall-original.jpg",
+    "title": "명가 홀 자료 사진",
+    "artist": "Wongnai review photo",
+    "license": "원문 저작권자 권리 유지",
+    "source": "https://www.wongnai.com/reviews/8f3a6367b4b84a2e8ee05d5ae69ffb3e",
+    "license_url": "https://www.wongnai.com/"
+  },
+  {
+    "file": "interior-table-original.jpg",
+    "title": "명가 테이블 자료 사진",
+    "artist": "Tripadvisor contributor",
+    "license": "원문 저작권자 권리 유지",
+    "source": "https://www.tripadvisor.com/Restaurant_Review-g293916-d3713454-Reviews-Myeong_Ga_Korean_Restaurant-Bangkok.html",
+    "license_url": "https://www.tripadvisor.com/"
+  },
+  {
+    "file": "yoon-workshop-original.png",
+    "title": "2025 한식강좌 윤대숙 강사 활동",
+    "artist": "주태국 한국문화원",
+    "license": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
+    "license_url": "https://www.kogl.or.kr/info/licenseType4.do",
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1051048",
+    "usage": "Unmodified original in local editorial draft only. Commercial publication needs separate permission or replacement."
   }
 ]
