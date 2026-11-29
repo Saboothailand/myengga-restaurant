@@ -3862,6 +3862,7 @@
     "phone": "+66-2-229-4658",
     "mapURL": "https://www.google.com/maps?q=13.738119382518216,100.5579666495456&z=18&output=embed",
     "kakaoId": "",
-    "lineId": ""
+    "lineId": "",
+    "faviconURL": "/favicon.svg?v=3"
   }
 }
