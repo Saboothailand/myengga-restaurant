@@ -24,3 +24,9 @@
 - 운영 SEO_BASE 기준 canonical·JSON-LD·hreflang·sitemap·404·4bot UA 점검 통과.
 - 실제 운영 직원/기기 등록 후 사용하는 인증 흐름은 로컬 합성 fixture로 검증했으며, 운영에 합성 자료를 만들거나 실제 주문/급여 지급을 실행하지 않음.
 - 다른 회사 운영 데이터·실결제·새 Worker·새 권한 추가 없음. 로컬 fixture를 운영에 복사하지 않음.
+
+## 관리자 로그인 운영 오류 수정
+
+- 사용자 신고 후 합성 잘못된 로그인으로 운영500 재현. 기존 관리자 PBKDF2-SHA256 310,000회가 Workers 네이티브 100,000회 상한과 충돌. 이전 Node 테스트는 이 상한을 재현하지 못했음.
+- `server/password-kdf.mjs`: 고정 @noble/hashes 2.4.0의 PBKDF2-SHA256으로 같은 salt·횟수·32byte 결과를 계산. 저장된 해시/비밀번호/키/권한 변경 없음.
+- 로그인 테스트에 실제 Workers 상한을 모사한 native deriveBits 제한을 넣고 Node에서 생성한 기존310000해시 로그인·암호화 세션·잘못된 비밀번호401·origin격리를 검증. 전체43개 통과. 배포 dry-run 통과.
