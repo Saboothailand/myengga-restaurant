@@ -131,3 +131,14 @@ body .site-header{z-index:50;}
  .greeting-copy p,.news-card p,.visit-details .address,.menu-page .card-heading h4{word-break:keep-all;overflow-wrap:break-word;}
  .card-heading h4,.news-card-body,.greeting-copy,.visit-details{min-width:0;}
 }
+
+/* Read each portfolio story here; external sources follow the complete text. */
+.news-card .magazine-summary{font-size:17px;line-height:1.9;color:var(--pale);}
+.news-card .portfolio-body p{font-size:16px;line-height:1.95;white-space:pre-line;}
+.portfolio-source{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--border);background:none;}
+.portfolio-source .news-source{margin:0;}
+.portfolio-source .under-link{font-size:14px;}
+.magazine-article .news-photo{margin:25px 0;}
+.magazine-article .news-photo img{height:auto;max-height:520px;}
+.magazine-article .news-card-body{clear:both;}
+@media(max-width:760px){.news-card .magazine-summary{font-size:16px;}.news-card .news-photo img{height:auto;aspect-ratio:3/2;object-fit:cover;}}
