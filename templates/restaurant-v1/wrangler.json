@@ -29,15 +29,8 @@
       "bucket_name": "REPLACE_SITE_BUCKET"
     }
   ],
-  "services": [
-    {
-      "binding": "ACCOUNTS",
-      "service": "m31-account"
-    }
-  ],
   "vars": {
     "APP_ORIGIN": "https://REPLACE_DOMAIN",
-    "ACCOUNTS_CLIENT_ID": "REPLACE_SITE_CLIENT_ID",
     "COMPANY_ID": "REPLACE_COMPANY_ID",
     "OWNER_EMAIL": ""
   },

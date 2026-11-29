@@ -3163,9 +3163,9 @@
       "type": "text",
       "label": "คุกกี้จำเป็นจดจำภาษาและตัวเลือกความเป็นส่วนตัวเป็นเวลา 180 วัน ส่วนสถิติภายใน Go",
       "value": {
-        "ko": "คุกกี้จำเป็นจดจำภาษาและตัวเลือกความเป็นส่วนตัวเป็นเวลา 180 วัน ส่วนสถิติภายใน Google Analytics และ Google Maps เป็นทางเลือก แยกเปิดหรือปิดได้ โดยค่าเริ่มต้นจะปิดทั้งหมด เว็บไซต์ใช้งานได้แม้ปฏิเสธคุกกี้ทางเลือก และเปลี่ยนหรือถอนความยินยอมได้ที่ “การตั้งค่าคุกกี้” ด้านล่างทุกหน้า การถอนความยินยอมไม่กระทบการประมวลผลที่เกิดขึ้นโดยชอบก่อนหน้านั้น",
-        "en": "คุกกี้จำเป็นจดจำภาษาและตัวเลือกความเป็นส่วนตัวเป็นเวลา 180 วัน ส่วนสถิติภายใน Google Analytics และ Google Maps เป็นทางเลือก แยกเปิดหรือปิดได้ โดยค่าเริ่มต้นจะปิดทั้งหมด เว็บไซต์ใช้งานได้แม้ปฏิเสธคุกกี้ทางเลือก และเปลี่ยนหรือถอนความยินยอมได้ที่ “การตั้งค่าคุกกี้” ด้านล่างทุกหน้า การถอนความยินยอมไม่กระทบการประมวลผลที่เกิดขึ้นโดยชอบก่อนหน้านั้น",
-        "th": "คุกกี้จำเป็นจดจำภาษาและตัวเลือกความเป็นส่วนตัวเป็นเวลา 180 วัน ส่วนสถิติภายใน Google Analytics และ Google Maps เป็นทางเลือก แยกเปิดหรือปิดได้ โดยค่าเริ่มต้นจะปิดทั้งหมด เว็บไซต์ใช้งานได้แม้ปฏิเสธคุกกี้ทางเลือก และเปลี่ยนหรือถอนความยินยอมได้ที่ “การตั้งค่าคุกกี้” ด้านล่างทุกหน้า การถอนความยินยอมไม่กระทบการประมวลผลที่เกิดขึ้นโดยชอบก่อนหน้านั้น"
+        "ko": "คุกกี้จำเป็นจดจำภาษาและตัวเลือกความเป็นส่วนตัวเป็นเวลา 180 วัน ส่วนสถิติภายในและ Google Analytics เป็นทางเลือก แยกเปิดหรือปิดได้ โดยค่าเริ่มต้นจะปิดทั้งหมด เว็บไซต์ใช้งานได้แม้ปฏิเสธคุกกี้ทางเลือก และเปลี่ยนหรือถอนความยินยอมได้ที่ “การตั้งค่าคุกกี้” ด้านล่างทุกหน้า การถอนความยินยอมไม่กระทบการประมวลผลที่เกิดขึ้นโดยชอบก่อนหน้านั้น",
+        "en": "คุกกี้จำเป็นจดจำภาษาและตัวเลือกความเป็นส่วนตัวเป็นเวลา 180 วัน ส่วนสถิติภายในและ Google Analytics เป็นทางเลือก แยกเปิดหรือปิดได้ โดยค่าเริ่มต้นจะปิดทั้งหมด เว็บไซต์ใช้งานได้แม้ปฏิเสธคุกกี้ทางเลือก และเปลี่ยนหรือถอนความยินยอมได้ที่ “การตั้งค่าคุกกี้” ด้านล่างทุกหน้า การถอนความยินยอมไม่กระทบการประมวลผลที่เกิดขึ้นโดยชอบก่อนหน้านั้น",
+        "th": "คุกกี้จำเป็นจดจำภาษาและตัวเลือกความเป็นส่วนตัวเป็นเวลา 180 วัน ส่วนสถิติภายในและ Google Analytics เป็นทางเลือก แยกเปิดหรือปิดได้ โดยค่าเริ่มต้นจะปิดทั้งหมด เว็บไซต์ใช้งานได้แม้ปฏิเสธคุกกี้ทางเลือก และเปลี่ยนหรือถอนความยินยอมได้ที่ “การตั้งค่าคุกกี้” ด้านล่างทุกหน้า การถอนความยินยอมไม่กระทบการประมวลผลที่เกิดขึ้นโดยชอบก่อนหน้านั้น"
       }
     },
     {
@@ -3185,9 +3185,9 @@
       "type": "text",
       "label": "เมื่อยินยอมสถิติภายใน จะเก็บเฉพาะยอดรวมต่อวัน หน้า ประเทศ และประเภทอุปกรณ์ 30 วั",
       "value": {
-        "ko": "เมื่อยินยอมสถิติภายใน จะเก็บเฉพาะยอดรวมต่อวัน หน้า ประเทศ และประเภทอุปกรณ์ 30 วัน ประเทศได้จาก Cloudflare โดยไม่บันทึก IP ในตารางสถิติ IP อาจประมวลผลชั่วคราวเพื่อความปลอดภัยและจำกัดคำขอ โดยเก็บค่าแฮชแบบระยะสั้นไม่เกิน 24 ชั่วโมง Google Analytics จะโหลดหลังยินยอมและตั้งค่ารหัสวัดผลแล้วเท่านั้น ไม่เปิดสัญญาณโฆษณาหรือการปรับโฆษณาเฉพาะบุคคล Google Maps จะโหลดหลังยินยอมแผนที่ Google อาจได้รับ IP และข้อมูลอุปกรณ์เมื่อโหลดบริการดังกล่าว",
-        "en": "เมื่อยินยอมสถิติภายใน จะเก็บเฉพาะยอดรวมต่อวัน หน้า ประเทศ และประเภทอุปกรณ์ 30 วัน ประเทศได้จาก Cloudflare โดยไม่บันทึก IP ในตารางสถิติ IP อาจประมวลผลชั่วคราวเพื่อความปลอดภัยและจำกัดคำขอ โดยเก็บค่าแฮชแบบระยะสั้นไม่เกิน 24 ชั่วโมง Google Analytics จะโหลดหลังยินยอมและตั้งค่ารหัสวัดผลแล้วเท่านั้น ไม่เปิดสัญญาณโฆษณาหรือการปรับโฆษณาเฉพาะบุคคล Google Maps จะโหลดหลังยินยอมแผนที่ Google อาจได้รับ IP และข้อมูลอุปกรณ์เมื่อโหลดบริการดังกล่าว",
-        "th": "เมื่อยินยอมสถิติภายใน จะเก็บเฉพาะยอดรวมต่อวัน หน้า ประเทศ และประเภทอุปกรณ์ 30 วัน ประเทศได้จาก Cloudflare โดยไม่บันทึก IP ในตารางสถิติ IP อาจประมวลผลชั่วคราวเพื่อความปลอดภัยและจำกัดคำขอ โดยเก็บค่าแฮชแบบระยะสั้นไม่เกิน 24 ชั่วโมง Google Analytics จะโหลดหลังยินยอมและตั้งค่ารหัสวัดผลแล้วเท่านั้น ไม่เปิดสัญญาณโฆษณาหรือการปรับโฆษณาเฉพาะบุคคล Google Maps จะโหลดหลังยินยอมแผนที่ Google อาจได้รับ IP และข้อมูลอุปกรณ์เมื่อโหลดบริการดังกล่าว"
+        "ko": "เมื่อยินยอมสถิติภายใน จะเก็บเฉพาะยอดรวมต่อวัน หน้า ประเทศ และประเภทอุปกรณ์ 30 วัน ประเทศได้จาก Cloudflare โดยไม่บันทึก IP ในตารางสถิติ IP อาจประมวลผลชั่วคราวเพื่อความปลอดภัยและจำกัดคำขอ โดยเก็บค่าแฮชแบบระยะสั้นไม่เกิน 24 ชั่วโมง Google Analytics จะโหลดหลังยินยอมและตั้งค่ารหัสวัดผลแล้วเท่านั้น ไม่เปิดสัญญาณโฆษณาหรือการปรับโฆษณาเฉพาะบุคคล แผนที่เป็นภาพบนเว็บไซต์นี้และแสดงอัตโนมัติโดยไม่เชื่อมต่อภายนอก เมื่อกดลิงก์เส้นทางจึงจะไปยัง Google Google อาจได้รับ IP และข้อมูลอุปกรณ์เมื่อโหลดบริการดังกล่าว",
+        "en": "เมื่อยินยอมสถิติภายใน จะเก็บเฉพาะยอดรวมต่อวัน หน้า ประเทศ และประเภทอุปกรณ์ 30 วัน ประเทศได้จาก Cloudflare โดยไม่บันทึก IP ในตารางสถิติ IP อาจประมวลผลชั่วคราวเพื่อความปลอดภัยและจำกัดคำขอ โดยเก็บค่าแฮชแบบระยะสั้นไม่เกิน 24 ชั่วโมง Google Analytics จะโหลดหลังยินยอมและตั้งค่ารหัสวัดผลแล้วเท่านั้น ไม่เปิดสัญญาณโฆษณาหรือการปรับโฆษณาเฉพาะบุคคล แผนที่เป็นภาพบนเว็บไซต์นี้และแสดงอัตโนมัติโดยไม่เชื่อมต่อภายนอก เมื่อกดลิงก์เส้นทางจึงจะไปยัง Google Google อาจได้รับ IP และข้อมูลอุปกรณ์เมื่อโหลดบริการดังกล่าว",
+        "th": "เมื่อยินยอมสถิติภายใน จะเก็บเฉพาะยอดรวมต่อวัน หน้า ประเทศ และประเภทอุปกรณ์ 30 วัน ประเทศได้จาก Cloudflare โดยไม่บันทึก IP ในตารางสถิติ IP อาจประมวลผลชั่วคราวเพื่อความปลอดภัยและจำกัดคำขอ โดยเก็บค่าแฮชแบบระยะสั้นไม่เกิน 24 ชั่วโมง Google Analytics จะโหลดหลังยินยอมและตั้งค่ารหัสวัดผลแล้วเท่านั้น ไม่เปิดสัญญาณโฆษณาหรือการปรับโฆษณาเฉพาะบุคคล แผนที่เป็นภาพบนเว็บไซต์นี้และแสดงอัตโนมัติโดยไม่เชื่อมต่อภายนอก เมื่อกดลิงก์เส้นทางจึงจะไปยัง Google Google อาจได้รับ IP และข้อมูลอุปกรณ์เมื่อโหลดบริการดังกล่าว"
       }
     },
     {
@@ -3317,9 +3317,9 @@
       "type": "text",
       "label": "필수 설정은 언어와 쿠키 선택을 180일 기억합니다. 자체 방문 통계, Google Analytics, Google Maps는 각각 선택하며 기",
       "value": {
-        "ko": "필수 설정은 언어와 쿠키 선택을 180일 기억합니다. 자체 방문 통계, Google Analytics, Google Maps는 각각 선택하며 기본값은 모두 꺼짐입니다. 선택 쿠키를 거절해도 사이트를 이용할 수 있습니다. 모든 페이지 하단의 ‘쿠키 설정’에서 변경하거나 철회할 수 있으며, 철회 전 적법한 처리는 영향을 받지 않습니다.",
-        "en": "필수 설정은 언어와 쿠키 선택을 180일 기억합니다. 자체 방문 통계, Google Analytics, Google Maps는 각각 선택하며 기본값은 모두 꺼짐입니다. 선택 쿠키를 거절해도 사이트를 이용할 수 있습니다. 모든 페이지 하단의 ‘쿠키 설정’에서 변경하거나 철회할 수 있으며, 철회 전 적법한 처리는 영향을 받지 않습니다.",
-        "th": "필수 설정은 언어와 쿠키 선택을 180일 기억합니다. 자체 방문 통계, Google Analytics, Google Maps는 각각 선택하며 기본값은 모두 꺼짐입니다. 선택 쿠키를 거절해도 사이트를 이용할 수 있습니다. 모든 페이지 하단의 ‘쿠키 설정’에서 변경하거나 철회할 수 있으며, 철회 전 적법한 처리는 영향을 받지 않습니다."
+        "ko": "필수 설정은 언어와 쿠키 선택을 180일 기억합니다. 자체 방문 통계와 Google Analytics는 각각 선택하며 기본값은 모두 꺼짐입니다. 선택 쿠키를 거절해도 사이트를 이용할 수 있습니다. 모든 페이지 하단의 ‘쿠키 설정’에서 변경하거나 철회할 수 있으며, 철회 전 적법한 처리는 영향을 받지 않습니다.",
+        "en": "필수 설정은 언어와 쿠키 선택을 180일 기억합니다. 자체 방문 통계와 Google Analytics는 각각 선택하며 기본값은 모두 꺼짐입니다. 선택 쿠키를 거절해도 사이트를 이용할 수 있습니다. 모든 페이지 하단의 ‘쿠키 설정’에서 변경하거나 철회할 수 있으며, 철회 전 적법한 처리는 영향을 받지 않습니다.",
+        "th": "필수 설정은 언어와 쿠키 선택을 180일 기억합니다. 자체 방문 통계와 Google Analytics는 각각 선택하며 기본값은 모두 꺼짐입니다. 선택 쿠키를 거절해도 사이트를 이용할 수 있습니다. 모든 페이지 하단의 ‘쿠키 설정’에서 변경하거나 철회할 수 있으며, 철회 전 적법한 처리는 영향을 받지 않습니다."
       }
     },
     {
@@ -3339,9 +3339,9 @@
       "type": "text",
       "label": "자체 통계 동의 후 날짜·페이지·국가·기기별 조회 합계만 30일 보관합니다. 국가는 Cloudflare가 제공하며 통계 표에는 IP를 저장하지 ",
       "value": {
-        "ko": "자체 통계 동의 후 날짜·페이지·국가·기기별 조회 합계만 30일 보관합니다. 국가는 Cloudflare가 제공하며 통계 표에는 IP를 저장하지 않습니다. 보안과 요청 제한에는 IP를 일시 처리하고 단기 해시를 최대 24시간 사용합니다. Google Analytics는 측정 ID 설정과 별도 동의 후에만 로드하며 광고 신호·맞춤 광고를 사용하지 않습니다. Google 지도는 지도 동의 후에만 로드합니다. Google 서비스 이용 시 Google에 IP·기기 정보가 전달될 수 있습니다.",
-        "en": "자체 통계 동의 후 날짜·페이지·국가·기기별 조회 합계만 30일 보관합니다. 국가는 Cloudflare가 제공하며 통계 표에는 IP를 저장하지 않습니다. 보안과 요청 제한에는 IP를 일시 처리하고 단기 해시를 최대 24시간 사용합니다. Google Analytics는 측정 ID 설정과 별도 동의 후에만 로드하며 광고 신호·맞춤 광고를 사용하지 않습니다. Google 지도는 지도 동의 후에만 로드합니다. Google 서비스 이용 시 Google에 IP·기기 정보가 전달될 수 있습니다.",
-        "th": "자체 통계 동의 후 날짜·페이지·국가·기기별 조회 합계만 30일 보관합니다. 국가는 Cloudflare가 제공하며 통계 표에는 IP를 저장하지 않습니다. 보안과 요청 제한에는 IP를 일시 처리하고 단기 해시를 최대 24시간 사용합니다. Google Analytics는 측정 ID 설정과 별도 동의 후에만 로드하며 광고 신호·맞춤 광고를 사용하지 않습니다. Google 지도는 지도 동의 후에만 로드합니다. Google 서비스 이용 시 Google에 IP·기기 정보가 전달될 수 있습니다."
+        "ko": "자체 통계 동의 후 날짜·페이지·국가·기기별 조회 합계만 30일 보관합니다. 국가는 Cloudflare가 제공하며 통계 표에는 IP를 저장하지 않습니다. 보안과 요청 제한에는 IP를 일시 처리하고 단기 해시를 최대 24시간 사용합니다. Google Analytics는 측정 ID 설정과 별도 동의 후에만 로드하며 광고 신호·맞춤 광고를 사용하지 않습니다. 위치 지도는 이 사이트에 저장된 이미지로 외부 연결 없이 자동 표시합니다. 구글 길찾기를 누르면 Google으로 이동합니다. Google 서비스 이용 시 Google에 IP·기기 정보가 전달될 수 있습니다.",
+        "en": "자체 통계 동의 후 날짜·페이지·국가·기기별 조회 합계만 30일 보관합니다. 국가는 Cloudflare가 제공하며 통계 표에는 IP를 저장하지 않습니다. 보안과 요청 제한에는 IP를 일시 처리하고 단기 해시를 최대 24시간 사용합니다. Google Analytics는 측정 ID 설정과 별도 동의 후에만 로드하며 광고 신호·맞춤 광고를 사용하지 않습니다. 위치 지도는 이 사이트에 저장된 이미지로 외부 연결 없이 자동 표시합니다. 구글 길찾기를 누르면 Google으로 이동합니다. Google 서비스 이용 시 Google에 IP·기기 정보가 전달될 수 있습니다.",
+        "th": "자체 통계 동의 후 날짜·페이지·국가·기기별 조회 합계만 30일 보관합니다. 국가는 Cloudflare가 제공하며 통계 표에는 IP를 저장하지 않습니다. 보안과 요청 제한에는 IP를 일시 처리하고 단기 해시를 최대 24시간 사용합니다. Google Analytics는 측정 ID 설정과 별도 동의 후에만 로드하며 광고 신호·맞춤 광고를 사용하지 않습니다. 위치 지도는 이 사이트에 저장된 이미지로 외부 연결 없이 자동 표시합니다. 구글 길찾기를 누르면 Google으로 이동합니다. Google 서비스 이용 시 Google에 IP·기기 정보가 전달될 수 있습니다."
       }
     },
     {
@@ -3372,9 +3372,9 @@
       "type": "text",
       "label": "일 보관하며 법령이나 분쟁으로 필요한 경우 예외가 적용될 수 있습니다. Cloudflare는 호스팅·저장, Resend는 이메일, Google은",
       "value": {
-        "ko": "일 보관하며 법령이나 분쟁으로 필요한 경우 예외가 적용될 수 있습니다. Cloudflare는 호스팅·저장, Resend는 이메일, Google은 선택한 분석·지도 기능을 제공합니다. 서비스 제공자의 처리 위치에 따라 태국 외에서 처리될 수 있으며 관련 계약과 적용 법령에 따른 보호 조치가 필요합니다. 예약 정보를 광고 목적으로 판매하지 않습니다.",
-        "en": "일 보관하며 법령이나 분쟁으로 필요한 경우 예외가 적용될 수 있습니다. Cloudflare는 호스팅·저장, Resend는 이메일, Google은 선택한 분석·지도 기능을 제공합니다. 서비스 제공자의 처리 위치에 따라 태국 외에서 처리될 수 있으며 관련 계약과 적용 법령에 따른 보호 조치가 필요합니다. 예약 정보를 광고 목적으로 판매하지 않습니다.",
-        "th": "일 보관하며 법령이나 분쟁으로 필요한 경우 예외가 적용될 수 있습니다. Cloudflare는 호스팅·저장, Resend는 이메일, Google은 선택한 분석·지도 기능을 제공합니다. 서비스 제공자의 처리 위치에 따라 태국 외에서 처리될 수 있으며 관련 계약과 적용 법령에 따른 보호 조치가 필요합니다. 예약 정보를 광고 목적으로 판매하지 않습니다."
+        "ko": "일 보관하며 법령이나 분쟁으로 필요한 경우 예외가 적용될 수 있습니다. Cloudflare는 호스팅·저장, Resend는 이메일, Google은 선택한 분석과 외부 길찾기 서비스를 제공합니다. 서비스 제공자의 처리 위치에 따라 태국 외에서 처리될 수 있으며 관련 계약과 적용 법령에 따른 보호 조치가 필요합니다. 예약 정보를 광고 목적으로 판매하지 않습니다.",
+        "en": "일 보관하며 법령이나 분쟁으로 필요한 경우 예외가 적용될 수 있습니다. Cloudflare는 호스팅·저장, Resend는 이메일, Google은 선택한 분석과 외부 길찾기 서비스를 제공합니다. 서비스 제공자의 처리 위치에 따라 태국 외에서 처리될 수 있으며 관련 계약과 적용 법령에 따른 보호 조치가 필요합니다. 예약 정보를 광고 목적으로 판매하지 않습니다.",
+        "th": "일 보관하며 법령이나 분쟁으로 필요한 경우 예외가 적용될 수 있습니다. Cloudflare는 호스팅·저장, Resend는 이메일, Google은 선택한 분석과 외부 길찾기 서비스를 제공합니다. 서비스 제공자의 처리 위치에 따라 태국 외에서 처리될 수 있으며 관련 계약과 적용 법령에 따른 보호 조치가 필요합니다. 예약 정보를 광고 목적으로 판매하지 않습니다."
       }
     },
     {
@@ -3471,9 +3471,9 @@
       "type": "text",
       "label": "Essential settings remember your language and privacy choices for 180 days. Firs",
       "value": {
-        "ko": "Essential settings remember your language and privacy choices for 180 days. First-party statistics, Google Analytics and Google Maps are optional and off by default. You can use the website after rejecting optional cookies and change or withdraw consent through Cookie settings in every page footer. Withdrawal does not affect lawful processing before withdrawal.",
-        "en": "Essential settings remember your language and privacy choices for 180 days. First-party statistics, Google Analytics and Google Maps are optional and off by default. You can use the website after rejecting optional cookies and change or withdraw consent through Cookie settings in every page footer. Withdrawal does not affect lawful processing before withdrawal.",
-        "th": "Essential settings remember your language and privacy choices for 180 days. First-party statistics, Google Analytics and Google Maps are optional and off by default. You can use the website after rejecting optional cookies and change or withdraw consent through Cookie settings in every page footer. Withdrawal does not affect lawful processing before withdrawal."
+        "ko": "Essential settings remember your language and privacy choices for 180 days. First-party statistics and Google Analytics are optional and off by default. You can use the website after rejecting optional cookies and change or withdraw consent through Cookie settings in every page footer. Withdrawal does not affect lawful processing before withdrawal.",
+        "en": "Essential settings remember your language and privacy choices for 180 days. First-party statistics and Google Analytics are optional and off by default. You can use the website after rejecting optional cookies and change or withdraw consent through Cookie settings in every page footer. Withdrawal does not affect lawful processing before withdrawal.",
+        "th": "Essential settings remember your language and privacy choices for 180 days. First-party statistics and Google Analytics are optional and off by default. You can use the website after rejecting optional cookies and change or withdraw consent through Cookie settings in every page footer. Withdrawal does not affect lawful processing before withdrawal."
       }
     },
     {
@@ -3493,9 +3493,9 @@
       "type": "text",
       "label": "With your consent, we retain daily totals by page, country and device for 30 day",
       "value": {
-        "ko": "With your consent, we retain daily totals by page, country and device for 30 days. Cloudflare provides the country; IP addresses are not stored in statistics tables. IPs may be processed temporarily for security and rate limiting using short-lived hashes for up to 24 hours. Google Analytics loads only after separate consent and configuration. Advertising signals and personalisation are disabled. Google Maps loads only after map consent. Google may receive IP and device information when these services load.",
-        "en": "With your consent, we retain daily totals by page, country and device for 30 days. Cloudflare provides the country; IP addresses are not stored in statistics tables. IPs may be processed temporarily for security and rate limiting using short-lived hashes for up to 24 hours. Google Analytics loads only after separate consent and configuration. Advertising signals and personalisation are disabled. Google Maps loads only after map consent. Google may receive IP and device information when these services load.",
-        "th": "With your consent, we retain daily totals by page, country and device for 30 days. Cloudflare provides the country; IP addresses are not stored in statistics tables. IPs may be processed temporarily for security and rate limiting using short-lived hashes for up to 24 hours. Google Analytics loads only after separate consent and configuration. Advertising signals and personalisation are disabled. Google Maps loads only after map consent. Google may receive IP and device information when these services load."
+        "ko": "With your consent, we retain daily totals by page, country and device for 30 days. Cloudflare provides the country; IP addresses are not stored in statistics tables. IPs may be processed temporarily for security and rate limiting using short-lived hashes for up to 24 hours. Google Analytics loads only after separate consent and configuration. Advertising signals and personalisation are disabled. The location map is a locally hosted image and displays automatically without external map requests. Google Directions opens Google only when you follow its link. Google may receive IP and device information when these services load.",
+        "en": "With your consent, we retain daily totals by page, country and device for 30 days. Cloudflare provides the country; IP addresses are not stored in statistics tables. IPs may be processed temporarily for security and rate limiting using short-lived hashes for up to 24 hours. Google Analytics loads only after separate consent and configuration. Advertising signals and personalisation are disabled. The location map is a locally hosted image and displays automatically without external map requests. Google Directions opens Google only when you follow its link. Google may receive IP and device information when these services load.",
+        "th": "With your consent, we retain daily totals by page, country and device for 30 days. Cloudflare provides the country; IP addresses are not stored in statistics tables. IPs may be processed temporarily for security and rate limiting using short-lived hashes for up to 24 hours. Google Analytics loads only after separate consent and configuration. Advertising signals and personalisation are disabled. The location map is a locally hosted image and displays automatically without external map requests. Google Directions opens Google only when you follow its link. Google may receive IP and device information when these services load."
       }
     },
     {
@@ -3526,9 +3526,9 @@
       "type": "text",
       "label": "days, subject to legal or dispute-related requirements. Cloudflare provides host",
       "value": {
-        "ko": "days, subject to legal or dispute-related requirements. Cloudflare provides hosting/storage, Resend provides email, and Google provides optional analytics/maps. Providers may process data outside Thailand; applicable contracts and legal safeguards must cover those transfers. Reservation information is not sold for advertising.",
-        "en": "days, subject to legal or dispute-related requirements. Cloudflare provides hosting/storage, Resend provides email, and Google provides optional analytics/maps. Providers may process data outside Thailand; applicable contracts and legal safeguards must cover those transfers. Reservation information is not sold for advertising.",
-        "th": "days, subject to legal or dispute-related requirements. Cloudflare provides hosting/storage, Resend provides email, and Google provides optional analytics/maps. Providers may process data outside Thailand; applicable contracts and legal safeguards must cover those transfers. Reservation information is not sold for advertising."
+        "ko": "days, subject to legal or dispute-related requirements. Cloudflare provides hosting/storage, Resend provides email, and Google provides optional analytics and external directions. Providers may process data outside Thailand; applicable contracts and legal safeguards must cover those transfers. Reservation information is not sold for advertising.",
+        "en": "days, subject to legal or dispute-related requirements. Cloudflare provides hosting/storage, Resend provides email, and Google provides optional analytics and external directions. Providers may process data outside Thailand; applicable contracts and legal safeguards must cover those transfers. Reservation information is not sold for advertising.",
+        "th": "days, subject to legal or dispute-related requirements. Cloudflare provides hosting/storage, Resend provides email, and Google provides optional analytics and external directions. Providers may process data outside Thailand; applicable contracts and legal safeguards must cover those transfers. Reservation information is not sold for advertising."
       }
     },
     {
@@ -3761,6 +3761,28 @@
         "en": "https://www.pdpc.or.th/",
         "th": "https://www.pdpc.or.th/"
       }
+    },
+    {
+      "id": "image-cc639ef989b2",
+      "page": "index.html",
+      "type": "image",
+      "label": "명가 위치 지도",
+      "value": {
+        "ko": "assets/location-map.webp",
+        "en": "assets/location-map.webp",
+        "th": "assets/location-map.webp"
+      }
+    },
+    {
+      "id": "text-26ea073b718a",
+      "page": "index.html",
+      "type": "text",
+      "label": "메뉴북 · 책자로 보기 ↗",
+      "value": {
+        "ko": "메뉴북 · 책자로 보기 ↗",
+        "en": "Menu book · Browse the pages ↗",
+        "th": "หนังสือเมนู · เปิดอ่าน ↗"
+      }
     }
   ],
   "hero": [
@@ -3838,6 +3860,8 @@
     },
     "address": "212/16–17 Sukhumvit Plaza, Soi Sukhumvit 12, Bangkok 10110, Thailand",
     "phone": "+66-2-229-4658",
-    "mapURL": "https://www.google.com/maps?q=Myeong+Ga+Korean+Restaurant+Sukhumvit+Plaza+Bangkok&output=embed"
+    "mapURL": "https://www.google.com/maps?q=Myeong+Ga+Korean+Restaurant+Sukhumvit+Plaza+Bangkok&output=embed",
+    "kakaoId": "",
+    "lineId": ""
   }
 }

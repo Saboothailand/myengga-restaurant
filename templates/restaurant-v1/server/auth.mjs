@@ -1,18 +1,17 @@
-import {need,token,hex,json} from './security.mjs';
-const enc=new TextEncoder(),sessionName='__Host-restaurant-template_session',flowName='__Host-restaurant-template_flow';
-const origin='https://accounts.m31.app';
+import {need,hex,json} from './security.mjs';
+const enc=new TextEncoder(),sessionName='__Host-restaurant-template_session';
 const fromHex=s=>Uint8Array.from(s.match(/../g)||[],x=>parseInt(x,16));
 async function key(env){need(/^[a-f0-9]{64}$/i.test(env.ACCOUNTS_SESSION_WRAP_KEY||''),503,'로그인 연결 설정이 필요합니다.');return crypto.subtle.importKey('raw',fromHex(env.ACCOUNTS_SESSION_WRAP_KEY),'AES-GCM',false,['encrypt','decrypt'])}
 async function seal(env,name,data){const iv=crypto.getRandomValues(new Uint8Array(12)),b=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(env.APP_ORIGIN+'|'+name)},await key(env),enc.encode(JSON.stringify(data)));return hex(iv)+hex(new Uint8Array(b))}
 async function unseal(req,env,name){try{const s=(req.headers.get('Cookie')||'').split(/;\s*/).find(x=>x.startsWith(name+'='))?.slice(name.length+1);if(!s||s.length>4096||!/^[a-f0-9]+$/.test(s))return null;const b=fromHex(s),p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:enc.encode(env.APP_ORIGIN+'|'+name)},await key(env),b.subarray(12));const d=JSON.parse(new TextDecoder().decode(p));return d.expires>Date.now()?d:null}catch{return null}}
 const cookie=(n,v,age)=>`${n}=${v}; Path=/; Max-Age=${age}; Secure; HttpOnly; SameSite=Lax`;
-const redirect=(url,...cookies)=>{const h=new Headers({Location:url,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});for(const c of cookies)h.append('Set-Cookie',c);return new Response(null,{status:303,headers:h})};
-async function accounts(env,path,options){return (env.ACCOUNTS||{fetch}).fetch(origin+path,{...options,redirect:'manual',signal:AbortSignal.timeout(12000)})}
-export function validateAccess(a,env){need(env.COMPANY_ID&&a?.authenticated===true&&a.client_id===env.ACCOUNTS_CLIENT_ID&&a.company_id===env.COMPANY_ID&&a.space_kind==='company'&&a.role==='company_admin'&&a.actions?.includes('admin')&&a.expires_at>Date.now(),403,'식당 작업공간의 관리자 권한이 필요합니다.')}
-export async function admin(req,env){if(env.LOCAL_ADMIN==='true'&&['127.0.0.1','localhost','[::1]'].includes(new URL(req.url).hostname))return {user_id:'local-preview',name:'로컬 미리보기',company_id:'local-preview',local:true};const s=await unseal(req,env,sessionName);if(s?.kind==='site-admin'){const {digest}=await import('./security.mjs');need(env.ADMIN_PASSWORD_HASH&&s.credential===await digest(env.ADMIN_PASSWORD_HASH),401);return {user_id:'restaurant-template-site-admin',name:'식당 관리자',site_id:'restaurant-template'}}need(s?.token,401,'M31 계정으로 로그인해 주세요.');const r=await accounts(env,'/api/auth/sso/verify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s.token},body:JSON.stringify({client_id:env.ACCOUNTS_CLIENT_ID})});need(r.ok,r.status===401?401:403,'로그인을 다시 확인해 주세요.');const a=await r.json();validateAccess(a,env);need(s.company===a.company_id,403);return a}
-export async function auth(req,env,path){if(path.endsWith('/start')){need(env.COMPANY_ID,503,'식당 작업공간 연결이 필요합니다.');const verifier=token(),state=token();const challenge=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(verifier))))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');const target=new URL('/api/auth/sso/authorize',origin);target.search=new URLSearchParams({client_id:env.ACCOUNTS_CLIENT_ID,company_id:env.COMPANY_ID,state,code_challenge:challenge,code_challenge_method:'S256',redirect_uri:env.APP_ORIGIN+'/api/auth/callback'});return redirect(target.href,cookie(flowName,await seal(env,flowName,{state,verifier,expires:Date.now()+600000}),600))}
-if(path.endsWith('/callback')){const flow=await unseal(req,env,flowName),u=new URL(req.url);need(flow&&flow.state===u.searchParams.get('state')&&/^[a-f0-9]{64}$/.test(u.searchParams.get('code')||''),401,'로그인 요청이 만료되었습니다.');const r=await accounts(env,'/api/auth/sso/exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client_id:env.ACCOUNTS_CLIENT_ID,code:u.searchParams.get('code'),code_verifier:flow.verifier})});need(r.ok,401);const a=await r.json();validateAccess(a,env);need(/^[a-f0-9]{64}$/.test(a.token||''),401);const age=Math.min(43200,Math.floor((a.expires_at-Date.now())/1000));return redirect('/admin.html',cookie(sessionName,await seal(env,sessionName,{token:a.token,company:a.company_id,expires:Date.now()+age*1000}),age),cookie(flowName,'',0))}
-return new Response(null,{status:204,headers:{'Set-Cookie':cookie(sessionName,'',0),'Cache-Control':'no-store'}})}
+export async function admin(req,env){
+ if(env.LOCAL_ADMIN==='true'&&['127.0.0.1','localhost','[::1]'].includes(new URL(req.url).hostname))return {user_id:'local-preview',name:'로컬 미리보기',local:true};
+ const session=await unseal(req,env,sessionName);need(session?.kind==='site-admin',401,'관리자 계정으로 로그인해 주세요.');
+ const {digest}=await import('./security.mjs');need(env.ADMIN_PASSWORD_HASH&&session.credential===await digest(env.ADMIN_PASSWORD_HASH),401,'관리자 계정으로 다시 로그인해 주세요.');
+ return {user_id:'restaurant-template-site-admin',name:'식당 관리자',site_id:'restaurant-template'}
+}
+export async function auth(req,env){return new Response(null,{status:204,headers:{'Set-Cookie':cookie(sessionName,'',0),'Cache-Control':'no-store'}})}
 
 export async function passwordSignIn(req,env,input){
  need(env.ADMIN_PASSWORD_HASH&&env.ACCOUNTS_SESSION_WRAP_KEY,503,'관리자 로그인 설정이 필요합니다.');

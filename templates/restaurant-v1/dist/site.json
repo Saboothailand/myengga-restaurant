@@ -353,6 +353,17 @@
       }
     },
     {
+      "id": "text-d33767398641",
+      "page": "index.html",
+      "type": "text",
+      "label": "메뉴북 · 책자로 보기 ↗",
+      "value": {
+        "ko": "메뉴북 · 책자로 보기 ↗",
+        "en": "메뉴북 · 책자로 보기 ↗",
+        "th": "메뉴북 · 책자로 보기 ↗"
+      }
+    },
+    {
       "id": "image-e06cf479c0fb",
       "page": "index.html",
       "type": "image",
@@ -603,17 +614,6 @@
         "ko": "개인정보 · 쿠키 정책",
         "en": "개인정보 · 쿠키 정책",
         "th": "개인정보 · 쿠키 정책"
-      }
-    },
-    {
-      "id": "text-b166353ece07",
-      "page": "index.html",
-      "type": "text",
-      "label": "관리자",
-      "value": {
-        "ko": "관리자",
-        "en": "관리자",
-        "th": "관리자"
       }
     },
     {
@@ -969,28 +969,6 @@
       }
     },
     {
-      "id": "text-04b4325653e2",
-      "page": "index.html",
-      "type": "text",
-      "label": "외부 지도",
-      "value": {
-        "ko": "외부 지도",
-        "en": "외부 지도",
-        "th": "외부 지도"
-      }
-    },
-    {
-      "id": "text-1940a0d92dd3",
-      "page": "index.html",
-      "type": "text",
-      "label": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
-      "value": {
-        "ko": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
-        "en": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
-        "th": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다."
-      }
-    },
-    {
       "id": "text-17ab4e08bc8c",
       "page": "index.html",
       "type": "text",
@@ -1156,6 +1134,17 @@
       }
     },
     {
+      "id": "text-00d199479564",
+      "page": "menu.html",
+      "type": "text",
+      "label": "메뉴판 PDF 다운로드 ↗",
+      "value": {
+        "ko": "메뉴판 PDF 다운로드 ↗",
+        "en": "메뉴판 PDF 다운로드 ↗",
+        "th": "메뉴판 PDF 다운로드 ↗"
+      }
+    },
+    {
       "id": "text-ccbef808bd4d",
       "page": "menu.html",
       "type": "text",
@@ -1263,17 +1252,6 @@
         "ko": "개인정보 · 쿠키 정책",
         "en": "개인정보 · 쿠키 정책",
         "th": "개인정보 · 쿠키 정책"
-      }
-    },
-    {
-      "id": "text-19d80f793f11",
-      "page": "menu.html",
-      "type": "text",
-      "label": "관리자",
-      "value": {
-        "ko": "관리자",
-        "en": "관리자",
-        "th": "관리자"
       }
     },
     {
@@ -1629,28 +1607,6 @@
       }
     },
     {
-      "id": "text-68ca41743e6b",
-      "page": "menu.html",
-      "type": "text",
-      "label": "외부 지도",
-      "value": {
-        "ko": "외부 지도",
-        "en": "외부 지도",
-        "th": "외부 지도"
-      }
-    },
-    {
-      "id": "text-e74e16a3297c",
-      "page": "menu.html",
-      "type": "text",
-      "label": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
-      "value": {
-        "ko": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
-        "en": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
-        "th": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다."
-      }
-    },
-    {
       "id": "text-937b6acc6345",
       "page": "menu.html",
       "type": "text",
@@ -1923,17 +1879,6 @@
         "ko": "개인정보 · 쿠키 정책",
         "en": "개인정보 · 쿠키 정책",
         "th": "개인정보 · 쿠키 정책"
-      }
-    },
-    {
-      "id": "text-77adf7aa689f",
-      "page": "events.html",
-      "type": "text",
-      "label": "관리자",
-      "value": {
-        "ko": "관리자",
-        "en": "관리자",
-        "th": "관리자"
       }
     },
     {
@@ -2286,28 +2231,6 @@
         "ko": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
         "en": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다.",
         "th": "동의 시 방문 페이지별 일일 횟수를 30일간 저장합니다. 이름·이메일·IP 주소는 통계에 저장하지 않습니다."
-      }
-    },
-    {
-      "id": "text-dd66e4bfedcb",
-      "page": "events.html",
-      "type": "text",
-      "label": "외부 지도",
-      "value": {
-        "ko": "외부 지도",
-        "en": "외부 지도",
-        "th": "외부 지도"
-      }
-    },
-    {
-      "id": "text-323bb26979eb",
-      "page": "events.html",
-      "type": "text",
-      "label": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
-      "value": {
-        "ko": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
-        "en": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다.",
-        "th": "Google 지도를 불러올 때 Google에 연결됩니다. Google의 쿠키 및 개인정보 정책이 적용될 수 있습니다."
       }
     },
     {

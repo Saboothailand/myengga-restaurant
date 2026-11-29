@@ -31,15 +31,8 @@
       "bucket_name": "m31-myengga-media"
     }
   ],
-  "services": [
-    {
-      "binding": "ACCOUNTS",
-      "service": "m31-account"
-    }
-  ],
   "vars": {
     "APP_ORIGIN": "https://myengga.m31.app",
-    "ACCOUNTS_CLIENT_ID": "myengga",
     "COMPANY_ID": "6a7b1abe-505f-466f-abd5-a1c5f8b3e8ea",
     "OWNER_EMAIL": "poweryongin@gmail.com"
   },

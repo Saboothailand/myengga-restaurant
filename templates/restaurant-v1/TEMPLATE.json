@@ -10,7 +10,6 @@
     "reservations-dual-email",
     "D1",
     "R2",
-    "Accounts-SSO",
     "site-admin",
     "consent",
     "country-stats",
@@ -21,7 +20,6 @@
   ],
   "requires_new_connections": [
     "company_id",
-    "Accounts client/callback",
     "D1 database",
     "R2 bucket",
     "domain",

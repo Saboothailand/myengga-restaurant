@@ -20,7 +20,51 @@
       "en": "Yoon Dae-sook introduced the meaning of abundance and prosperity in songpyeon and demonstrated how to make it. Participants shaped the rice cakes and experienced Korean Chuseok traditions.",
       "th": "คุณยุนแดซุกอธิบายความหมายแห่งความอุดมสมบูรณ์ของซงพยอนและสาธิตวิธีทำ ผู้เข้าร่วมปั้นขนมทรงพระจันทร์เสี้ยวและสัมผัสวัฒนธรรมชูซอกของเกาหลี"
     },
-    "video": "https://www.youtube.com/watch?v=cYhubjrLd4o"
+    "video": "https://www.youtube.com/watch?v=cYhubjrLd4o",
+    "image": "assets/table-v2.jpg",
+    "imageCaption": {
+      "ko": "함께 나누는 한식 차림",
+      "en": "A Korean table for sharing",
+      "th": "สำรับอาหารเกาหลีสำหรับแบ่งปัน"
+    },
+    "body": {
+      "ko": "2026년 9월 24일, 주태국 한국문화원은 추석을 맞아 송편 만들기 워크숍을 열었습니다. 윤대숙 강사는 송편에 담긴 풍요와 번영의 의미를 소개하고 반죽을 빚는 과정을 시연했습니다.\n\n참가자들은 직접 반달 모양을 만들고 완성된 송편을 함께 맛보았습니다. 음식의 모양과 만드는 손길을 통해 한국 명절의 의미를 나누는 자리였습니다. 행사 내용은 9월 25일 태국 PBS 방송에서도 소개됐습니다.",
+      "en": "On 24 September 2026, the Korean Cultural Center in Thailand marked Chuseok with a songpyeon workshop. Yoon Dae-sook explained the rice cakes’ association with abundance and prosperity and demonstrated how to shape them.\n\nParticipants made half-moon shapes and tasted the finished rice cakes together. The workshop connected hands-on cooking with the meaning of a Korean holiday. Thai PBS also featured the event on 25 September.",
+      "th": "วันที่ 24 กันยายน 2026 ศูนย์วัฒนธรรมเกาหลีประจำประเทศไทยจัดเวิร์กช็อปซงพยอนต้อนรับชูซอก คุณยุนแดซุกอธิบายความหมายเรื่องความอุดมสมบูรณ์และสาธิตการปั้นขนม\n\nผู้เข้าร่วมปั้นขนมทรงพระจันทร์เสี้ยวและชิมร่วมกัน เรียนรู้ความหมายของเทศกาลผ่านการลงมือทำ Thai PBS ยังนำเสนอกิจกรรมนี้เมื่อวันที่ 25 กันยายน"
+    }
+  },
+  {
+    "id": "korean-food-journey-2025",
+    "date": "2025-07-13",
+    "publishedAt": "2025-07-22",
+    "year": 2025,
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1052015",
+    "publisher": {
+      "ko": "주태국 한국문화원",
+      "en": "Korean Cultural Center in Thailand",
+      "th": "ศูนย์วัฒนธรรมเกาหลีประจำประเทศไทย"
+    },
+    "image": "assets/gimbap-v2.jpg",
+    "imageCaption": {
+      "ko": "김밥 · 강좌 주제와 관련된 요리",
+      "en": "Gimbap · related to the class theme",
+      "th": "คิมบับ · อาหารที่เกี่ยวข้องกับคลาส"
+    },
+    "title": {
+      "ko": "음식으로 떠나는 한국 여행",
+      "en": "A journey through Korea with food",
+      "th": "เที่ยวเกาหลีผ่านอาหาร"
+    },
+    "summary": {
+      "ko": "고추장부터 신당동 떡볶이와 광장시장 음식까지, 지역의 맛을 조리 수업으로 만났습니다.",
+      "en": "Cooking lessons explored gochujang, Sindang-dong tteokbokki and Gwangjang Market favourites.",
+      "th": "คลาสพาชิมโคชูจัง ต็อกบกกีชินดังดง และเมนูตลาดควังจัง"
+    },
+    "body": {
+      "ko": "2025년 7월 3일과 13일, 문화원은 ‘한식으로 떠나는 한국여행’ 강좌를 진행했습니다. 윤대숙 강사는 고추장 만들기와 함께 서울의 음식 명소를 떠올리는 메뉴를 소개했습니다.\n\n신당동 떡볶이와 광장시장의 꼬마김밥, 빈대떡을 수업에서 다루며 장소와 음식 이야기를 연결했습니다. 한국 여행의 경험을 태국의 조리 교실로 옮겨 함께 만들고 맛보는 시간이었습니다.",
+      "en": "Classes held on 3 and 13 July 2025 explored travelling through Korea with food. Yoon introduced gochujang-making alongside dishes associated with well-known food destinations in Seoul.\n\nSindang-dong tteokbokki, mini gimbap and mung bean pancakes from Gwangjang Market connected cooking with the stories of places. Participants encountered these flavours in a Thai classroom.",
+      "th": "คลาสวันที่ 3 และ 13 กรกฎาคม 2025 ชวนเที่ยวเกาหลีผ่านอาหาร คุณยุนสอนทำโคชูจังและเมนูที่เชื่อมโยงกับย่านอาหารสำคัญของโซล\n\nต็อกบกกีชินดังดง มินิคิมบับ และแพนเค้กถั่วเขียวแบบตลาดควังจัง เชื่อมรสชาติกับเรื่องราวของสถานที่ในห้องเรียนที่ประเทศไทย"
+    }
   },
   {
     "id": "local-kimchi-2025",
@@ -42,6 +86,17 @@
       "ko": "문화원 한식 강좌에서 연근대 김치와 돼지고기 수육을 함께 만들며 현지 재료와 한식의 만남을 나눴습니다.",
       "en": "A Cultural Center cooking class paired Swiss chard kimchi with boiled pork, connecting local ingredients with Korean cooking.",
       "th": "คลาสอาหารของศูนย์วัฒนธรรมจับคู่กิมจิสวิสชาร์ดกับหมูต้ม เชื่อมวัตถุดิบท้องถิ่นกับอาหารเกาหลี"
+    },
+    "image": "assets/menu-020-v2.jpg",
+    "imageCaption": {
+      "ko": "수육과 김치 · 관련 요리",
+      "en": "Boiled pork and kimchi · related dish",
+      "th": "หมูต้มกับกิมจิ · อาหารที่เกี่ยวข้อง"
+    },
+    "body": {
+      "ko": "2025년 3월 7일 한식 강좌에서는 연근대를 활용한 김치와 돼지고기 수육을 함께 만들었습니다. 윤대숙 강사는 연근대를 데쳐 단맛을 살리는 방법과 간장으로 수육의 색을 내는 조리 과정을 소개했습니다.\n\n수강생들도 재료를 손질하고 양념에 버무리며 김치를 직접 완성했습니다. 태국에서 구할 수 있는 재료를 한식의 조리법과 연결해 일상에서 다시 만들어 볼 수 있도록 한 수업이었습니다.",
+      "en": "The 7 March 2025 class paired Swiss chard kimchi with boiled pork. Yoon demonstrated blanching the greens to bring out sweetness and using soy sauce to colour the pork.\n\nParticipants prepared and seasoned their own kimchi. The lesson linked ingredients available locally with Korean techniques they could revisit in everyday cooking.",
+      "th": "คลาสวันที่ 7 มีนาคม 2025 สอนกิมจิสวิสชาร์ดคู่กับหมูต้ม คุณยุนสาธิตการลวกผักเพื่อดึงความหวานและใช้ซีอิ๊วเพิ่มสีของหมู\n\nผู้เรียนเตรียมและคลุกกิมจิด้วยตนเอง เชื่อมวัตถุดิบที่หาได้ในท้องถิ่นกับวิธีปรุงอาหารเกาหลีที่นำกลับไปทำได้"
     }
   },
   {
@@ -64,6 +119,17 @@
       "ko": "윤대숙 대표가 태국인 수강생들과 배추김치와 김치전을 만들며 한국의 맛을 전했습니다.",
       "en": "Yoon Dae-sook shared cabbage kimchi and kimchi pancakes with Thai participants.",
       "th": "คุณยุนแดซุกแบ่งปันวิธีทำกิมจิผักกาดขาวและแพนเค้กกิมจิกับผู้เรียนชาวไทย"
+    },
+    "image": "assets/menu-068-v2.jpg",
+    "imageCaption": {
+      "ko": "김치전 · 강좌에서 소개한 요리",
+      "en": "Kimchi pancake · a dish taught in class",
+      "th": "แพนเค้กกิมจิ · เมนูที่สอนในคลาส"
+    },
+    "body": {
+      "ko": "2024년 8월 9일 시작한 주태국 한국문화원의 한식 강좌에서 윤대숙 대표는 ‘8도 김치와 한국요리’를 주제로 배추김치와 김치전을 소개했습니다. 태국인 수강생 15명이 참여해 김치의 맛과 활용법을 함께 배웠습니다.\n\n수업은 김치를 담그는 과정에서 그치지 않고 김치전으로 응용하는 방법까지 이어졌습니다. 피플TV는 다양한 연령대의 참가자들이 함께한 현장을 소개하며 한식을 직접 배우려는 현지의 관심을 전했습니다.",
+      "en": "On 9 August 2024, Yoon opened a Korean Cultural Center class on regional kimchi and Korean cooking. Fifteen Thai participants learned to make cabbage kimchi and kimchi pancakes.\n\nThe lesson moved from making kimchi to cooking with it. PeopleTV’s report described participants of different ages coming together to learn Korean food hands-on.",
+      "th": "วันที่ 9 สิงหาคม 2024 คุณยุนเปิดคลาสกิมจิภูมิภาคและอาหารเกาหลีที่ศูนย์วัฒนธรรมเกาหลี ผู้เรียนชาวไทย 15 คนได้เรียนทำกิมจิผักกาดขาวและแพนเค้กกิมจิ\n\nบทเรียนต่อยอดจากการทำกิมจิสู่การปรุงเมนูอื่น รายงาน PeopleTV ถ่ายทอดบรรยากาศผู้เรียนหลายวัยที่สนใจลงมือทำอาหารเกาหลี"
     }
   },
   {
@@ -86,6 +152,50 @@
       "ko": "파타야 시민 대상 강좌에서 배추김치, 김치전, 해물파전과 꼬마김밥 만드는 법을 소개했습니다.",
       "en": "A class introduced cabbage kimchi, kimchi pancakes, seafood pancakes and mini gimbap.",
       "th": "คลาสแนะนำกิมจิผักกาดขาว แพนเค้กกิมจิ แพนเค้กทะเล และมินิคิมบับ"
+    },
+    "image": "assets/pajeon-v2.jpg",
+    "imageCaption": {
+      "ko": "해물파전 · 강좌에서 소개한 요리",
+      "en": "Seafood pancake · a dish taught in class",
+      "th": "แพนเค้กทะเล · เมนูที่สอนในคลาส"
+    },
+    "body": {
+      "ko": "2022년 5월 18일 파타야 시민을 위한 한식 강좌가 열렸습니다. 윤대숙 대표는 첫날 배추김치, 김치전, 해물파전과 꼬마김밥을 소개하며 여러 가지 한식의 기본을 전했습니다.\n\n파타야의 직업 교육 프로그램과 연결한 강좌에는 명가의 윤대숙 대표와 도리원의 조경숙 강사가 참여했습니다. 문화원 기록은 시민들이 직접 음식을 만들며 한국의 조리법을 배운 과정을 전하고 있습니다.",
+      "en": "A Korean cooking class for Pattaya residents began on 18 May 2022. On the first day, Yoon introduced cabbage kimchi, kimchi pancakes, seafood pancakes and mini gimbap.\n\nThe course formed part of Pattaya’s vocational training programme. Yoon from Myeongga and instructor Jo Kyung-sook from Doriwon participated, sharing practical Korean cooking skills with local residents.",
+      "th": "คลาสอาหารเกาหลีสำหรับชาวพัทยาเริ่มวันที่ 18 พฤษภาคม 2022 ในวันแรกคุณยุนสอนกิมจิผักกาดขาว แพนเค้กกิมจิ แพนเค้กทะเล และมินิคิมบับ\n\nกิจกรรมเป็นส่วนหนึ่งของโครงการฝึกอาชีพพัทยา โดยคุณยุนจากมยองกาและคุณโจคยองซุกจากโดรีวอนร่วมแบ่งปันทักษะอาหารเกาหลีให้คนในท้องถิ่น"
+    }
+  },
+  {
+    "id": "diplomats-kimjang-2021",
+    "date": "2021-10-18",
+    "publishedAt": "2021-10-19",
+    "year": 2021,
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1039670",
+    "publisher": {
+      "ko": "주태국 한국문화원",
+      "en": "Korean Cultural Center in Thailand",
+      "th": "ศูนย์วัฒนธรรมเกาหลีประจำประเทศไทย"
+    },
+    "image": "assets/menu-068-v2.jpg",
+    "imageCaption": {
+      "ko": "김치를 활용한 한식",
+      "en": "Korean cooking with kimchi",
+      "th": "อาหารเกาหลีที่ใช้กิมจิ"
+    },
+    "title": {
+      "ko": "세계의 이웃과 함께 담근 김치",
+      "en": "Making kimchi with neighbours from around the world",
+      "th": "ทำกิมจิกับเพื่อนจากนานาชาติ"
+    },
+    "summary": {
+      "ko": "7개국 외교단 가족이 김장의 의미를 배우고 직접 배추김치를 만들었습니다.",
+      "en": "Diplomatic families from seven countries learned about kimjang and made cabbage kimchi.",
+      "th": "ครอบครัวคณะทูตจาก 7 ประเทศเรียนรู้คิมจังและทำกิมจิผักกาดขาว"
+    },
+    "body": {
+      "ko": "2021년 10월 18일 한국문화원은 태국 주재 외교단 가족과 함께 김장 체험을 진행했습니다. 미국, 영국, 인도네시아, 호주, 러시아, 싱가포르와 태국 등 7개국 참가자들이 김치의 역사와 김장 문화를 배웠습니다.\n\n윤대숙 대표는 재료 손질과 양념 만들기, 절인 배추에 속을 넣는 과정을 지도했습니다. 각자의 자리에서 직접 담그는 체험을 통해 한국의 발효 음식 문화를 나눴습니다.",
+      "en": "On 18 October 2021, diplomatic families from seven countries joined a kimjang experience at the Korean Cultural Center. Participants learned about kimchi’s history and the culture of making it together.\n\nYoon guided preparation, seasoning and filling salted cabbage. Working at individual tables, participants shared a practical introduction to Korean fermented food.",
+      "th": "วันที่ 18 ตุลาคม 2021 ครอบครัวคณะทูตจาก 7 ประเทศร่วมกิจกรรมคิมจังที่ศูนย์วัฒนธรรมเกาหลี เรียนรู้ประวัติกิมจิและวัฒนธรรมการทำร่วมกัน\n\nคุณยุนสอนเตรียมวัตถุดิบ ทำเครื่องปรุง และใส่ไส้ในผักกาดดอง ผู้เข้าร่วมลงมือทำที่โต๊ะของตนและเรียนรู้วัฒนธรรมอาหารหมักของเกาหลี"
     }
   }
 ]
