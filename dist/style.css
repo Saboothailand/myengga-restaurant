@@ -92,3 +92,32 @@ nav{gap:32px}.space-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28
  .menu-page .menu-toolbar{padding-top:10px;padding-bottom:10px;}
  .menu-page .menu-caption{padding:14px 0;}
 }
+
+/* An opaque warm panel separates mobile navigation from the menu beneath it. */
+body .site-header{z-index:50;}
+@media(max-width:1100px){
+ .site-header>nav{
+  top:calc(var(--header-height) + 8px);left:12px;right:12px;width:calc(100% - 24px);
+  max-height:calc(100svh - var(--header-height) - 24px);
+  padding:10px 14px 14px;background:#241e16;
+  border:1px solid #a8894b66;border-radius:16px;
+  box-shadow:0 18px 42px #000a;
+ }
+ .site-header nav>a,.site-header .nav-menu-link{
+  padding:14px 16px;color:#f1e7d5;border-bottom:1px solid #c5a3652e;
+  font-size:16px;line-height:1.5;
+ }
+ .site-header nav>a:hover,.site-header nav>a:focus-visible{
+  background:#3a3021;color:#f5d68e;outline-offset:-2px;
+ }
+ .site-header nav>a[aria-current=page]{
+  background:#3b3020;color:#f3ce77;border-radius:9px;
+  box-shadow:inset 3px 0 #d8b45f;
+ }
+ .site-header .nav-reserve.book{
+  margin:12px 0 0;padding:13px 16px;border:0;border-radius:9px;
+  background:#c5a365;color:#17120b;text-align:center;font-size:16px;
+ }
+ .site-header .mobile-toggle[aria-expanded=true]>span{display:none;}
+ .site-header .mobile-toggle[aria-expanded=true]:after{content:"×";font:32px/1 var(--sans);}
+}
