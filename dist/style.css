@@ -79,3 +79,16 @@ nav{gap:32px}.space-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28
 }
 
 @media(max-width:1100px){.site-header>nav{width:100%;justify-self:stretch;}}
+
+/* Compact menu introduction and a single quiet download link. */
+.menu-page .menu-page-intro{padding-top:calc(var(--header-height) + 22px);padding-bottom:16px;}
+.menu-page .menu-page-intro .eyebrow{margin:0 0 6px;font-size:11px;}
+.menu-page .menu-page-intro h1{font-size:36px;line-height:1.35;}
+.menu-page .menu-page-intro .menu-download{display:inline-block;margin:5px 0 0;padding:3px 0;border:0;font-size:14px;line-height:1.6;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border);}
+@media(max-width:760px){
+ .menu-page .menu-page-intro{padding-top:calc(var(--header-height) + 14px);padding-bottom:10px;}
+ .menu-page .menu-page-intro h1{font-size:28px;}
+ .menu-page .menu-page-intro .eyebrow{font-size:10px;letter-spacing:1px;margin-bottom:4px;}
+ .menu-page .menu-toolbar{padding-top:10px;padding-bottom:10px;}
+ .menu-page .menu-caption{padding:14px 0;}
+}
