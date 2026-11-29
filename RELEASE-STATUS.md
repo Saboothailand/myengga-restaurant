@@ -45,3 +45,12 @@
 - 운영 D1의 site/menu/magazine 저장 문서 없음 확인; 관리자 편집을 덮어쓰지 않고 seed 콘텐츠 업데이트로 반영 가능.
 - Git 원격 없음. 새 비공개 GitHub 저장소 생성 시 자동 승인 검토 거절: 목적지 명시 승인 요청 중. 배포는 별도 승인되어 진행 가능.
 - PB 사운드 키트 실제 파일 없음. 재구현·임의 음원 교체 안 함. npm run build/tsc/OpenNext build는 실행하지 않음 (현재 정적 Worker 구성).
+
+## 운영 개정 배포 완료
+- Worker 버전 `8e57b2ed-a82c-459d-a106-3f42986c33d1`, 소스 커밋 `c731b59`. 이번 묶음 배포 1회.
+- 공개 홈 자동 지도/지도 보기 버튼 제거/메뉴북 링크, 3개 언어 SSR 102카드와 설명 스크립트 선행 로드, 메뉴북 200, 매거진 6개, 관리자 SSO 버튼 없음 확인.
+- 지도 WebP 및 목록 WebP HTTP 200. 퇴역한 auth/start → /admin 303. 비로그인 관리자 API 401. 공개 설정에 수신/발신 이메일 미노출, KakaoTalk/LINE ID 필드만 제공.
+- Googlebot/Bingbot/OAI-SearchBot/Claude-SearchBot 메뉴 HTTP 200, 잘못된 slug HTTP 404 확인.
+- IndexNow 69 URL / HTTP 200 접수 (실제 색인 여부 미확인).
+- 근거: .local/revision-checks/{final-checks.json,production-checks.json,worker-tests.txt,indexnow-result.txt,menu-book.pdf}. PDF 37쪽 모두 A4 MediaBox 확인, 페이지 2 이미지 렌더 확인.
+- Resend/GA4/Google Search Console/Bing 본인 로그인은 이전과 동일하게 미완료. 사운드 키트는 실물 파일 미제공으로 미설치.

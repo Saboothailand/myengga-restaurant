@@ -71,3 +71,16 @@
 
 근거 파일(로컬): `.local/public-checks.json`, `.local/seo-public-results.txt`, `.local/indexnow-result.json`, `.local/cloudflare-release-check.json`.
 참고 문서: [Google localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions), [Google canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [Consent mode](https://developers.google.com/tag-platform/security/guides/consent), [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), [Thailand PDPC](https://www.pdpc.or.th/).
+
+## 8. 메뉴·지도·매거진 개정 (2026-11-29)
+
+- 배포 버전 `8e57b2ed-a82c-459d-a106-3f42986c33d1`, 코드 커밋 `c731b59`. 사용자 최종 승인으로 커밋만 제한을 해제하고 변경 묶음 1회 배포.
+- 메뉴 3개 언어별 102개 카드 설명, 원문 menu.json 변경 없음. 초기 HTML 설명 포함, 완성된 meta description으로 교체.
+- 카테고리 slug 유지, 브라우저 내 즉시 전환 및 뒤로가기 지원. 목록 이미지 용량 92.1% 감소.
+- 자체 호스팅 지도 자동 표시, 방문자 외부 지도 연결 없음. Google 길찾기는 링크 선택 시만 접속. 분석 쿠키는 동의 후에만 시작.
+- 관리자 로그인은 사이트 전용만 유지. 외부 SSO 버튼/서비스 바인딩 제거. 기존 SSO URL은 /admin으로 303.
+- 새 매거진 원문 2건 포함 총 6건. 사진은 관련 음식 이미지로 표시, 제한 있는 원문 행사 사진을 상업 사이트에 복제하지 않음.
+- 공개 홈/3언어 메뉴/카테고리/메뉴북/매거진/관리자 화면 200, 관리자 API 401, 네 검색봇 200, 잘못된 URL 404 재확인.
+- IndexNow 69 URL / HTTP 200 접수. 색인됐다는 의미가 아님. Google/Bing 본인 로그인·GA4 측정 ID·실제 page_view 확인은 여전히 대기.
+- Git 원격이 없어 push는 아직 불가. 새 비공개 저장소 생성은 자동 승인 검토에서 업로드 목적지 명시 승인 필요로 거절되어 사용자 선택을 기다림. 코드 커밋과 Cloudflare 배포는 완료.
+- 페이지 넘김 음원 키트는 실제 파일을 찾지 못해 미설치. OpenNext 앱으로 전환하거나 사운드 코드를 임의 재구현하지 않음.
