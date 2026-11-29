@@ -39,7 +39,7 @@ function draw(){
  }
  if(step==='menu'){
   const categories=el('div','order-categories');for(const c of config.catalog.categories)categories.append(button(name(c.name),()=>{category=c.id;draw()},category===c.id?'primary':''));root.append(categories);const grid=el('div','order-menu-grid');const selected=config.catalog.categories.find(c=>c.id===category)||config.catalog.categories[0];
-  for(const m of selected.items){const b=button('',()=>quantity(m),'order-menu-item'),img=el('img');img.src='/'+m.image.replace(/^\//,'').replace(/\.jpg$/,'.thumb.webp');img.onerror=()=>{img.onerror=null;img.src='/'+m.image.replace(/^\//,'')};img.alt=name(m.name);img.loading='lazy';b.append(img,el('span','dish-name',name(m.name)),el('span','dish-price',m.variants.length>1?money(Math.min(...m.variants.map(v=>v.priceMinor)))+' +':money(m.variants[0].priceMinor)));grid.append(b)}root.append(grid);
+  for(const m of selected.items){const b=button('',()=>quantity(m),'order-menu-item'),img=el('img');const source=/^https:\/\//.test(m.image)?m.image:'/'+m.image.replace(/^\//,'');img.src=/^\/assets\/.*\.jpg$/.test(source)?source.replace(/\.jpg$/,'.thumb.webp'):source;img.onerror=()=>{img.onerror=null;img.src=source};img.alt=name(m.name);img.loading='lazy';b.append(img,el('span','dish-name',name(m.name)),el('span','dish-price',m.variants.length>1?money(Math.min(...m.variants.map(v=>v.priceMinor)))+' +':money(m.variants[0].priceMinor)));grid.append(b)}root.append(grid);
   const bar=el('div','cart-bar');bar.append(button(t('tables'),()=>{step='tables';draw()}),button(t('cart')+' · '+cart.reduce((n,x)=>n+x.quantity,0)+' · '+money(cartTotal()),()=>{step='cart';draw()},'primary'));root.append(bar);return;
  }
  if(step==='cart'){
