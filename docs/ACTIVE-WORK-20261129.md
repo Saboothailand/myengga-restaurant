@@ -13,9 +13,14 @@
 - npm 고정 빌드와 원본SHA검증, Web/ERP 소스 보존 및 재현 가능한 번들 생성.
 - `npm test`: 43/43 통과. 실제 SQLite로 checkout/추가소비1회/권한/가격/회사격리/정산통계/암호화복원/문서·예약 초기상태복원/legacy 스냅샷/OT·퇴사기간 검증.
 
-## 운영 적용 진행
+## 운영 적용 완료
 
 - 기존 운영 기준 b789c46 / Worker 4c4b9584-30ab-4315-b505-4d83892f9d02.
 - 마이그레이션 직전 Cloudflare 내부 Time Travel 복원 지점 확인 완료. 0004/0005 운영 적용 완료. 사용자 명시 승인 후 스키마 적용 상태의 운영 DB를 `.local/backups/approved-commerce-20261129.sql`에 권한600으로 저장(커밋 제외).
-- 재현 빌드·43개 테스트·Worker dry-run 통과. 커밋/푸시/배포 및 운영 읽기전용 확인 진행.
+- 기능 커밋 `5f4359a` main 푸시 완료. 기존 명가 Worker 배포 완료: `b406b592-2dd9-44b3-9382-6409ac50cc43`.
+- 재현 빌드·43개 테스트·Worker dry-run 통과. Worker 시작11ms, gzip183.58KiB.
+- 운영 공개 페이지 `/th`, `/admin`, `/order`, `/cashier` 및 theme/ERP print assets 200. 관리자/직원/주문/백업 private API는 비로그인401. 관리·주문 페이지 noindex 확인.
+- 미연결 기기 config는 paired:false만 반환하고 catalog/직원은 제공하지 않음. 초기 smoke가 인증 후 config의 flag를 미연결 응답에도 기대해 실패했으나, 실제 API 계약에 맞춘 접근보호 점검 통과. 운영 배포 바인딩은 web-v1로 확인.
+- 운영 SEO_BASE 기준 canonical·JSON-LD·hreflang·sitemap·404·4bot UA 점검 통과.
+- 실제 운영 직원/기기 등록 후 사용하는 인증 흐름은 로컬 합성 fixture로 검증했으며, 운영에 합성 자료를 만들거나 실제 주문/급여 지급을 실행하지 않음.
 - 다른 회사 운영 데이터·실결제·새 Worker·새 권한 추가 없음. 로컬 fixture를 운영에 복사하지 않음.
