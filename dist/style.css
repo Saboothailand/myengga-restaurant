@@ -157,3 +157,21 @@ body .site-header{z-index:50;}
 /* Place seating enquiries directly after each description. */
 .space-grid article>p{margin:0;}
 .space-grid article>.under-link{margin-top:4px;padding-top:4px;}
+/* Footer-style Thai restaurant information table. */
+.thai-search-guide{max-width:1280px;padding:40px 5% 48px;border-top:1px solid var(--border);}
+.thai-search-guide .guide-heading{margin-bottom:22px;}
+.thai-search-guide .guide-heading .eyebrow{font-size:10px;letter-spacing:1.5px;margin:0 0 8px;color:var(--gold);}
+.thai-search-guide h2{font:400 24px/1.55 var(--serif);margin:0;}
+.thai-search-guide p{font-size:13px;line-height:1.85;color:#bfb6a7;margin:8px 0;word-break:normal;}
+.restaurant-guide-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;border:1px solid var(--border);background:#100e0b;}
+.restaurant-guide-table th,.restaurant-guide-table td{padding:19px 22px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;white-space:normal;}
+.restaurant-guide-table th{width:190px;background:#1b1711;color:var(--pale);font-weight:400;line-height:1.8;}
+.restaurant-guide-table tr:last-child th,.restaurant-guide-table tr:last-child td{border-bottom:0;}
+.thai-search-guide .guide-menu-links{position:static;inset:auto;transform:none;width:auto;height:auto;max-height:none;opacity:1;visibility:visible;overflow:visible;padding:0;box-shadow:none;border:0;background:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;}
+.guide-menu-links a{display:flex;align-items:center;min-height:38px;padding:8px 10px;background:#1a1610;border:1px solid #c5a36525;color:#dbcaac;font-size:12px;line-height:1.6;transition:background .2s,border-color .2s;word-break:normal;}
+.guide-menu-links a:hover{background:#2a2217;border-color:#c5a36580;}
+.guide-menu-links a:focus-visible,.guide-text-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.guide-text-link{display:inline-block;color:#d9bd89;font-size:12px;line-height:1.8;text-decoration:underline;text-decoration-color:#c5a36550;text-underline-offset:4px;}
+.guide-inline-links{display:flex;flex-wrap:wrap;gap:8px 22px;}
+@media(max-width:760px){.thai-search-guide{padding-top:28px;padding-bottom:32px;}.thai-search-guide h2{font-size:20px;}.restaurant-guide-table th{width:140px;}.restaurant-guide-table th,.restaurant-guide-table td{padding:15px;}.thai-search-guide .guide-menu-links{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.restaurant-guide-table,.restaurant-guide-table tbody,.restaurant-guide-table tr,.restaurant-guide-table th,.restaurant-guide-table td{display:block;width:100%;}.restaurant-guide-table tr{border-bottom:1px solid var(--border);}.restaurant-guide-table tr:last-child{border-bottom:0;}.restaurant-guide-table th{padding:12px 15px 8px;border:0;}.restaurant-guide-table td{padding:12px 15px 17px;border:0;}.restaurant-guide-table tr:last-child th{border:0;}.guide-menu-links a{font-size:11px;padding:8px;}.thai-search-guide .guide-heading{margin-bottom:16px;}}
