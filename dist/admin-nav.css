@@ -1,0 +1,40 @@
+/* Shared administrator/cashier navigation: a sidebar on desktop, drawer on smaller screens. */
+body{--admin-surface:#11100d;--admin-divider:#51422c}
+html[data-theme=white] body{--admin-surface:#fffdf8;--admin-divider:#c9b99b}
+.admin-menu-toggle,.admin-drawer-heading,.admin-menu-backdrop{display:none}
+.layout{grid-template-columns:260px minmax(0,1fr);align-items:start}
+.layout>aside{height:calc(100dvh - 80px);top:0;overflow-y:auto;overscroll-behavior:contain}
+.layout>main{width:100%;min-width:0}
+@media(max-width:1100px){
+ body>header{min-height:64px;height:auto;padding:10px 16px;gap:12px;flex-wrap:wrap}
+ body>header>a{white-space:nowrap;font-size:14px}
+ body>header>span,body>header>strong{font-size:13px}
+ body>header>.theme-switch{margin-left:auto}
+ body>header>#desk-logout{margin-left:0;font-size:12px;padding:8px}
+ .admin-menu-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;font-size:24px;line-height:1}
+ .layout{display:block;min-height:calc(100dvh - 64px)}
+ .layout>aside{position:fixed;inset:0 auto 0 0;z-index:1002;width:min(340px,calc(100vw - 48px));height:100dvh;padding:18px 20px 28px;border:0;border-right:1px solid var(--admin-divider);background:var(--admin-surface);transform:translateX(-100%);visibility:hidden;transition:transform .18s ease,visibility .18s;overflow-y:auto;box-shadow:12px 0 40px #0004}
+ .admin-menu-open .layout>aside{visibility:visible;transform:translateX(0)}
+ .admin-drawer-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--admin-divider)}
+ .admin-drawer-heading strong{font-size:15px}
+ .admin-drawer-heading button{width:44px;height:44px;font-size:28px;padding:0}
+ .layout>aside nav.admin-navigation{display:block;overflow:visible;margin:20px 0}
+ .layout>aside .admin-nav-group{display:grid;gap:7px;margin:0 0 22px;padding:0 0 18px;border:0;border-bottom:1px solid var(--admin-divider);border-radius:0}
+ .layout>aside .admin-nav-group h2{margin:0 0 8px}
+ .layout>aside .admin-nav-group button,.layout>aside .admin-nav-group a{width:100%;min-height:44px;white-space:normal}
+ .layout>aside #logout{display:block;width:100%;min-height:44px}
+ .admin-menu-backdrop{display:block;position:fixed;inset:0;z-index:1001;border:0;border-radius:0;background:#0009!important;padding:0;width:100%;height:100dvh;cursor:default}
+ body.admin-menu-open{overflow:hidden}
+ .layout>main{padding:24px 20px}
+ .toolbar{flex-wrap:wrap;align-items:flex-start;gap:14px}
+ .toolbar>div{flex-wrap:wrap}
+ .table-wrap{max-width:100%;overscroll-behavior-x:contain}
+}
+@media(max-width:480px){
+ body>header{gap:8px;padding:8px 12px}
+ body>header>span,body>header>strong{display:none}
+ .layout>main{padding:20px 16px}
+ .toolbar h1{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){.layout>aside{transition:none}}
+@media print{.admin-menu-toggle,.admin-drawer-heading,.admin-menu-backdrop{display:none!important}.layout{display:block}body.admin-menu-open{overflow:visible}.layout>main{width:100%;padding:0}}
