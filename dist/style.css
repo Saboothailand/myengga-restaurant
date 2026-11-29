@@ -60,3 +60,8 @@ nav{gap:32px}.space-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28
 /* Keep photos aligned when menu names and descriptions wrap to different lengths. */
 .menu-page .menu-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;}
 .menu-page .menu-card .photo-wrap{flex:none;width:100%;}
+
+/* Original restaurant calligraphy, displayed in the site gold. */
+.brand .brand-logo{display:block;width:164px;height:auto;object-fit:contain;flex:none;}
+@media(max-width:760px){.site-header .brand .brand-logo{width:124px;}}
+@media(max-width:380px){.site-header .brand .brand-logo{width:108px;}}
