@@ -124,3 +124,10 @@ body .site-header{z-index:50;}
 
 .map-container .google-location-map{display:block;width:100%;height:540px;border:1px solid var(--border);filter:none;background:#e8e5dd;}
 @media(max-width:760px){.map-container .google-location-map{height:350px;}}
+
+/* Wrap responsive copy at word boundaries instead of splitting Korean syllables. */
+@media(max-width:1100px){
+ main{word-break:keep-all;overflow-wrap:break-word;}
+ .greeting-copy p,.news-card p,.visit-details .address,.menu-page .card-heading h4{word-break:keep-all;overflow-wrap:break-word;}
+ .card-heading h4,.news-card-body,.greeting-copy,.visit-details{min-width:0;}
+}
