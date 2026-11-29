@@ -142,3 +142,6 @@ body .site-header{z-index:50;}
 .magazine-article .news-photo img{height:auto;max-height:520px;}
 .magazine-article .news-card-body{clear:both;}
 @media(max-width:760px){.news-card .magazine-summary{font-size:16px;}.news-card .news-photo img{height:auto;aspect-ratio:3/2;object-fit:cover;}}
+
+/* Preserve original event-photo framing and publisher marks. */
+.news-card .news-photo img,.magazine-article .news-photo img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;}

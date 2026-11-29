@@ -1,0 +1,62 @@
+[
+  {
+    "articleId": "songpyeon-2026",
+    "file": "portfolio-songpyeon-2026-original.jpg",
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1055641&page=1&pageSize=10&photoPageSize=6&searchCondition=1&searchText=&searchType=menu0023&totalCount=0",
+    "imageURL": "https://cms.korean-culture.org/CONTENTS/editImage/2026/09/30/20260930182116090542.jpg",
+    "publisher": "주태국 한국문화원",
+    "kind": "event-photograph",
+    "sha256": "2f2b8b6d544ba9d77526cde0bab96a0b67a252ade5b5cea9bbb78f1610798ed5",
+    "originalUnmodified": true
+  },
+  {
+    "articleId": "korean-food-journey-2025",
+    "file": "portfolio-korean-food-journey-2025-original.jpg",
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1052015&page=1&pageSize=10&photoPageSize=6&searchCondition=1&searchText=&searchType=menu0023&totalCount=0",
+    "imageURL": "https://cms.korean-culture.org/CONTENTS/editImage/2025/07/22/20250722163842252782.jpg",
+    "publisher": "주태국 한국문화원",
+    "kind": "event-photograph",
+    "sha256": "84e4e31dbb895e7c0840449c34ea1bb83d9f4f3e7171b2c723db3f9ddd8da949",
+    "originalUnmodified": true
+  },
+  {
+    "articleId": "local-kimchi-2025",
+    "file": "portfolio-local-kimchi-2025-original.png",
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1051048&page=1&pageSize=10&photoPageSize=6&searchCondition=1&searchText=&searchType=menu0023&totalCount=0",
+    "imageURL": "https://www.korean-culture.org/CONTENTS/editImage/2025/03/31/20250331175022800307.png",
+    "publisher": "주태국 한국문화원",
+    "kind": "event-photograph",
+    "sha256": "cead1fe91a71c7e3af7107ff96d64738559066349323e85afc558891f8c065db",
+    "originalUnmodified": true
+  },
+  {
+    "articleId": "kimchi-2024",
+    "file": "portfolio-kimchi-2024-original.jpg",
+    "source": "https://peopletv.co.kr/2637",
+    "imageURL": "https://i.ytimg.com/vi/SvKxQKiPNAE/hqdefault.jpg",
+    "publisher": "피플TV",
+    "kind": "video-thumbnail",
+    "sha256": "e2c63d65d389598befa477beaa5c36d7da4a541efa85a2a878d4c02a8e48a332",
+    "originalUnmodified": true
+  },
+  {
+    "articleId": "pattaya-2022",
+    "file": "portfolio-pattaya-2022-original.jpg",
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1041599&page=1&pageSize=10&photoPageSize=6&searchCondition=1&searchText=&searchType=menu0023&totalCount=0",
+    "imageURL": "https://thailand.korean-culture.org/CONTENTS/editImage/2022/05/20/20220520193329837974.jpg",
+    "publisher": "주태국 한국문화원",
+    "kind": "event-photograph",
+    "sha256": "c2042deec30a169e3d53a8f70b264535a74b8e68d87198fcccc2ac3709f3270c",
+    "originalUnmodified": true
+  },
+  {
+    "articleId": "diplomats-kimjang-2021",
+    "file": "portfolio-diplomats-kimjang-2021-original.jpg",
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1039670&page=1&pageSize=10&photoPageSize=6&searchCondition=1&searchText=&searchType=menu0023&totalCount=0",
+    "imageURL": "https://www.korean-culture.org/CONTENTS/editImage/2021/10/19/20211019163533653581.jpg",
+    "publisher": "주태국 한국문화원",
+    "kind": "event-photograph",
+    "sha256": "8247e1060519ce1507cda8be602f91021c372380c729374190cb978180e9a8e8",
+    "originalUnmodified": true
+  }
+]
