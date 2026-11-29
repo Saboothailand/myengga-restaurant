@@ -28,7 +28,7 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
   btn('다음 ›',()=>step(1)),btn('오늘',()=>{selectedDay=bangkokToday();month=selectedDay.slice(0,7);scope='month';detailDay=view==='list'?selectedDay:null;reload()}),btn('새로고침',reload),
   choice('예약 상태',[['all','전체 상태'],['pending','확정 대기'],['confirmed','확정'],['cancelled','취소']],filter,v=>{filter=v;draw()}));
  const views=el('div','booking-views');for(const [key,text]of [['calendar','달력 보기'],['list','리스트 보기'],['stats','통계 보기']]){const b=btn(text,()=>{view=key;detailDay=null;draw()},view===key?'primary':'');b.setAttribute('aria-pressed',String(view===key));views.append(b)}
- controls.append(navigation,views,el('p','muted','태국 시간 · UTC+7 · 날짜나 상태를 누르면 해당 예약의 상세 목록을 볼 수 있습니다.'));host.append(controls);
+ controls.append(navigation,views);host.append(controls);
  const allSummary=bookingSummary(result.bookings),rows=result.bookings.filter(r=>(filter==='all'||r.status===filter)&&(!detailDay||view==='calendar'||r.body.date===detailDay)),summary=bookingSummary(result.bookings.filter(r=>filter==='all'||r.status===filter));
  const totals=el('div','summary booking-summary');
  for(const [key,label]of [['total','전체 예약'],['pending','확정 대기'],['confirmed','확정'],['cancelled','취소'],['guests','방문 인원 · 취소 제외']]){

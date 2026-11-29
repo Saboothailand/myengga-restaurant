@@ -1,3 +1,4 @@
+import {posAPI} from './pos-api.mjs';
 import {reservationCalendar} from './reservation-calendar.mjs';
 import {recordPageRequest} from './traffic.mjs';
 import {json,body,need,sameOrigin,digest,HttpError} from './security.mjs';
@@ -12,6 +13,7 @@ const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(
 async function limited(req,env,type,max){const ip=req.headers.get('CF-Connecting-IP')||'local';await db.rate(env,type+':'+await digest(ip+'|'+day()+'|myengga'),max)}
 async function seedSite(env){return (await db.document(env,'site')).body}
 async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
+ const pos=await posAPI(req,env);if(pos)return pos;
  if(req.method==='GET'&&/^\/(ko|th|en)(?:\/.*)?\/$/.test(p))return Response.redirect(u.origin+p.replace(/\/+$/,'')+u.search,301);
  if(req.method==='GET'&&p==='/sitemap.xml')return sitemap(env);
  if(req.method==='GET'&&p==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /search\nDisallow: /*?q=\nSitemap: '+env.APP_ORIGIN+'/sitemap.xml\n',{headers:{'Content-Type':'text/plain'}});
@@ -39,6 +41,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
   if(p==='/api/admin/stats'){need(req.method==='GET',405);return json(await db.stats(env))}throw new HttpError(404,'요청을 찾을 수 없습니다.')
  }
  if(p.startsWith('/media/')){need(req.method==='GET',405);const key=p.slice(7);need(/^uploads\/[a-f0-9-]+\.(jpg|png|webp)$/.test(key),404);const object=await env.MEDIA.get(key);need(object,404);const headers=new Headers({'X-Content-Type-Options':'nosniff'});object.writeHttpMetadata(headers);return new Response(object.body,{headers})}
+ if(['/order','/order.html','/cashier','/cashier.html'].includes(p)){const response=await env.ASSETS.fetch(new Request(new URL(p.startsWith('/cashier')?'/cashier':'/order',req.url),req));const headers=new Headers(response.headers);headers.set('Cache-Control','no-store');headers.set('X-Robots-Tag','noindex,nofollow');return new Response(response.body,{status:response.status,headers})}
  if(p==='/admin'||p==='/admin.html'){const response=await env.ASSETS.fetch(new Request(new URL('/admin',req.url),req));const headers=new Headers(response.headers);headers.set('Cache-Control','no-store');headers.set('X-Robots-Tag','noindex, nofollow');return new Response(response.body,{status:response.status,headers})}
  if(p.startsWith('/api/'))throw new HttpError(404,'요청을 찾을 수 없습니다.');
  // site.json contains notification addresses. Serve only the public projection.

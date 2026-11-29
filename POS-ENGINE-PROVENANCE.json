@@ -1,0 +1,51 @@
+{
+  "modules": [
+    {
+      "source": "GMP:packages/platform/src/record-history.ts",
+      "file": "server/vendor/gmp/record-history.ts",
+      "sha256": "ae2584434239a0fe58abdff60dd8d09076e3f08e1df288dbab5d8e3e6f8687dd"
+    },
+    {
+      "source": "GMP:packages/platform/src/format-bangkok-time.ts",
+      "file": "server/vendor/gmp/format-bangkok-time.ts",
+      "sha256": "341c76c54bbe8a18b6985b8ea8c789551d3e42b15c7ced7988ae058d630437a4"
+    },
+    {
+      "source": "ERP:src/lib/hr/employee-photo-url.ts",
+      "file": "server/vendor/gmp/employee-photo-url.ts",
+      "sha256": "0d1b99e7915a9e9b468c790d89d605b4ace28e2cf34b243b060c1a0d68975aae"
+    },
+    {
+      "source": "Accounts:src/security.mjs",
+      "file": "server/vendor/gmp/accounts-security.mjs",
+      "sha256": "1ed838a0fa7e0daa3fd9dfb66b7c98bcf9d05cb8ef3cadeb62aaf8b5e440e1de"
+    },
+    {
+      "source": "ERP:src/lib/payroll-calc.ts",
+      "file": "server/vendor/gmp/payroll/lib/payroll-calc.ts",
+      "sha256": "b5da7c2f8ecb3ac1f1a9c6b14b00aba8b14bd3734f8dc0169bcde4f3bea8aebe"
+    },
+    {
+      "source": "ERP:src/lib/payroll/sso-thailand.ts",
+      "file": "server/vendor/gmp/payroll/lib/payroll/sso-thailand.ts",
+      "sha256": "16039e6ad81afa7f1f6fc554d5361b685dd206ba242a5d81be8f8bac7012f7e3"
+    },
+    {
+      "source": "ERP:src/lib/hr/payroll-period-bounds.ts",
+      "file": "server/vendor/gmp/payroll/lib/hr/payroll-period-bounds.ts",
+      "sha256": "9f47d0dba63ab285376034cce5190227450d57cde3458da3dac3fa673cc59fd3"
+    },
+    {
+      "source": "ERP:src/lib/hr/pay-period-types.ts",
+      "file": "server/vendor/gmp/payroll/lib/hr/pay-period-types.ts",
+      "sha256": "193b8661e968f306268cdf61c9812d84b7d32331d62faf4baf2b9e389ac986e4"
+    },
+    {
+      "source": "ERP:src/lib/format-iso-date.ts",
+      "file": "server/vendor/gmp/payroll/lib/format-iso-date.ts",
+      "sha256": "f94198667f843ddd771d9ac792e287c98d99a58b22b154791531993780222174"
+    }
+  ],
+  "historyMigrationSha256": "13d3596107786975f4867c36223a4043a9ad9c231e1d2189b8e73999c3b6cfff",
+  "integration": "명가 회사/사이트 범위의 직원·테이블·주문 어댑터. GMP 원자 변경 원장과 Accounts 암호 검증·세션 암호화 및 HR 사진 URL 모듈 재사용. 중앙 HR 운영 명단 자동 동기화는 별도."
+}
