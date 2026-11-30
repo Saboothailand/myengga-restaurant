@@ -260,3 +260,11 @@ nav.admin-navigation{display:block;margin-top:22px}.admin-nav-group{display:grid
 .table-setup-grid>.card>label{margin:0}
 .table-setup-grid>.card>button{margin-top:auto;min-height:44px}
 @media(max-width:700px){.table-setup-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+#login p{word-break:keep-all;overflow-wrap:break-word;line-height:1.65}
+#login #admin-id-hint{display:grid;gap:4px;margin:0 0 24px;font-size:14px}
+#password-login{display:grid;gap:16px}
+#password-login label{display:grid;gap:8px;margin:0;min-width:0}
+#password-login input{margin:0}
+#password-login button{justify-self:start;min-height:44px}
+#login #login-message{margin:16px 0 0}
