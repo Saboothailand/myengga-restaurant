@@ -589,6 +589,7 @@ export const messages={
  "금액 THB": {"en": "Amount · THB", "th": "จำนวนเงิน · บาท"},
  "선택한 기간에 결제 완료로 기록된 판매가 없습니다.": {"en": "No paid sales were recorded for this period.", "th": "ไม่มียอดขายที่ชำระแล้วในช่วงที่เลือก"},
  // admin.html
+ "명가 관리자 아이디는 admin입니다. 기존 관리자 비밀번호를 입력해 주세요.": {"en": "Use admin as the username and enter your existing Myeongga administrator password.", "th": "ใช้ admin เป็นรหัสผู้ใช้และกรอกรหัสผ่านผู้ดูแลมยองกาที่ใช้อยู่"},
  "명가 · 관리자": {"en": "Myeongga · Admin", "th": "มยองกา · ผู้ดูแล"},
  "사이트 관리": {"en": "Site administration", "th": "จัดการเว็บไซต์"},
  "사이트 보기 ↗": {"en": "View site ↗", "th": "ดูเว็บไซต์ ↗"},
