@@ -76,7 +76,7 @@ export async function mountReservationCalendar({host,api,status,isCurrent,openMa
   const grid=el('div','booking-year');for(let i=1;i<=12;i++){const key=month.slice(0,4)+'-'+String(i).padStart(2,'0'),s=summary.months[key]||{total:0,guests:0},b=btn('',()=>{month=key;selectedDay=key+'-01';scope='month';resetPeriod()},'booking-month');b.append(el('strong',null,i+'월'),el('span',null,s.total+'건 · '+s.guests+'명'));grid.append(b)}host.append(grid);return;
  }
  if(view==='calendar'){
-  const calendar=el('section','booking-calendar');calendar.setAttribute('aria-label',year+'년 '+Number(month.slice(5))+'월 예약 달력');const headings=el('div','booking-weekdays');for(const day of ['일','월','화','수','목','금','토'])headings.append(el('span',null,day));calendar.append(headings);
+  const calendar=el('section','booking-calendar');calendar.setAttribute('aria-label',year+'년 '+Number(month.slice(5))+'월 예약 달력');const headings=el('div','booking-weekdays');for(const day of ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'])headings.append(el('span',null,day));calendar.append(headings);
   const grid=el('div','booking-days');
   for(const day of monthCells(month)){
    if(!day){grid.append(el('div','booking-day blank'));continue}
@@ -96,7 +96,7 @@ export async function mountReservationCalendar({host,api,status,isCurrent,openMa
  for(const name of columns)tr.append(el('th',null,name));thead.append(tr);table.append(thead);const body=el('tbody');
  for(const r of show){
   const b=r.body,row=el('tr','booking-list-row');row.dataset.bookingId=r.id;
-  for(const [i,value]of [b.date+' '+b.time,b.name,b.guests+'명',spaces[b.space]||b.space,labels[r.status]].entries()){const td=el('td',i===4?r.status:null,value);td.dataset.label=columns[i];row.append(td)}
+  for(const [i,value]of [b.date+' '+b.time,b.name,b.guests+'명',spaces[b.space]||b.space,labels[r.status]].entries()){const td=el('td',i===4?r.status:null,value);td.dataset.label=columns[i];if(i===1){const name=el('span',null,b.name);name.dataset.adminData='';td.replaceChildren(name)}row.append(td)}
   const detailRow=el('tr','booking-detail-row');detailRow.hidden=!expanded.has(r.id);detailRow.dataset.reservationDetail=r.id;const cell=el('td');cell.colSpan=6;
   cell.append(el('h3',null,b.date+' '+b.time+' · '+b.name),el('p',null,'인원 '+b.guests+'명 · '+(spaces[b.space]||b.space)),el('p',null,'연락처 '+b.phone),el('p',null,'이메일 '+b.email),el('p','booking-notes','요청 사항: '+(b.notes||'없음')),el('small',null,'예약번호 '+r.id));
   const actions=el('div','actions');

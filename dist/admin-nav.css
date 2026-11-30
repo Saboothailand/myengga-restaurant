@@ -82,11 +82,21 @@ body>.admin-header{
  line-height:1.25;
  white-space:nowrap;
 }
-body>.admin-header>.theme-switch{
+.admin-header-preferences{
  grid-area:theme;
  justify-self:end;
- margin:0;
+ display:flex;
+ align-items:center;
+ gap:6px;
 }
+.admin-header-preferences select{
+ width:auto;
+ margin:0;
+ padding:5px 6px;
+ font-size:13px;
+ min-height:36px;
+}
+html:not([lang=ko]) .admin-navigation small{display:none}
 .admin-header-tools{
  grid-area:tools;
  display:flex;
@@ -179,5 +189,5 @@ body>.admin-header>.theme-switch{
  .admin-header-actions>a,.admin-header-actions>span{font-size:13px}
 }
 @media(max-width:480px){
- .admin-header>.theme-switch button{padding-inline:6px!important}
+ .admin-header-preferences .theme-switch button{padding-inline:6px!important}
 }

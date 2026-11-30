@@ -9,8 +9,19 @@ import {catalog} from './server/pos-catalog.mjs';
 import * as auth from './server/pos-auth.mjs';
 import {passwordSignIn} from './server/auth.mjs';
 import {bangkokToday} from './dist/reservation-calendar.mjs';
+import {translateAdminText} from './dist/admin-translations.mjs';
 const profile={payType:'daily',baseMinor:0,dailyMinor:50000,cutoffDay:25,payDay:5,payMonthOffset:1,ssoStatus:'not_applicable',ssoMode:'auto',workStart:'09:00',workEnd:'18:00',hireDate:'2026-11-01'};
 const admin=f=>async(path,b)=>posAPI(new Request('http://localhost'+path,{method:b?'POST':'GET',headers:{Origin:'http://localhost','Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}),{...f.env,LOCAL_ADMIN:'true'}).then(r=>r.json());
+test('administrator copy supports live locales, dynamic labels and personal text',()=>{
+ assert.equal(translateAdminText('달력 보기','ko'),'달력 보기');
+ assert.equal(translateAdminText('달력 보기','th'),'ดูปฏิทิน');
+ assert.equal(translateAdminText('달력 보기','en'),'Calendar view');
+ assert.equal(translateAdminText('New orders','ko'),'새 주문');
+ assert.equal(translateAdminText('2026년 11월 예약 달력','en'),'Reservation calendar · 2026-11');
+ assert.equal(translateAdminText('주문 확정\n이 내용을 저장·처리하시겠습니까?','en'),'Confirm order\nSave and proceed?');
+ assert.equal(translateAdminText('직원 · $& QA','th'),'พนักงาน · $& QA');
+ assert.equal(translateAdminText('김윤일','en'),'김윤일');
+});
 test('menu request choices belong to the selected product and preserve all three labels at checkout', async () => {
  const f=await fixture({engine:'web-v1'});
  try {

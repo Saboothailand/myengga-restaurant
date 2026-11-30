@@ -25,10 +25,10 @@ export function mountAdminHeader({workspace,api,openSection}){
  const orderPanel=tools.querySelector('#admin-new-orders');
  const sectionButtons=[...workspace.querySelectorAll('.admin-navigation [data-tab]')];
  const sections=sectionButtons.map(button=>{
-  const label=[...button.children].map(child=>child.textContent.trim()).join(' · ');
-  return {label,section:button.dataset.tab,keywords:normalize(label+' '+button.dataset.tab)};
+  const parts=[...button.children].map(child=>window.MGAdminLanguage?.sourceText(child.firstChild)?.trim()||child.textContent.trim());
+  return {parts,section:button.dataset.tab};
  });
- const localTime=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ const timeOptions={timeZone:'Asia/Bangkok',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'};
  let orderSummary,loading=false,failed=false;
 
  function showOrders(open){
@@ -50,7 +50,13 @@ export function mountAdminHeader({workspace,api,openSection}){
 
  function searchSections(){
   const terms=normalize(input.value).split(/\s+/).filter(Boolean);
-  return terms.length?sections.filter(section=>terms.every(term=>section.keywords.includes(term))):[];
+  if(!terms.length)return [];
+  return sections.flatMap(({parts,section})=>{
+   const localized=parts.map(part=>window.MGAdminLanguage?.t(part)||part);
+   const keywords=normalize([...parts,...localized,section].join(' '));
+   const label=(document.documentElement.lang==='ko'?[localized[0],...parts.slice(1)]:localized.slice(0,1)).join(' · ');
+   return terms.every(term=>keywords.includes(term))?[{label,section}]:[];
+  });
  }
 
  function drawSearch(){
@@ -77,6 +83,7 @@ export function mountAdminHeader({workspace,api,openSection}){
    message.textContent=failed?'Could not refresh new orders.':orderSummary?'No orders awaiting confirmation.':'Checking for new orders…';
    orderPanel.append(message);
   }
+  const localTime=new Intl.DateTimeFormat(document.documentElement.lang,timeOptions);
   for(const order of orderSummary?.orders||[]){
    const updated=new Date(order.updatedAt);
    const detail=['Floor '+order.floor+' · Table '+order.tableNumber];
@@ -146,6 +153,7 @@ export function mountAdminHeader({workspace,api,openSection}){
  }
  new MutationObserver(updateAccess).observe(workspace,{attributes:true,attributeFilter:['hidden']});
  document.addEventListener('visibilitychange',refreshOrders);
+ document.addEventListener('adminlanguagechange',()=>{if(!results.hidden)drawSearch();drawOrders()});
  setInterval(refreshOrders,10000);
  updateAccess();
 }
