@@ -47,33 +47,41 @@ html[data-theme=white] body{--admin-surface:#fffdf8;--admin-divider:#c9b99b}
 .admin-website-group{display:block}.admin-website-group>summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font-size:12px;font-weight:600;color:#c5a365;list-style:none}.admin-website-group>summary::-webkit-details-marker{display:none}.admin-website-group>summary small{margin-left:auto}.admin-website-group>summary::after{content:'⌄';font-size:17px;transition:transform .15s}.admin-website-group[open]>summary::after{transform:rotate(180deg)}.admin-website-group:not([open])>:not(summary){display:none}.admin-website-group[open]>button{margin-top:7px;width:100%}html[data-theme=white] .admin-website-group>summary{color:#765322}
 @media(max-width:1100px){.layout>aside details.admin-website-group{display:block}}
 
+/* Use the order screen's calligraphy mark above the navigation. */
 body>.admin-header{
  display:grid;
  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
- grid-template-areas:"left tools theme";
- gap:8px clamp(8px,1.5vw,24px);
+ grid-template-areas:"drawer brand theme" "links links links" "tools tools tools";
+ align-items:center;
+ gap:0 16px;
  height:auto;
  padding-block:12px;
 }
-.admin-header-left{
- grid-area:left;
- display:flex;
- align-items:center;
- justify-content:flex-start;
- gap:0 clamp(8px,1.5vw,22px);
-}
+.admin-header-left{display:contents}
+.admin-header-left>.admin-menu-toggle{grid-area:drawer;justify-self:start}
 .admin-header-left>.admin-brand{
- font-size:16px;
- white-space:nowrap;
-}
-.admin-header-actions{
- margin:0;
+ grid-area:brand;
+ grid-column:2;
  display:flex;
  align-items:center;
- flex-wrap:wrap;
- gap:0 clamp(8px,1.3vw,20px);
+ justify-content:center;
+ justify-self:center;
+ margin:0;
+ padding:0;
 }
-.admin-header-actions>a,.admin-header-actions>span{
+.admin-brand img{display:block;width:180px;height:56px;object-fit:contain}
+.admin-header-actions{
+ grid-area:links;
+ margin:4px 0 0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ justify-self:center;
+ flex-wrap:wrap;
+ gap:4px clamp(12px,2vw,24px);
+ min-width:0;
+}
+.admin-header-actions>a,.admin-header-actions>span,.admin-header-actions>button{
  display:inline-flex;
  align-items:center;
  min-height:44px;
@@ -102,7 +110,8 @@ html:not([lang=ko]) .admin-navigation small{display:none}
  display:flex;
  align-items:center;
  gap:8px;
- width:clamp(280px,calc(100vw - 920px),360px);
+ width:min(440px,100%);
+ margin-top:8px;
  justify-self:center;
  min-width:0;
  position:relative;
@@ -167,27 +176,18 @@ html:not([lang=ko]) .admin-navigation small{display:none}
 }
 .admin-header-panel>button:hover{background:#b99b6222}
 .admin-header-panel small{display:block}
-@media(max-width:1240px){
+@media(max-width:900px){
  body>.admin-header{
-  grid-template-columns:minmax(0,1fr) auto;
-  grid-template-areas:"left theme" "tools tools";
- }
- .admin-header-tools{width:min(360px,100%)}
-}
-@media(max-width:620px){
- body>.admin-header{
-  grid-template-columns:auto minmax(0,1fr) auto;
-  grid-template-areas:"drawer brand theme" "links links links" "tools tools tools";
+  grid-template-areas:"drawer brand spare" "links links links" "theme theme theme" "tools tools tools";
   gap:0 8px;
   padding-block:10px;
  }
- .admin-header-left{display:contents}
- .admin-header-left>.admin-menu-toggle{grid-area:drawer}
- .admin-header-left>.admin-brand{grid-area:brand}
- .admin-header-left>.admin-brand:first-child,.admin-header-left>.admin-menu-toggle[hidden]+.admin-brand{grid-column:drawer-start / brand-end}
- .admin-header-actions{grid-area:links}
- .admin-header-actions>a,.admin-header-actions>span{font-size:13px}
+ .admin-header-preferences{margin-top:6px;justify-self:end;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+ .admin-brand img{width:160px;height:50px}
+ .admin-header-actions{gap:0 14px}
+ .admin-header-actions>a,.admin-header-actions>span,.admin-header-actions>button{font-size:13px}
 }
 @media(max-width:480px){
+ .admin-brand img{width:144px;height:46px}
  .admin-header-preferences .theme-switch button{padding-inline:6px!important}
 }
