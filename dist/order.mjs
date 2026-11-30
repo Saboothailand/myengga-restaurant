@@ -1,4 +1,5 @@
 const messages={
+ noFloors:['관리자에서 층을 등록해 주세요.','โปรดเพิ่มชั้นในหน้าผู้ดูแล','စီမံသူထံတွင် အထပ်ထည့်ပါ။'],
  accountId:['아이디','ชื่อผู้ใช้','အသုံးပြုသူအမည်'],orderAccountLogin:['주문받기 로그인','เข้าสู่ระบบรับออเดอร์','အော်ဒါအကောင့် ဝင်ရန်'],orderAccountHelp:['매장 주문 계정으로 로그인해 주세요.','เข้าสู่ระบบด้วยบัญชีรับออเดอร์ของร้าน','ဆိုင်၏ အော်ဒါအကောင့်ဖြင့် ဝင်ပါ'],
  requests:['요청 사항','คำขอพิเศษ','အထူးမှာကြားချက်များ'],start:['시작','เริ่ม','စတင်မည်'],language:['언어를 선택해 주세요','เลือกภาษา','ဘာသာစကား ရွေးပါ'],employee:['직원 선택','เลือกพนักงาน','ဝန်ထမ်း ရွေးပါ'],employeeCode:['직원번호','รหัสพนักงาน','ဝန်ထမ်းနံပါတ်'],floors:['층수 선택','เลือกชั้น','အထပ် ရွေးပါ'],password:['비밀번호','รหัสผ่าน','စကားဝှက်'],next:['다음','ถัดไป','ဆက်သွားမည်'],back:['이전','กลับ','နောက်သို့'],connect:['주문 기기 연결','เชื่อมต่อเครื่องรับออเดอร์','အော်ဒါစက် ချိတ်ဆက်မည်'],pair:['관리자에게 받은 연결번호','รหัสเชื่อมต่อจากผู้ดูแล','စီမံသူထံမှ ချိတ်ဆက်ကုဒ်'],useDevice:['이 기기로 주문받기','ใช้เครื่องนี้รับออเดอร์','ဤစက်ဖြင့် အော်ဒါယူမည်'],photoConfirm:['이 직원으로 시작','ยืนยันพนักงานคนนี้','ဤဝန်ထမ်းဖြင့် စတင်မည်'],tables:['테이블 선택','เลือกโต๊ะ','စားပွဲ ရွေးပါ'],floor1:['1층','ชั้น 1','ပထမထပ်'],floor2:['2층','ชั้น 2','ဒုတိယထပ်'],table:['테이블','โต๊ะ','စားပွဲ'],menu:['메뉴 선택','เลือกอาหาร','ဟင်းလျာ ရွေးပါ'],cart:['바구니','ตะกร้า','ခြင်းတောင်း'],quantity:['수량','จำนวน','အရေအတွက်'],portion:['인분','ที่','ပွဲ'],piece:['개','ชิ้น','ခု'],note:['요청 사항','หมายเหตุ','မှတ်ချက်'],add:['담기','เพิ่มลงตะกร้า','ခြင်းထဲ ထည့်မည်'],cancel:['닫기','ปิด','ပိတ်မည်'],total:['총합','ยอดรวม','စုစုပေါင်း'],subtotal:['이번 주문','ออเดอร์ครั้งนี้','ယခုအော်ဒါ'],previous:['기존 주문','ออเดอร์เดิม','ယခင်အော်ဒါ'],confirm:['주문 확정 · 접수','ยืนยันส่งออเดอร์','အော်ဒါ ပေးပို့မည်'],success:['주문이 접수됐습니다','ส่งออเดอร์แล้ว','အော်ဒါ ပေးပို့ပြီး'],cashierWait:['캐시어 확인 대기','รอแคชเชียร์ยืนยัน','ငွေရှင်းသူ အတည်ပြုရန် စောင့်ပါ'],addon:['추가 주문','สั่งเพิ่ม','ထပ်မံမှာယူမည်'],another:['다른 테이블','โต๊ะอื่น','အခြားစားပွဲ'],logout:['직원 변경','เปลี่ยนพนักงาน','ဝန်ထမ်း ပြောင်းမည်'],empty:['선택한 메뉴가 없습니다','ยังไม่ได้เลือกอาหาร','ဟင်းလျာ မရွေးရသေးပါ'],noTables:['관리자에서 테이블을 등록해 주세요','โปรดเพิ่มโต๊ะในหน้าผู้ดูแล','စီမံသူထံတွင် စားပွဲထည့်ပါ'],error:['처리되지 않았습니다. 확인 후 다시 시도해 주세요.','ทำรายการไม่สำเร็จ โปรดตรวจสอบแล้วลองอีกครั้ง','လုပ်ဆောင်မှု မအောင်မြင်ပါ။ ပြန်လည်စစ်ဆေးပါ'],refresh:['새로 불러오기','โหลดใหม่','ပြန်လည်ဖွင့်မည်'],name:['주문 직원','พนักงานรับออเดอร์','အော်ဒါယူသောဝန်ထမ်း'],remove:['빼기','ลบ','ဖယ်မည်'],size:['종류 · 크기','ตัวเลือก / ขนาด','အမျိုးအစား / အရွယ်'],sending:['접수 중…','กำลังส่ง…','ပေးပို့နေသည်…']};
 Object.assign(messages,{
@@ -25,6 +26,7 @@ Object.assign(messages,{
 let lang=sessionStorage.getItem('myengga-order-language')||'th',step='loading',config,employee,table,existing=null,cart=[],category='0',menuQuery='',requestId=crypto.randomUUID(),floor=1,busy=false,draftRevision=0,cartSave=Promise.resolve();
 const root=document.querySelector('#order-screen'),message=document.querySelector('#order-message'),dialog=document.querySelector('#quantity-dialog'),language=document.querySelector('#order-language');
 const index=()=>({ko:0,th:1,my:2})[lang],t=k=>messages[k]?.[index()]||k,el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n},button=(text,fn,cls='')=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
+const floorLabel=n=>n===1||n===2?t('floor'+n):[n+'층','ชั้น '+n,'အထပ် '+n][index()];
 const money=n=>new Intl.NumberFormat(lang==='my'?'my-MM':lang==='ko'?'ko-KR':'th-TH',{minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100)+(lang==='my'?' ဘတ်':' ฿'),name=o=>o?.[lang]||o?.th||o?.ko||'';
 function localizeHeader(){
  document.title=t('title');
@@ -209,12 +211,12 @@ function draw(){
  identity.append(el('span',null,displayName+' · '+employee.code+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('signOut'),logout));
  root.append(identity);
  if(step==='floors'){
-  root.append(el('h1',null,t('floors')));const floors=el('div','floor-grid');for(const n of [1,2])floors.append(button(t(n===1?'floor1':'floor2'),()=>{floor=n;step='tables';draw()},'primary'));root.append(floors);return;
+  root.append(el('h1',null,t('floors')));const floors=el('div','floor-grid');for(const {number:n} of config.floors||[])floors.append(button(floorLabel(n),()=>{floor=n;step='tables';draw()},'primary'));root.append(floors);if(!config.floors?.length)root.append(el('p',null,t('noFloors')));return;
  }
  if(step==='tables'){
-  root.append(el('h1',null,t(floor===1?'floor1':'floor2')+' · '+t('tables')),button(t('floors'),()=>{step='floors';draw()}));const grid=el('div','table-grid');const tables=config.tables.filter(x=>x.floor===floor).sort((a,b)=>a.number.localeCompare(b.number,undefined,{numeric:true}));for(const x of tables)grid.append(button(t('table')+' '+x.number,()=>pickTable(x)));root.append(grid);if(!tables.length)root.append(el('p',null,t('noTables')));return;
+  root.append(el('h1',null,floorLabel(floor)+' · '+t('tables')),button(t('floors'),()=>{step='floors';draw()}));const grid=el('div','table-grid');const tables=config.tables.filter(x=>x.floor===floor).sort((a,b)=>a.number.localeCompare(b.number,undefined,{numeric:true}));for(const x of tables)grid.append(button(t('table')+' '+x.number,()=>pickTable(x)));root.append(grid);if(!tables.length)root.append(el('p',null,t('noTables')));return;
  }
- root.append(el('h1','selected-table',t(table.floor===1?'floor1':'floor2')+' · '+t('table')+' '+table.number));
+ root.append(el('h1','selected-table',floorLabel(table.floor)+' · '+t('table')+' '+table.number));
  if(step==='success'){
   root.append(el('h2',null,t('success')),el('p',null,existing.number),el('p',null,t('cashierWait')),el('strong','bill-total',money(existing.totalMinor)),button(t('addon'),()=>{step='menu';draw()},'primary'),button(t('another'),()=>{step='floors';draw()}));return;
  }

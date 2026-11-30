@@ -11,12 +11,35 @@ function btn(text,fn,cls){const b=el('button',text,cls);b.type='button';b.onclic
 function table(headers,rows){const wrap=el('div',undefined,'table-wrap'),t=el('table'),head=el('tr');headers.forEach(h=>head.append(el('th',h)));t.append(head);for(const row of rows){const tr=el('tr');for(const c of row){const td=el('td');td.append(c instanceof Node?c:document.createTextNode(String(c??'')));tr.append(td)}t.append(tr)}wrap.append(t);return wrap}
 function context({host,api,status,isCurrent=()=>true}){const post=(url,data)=>api(url,{method:'POST',body:JSON.stringify(data)}),error=e=>{status.textContent=e.message;const d=document.querySelector('dialog[open]');if(d){let m=d.querySelector('[role=alert]');if(!m){m=el('p');m.setAttribute('role','alert');d.prepend(m)}m.textContent=e.message}},run=fn=>async()=>{try{await fn()}catch(e){error(e)}},box=el('section',undefined,'pos-admin');host.replaceChildren(box);return {box,post,error,run,api,status,active:()=>isCurrent()&&box.isConnected}}
 function modal(title){const d=el('dialog',undefined,'pos-dialog'),h=el('div');h.append(el('h2',title));d.append(h);document.body.append(d);d.addEventListener('close',()=>d.remove());h.append(btn('닫기',()=>d.close()));d.showModal();return {d,h}}
-export async function mountTables(options){const c=context(options);async function draw(){const s=await c.api('/api/admin/pos/state');if(!c.active())return;c.box.replaceChildren();
- if(options.mode!=='devices'){const newTable=el('form',undefined,'card'),floor=select('층',[[1,'1층'],[2,'2층']],1),number=field('테이블 번호');number.input.required=true;number.input.maxLength=20;newTable.append(el('h2','테이블 추가'),floor.node,number.node);const add=el('button','추가','primary');newTable.append(add);newTable.onsubmit=e=>{e.preventDefault();if(add.disabled)return;add.disabled=true;c.run(async()=>{try{await c.post('/api/admin/pos/table',{floor:Number(value(floor)),number:value(number)});await draw()}finally{add.disabled=false}})()};c.box.append(newTable);
- c.box.append(table(['층','테이블','사용','진행 중 주문','관리'],s.tables.map(t=>[t.floor+'층',t.number,t.active?'사용 중':'중지',t.openOrder||'없음',btn('삭제',c.run(async()=>{await c.post('/api/admin/pos/table',{id:t.id,revision:t.revision,remove:true,label:t.floor+'층 '+t.number+'번 테이블'});await draw();c.status.textContent='테이블을 목록에서 삭제하고 보관함으로 이동했습니다.'}),'danger')])));
- }if(options.mode!=='tables'){const pair=el('div',undefined,'card'),name=field('기기 이름','모바일 주문 기기'),code=el('p');pair.append(el('h2','주문 기기 연결'),name.node,btn('연결번호 발급',c.run(async()=>{const r=await c.post('/api/admin/pos/pair',{name:value(name)});code.textContent=r.code+' · 5분 이내 주문받기 화면에 입력';})),code);c.box.append(pair);
- c.box.append(table(['기기 번호','이름','상태','연결 만료','관리'],s.devices.map(d=>[d.number||'MGD-'+d.id.slice(0,8).toUpperCase(),d.name||'모바일',!d.active?'해제':d.expires<=Date.now()?'연결 만료':d.status==='paired'?'연결됨':'연결 대기',formatBangkokTime(d.expires),btn('연결 해제',c.run(async()=>{await c.post('/api/admin/pos/device',{id:d.id});await draw()}))])));
- }}await c.run(draw)()}
+export async function mountTables(options){
+ const c=context(options);
+ async function draw(){
+  const s=await c.api('/api/admin/pos/state');if(!c.active())return;c.box.replaceChildren();
+  if(options.mode!=='devices'){
+   const floors=s.floors||[],newFloor=el('form',undefined,'card'),floorNumber=field('층수 / Floor number','','number');
+   floorNumber.input.required=true;floorNumber.input.min=1;floorNumber.input.max=999;floorNumber.input.step=1;
+   const addFloor=el('button','층 추가 / Add floor','primary');
+   newFloor.append(el('h2','층 관리 · Floors'),floorNumber.node,addFloor);
+   newFloor.onsubmit=event=>{event.preventDefault();if(addFloor.disabled)return;addFloor.disabled=true;c.run(async()=>{try{await c.post('/api/admin/pos/floor',{number:Number(value(floorNumber)),label:value(floorNumber)+'층'});await draw()}finally{addFloor.disabled=false}})()};
+   c.box.append(newFloor,table(['층 / Floor','테이블 수 / Tables','관리 / Actions'],floors.map(f=>[
+    f.number+'층',s.tables.filter(t=>t.floor===f.number).length,
+    btn('층 삭제 / Delete floor',c.run(async()=>{await c.post('/api/admin/pos/floor',{number:f.number,revision:f.revision,remove:true,label:f.number+'층'});await draw();c.status.textContent='층을 보관함으로 이동했습니다.'}),'danger'),
+   ])));
+   const newTable=el('form',undefined,'card'),floor=select('층',floors.map(f=>[f.number,f.number+'층']),floors[0]?.number),number=field('테이블 번호');
+   number.input.required=true;number.input.maxLength=20;
+   const add=el('button','추가','primary');add.disabled=!floors.length;
+   newTable.append(el('h2','테이블 추가'),floor.node,number.node,add);
+   if(!floors.length)newTable.append(el('p','테이블을 추가하려면 먼저 층을 등록해 주세요.'));
+   newTable.onsubmit=event=>{event.preventDefault();if(add.disabled)return;add.disabled=true;c.run(async()=>{try{await c.post('/api/admin/pos/table',{floor:Number(value(floor)),number:value(number)});await draw()}finally{add.disabled=false}})()};
+   c.box.append(newTable,table(['층','테이블','사용','진행 중 주문','관리'],s.tables.map(t=>[t.floor+'층',t.number,t.active?'사용 중':'중지',t.openOrder||'없음',btn('삭제',c.run(async()=>{await c.post('/api/admin/pos/table',{id:t.id,revision:t.revision,remove:true,label:t.floor+'층 '+t.number+'번 테이블'});await draw();c.status.textContent='테이블을 목록에서 삭제하고 보관함으로 이동했습니다.'}),'danger')])));
+  }
+  if(options.mode!=='tables'){
+   const pair=el('div',undefined,'card'),name=field('기기 이름','모바일 주문 기기'),code=el('p');pair.append(el('h2','주문 기기 연결'),name.node,btn('연결번호 발급',c.run(async()=>{const r=await c.post('/api/admin/pos/pair',{name:value(name)});code.textContent=r.code+' · 5분 이내 주문받기 화면에 입력';})),code);c.box.append(pair);
+   c.box.append(table(['기기 번호','이름','상태','연결 만료','관리'],s.devices.map(d=>[d.number||'MGD-'+d.id.slice(0,8).toUpperCase(),d.name||'모바일',!d.active?'해제':d.expires<=Date.now()?'연결 만료':d.status==='paired'?'연결됨':'연결 대기',formatBangkokTime(d.expires),btn('연결 해제',c.run(async()=>{await c.post('/api/admin/pos/device',{id:d.id});await draw()}))])));
+  }
+ }
+ await c.run(draw)();
+}
 export async function mountOrderBoard(options){const c=context(options);let mode='month',period=options.preview?.date?.slice(0,7)||today().slice(0,7),filter='all',rows=[];
  async function detail(id){const r=await c.api('/api/pos/order?id='+encodeURIComponent(id)),o=r.order;if(!c.active())return;const {d,h}=modal(o.number);h.append(el('p',o.date+' '+o.time+' · '+o.table.floor+'층 '+o.table.number+'번 · '+o.employee.name),el('strong',labels[o.status]+' · '+money(o.totalMinor)));
  const quantities=[];h.append(table(['메뉴','수량','단가','금액'],o.lines.map(l=>{const q=field('',l.quantity,'number');q.input.min=0;q.input.max=99;q.input.step=1;quantities.push({id:l.id,input:q.input});return [(l.name?.ko||l.name?.th||l.menuId)+(l.variant?' · '+l.variant:'')+[...(l.requestOptions||[]).map(option=>option.ko),l.note].filter(Boolean).map(note=>' / '+note).join(''),q.node,money(l.unitPriceMinor),money(l.unitPriceMinor*l.quantity)]})));

@@ -242,6 +242,37 @@ test('employee registration, photo access, daily pay/shifts, editing, number-onl
  await api('/api/admin/pos/employee',{id,revision:2,remove:true});assert.equal((await f.call('/api/pos/config',null,f.dc+'; '+staffCookie)).data.employee,null);await assert.rejects(()=>f.call('/api/pos/login',{code:'QA1130'},f.dc),e=>e.status===401);
  await api('/api/admin/pos/backups/restore',{kind:'employee',id,revision:2,currentRevision:3,reason:'Synthetic workflow restoration'});employee=await dal.get(f.env,id,'employee');assert.equal(employee.revision,4);assert.equal(employee.body.payroll.dailyMinor,60000);assert.ok((await f.call('/api/pos/login',{code:'QA1130'},f.dc)).data.employee);
  }finally{f.close()}});
+test('administrator floors drive table registration and ordering with protected soft deletion and restoration',async()=>{
+ const f=await fixture({engine:'web-v1'});try{
+  const api=admin(f);let state=await api('/api/admin/pos/state');assert.deepEqual(state.floors.map(f=>f.number),[1,2]);assert.equal((await dal.list(f.env,'floor')).length,0);
+  await assert.rejects(()=>f.call('/api/admin/pos/floor',{number:3}),e=>e.status===401);
+  for(const number of [0,-1,1.5,1000,'abc'])await assert.rejects(()=>api('/api/admin/pos/floor',{number}),e=>e.status===400);
+  await assert.rejects(()=>api('/api/admin/pos/table',{floor:3,number:'A'}),e=>e.status===400);
+  await api('/api/admin/pos/floor',{number:3});await assert.rejects(()=>api('/api/admin/pos/floor',{number:3}),e=>e.status===409);
+  assert.deepEqual((await f.call('/api/pos/config')).data.floors.map(f=>f.number),[1,2,3]);
+  await api('/api/admin/pos/table',{floor:3,number:'A'});let t=(await dal.list(f.env,'table')).find(t=>t.body.floor===3);
+  await assert.rejects(()=>api('/api/admin/pos/floor',{number:3,revision:0,remove:true}),e=>e.status===409);
+  await assert.rejects(()=>api('/api/admin/pos/floor',{number:3,revision:1,remove:true}),e=>e.status===409);
+  const c=await catalog(f.env),items=[{menuId:c.categories[0].items[0].variants[0].id,quantity:1,unit:'portion'}];
+  const o=(await f.call('/api/pos/orders',{requestId:crypto.randomUUID(),tableId:t.id,catalogVersion:c.version,items})).data.order;assert.equal(o.table.floor,3);
+  await assert.rejects(()=>api('/api/admin/pos/table',{id:t.id,revision:1,remove:true}),e=>e.status===409);
+  await f.call('/api/pos/order',{id:o.id,revision:o.revision,action:'cancel',approverCode:'201',password:'fixture-password',reason:'Synthetic floor test cancellation'},f.cc);
+  await api('/api/admin/pos/table',{id:t.id,revision:1,remove:true});await api('/api/admin/pos/floor',{number:3,revision:1,remove:true});
+  assert.deepEqual((await f.call('/api/pos/config')).data.floors.map(f=>f.number),[1,2]);
+  await assert.rejects(()=>api('/api/admin/pos/table',{floor:3,number:'B'}),e=>e.status===400);
+  await assert.rejects(()=>api('/api/admin/pos/backups/restore',{kind:'table',id:t.id,revision:1,currentRevision:2,reason:'Synthetic blocked restore'}),e=>e.status===400);
+  assert.ok((await api('/api/admin/pos/backups')).archived.some(r=>r.kind==='floor'&&r.id==='floor-3'));
+  assert.equal((await api('/api/admin/pos/backups/history?kind=floor&id=floor-3')).length,2);
+  await api('/api/admin/pos/backups/restore',{kind:'floor',id:'floor-3',revision:1,currentRevision:2,reason:'Synthetic floor restoration'});
+  await api('/api/admin/pos/backups/restore',{kind:'table',id:t.id,revision:1,currentRevision:2,reason:'Synthetic table restoration'});
+  assert.equal((await api('/api/admin/pos/state')).tables.find(x=>x.id===t.id).floor,3);
+  await api('/api/admin/pos/floor',{number:2,revision:0,remove:true});assert.deepEqual((await f.call('/api/pos/config')).data.floors.map(f=>f.number),[1,3]);
+  await assert.rejects(()=>api('/api/admin/pos/floor',{number:2}),e=>e.status===409);
+  await api('/api/admin/pos/backups/restore',{kind:'floor',id:'floor-2',revision:1,currentRevision:1,reason:'Synthetic default floor restoration'});
+  assert.deepEqual((await f.call('/api/pos/config')).data.floors.map(f=>f.number),[1,2,3]);
+  assert.equal((await dal.get(f.env,o.id,'order')).body.table.floor,3);
+ }finally{f.close()}
+});
 test('floor/table registration, duplicate detection, open-order protection, soft archive and restoration preserve table identity',async()=>{const f=await fixture({engine:'web-v1'});try{
  const api=admin(f);await api('/api/admin/pos/table',{floor:2,number:'QA-2'});let table=(await dal.list(f.env,'table')).find(r=>r.body.number==='QA-2');assert.ok(table);await assert.rejects(()=>api('/api/admin/pos/table',{floor:2,number:'QA-2'}),e=>e.status===409);
  const c=await catalog(f.env),items=[{menuId:c.categories[0].items[0].variants[0].id,quantity:1,unit:'portion'}];let order=(await f.call('/api/pos/orders',{requestId:crypto.randomUUID(),tableId:table.id,catalogVersion:c.version,items})).data.order;assert.equal(order.table.floor,2);assert.equal((await api('/api/admin/pos/state')).tables.find(t=>t.id===table.id).openOrder,order.number);

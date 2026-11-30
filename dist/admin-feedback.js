@@ -22,7 +22,7 @@
  async function before(path,options={}){
   if(!options.method||options.method==='GET'||options.body instanceof Uint8Array)return null;
   let b={};try{b=JSON.parse(options.body||'{}')}catch{return null}
-  const names={'/api/admin/document':({site:'페이지·배너·사이트 설정',menu:'차림표·가격',magazine:'매거진'})[b.key],'/api/admin/mail-connection':'이메일 연결','/api/admin/pos/employee':'직원 정보','/api/admin/pos/table':'테이블 정보','/api/admin/pos/device':'기기 연결 해제','/api/admin/pos/payroll':'급여 기록','/api/admin/pos/payroll-settings':'OT 계산 기준','/api/admin/pos/attendance':'출퇴근 기록','/api/admin/pos/backups':'암호화 백업','/api/admin/pos/backups/restore':'이전 정보 복원','/api/admin/pos/connect-device':'주문 기기 연결','/api/admin/pos/pair':'기기 연결번호'};
+  const names={'/api/admin/document':({site:'페이지·배너·사이트 설정',menu:'차림표·가격',magazine:'매거진'})[b.key],'/api/admin/mail-connection':'이메일 연결','/api/admin/pos/employee':'직원 정보','/api/admin/pos/floor':'층 정보','/api/admin/pos/table':'테이블 정보','/api/admin/pos/device':'기기 연결 해제','/api/admin/pos/payroll':'급여 기록','/api/admin/pos/payroll-settings':'OT 계산 기준','/api/admin/pos/attendance':'출퇴근 기록','/api/admin/pos/backups':'암호화 백업','/api/admin/pos/backups/restore':'이전 정보 복원','/api/admin/pos/connect-device':'주문 기기 연결','/api/admin/pos/pair':'기기 연결번호'};
   let name=names[path],danger=!!b.remove||path==='/api/admin/pos/device',accept=danger?'삭제':'저장';
   if(path==='/api/admin/pos/payroll'&&b.action==='record_paid')name='급여 지급 내역 기록';
   if(path==='/api/admin/reservation'){name=({confirm:'예약 확정 및 안내메일 발송',cancel:'예약 취소',retry:'예약 안내메일 재시도'})[b.action];danger=b.action==='cancel'}

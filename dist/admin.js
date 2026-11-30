@@ -335,11 +335,11 @@ async function orders(){
  if(tab==='orders')return mountOrderBoard({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='orders',preview});
 }
 async function employees(){const {mountEmployees}=await import('./hr-admin.mjs?v=20261130-employee-cards');if(tab==='employees')return mountEmployees({host:edit,api,status,isCurrent:()=>tab==='employees'})}
-async function tables(){const {mountTables}=await import('./pos-admin.mjs');if(tab==='tables')return mountTables({host:edit,api,status,mode:'tables',isCurrent:()=>tab==='tables'})}
+async function tables(){const {mountTables}=await import('./pos-admin.mjs?v=20261130-floors');if(tab==='tables')return mountTables({host:edit,api,status,mode:'tables',isCurrent:()=>tab==='tables'})}
 async function payroll(){const {mountPayroll}=await import('./hr-admin.mjs?v=20261130-employee-cards');if(tab==='payroll')return mountPayroll({host:edit,api,status,isCurrent:()=>tab==='payroll'})}
 async function devices(){edit.append(node('p',null,'기기 관리는 비활성화되었습니다. 주문받기는 직원 계정으로 로그인하면 모든 기기에서 사용할 수 있습니다.'))}
 async function sales(){const {mountSales}=await import('./sales-admin.mjs');if(tab==='sales')return mountSales({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='sales'})}
-async function backups(){const {mountBackups}=await import('./backups-admin.mjs');if(tab==='backups')return mountBackups({host:edit,api,status,isCurrent:()=>tab==='backups'})}
+async function backups(){const {mountBackups}=await import('./backups-admin.mjs?v=20261130-floors');if(tab==='backups')return mountBackups({host:edit,api,status,isCurrent:()=>tab==='backups'})}
 async function attendance(){const {mountAttendance}=await import('./attendance-admin.mjs');if(tab==='attendance')return mountAttendance({host:edit,api,status,isCurrent:()=>tab==='attendance'})}
 const names={attendance:'출퇴근 · Attendance',devices:'기기관리 · Devices',sales:'정산 · 판매 통계',backups:'백업 · 복원',payroll:'급여 목록 · Payroll',orders:'주문게시판',employees:'직원관리',tables:'테이블관리 · Tables',pages:'페이지 편집',hero:'히어로 배너',menu:'차림표 · 가격',magazine:'매거진',bookings:'예약 관리',stats:'방문 기록 · 통계',settings:'사이트 설정'};
 function render(){if(!Object.hasOwn(names,tab))tab='bookings';edit.replaceChildren();$('#title').textContent=names[tab];document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('#save').hidden=['bookings','stats','orders','employees','tables','payroll','devices','sales','backups','attendance'].includes(tab);({pages,hero,menu,magazine,settings,bookings,stats,orders,employees,tables,payroll,devices,sales,backups,attendance})[tab]()}
