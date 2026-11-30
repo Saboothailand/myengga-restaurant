@@ -1,5 +1,5 @@
 import {bangkokToday} from '../dist/reservation-calendar.mjs';
-import {seal,unseal,passwordHash,passwordVerify,digest,equal} from './vendor/gmp/accounts-security.mjs';
+import {seal,unseal,passwordHash,passwordVerify,digest} from './vendor/gmp/accounts-security.mjs';
 import {HttpError,need} from './security.mjs';
 import {rate} from './dal.mjs';
 import * as store from './pos-dal.mjs';
@@ -21,17 +21,6 @@ async function verifyStaffPassword(password,prefix,hash){
  return await passwordVerify(prefix+password.toUpperCase(),hash)||
   await passwordVerify(prefix+password.toLowerCase(),hash);
 }
-export async function accessSession(req,env){const s=await read(req,env,accessName);return !!(s?.kind==='order-access'&&env.STAFF_PASSWORD_HASH&&s.credential===await digest(env.STAFF_PASSWORD_HASH))}
-export async function accessLogin(req,env,input){
- need(env.STAFF_PASSWORD_HASH,503,'직원 로그인 설정을 준비 중입니다.');
- const ip=req.headers.get('CF-Connecting-IP')||'local',limitKey='order-access:'+await digest(store.company(env)+'|'+ip);
- await rate(env,limitKey,8,900);
- const valid=input.username===(env.STAFF_USERNAME||'staff')&&
-  await verifyStaffPassword(input.password,'myengga-order-access:',env.STAFF_PASSWORD_HASH);
- need(valid&&input.username===(env.STAFF_USERNAME||'staff'),401,'아이디 또는 비밀번호를 확인해 주세요.');
- await env.DB.prepare('DELETE FROM rate_limits WHERE key=?').bind(limitKey).run();
- return cookie(accessName,await seal({kind:'order-access',credential:await digest(env.STAFF_PASSWORD_HASH),expires:Date.now()+8*3600000},key(req,env)),8*3600);
-}
 export const clearAccess=()=>cookie(accessName,'',0);
 async function read(req,env,name){try{const value=(req.headers.get('Cookie')||'').split(/;\s*/).find(v=>v.startsWith(name+'='))?.slice(name.length+1);if(!value)return null;const s=await unseal(value,key(req,env));return s.expires>Date.now()?s:null}catch{return null}}
 export async function issue(req,env,data,device=false){const age=device?365*86400:data.direct===true?30*86400:8*3600;return cookie(device?deviceName:cookieName,await seal({...data,expires:Date.now()+age*1000},key(req,env)),age)}
@@ -49,7 +38,7 @@ export async function staff(req,env){
   }else if(s.direct===true){
    if(!(e.body.pin_hash&&s.clientDevice&&s.clientDevice===clientDevice(req)&&s.clientNetwork===await clientNetwork(req,env)))throw new OrderSessionChanged();
   }else{
-   need(await accessSession(req,env),401,'직원 계정으로 로그인해 주세요.');
+   throw new OrderSessionChanged();
   }
  }else{
   need(['cashier','manager'].includes(e.body.role)&&s.role===e.body.role,403,'캐시어 권한이 필요합니다.');

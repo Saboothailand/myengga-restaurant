@@ -7,12 +7,12 @@ const labels={pending:'확정 대기',confirmed:'확정',cancelled:'취소'};
 const spaces={room:'독립룸',hall:'다이닝 홀',group:'단체 모임',any:'좌석 무관'};
 function btn(text,fn,cls=''){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
 function choice(label,options,value,change){const l=el('label','booking-choice'),name=el('span','booking-sr-only',label),s=el('select');s.setAttribute('aria-label',label);for(const [v,text]of options){const o=el('option',null,text);o.value=v;s.append(o)}s.value=value;s.onchange=()=>change(s.value);l.append(name,s);return l}
-export async function mountReservationCalendar({host,api,status,isCurrent}){
+export async function mountReservationCalendar({host,api,status,isCurrent,openMailSettings,mailReady}){
  const ticket=++generation,period=scope==='year'?month.slice(0,4):month;
  host.replaceChildren(el('p','muted','예약 일정을 불러오는 중…'));
- let result;try{result=await api('/api/admin/reservation-calendar?period='+period)}catch(e){if(ticket===generation&&isCurrent()){host.replaceChildren(el('p',null,'예약 일정을 불러오지 못했습니다.'),btn('다시 시도',()=>mountReservationCalendar({host,api,status,isCurrent})));status.textContent=e.message}return}
+ let result;try{result=await api('/api/admin/reservation-calendar?period='+period)}catch(e){if(ticket===generation&&isCurrent()){host.replaceChildren(el('p',null,'예약 일정을 불러오지 못했습니다.'),btn('다시 시도',()=>mountReservationCalendar({host,api,status,isCurrent,openMailSettings,mailReady})));status.textContent=e.message}return}
  if(ticket!==generation||!isCurrent())return;
- const reload=()=>mountReservationCalendar({host,api,status,isCurrent});
+ const reload=()=>mountReservationCalendar({host,api,status,isCurrent,openMailSettings,mailReady});
  function openList(day,state='all'){
   detailDay=day;selectedDay=day||selectedDay;filter=state;view='list';
   if(day)for(const r of result.bookings)if(r.body.date===day&&(state==='all'||r.status===state))expanded.add(r.id);
@@ -20,7 +20,14 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
  }
  function resetPeriod(){detailDay=null;expanded.clear();reload()}
  function draw(){
- host.replaceChildren();const controls=el('section','booking-controls'),navigation=el('div','booking-navigation'),year=Number(month.slice(0,4));
+ host.replaceChildren();
+ if(openMailSettings){
+  const mail=el('div','actions');
+  const statusText=mailReady===true?'Reservation email settings are complete.':mailReady===false?'Reservation email setup is incomplete.':'Reservation email status unavailable.';
+  mail.append(el('span',null,statusText),btn('Resend settings',openMailSettings));
+  host.append(mail);
+ }
+ const controls=el('section','booking-controls'),navigation=el('div','booking-navigation'),year=Number(month.slice(0,4));
  const step=delta=>{month=scope==='year'?shiftPeriod(month.slice(0,4),delta)+month.slice(4):shiftPeriod(month,delta);resetPeriod()};
  navigation.append(btn('‹ 이전',()=>step(-1)),
   choice('연도',Array.from({length:21},(_,i)=>year-10+i).filter(y=>y>=2000&&y<=2099).map(y=>[String(y),y+'년']),String(year),v=>{month=v+month.slice(4);resetPeriod()}),

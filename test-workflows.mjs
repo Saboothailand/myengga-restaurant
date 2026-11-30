@@ -46,9 +46,9 @@ test('menu request choices belong to the selected product and preserve all three
   f.close();
  }
 });
-test('site administrator can enter order taking and cashier using a single session', async () => {
+test('admin cookies authorize only the admin order board while cashier cookies authorize the cashier board',async()=>{
  const f=await fixture({engine:'web-v1'});
- try {
+ try{
   const password='synthetic-admin-fixture',salt=Buffer.alloc(16,1);
   const hash=pbkdf2Sync(password,salt,100000,32,'sha256').toString('hex');
   Object.assign(f.env,{
@@ -59,26 +59,16 @@ test('site administrator can enter order taking and cashier using a single sessi
   const login=await passwordSignIn(new Request(f.env.APP_ORIGIN),f.env,{username:'admin',password});
   const session=login.headers.get('Set-Cookie').split(';')[0];
   const config=(await f.call('/api/pos/config',null,session)).data;
-  assert.equal(config.admin,true);
-  assert.equal(config.employee.code,'admin');
-  assert.equal(config.staffAccess,false);
-  assert.equal(config.tables[0].id,f.table.id);
-  assert.equal((await f.call('/api/pos/orders',null,session)).status,200);
+  assert.equal(config.employee,undefined);
+  assert.equal(config.catalog,undefined);
+  await assert.rejects(()=>f.call('/api/pos/orders',null,session),error=>error.status===401);
+  await assert.rejects(()=>f.call('/api/pos/orders',{tableId:f.table.id},session),error=>error.status===401);
+  await assert.rejects(()=>f.call('/api/pos/cart?table='+f.table.id,null,session),error=>error.status===401);
+  assert.equal((await f.call('/api/admin/pos/orders',null,session)).status,200);
+  assert.equal((await f.call('/api/admin/pos/statistics',null,session)).status,200);
   assert.equal((await f.call('/api/admin/pos/roster',null,session)).status,200);
-
-  const tableId=f.table.id,catalogVersion=config.catalog.version;
-  const items=[{menuId:config.catalog.categories[0].items[0].variants[0].id,quantity:1,unit:'portion'}];
-  const withCashierCookie=session+'; '+f.cc;
-  await f.call('/api/pos/cart',{tableId,catalogVersion,items,revision:0},withCashierCookie);
-  const draft=(await f.call('/api/pos/cart?table='+tableId,null,session)).data;
-  assert.equal(draft.items.length,1);
-  const order=(await f.call('/api/pos/orders',{requestId:crypto.randomUUID(),tableId,catalogVersion,items},withCashierCookie)).data.order;
-  assert.equal(order.employee.id,config.employee.id);
-
-  f.env.ORDER_DEVICE_REQUIRED='true';
-  const unpaired=(await f.call('/api/pos/config',null,session)).data;
-  assert.equal(unpaired.devicePaired,false);
-  assert.equal(unpaired.employee.id,config.employee.id);
+  assert.equal((await f.call('/api/pos/orders',null,session+'; '+f.cc)).status,200);
+  await assert.rejects(()=>f.call('/api/admin/pos/orders',null,f.cc),error=>error.status===401);
  }finally{
   f.close();
  }
@@ -106,7 +96,6 @@ test('direct employee login remembers the browser and IP and grants only order s
   assert.match(login.headers.getSetCookie()[0],/Max-Age=2592000/);
   const cookie=login.headers.getSetCookie()[0].split(';')[0];
   const config=await (await call('/api/pos/config',null,cookie)).json();
-  assert.equal(config.staffAccess,false);
   assert.equal(config.employee.id,employee.id);
   assert.equal(config.employee.role,'staff');
   const tablePath='/api/pos/table-order?table='+f.table.id;
@@ -131,34 +120,20 @@ test('direct employee login remembers the browser and IP and grants only order s
   f.close();
  }
 });
-test('shared staff access works on unregistered devices, preserves employee identity and cannot grant cashier/admin privileges',async()=>{const f=await fixture({engine:'web-v1'});try{
- f.env.ORDER_DEVICE_REQUIRED='false';f.env.STAFF_USERNAME='staff';f.env.STAFF_PASSWORD_HASH=await auth.accessHash('workflow-only-secret');
- assert.equal((await f.call('/api/pos/config',null,'')).data.staffAccess,false);
- await assert.rejects(()=>f.call('/api/pos/login',{code:'101'},''),e=>e.status===401);
- await assert.rejects(()=>f.call('/api/pos/access',{username:'staff',password:'wrong'},''),e=>e.status===401);
- const request=(path,data,cookie='')=>new Request('https://fixture.example'+path,{method:'POST',headers:{Origin:'https://fixture.example','Content-Type':'application/json',Cookie:cookie},body:JSON.stringify(data)});
- const access=await posAPI(request('/api/pos/access',{username:'staff',password:'workflow-only-secret'}),f.env),gate=access.headers.get('Set-Cookie').split(';')[0];assert.equal(access.status,200);assert.ok(!gate.includes('workflow-only-secret'));
- const config=(await f.call('/api/pos/config',null,gate)).data;assert.equal(config.deviceRequired,false);assert.equal(config.staffAccess,true);assert.equal(config.device,null);
- const login=await posAPI(request('/api/pos/login',{code:'101'},gate),f.env),session=gate+'; '+login.headers.get('Set-Cookie').split(';')[0];assert.equal(login.status,200);
- await assert.rejects(()=>f.call('/api/pos/orders',null,session),e=>e.status===403);await assert.rejects(()=>f.call('/api/admin/pos/roster',null,session),e=>e.status===401);
- await assert.rejects(()=>f.call('/api/pos/pair',{code:'123456'},session),e=>e.status===409);
- const device=await dal.get(f.env,f.device.id,'device');await dal.save(f.env,'fixture','device',device.id,{...device.body,active:false},device,'Synthetic old device disabled');
- const c=await catalog(f.env),o=(await f.call('/api/pos/orders',{requestId:crypto.randomUUID(),tableId:f.table.id,catalogVersion:c.version,items:[{menuId:c.categories[0].items[0].variants[0].id,quantity:1,unit:'portion'}]},session)).data.order;assert.equal(o.employee.id,f.staff.id);
- const employee=await dal.get(f.env,f.staff.id,'employee');
- await dal.save(f.env,'fixture','employee',employee.id,{...employee.body,pin_hash:await auth.hashPassword(f.env,'personal-fixture-password')},employee,'Set personal password');
- await assert.rejects(()=>f.call('/api/pos/login',{code:'101'},gate),e=>e.status===401);
- await assert.rejects(()=>f.call('/api/pos/login',{code:'101',password:'wrong'},gate),e=>e.status===401);
- assert.equal((await f.call('/api/pos/login',{code:'101',password:'personal-fixture-password'},gate)).status,200);
- const updated=await dal.get(f.env,f.staff.id,'employee');
- await dal.save(f.env,'fixture','employee',updated.id,{...updated.body,pin_hash:await auth.hashPassword(f.env,'a101')},updated,'Set four-character employee password');
- f.env.STAFF_PASSWORD_HASH=await auth.accessHash('S000');
- const shortAccess=await posAPI(request('/api/pos/access',{username:'staff',password:'s000'}),f.env);
- const shortGate=shortAccess.headers.get('Set-Cookie').split(';')[0];
- assert.equal((await f.call('/api/pos/login',{code:'101',password:'A101'},shortGate)).status,200);
- assert.equal((await f.call('/api/pos/login',{code:'101',password:'a101'},shortGate)).status,200);
- await assert.rejects(()=>f.call('/api/pos/login',{code:'101',password:'a102'},shortGate),e=>e.status===401);
- f.env.STAFF_PASSWORD_HASH=await auth.accessHash('rotated-workflow-secret');assert.equal((await f.call('/api/pos/config',null,gate)).data.staffAccess,false);await assert.rejects(()=>f.call('/api/pos/table-order?table='+f.table.id,null,session),e=>e.status===401);
- }finally{f.close()}});
+test('legacy shared access cannot enter public orders without a personal password',async()=>{
+ const f=await fixture({engine:'web-v1'});
+ try{
+  f.env.ORDER_DEVICE_REQUIRED='false';
+  f.env.STAFF_PASSWORD_HASH=await auth.accessHash('workflow-only-secret');
+  await assert.rejects(()=>f.call('/api/pos/access',{username:'staff',password:'workflow-only-secret'},''),error=>error.status===410);
+  await assert.rejects(()=>f.call('/api/pos/login',{code:'101'},''),error=>error.status===401);
+  const config=(await f.call('/api/pos/config',null,f.sc)).data;
+  assert.equal(config.employee,undefined);
+  await assert.rejects(()=>f.call('/api/pos/table-order?table='+f.table.id,null,f.sc),error=>error.status===401);
+ }finally{
+  f.close();
+ }
+});
 test('employee registration, photo access, daily pay/shifts, editing, number-only login, archive and restore work together',async()=>{const f=await fixture({engine:'web-v1'});try{
  const api=admin(f),id=crypto.randomUUID(),data={id,code:'QA1130',name:'Synthetic workflow employee',role:'staff',active:true,employmentStatus:'active',payroll:profile};await api('/api/admin/pos/employee',data);
  let employee=await dal.get(f.env,id,'employee');assert.equal(employee.revision,1);assert.equal(employee.body.payroll.dailyMinor,50000);assert.equal(employee.body.payroll.workEnd,'18:00');

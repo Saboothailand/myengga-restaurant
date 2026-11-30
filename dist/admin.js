@@ -213,8 +213,55 @@ function requestOptionsEditor(item,onEdit=change){
  return section;
 }
 function magazine(){edit.append(button('＋ 글 작성',()=>{const blank=()=>({ko:'',en:'',th:''});data('magazine').unshift({id:'article-'+Date.now(),date:new Date().toISOString().slice(0,10),publishedAt:new Date().toISOString().slice(0,10),year:new Date().getFullYear(),status:'draft',title:blank(),summary:blank(),body:blank(),publisher:{ko:'명가',en:'Myeongga',th:'มยองกา'},source:'',image:''});change();render()}));data('magazine').forEach((p,i)=>{const c=node('section','card');c.append(node('h2',null,p.title.ko||'새 글'),select('공개 상태',[['draft','비공개 초안'],['published','발행']],p.status||'published',v=>{p.status=v;change()}),input('영문 주소 slug · 발행 후에는 유지하세요',p.slug||p.id,v=>p.slug=v),input('활동 날짜',p.date,v=>{p.date=v;p.year=Number(v.slice(0,4));p.publishedAt=v},'date'));for(const[key,label]of [['title','제목'],['summary','요약'],['body','본문']]){p[key]||={ko:'',en:'',th:''};c.append(node('h3',null,label),languages(p[key]))}p.imageCaption||={ko:'',en:'',th:''};c.append(node('h3',null,'사진 설명'),languages(p.imageCaption));c.append(imageEditor(p.image||'',v=>p.image=v),input('관련 기사 주소 · 선택',p.source,v=>p.source=v));const a=node('div','actions');const preview=node('a',null,'게시글 보기 ↗');preview.href='events.html#article='+encodeURIComponent(p.id);preview.target='_blank';a.append(preview,button('글 삭제',()=>deleteContent('magazine',p.title.ko||'매거진 글',()=>data('magazine').splice(i,1)),'danger'));c.append(a);edit.append(c)})}
-function settings(){const secretCard=node('section','card'),keyLabel=node('label',null,'Resend API 키 · 입력한 키는 암호화해 저장하며 다시 표시하지 않습니다.'),keyInput=node('input');keyInput.type='password';keyInput.autocomplete='new-password';keyInput.placeholder=state.mailKeySaved?'연결된 키 있음 · 새 키 입력 시 교체':'re_...';keyLabel.append(keyInput);secretCard.append(keyLabel,button('Resend 연결 저장',async()=>{try{await api('/api/admin/mail-connection',{method:'POST',body:JSON.stringify({apiKey:keyInput.value})});keyInput.value='';status.textContent='메일 키를 암호화해 저장했습니다. 수신/발신 주소도 저장해 주세요.'}catch(e){status.textContent=e.message}}));edit.append(secretCard);const s=data('site').settings;s.brand||={ko:'명가',en:'Myeongga',th:'มยองกา'};s.description||={ko:'',en:'',th:''};edit.append(node('h2',null,'매장 이름 · 검색 소개'),languages(s.brand),languages(s.description));const iconCard=node('section','card');iconCard.append(node('h2',null,'사이트 아이콘 · 파비콘'),node('p','muted','브라우저 탭에 표시되는 작은 아이콘입니다. 정사각형 PNG를 권장합니다. 업로드 후 변경 내용 저장을 눌러 적용하세요.'),imageEditor(s.faviconURL||'/favicon.svg?v=3',v=>s.faviconURL=v),button('기본 금색 名 아이콘으로 복원',()=>{s.faviconURL='/favicon.svg?v=3';change();render()}));edit.append(iconCard);const printLogo=node('section','card');printLogo.append(node('h2',null,'급여 인쇄 로고'),imageEditor(s.payrollLogoURL||'/assets/myeongga-calligraphy-gold.svg?v=2',v=>s.payrollLogoURL=v));edit.append(printLogo);for(const [key,title]of [['address','매장 주소'],['phone','대표 전화'],['kakaoId','카카오톡 ID'],['lineId','LINE ID']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(node('p','muted','Resend API 키는 서버 비밀 설정으로 관리합니다. 아래 발신 주소는 Resend에서 인증한 주소여야 합니다.'));for(const [key,title]of [['restaurantEmail','명가 수신 이메일 · 예약 접수/확정 알림'],['fromEmail','Resend 인증 발신 이메일'],['privacyEmail','개인정보 문의 이메일'],['gaId','Google Analytics 측정 ID · G-로 시작'],['searchConsoleVerification','Google Search Console 소유권 인증 코드 · content 값만 입력']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(input('예약 정보 보관 일수 · 30~365',s.reservationRetentionDays,v=>s.reservationRetentionDays=Number(v),'number'),node('p','muted',state.mailReady?'예약 이메일 연결이 준비되었습니다.':'예약 이메일은 발신 주소·수신 주소·Resend 서버 연결이 모두 설정되면 활성화됩니다.'))}
-async function bookings(){const {mountReservationCalendar}=await import('./reservation-admin.mjs');if(tab!=='bookings')return;return mountReservationCalendar({host:edit,api,status,isCurrent:()=>tab==='bookings'})}
+function reservationMailSettings(settings){
+ const section=node('section','card');
+ section.id='resend-connection';
+ const heading=node('h2',null,'Reservation email · Resend');
+ heading.tabIndex=-1;
+ const info=node('p','muted','Use a sending API key and a From address on a domain you verified in Resend.');
+ const keyLabel=node('label',null,'Resend API key'),keyInput=node('input');
+ keyInput.type='password';
+ keyInput.autocomplete='new-password';
+ keyInput.placeholder=state.mailKeySaved?'A key is saved. Enter a new key to replace it.':'re_…';
+ keyLabel.append(keyInput);
+ const saveKey=button('Save API key',async()=>{
+  saveKey.disabled=true;
+  try{
+   await api('/api/admin/mail-connection',{method:'POST',body:JSON.stringify({apiKey:keyInput.value.trim()})});
+   keyInput.value='';
+   state.mailKeySaved=true;
+   keyInput.placeholder='A key is saved. Enter a new key to replace it.';
+  }catch(error){status.textContent=error.message}
+  finally{saveKey.disabled=false}
+ });
+ const addresses=node('div','menu-meta-fields');
+ addresses.append(
+  input('Restaurant email · receives reservation notices',settings.restaurantEmail,v=>settings.restaurantEmail=v,'email'),
+  input('From email · verified sender',settings.fromEmail,v=>settings.fromEmail=v,'email'),
+ );
+ const saveAddresses=button('Save email addresses',()=>$('#save').click());
+ section.append(heading,info,keyLabel,saveKey,addresses,saveAddresses);
+ return section;
+}
+function settings(){
+ const s=data('site').settings;
+ edit.append(reservationMailSettings(s));
+ if(location.hash==='#resend-connection')document.getElementById('resend-connection').scrollIntoView({block:'start'});
+ s.brand||={ko:'명가',en:'Myeongga',th:'มยองกา'};s.description||={ko:'',en:'',th:''};edit.append(node('h2',null,'매장 이름 · 검색 소개'),languages(s.brand),languages(s.description));const iconCard=node('section','card');iconCard.append(node('h2',null,'사이트 아이콘 · 파비콘'),node('p','muted','브라우저 탭에 표시되는 작은 아이콘입니다. 정사각형 PNG를 권장합니다. 업로드 후 변경 내용 저장을 눌러 적용하세요.'),imageEditor(s.faviconURL||'/favicon.svg?v=3',v=>s.faviconURL=v),button('기본 금색 名 아이콘으로 복원',()=>{s.faviconURL='/favicon.svg?v=3';change();render()}));edit.append(iconCard);const printLogo=node('section','card');printLogo.append(node('h2',null,'급여 인쇄 로고'),imageEditor(s.payrollLogoURL||'/assets/myeongga-calligraphy-gold.svg?v=2',v=>s.payrollLogoURL=v));edit.append(printLogo);for(const [key,title]of [['address','매장 주소'],['phone','대표 전화'],['kakaoId','카카오톡 ID'],['lineId','LINE ID']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(node('p','muted','Resend API 키는 서버 비밀 설정으로 관리합니다. 아래 발신 주소는 Resend에서 인증한 주소여야 합니다.'));for(const [key,title]of [['privacyEmail','개인정보 문의 이메일'],['gaId','Google Analytics 측정 ID · G-로 시작'],['searchConsoleVerification','Google Search Console 소유권 인증 코드 · content 값만 입력']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(input('예약 정보 보관 일수 · 30~365',s.reservationRetentionDays,v=>s.reservationRetentionDays=Number(v),'number'))}
+async function bookings(){
+ const [{mountReservationCalendar},mail]=await Promise.all([
+  import('./reservation-admin.mjs'),api('/api/booking-config').catch(()=>null),
+ ]);
+ if(tab!=='bookings')return;
+ function openMailSettings(){
+  tab='settings';
+  render();
+  const heading=document.querySelector('#resend-connection h2');
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start'});
+ }
+ return mountReservationCalendar({host:edit,api,status,isCurrent:()=>tab==='bookings',openMailSettings,mailReady:mail?.ready});
+}
 async function stats(){
  try{
   edit.append(node('p','muted','방문 기록을 불러오는 중…'));
@@ -255,12 +302,13 @@ async function stats(){
   draw();
  }catch(e){if(tab==='stats'){edit.replaceChildren();status.textContent=e.message}}
 }
-async function orders(){const {mountOrderBoard}=await import('./pos-admin.mjs');if(tab==='orders')return mountOrderBoard({host:edit,api,status,isCurrent:()=>tab==='orders'})}
+const orderManagementAPI=(path,options)=>api(path.replace(/^\/api\/pos\//,'/api/admin/pos/'),options);
+async function orders(){const {mountOrderBoard}=await import('./pos-admin.mjs');if(tab==='orders')return mountOrderBoard({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='orders'})}
 async function employees(){const {mountEmployees}=await import('./hr-admin.mjs');if(tab==='employees')return mountEmployees({host:edit,api,status,isCurrent:()=>tab==='employees'})}
 async function tables(){const {mountTables}=await import('./pos-admin.mjs');if(tab==='tables')return mountTables({host:edit,api,status,mode:'tables',isCurrent:()=>tab==='tables'})}
 async function payroll(){const {mountPayroll}=await import('./hr-admin.mjs');if(tab==='payroll')return mountPayroll({host:edit,api,status,isCurrent:()=>tab==='payroll'})}
 async function devices(){edit.append(node('p',null,'기기 관리는 비활성화되었습니다. 주문받기는 직원 계정으로 로그인하면 모든 기기에서 사용할 수 있습니다.'))}
-async function sales(){const {mountSales}=await import('./sales-admin.mjs');if(tab==='sales')return mountSales({host:edit,api,status,isCurrent:()=>tab==='sales'})}
+async function sales(){const {mountSales}=await import('./sales-admin.mjs');if(tab==='sales')return mountSales({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='sales'})}
 async function backups(){const {mountBackups}=await import('./backups-admin.mjs');if(tab==='backups')return mountBackups({host:edit,api,status,isCurrent:()=>tab==='backups'})}
 async function attendance(){const {mountAttendance}=await import('./attendance-admin.mjs');if(tab==='attendance')return mountAttendance({host:edit,api,status,isCurrent:()=>tab==='attendance'})}
 const names={attendance:'출퇴근 · Attendance',devices:'기기관리 · Devices',sales:'정산 · 판매 통계',backups:'백업 · 복원',payroll:'급여 목록 · Payroll',orders:'주문게시판',employees:'직원관리',tables:'테이블관리 · Tables',pages:'페이지 편집',hero:'히어로 배너',menu:'차림표 · 가격',magazine:'매거진',bookings:'예약 관리',stats:'방문 기록 · 통계',settings:'사이트 설정'};

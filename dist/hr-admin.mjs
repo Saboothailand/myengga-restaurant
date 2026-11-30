@@ -6,6 +6,7 @@ import {el,money,today,labels,field,select,value,btn,table,context,modal} from '
 const profileDefaults=()=>({payType:'monthly',baseMinor:0,dailyMinor:0,cutoffDay:0,payDay:0,payMonthOffset:0,ssoStatus:'pending_registration',ssoMode:'auto',manualSsoMinor:0,hireDate:'',endDate:'',workStart:'',workEnd:'',paymentMethod:'cash',hold:false});
 const employment=e=>e.employmentStatus==='terminated'||e.payroll?.endDate&&e.payroll.endDate<=today()?'terminated':e.active?'active':'paused';
 const employmentLabel=e=>({active:'재직',terminated:'퇴사',paused:'중지'})[employment(e)];
+const isUnassigned=e=>e.name==='Employee '+e.code;
 let enlargedPhoto;const showPhoto=(img)=>{enlargedPhoto?.remove();const box=el('div',undefined,'employee-photo-enlarged'),large=el('img');large.src=img.src;large.alt=img.alt;box.append(large,el('span',img.alt));document.body.append(box);enlargedPhoto=box;const r=img.getBoundingClientRect();box.style.left=Math.max(12,Math.min(innerWidth-270,r.right+12))+'px';box.style.top=Math.max(12,Math.min(innerHeight-350,r.top))+'px'};const hidePhoto=()=>{enlargedPhoto?.remove();enlargedPhoto=null};addEventListener('keydown',e=>{if(e.key==='Escape')hidePhoto()});addEventListener('scroll',hidePhoto,true);document.addEventListener('click',e=>{if(!e.target.matches('img[role=button]'))hidePhoto()});
 const photo=e=>{const img=el('img',undefined,'pos-photo');if(e.hasPhoto)img.src=e.photo;img.alt=e.hasPhoto?e.name:'등록 사진 없음';if(e.hasPhoto){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',e.name+' 사진 확대');img.onmouseenter=()=>showPhoto(img);img.onmouseleave=hidePhoto;img.onfocus=()=>showPhoto(img);img.onblur=hidePhoto;img.onclick=()=>showPhoto(img);img.onkeydown=event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();showPhoto(img)}}}return img};
 const alert=(form,error)=>{let m=form.querySelector('[role=alert]');if(!m){m=el('p');m.setAttribute('role','alert');form.prepend(m)}m.textContent=error.message};
@@ -52,13 +53,27 @@ async function employeeOrders(c,employee){
  await draw();
 }
 function monthDates(period,p){const y=Number(period.slice(0,4)),m=Number(period.slice(5)),day=(ym,day)=>new Date(Date.UTC(y,ym-1,Math.min(day,new Date(Date.UTC(y,ym,0)).getUTCDate()))).toISOString().slice(0,10);const end=day(m,p.cutoffDay||31),prev=day(m-1,p.cutoffDay||31);return {start:p.cutoffDay?new Date(Date.parse(prev+'T12:00:00Z')+86400000).toISOString().slice(0,10):period+'-01',end}}
-async function employeeEditor(c,e,refresh){const existing=!!e;e=e||{id:crypto.randomUUID(),code:'',name:'',role:'staff',active:true,employmentStatus:'active'};const p={...profileDefaults(),...e.payroll},{d,h}=modal(existing?'직원 수정':'직원 추가'),form=el('form');let imagePath=e.photo_path||'',uploadedPhoto;
+async function employeeEditor(c,e,refresh){const existing=!!e;e=e||{id:crypto.randomUUID(),code:'',name:'',role:'staff',active:true,employmentStatus:'active'};const p={...profileDefaults(),...e.payroll},{d,h}=modal(existing?'Edit employee account':'Add employee account'),form=el('form');let imagePath=e.photo_path||'',uploadedPhoto;
  const photoEditor=createEmployeePhotoEditor(d,e);
  if(existing)h.append(btn('Order history',c.run(()=>employeeOrders(c,e))));
- form.append(photoEditor.node);
- const code=field('직원번호',e.code),name=field('이름',e.name),role=select('역할',[['staff','일반 직원'],['cashier','캐시어'],['manager','매니저']],e.role),state=select('근무 상태',[['active','재직'],['terminated','퇴사'],['paused','중지']],employment(e)),password=field('Personal password · leave blank to keep existing','','password');code.input.required=true;name.input.required=true;password.input.autocomplete='new-password';form.append(code.node,name.node,role.node,state.node,password.node,el('h3','급여 기본 설정'));
- const days=[[0,'월말'],...Array.from({length:31},(_,i)=>[i+1,(i+1)+'일'])],fields={payType:select('급여 기준',[['monthly','월급'],['daily','일급']],p.payType),baseMinor:field('월 기본급 · THB',p.baseMinor/100,'number'),dailyMinor:field('일급 · THB',p.dailyMinor/100,'number'),cutoffDay:select('급여 마감일',days,p.cutoffDay),payDay:select('급여 지급일',days,p.payDay),payMonthOffset:select('지급 월',[[0,'급여 마감 월'],[1,'다음 달']],p.payMonthOffset),paymentMethod:select('지급 방식',[['bank','은행 이체'],['cash','현금']],p.paymentMethod),hold:select('급여 보류',[[false,'정상'],[true,'보류']],p.hold),ssoStatus:select('사회보장 등록',[['pending_registration','등록 확인 필요'],['section_33','Section 33 등록'],['exempt','면제'],['not_applicable','해당 없음']],p.ssoStatus),ssoMode:select('사회보장 계산',[['auto','ERP 자동 계산'],['manual','직접 입력']],p.ssoMode),manualSsoMinor:field('직접 입력 사회보장 공제 · THB',p.manualSsoMinor/100,'number'),workStart:field('근무 시작 시각 · 태국',p.workStart,'time'),workEnd:field('근무 종료 시각 · 태국',p.workEnd,'time'),hireDate:field('입사일',p.hireDate,'date'),endDate:field('퇴사일',p.endDate,'date')};
- for(const[k,f]of Object.entries(fields)){if(k.endsWith('Minor')){f.input.min=0;f.input.step='.01'}form.append(f.node)}const save=el('button','직원 저장','primary');form.append(save);
+ const code=field('Employee ID',e.code),name=field('Employee name',isUnassigned(e)?'':e.name),role=select('역할',[['staff','일반 직원'],['cashier','캐시어'],['manager','매니저']],e.role),state=select('Employment status',[['active','Employed'],['terminated','Resigned'],['paused','Suspended']],employment(e)),password=field(e.hasPassword?'New personal password · optional':'Personal password','','password');
+ code.input.required=true;
+ code.input.maxLength=30;
+ name.input.required=true;
+ name.input.maxLength=100;
+ password.input.autocomplete='new-password';
+ password.input.minLength=4;
+ password.input.maxLength=100;
+ const updatePasswordRequirement=()=>{password.input.required=!existing&&value(state)==='active'};
+ state.input.addEventListener('change',updatePasswordRequirement);
+ updatePasswordRequirement();
+ form.append(code.node,name.node,state.node,password.node,role.node,photoEditor.node,el('h3','급여 기본 설정'));
+ const days=[[0,'월말'],...Array.from({length:31},(_,i)=>[i+1,(i+1)+'일'])],fields={payType:select('급여 기준',[['monthly','월급'],['daily','일급']],p.payType),baseMinor:field('월 기본급 · THB',p.baseMinor/100,'number'),dailyMinor:field('일급 · THB',p.dailyMinor/100,'number'),cutoffDay:select('급여 마감일',days,p.cutoffDay),payDay:select('급여 지급일',days,p.payDay),payMonthOffset:select('지급 월',[[0,'급여 마감 월'],[1,'다음 달']],p.payMonthOffset),paymentMethod:select('지급 방식',[['bank','은행 이체'],['cash','현금']],p.paymentMethod),hold:select('급여 보류',[[false,'정상'],[true,'보류']],p.hold),ssoStatus:select('사회보장 등록',[['pending_registration','등록 확인 필요'],['section_33','Section 33 등록'],['exempt','면제'],['not_applicable','해당 없음']],p.ssoStatus),ssoMode:select('사회보장 계산',[['auto','ERP 자동 계산'],['manual','직접 입력']],p.ssoMode),manualSsoMinor:field('직접 입력 사회보장 공제 · THB',p.manualSsoMinor/100,'number'),workStart:field('근무 시작 시각 · 태국',p.workStart,'time'),workEnd:field('근무 종료 시각 · 태국',p.workEnd,'time'),hireDate:field('입사일',p.hireDate,'date'),endDate:field('Resignation date',p.endDate,'date')};
+ const requireResignationDate=()=>{fields.endDate.input.required=value(state)==='terminated'};
+ state.input.addEventListener('change',requireResignationDate);
+ requireResignationDate();
+ form.insertBefore(fields.endDate.node,password.node);
+ for(const[k,f]of Object.entries(fields)){if(k.endsWith('Minor')){f.input.min=0;f.input.step='.01'}if(k!=='endDate')form.append(f.node)}const save=el('button','직원 저장','primary');form.append(save);
  form.onsubmit=async event=>{
   event.preventDefault();
   save.disabled=true;
@@ -84,7 +99,54 @@ async function employeeEditor(c,e,refresh){const existing=!!e;e=e||{id:crypto.ra
  h.append(form);
 
 }
-export async function mountEmployees(options){const c=context(options);let filter='all';async function draw(){const employees=await c.api('/api/admin/pos/roster');if(!c.active())return;c.box.replaceChildren();const controls=el('div',undefined,'filters'),state=select('근무 상태',[['all','전체 직원'],['active','재직'],['terminated','퇴사'],['paused','중지']],filter);state.input.onchange=()=>{filter=value(state);c.run(draw)()};controls.append(state.node,btn('직원 추가',c.run(()=>employeeEditor(c,null,draw)),'primary'));c.box.append(controls);const rows=employees.filter(e=>!e.deleted&&(filter==='all'||employment(e)===filter));c.box.append(table(['사진','직원번호','이름','역할','근무 상태','급여 기준','급여 금액','근무 시각','입사일','관리','퇴사일'],rows.map(e=>{const actions=el('div',undefined,'actions');actions.append(btn('Order history',c.run(()=>employeeOrders(c,e))),btn('수정',c.run(()=>employeeEditor(c,e,draw))),btn('보관함으로 이동',c.run(async()=>{await c.post('/api/admin/pos/employee',{id:e.id,revision:e.revision,remove:true,label:e.name+' 직원'});hidePhoto();await draw();c.status.textContent='직원을 목록에서 삭제하고 보관함으로 이동했습니다. 급여 이력은 유지됩니다.'})));return [photo(e),e.code,e.name,labels[e.role],employmentLabel(e),e.payroll?.payType==='daily'?'일급':'월급',e.payroll?money(e.payroll.payType==='daily'?e.payroll.dailyMinor:e.payroll.baseMinor):'—',(e.payroll?.workStart||'—')+' ~ '+(e.payroll?.workEnd||'—'),e.payroll?.hireDate||'—',actions,e.payroll?.endDate||'—']})));if(!rows.length)c.box.append(el('p','등록된 직원이 없습니다.'))}await c.run(draw)()}
+export async function mountEmployees(options){
+ const c=context(options);
+ let filter='all',query='';
+ async function draw(){
+  const employees=await c.api('/api/admin/pos/roster');
+  if(!c.active())return;
+  c.box.replaceChildren();
+  const controls=el('div',undefined,'filters');
+  const search=field('Find employee by ID or name',query,'search');
+  const state=select('Employment status',[
+   ['all','All employees'],['active','Employed'],['terminated','Resigned'],['paused','Suspended'],['unassigned','Unassigned'],
+  ],filter);
+  const list=el('div');
+  const statuses={active:'Employed',terminated:'Resigned',paused:'Suspended'};
+  function renderList(){
+   const term=query.trim().toLowerCase();
+   const rows=employees.filter(e=>!e.deleted&&
+    (filter==='all'||(filter==='unassigned'?isUnassigned(e):employment(e)===filter))&&
+    (!term||[e.code,e.name].some(value=>value.toLowerCase().includes(term))));
+   rows.sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));
+   list.replaceChildren(table(['Photo','Employee ID','Employee name','Employment status','Personal password','Role','Pay type','Pay','Shift','Hire date','Actions','Resignation date'],rows.map(e=>{
+    const actions=el('div',undefined,'actions');
+    actions.append(
+     btn('Edit account',c.run(()=>employeeEditor(c,e,draw))),
+     btn('Order history',c.run(()=>employeeOrders(c,e))),
+     btn('Archive',c.run(async()=>{
+      await c.post('/api/admin/pos/employee',{id:e.id,revision:e.revision,remove:true,label:e.name});
+      hidePhoto();
+      await draw();
+     })),
+    );
+    return [
+     photo(e),e.code,isUnassigned(e)?'Unassigned':e.name,statuses[employment(e)],
+     e.hasPassword?'Set':'Not set',labels[e.role],e.payroll?.payType==='daily'?'Daily':'Monthly',
+     e.payroll?money(e.payroll.payType==='daily'?e.payroll.dailyMinor:e.payroll.baseMinor):'—',
+     (e.payroll?.workStart||'—')+' ~ '+(e.payroll?.workEnd||'—'),e.payroll?.hireDate||'—',actions,e.payroll?.endDate||'—',
+    ];
+   })));
+   if(!rows.length)list.append(el('p','No matching employees.'));
+  }
+  search.input.oninput=()=>{query=value(search);renderList()};
+  state.input.onchange=()=>{filter=value(state);renderList()};
+  controls.append(search.node,state.node,btn('Add employee',c.run(()=>employeeEditor(c,null,draw)),'primary'));
+  c.box.append(controls,list);
+  renderList();
+ }
+ await c.run(draw)();
+}
 async function calculate(c,e,old,period,refresh){const {d,h}=modal(e.name+' · '+period+' 급여'),form=el('form'),inputs=old?.body.input||{},fields={},mode=select('OT 입력 방식',[['hours','시간 × 관리자 설정 단가'],['manual','OT 금액 직접 입력']],inputs.otMode||'hours');form.append(mode.node);h.append(el('p',employmentLabel(e)+(e.payroll?.endDate?' · 퇴사일 '+e.payroll.endDate:'')));for(const[k,label]of Object.entries({daysWorked:'근무일',absentDays:'결근일',weekdayOT:'평일 연장근무 · 시간',offdayOT:'휴무일 근무 · 시간',holidayOT:'공휴일 OT · 시간',weekdayOTMinor:'평일 OT 직접 금액 · THB',offdayOTMinor:'휴무일 OT 직접 금액 · THB',holidayOTMinor:'공휴일 OT 직접 금액 · THB',holidayDays:'공휴일 근무일',advanceMinor:'가불 · THB',uniformMinor:'유니폼 공제 · THB',nopayMinor:'무급 공제 · THB',otherMinor:'기타 공제 · THB'})){const f=field(label,k.endsWith('Minor')?(inputs[k]||0)/100:inputs[k]||0,'number');f.input.min=0;f.input.max=k.endsWith('Minor')?1000000:k.endsWith('OT')?744:31;f.input.step=k.endsWith('Minor')?'.01':'.5';fields[k]=f;form.append(f.node)}const loadAttendance=btn('출퇴근 기록에서 일수·승인 OT 불러오기',c.run(async()=>{const source=await c.api('/api/admin/pos/attendance?'+new URLSearchParams({period,employeeId:e.id}));for(const[k,v]of Object.entries(source.summary))if(fields[k])fields[k].input.value=v}));form.append(loadAttendance);const save=el('button','ERP 계산 · 초안 저장','primary');form.append(save);form.onsubmit=async event=>{event.preventDefault();save.disabled=true;try{const input={...Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,k.endsWith('Minor')?Math.round(Number(value(f))*100):Number(value(f))])),otMode:value(mode)};await c.post('/api/admin/pos/payroll',{employeeId:e.id,period,revision:old?.revision||0,input});d.close();await refresh()}catch(error){alert(form,error)}finally{save.disabled=false}};h.append(form)}
 async function paymentRecord(c,r,refresh){const paid=r.body.paymentStatus==='paid',{d,h}=modal(paid?'지급 기록 정정':'급여 지급 기록'),date=field('실제 지급일',today(),'date'),method=select('지급 방식',[['bank','은행 이체'],['cash','현금']],r.body.profile.paymentMethod||'cash'),reason=field(paid?'정정 사유':'지급 기록 메모');h.append(el('p',r.body.employeeName+' · '+money(r.body.amountsMinor.net_pay)));if(!paid)h.append(date.node,method.node);h.append(reason.node,btn(paid?'미지급으로 정정':'지급한 내역 기록',c.run(async()=>{await c.post('/api/admin/pos/payroll',{id:r.id,revision:r.revision,action:paid?'undo_paid':'record_paid',reason:value(reason),paidDate:value(date),paymentMethod:value(method)});d.close();await refresh()}),'primary'))}
 export async function mountPayroll(options){const c=context(options);let period=today().slice(0,7),filter='all',grouping='pay_type',rows=[];

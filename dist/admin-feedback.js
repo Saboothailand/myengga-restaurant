@@ -26,7 +26,7 @@
   let name=names[path],danger=!!b.remove||path==='/api/admin/pos/device',accept=danger?'삭제':'저장';
   if(path==='/api/admin/pos/payroll'&&b.action==='record_paid')name='급여 지급 내역 기록';
   if(path==='/api/admin/reservation'){name=({confirm:'예약 확정 및 안내메일 발송',cancel:'예약 취소',retry:'예약 안내메일 재시도'})[b.action];danger=b.action==='cancel'}
-  if(path==='/api/pos/order'){name=({confirm:'주문 확정',correct:'메뉴·수량 수정',cancel:'전체 주문 취소',close:'처리 완료',settle:'결제한 금액의 장부 기록 및 테이블 종료'})[b.action];danger=b.action==='cancel'||b.action==='correct'}
+  if(path==='/api/pos/order'||path==='/api/admin/pos/order'){name=({confirm:'주문 확정',correct:'메뉴·수량 수정',cancel:'전체 주문 취소',close:'처리 완료',settle:'결제한 금액의 장부 기록 및 테이블 종료'})[b.action];danger=b.action==='cancel'||b.action==='correct'}
   if(!name)return null;
   const label=b.label||b.name||(b.number?b.floor+'층 '+b.number+'번':'');
   const message=danger?`${label?label+'\n':''}${name}\n선택한 항목을 ${b.remove?'삭제':b.action==='cancel'?'취소':'변경'}하시겠습니까?\n${b.remove?'삭제한 자료는 목록에서 제외되며, 보관함에서 복원할 수 있습니다.':'처리 내역과 변경 이력은 보존됩니다.'}`:`${label?label+'\n':''}${name}\n이 내용을 저장·처리하시겠습니까?`;

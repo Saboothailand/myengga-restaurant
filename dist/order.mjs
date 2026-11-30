@@ -9,17 +9,11 @@ Object.assign(messages,{
  dark:['어둡게','มืด','အမှောင်'],
  staffLogin:['직원 로그인','เข้าสู่ระบบพนักงาน','ဝန်ထမ်း ဝင်ရန်'],
  signIn:['로그인','เข้าสู่ระบบ','ဝင်ရန်'],
- sharedLogin:['공용 계정으로 로그인','เข้าสู่ระบบด้วยบัญชีส่วนกลาง','ဘုံအကောင့်ဖြင့် ဝင်ရန်'],
- personalLogin:['직원번호로 로그인','เข้าสู่ระบบด้วยรหัสพนักงาน','ဝန်ထမ်းနံပါတ်ဖြင့် ဝင်ရန်'],
  loading:['불러오는 중…','กำลังโหลด…','ဖွင့်နေပါသည်…'],
- sharedLoginHelp:['공용 직원 계정으로 로그인한 뒤 다음 화면에서 직원번호를 입력하세요.','เข้าสู่ระบบด้วยบัญชีพนักงานส่วนกลาง แล้วกรอกรหัสพนักงานในหน้าถัดไป','ဤနေရာတွင် ဝန်ထမ်းသုံး ဘုံအကောင့်ဖြင့် ဝင်ပါ။ နောက်တစ်ဆင့်တွင် ဝန်ထမ်းနံပါတ်ကို ထည့်ပါ။'],
  personalPassword:['개인 비밀번호 (설정된 경우)','รหัสผ่านส่วนตัว (ถ้ามี)','ကိုယ်ပိုင် စကားဝှက် (သတ်မှတ်ထားလျှင်)'],
  signOut:['로그아웃','ออกจากระบบ','ထွက်မည်'],
- admin:['관리자','ผู้ดูแล','စီမံသူ'],
- dashboard:['관리자 화면','หน้าผู้ดูแล','စီမံသူ စာမျက်နှာ'],
  small:['소','เล็ก','အသေး'],
  large:['대','ใหญ่','အကြီး'],
- loginError:['아이디 또는 비밀번호를 확인해 주세요.','ตรวจสอบชื่อผู้ใช้หรือรหัสผ่าน','အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက်ကို စစ်ဆေးပါ။'],
  employeeLoginError:['직원번호와 비밀번호를 확인해 주세요.','ตรวจสอบรหัสพนักงานและรหัสผ่าน','ဝန်ထမ်းနံပါတ်နှင့် စကားဝှက်ကို စစ်ဆေးပါ။'],
  tooMany:['잠시 후 다시 시도해 주세요.','โปรดลองอีกครั้งในภายหลัง','ခဏစောင့်ပြီး ထပ်ကြိုးစားပါ။'],
  searchMenu:['메뉴 검색','ค้นหาเมนู','မီနူး ရှာရန်'],
@@ -53,7 +47,7 @@ async function api(path,data){
  const headers={'X-Myengga-Device':window.__MG_DEVICE?.id||''};
  const r=await fetch(path,data?{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(data)}:{headers});
  const result=await r.json();
- if(r.status===401&&employee?.role==='staff'&&!config?.admin){
+ if(r.status===401&&employee?.role==='staff'){
   employee=null;
   table=null;
   cart=[];
@@ -73,7 +67,6 @@ function report(error){
  if(error.status===429)key='tooMany';
  else if(error.status===409)key='orderChanged';
  else if([401,403].includes(error.status)){
-  if(step==='access')key='loginError';
   if(step==='employee'||step==='direct')key='employeeLoginError';
  }
  message.textContent=t(key);
@@ -82,9 +75,9 @@ async function load(){
  try{
   config=await api('/api/pos/config');
   employee=config.employee;
-  if(config.admin||employee?.role==='staff')step='floors';
+  if(employee?.role==='staff')step='floors';
   else if(config.deviceRequired&&!config.devicePaired)step='pair';
-  else if(config.deviceRequired||config.staffAccess)step='employee';
+  else if(config.deviceRequired)step='employee';
   else step='direct';
   draw();
  }catch(error){
@@ -181,31 +174,8 @@ function draw(){
  root.dataset.step=step;
  root.replaceChildren();message.textContent='';document.documentElement.lang=lang;language.value=lang;localizeHeader();
  if(step==='loading'){root.append(el('p',null,t('loading')));return}
- if(step==='access'){
-  const usernameLabel={ko:'공용 계정 아이디',th:'ชื่อบัญชีส่วนกลาง',my:'ဘုံအကောင့်အမည်'}[lang];
-  const username=field(usernameLabel),password=field(t('password'),'password');
-  username.input.autocomplete='username';
-  username.input.autocapitalize='none';
-  username.input.required=true;
-  password.input.autocomplete='current-password';
-  password.input.required=true;
-  const form=el('form'),submit=el('button','primary',t('signIn'));
-  submit.type='submit';
-  form.append(username.label,password.label,submit);
-  form.onsubmit=async event=>{
-   event.preventDefault();
-   submit.disabled=true;
-   try{
-    await api('/api/pos/access',{username:username.input.value.trim(),password:password.input.value});
-    await load();
-   }catch(error){report(error);submit.disabled=false}
-  };
-  root.append(el('h1',null,t('sharedLogin')),el('p',null,t('sharedLoginHelp')),form,
-   button(t('personalLogin'),()=>{step='direct';draw()}));
-  return;
- }
  if(step==='pair'){
-  root.append(el('h1',null,t('connect')),el('p','device-number',window.__MG_DEVICE?.number||''));if(config?.admin)root.append(button(t('useDevice'),async()=>{try{await api('/api/admin/pos/connect-device',{clientDeviceId:window.__MG_DEVICE?.id});await load()}catch(e){report(e)}},'primary'));
+  root.append(el('h1',null,t('connect')),el('p','device-number',window.__MG_DEVICE?.number||''));
   const code=field(t('pair'));code.input.inputMode='numeric';code.input.pattern='[0-9]{6}';code.input.maxLength=6;const form=el('form');form.append(code.label);const b=el('button','primary',t('connect'));b.type='submit';form.append(b);form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await api('/api/pos/pair',{code:code.input.value,clientDeviceId:window.__MG_DEVICE?.id});await load()}catch(e){report(e);b.disabled=false}};root.append(form);return;
  }
  if(step==='direct'||step==='employee'){
@@ -230,19 +200,12 @@ function draw(){
    }catch(error){report(error);submit.disabled=false}
   };
   root.append(el('h1',null,t(direct?'staffLogin':'employee')),form);
-  if(direct&&config?.sharedLoginAvailable)root.append(button(t('sharedLogin'),()=>{step='access';draw()}));
   return;
  }
 
  const identity=el('div','order-identity');
- if(config.admin){
-  const dashboard=el('a',null,t('dashboard'));
-  dashboard.href='/admin';
-  identity.append(el('span',null,t('admin')),dashboard);
- }else{
-  const displayName=employee.name==='Employee '+employee.code?t('name'):employee.name;
-  identity.append(el('span',null,displayName+' · '+employee.code+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('signOut'),logout));
- }
+ const displayName=employee.name==='Employee '+employee.code?t('name'):employee.name;
+ identity.append(el('span',null,displayName+' · '+employee.code+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('signOut'),logout));
  root.append(identity);
  if(step==='floors'){
   root.append(el('h1',null,t('floors')));const floors=el('div','floor-grid');for(const n of [1,2])floors.append(button(t(n===1?'floor1':'floor2'),()=>{floor=n;step='tables';draw()},'primary'));root.append(floors);return;
