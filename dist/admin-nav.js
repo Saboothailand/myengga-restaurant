@@ -7,7 +7,7 @@
  toggle.type='button';toggle.className='admin-menu-toggle';
  toggle.setAttribute('aria-label','관리자 메뉴 열기');toggle.setAttribute('aria-controls',sidebar.id);toggle.setAttribute('aria-expanded','false');
  toggle.innerHTML='<span aria-hidden="true">☰</span>';
- header.prepend(toggle);
+ (header.querySelector('.admin-header-left')||header).prepend(toggle);
  const bar=document.createElement('div');bar.className='admin-drawer-heading';
  const title=document.createElement('strong');title.textContent='관리 메뉴 · Menu';
  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','관리자 메뉴 닫기');

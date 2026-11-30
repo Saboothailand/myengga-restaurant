@@ -250,7 +250,7 @@ function settings(){
  s.brand||={ko:'명가',en:'Myeongga',th:'มยองกา'};s.description||={ko:'',en:'',th:''};edit.append(node('h2',null,'매장 이름 · 검색 소개'),languages(s.brand),languages(s.description));const iconCard=node('section','card');iconCard.append(node('h2',null,'사이트 아이콘 · 파비콘'),node('p','muted','브라우저 탭에 표시되는 작은 아이콘입니다. 정사각형 PNG를 권장합니다. 업로드 후 변경 내용 저장을 눌러 적용하세요.'),imageEditor(s.faviconURL||'/favicon.svg?v=3',v=>s.faviconURL=v),button('기본 금색 名 아이콘으로 복원',()=>{s.faviconURL='/favicon.svg?v=3';change();render()}));edit.append(iconCard);const printLogo=node('section','card');printLogo.append(node('h2',null,'급여 인쇄 로고'),imageEditor(s.payrollLogoURL||'/assets/myeongga-calligraphy-gold.svg?v=2',v=>s.payrollLogoURL=v));edit.append(printLogo);for(const [key,title]of [['address','매장 주소'],['phone','대표 전화'],['kakaoId','카카오톡 ID'],['lineId','LINE ID']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(node('p','muted','Resend API 키는 서버 비밀 설정으로 관리합니다. 아래 발신 주소는 Resend에서 인증한 주소여야 합니다.'));for(const [key,title]of [['privacyEmail','개인정보 문의 이메일'],['gaId','Google Analytics 측정 ID · G-로 시작'],['searchConsoleVerification','Google Search Console 소유권 인증 코드 · content 값만 입력']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(input('예약 정보 보관 일수 · 30~365',s.reservationRetentionDays,v=>s.reservationRetentionDays=Number(v),'number'))}
 async function bookings(){
  const [{mountReservationCalendar},mail]=await Promise.all([
-  import('./reservation-admin.mjs'),api('/api/booking-config').catch(()=>null),
+  import('./reservation-admin.mjs?v=20261130a'),api('/api/booking-config').catch(()=>null),
  ]);
  if(tab!=='bookings')return;
  function openMailSettings(){
@@ -303,7 +303,12 @@ async function stats(){
  }catch(e){if(tab==='stats'){edit.replaceChildren();status.textContent=e.message}}
 }
 const orderManagementAPI=(path,options)=>api(path.replace(/^\/api\/pos\//,'/api/admin/pos/'),options);
-async function orders(){const {mountOrderBoard}=await import('./pos-admin.mjs');if(tab==='orders')return mountOrderBoard({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='orders'})}
+let orderPreview;
+async function orders(){
+ const preview=orderPreview;orderPreview=undefined;
+ const {mountOrderBoard}=await import('./pos-admin.mjs?v=20261130a');
+ if(tab==='orders')return mountOrderBoard({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='orders',preview});
+}
 async function employees(){const {mountEmployees}=await import('./hr-admin.mjs');if(tab==='employees')return mountEmployees({host:edit,api,status,isCurrent:()=>tab==='employees'})}
 async function tables(){const {mountTables}=await import('./pos-admin.mjs');if(tab==='tables')return mountTables({host:edit,api,status,mode:'tables',isCurrent:()=>tab==='tables'})}
 async function payroll(){const {mountPayroll}=await import('./hr-admin.mjs');if(tab==='payroll')return mountPayroll({host:edit,api,status,isCurrent:()=>tab==='payroll'})}
@@ -315,4 +320,10 @@ const names={attendance:'출퇴근 · Attendance',devices:'기기관리 · Devic
 function render(){if(!Object.hasOwn(names,tab))tab='bookings';edit.replaceChildren();$('#title').textContent=names[tab];document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('#save').hidden=['bookings','stats','orders','employees','tables','payroll','devices','sales','backups','attendance'].includes(tab);({pages,hero,menu,magazine,settings,bookings,stats,orders,employees,tables,payroll,devices,sales,backups,attendance})[tab]()}
 async function load(){try{state=await api('/api/admin/state');dirty=false;dirtyKeys.clear();$('#workspace').hidden=false;$('#login').hidden=true;$('#account').textContent=state.user.name+(state.user.local?' · 로컬 편집':'');status.textContent='';render()}catch(e){$('#login').hidden=false;$('#workspace').hidden=true;$('#login-message').textContent=e.message}}
 $('#password-login').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;try{await api('/api/auth/password',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f)))});f.reset();await load()}catch(error){$('#login-message').textContent=error.message}finally{b.disabled=false}};$('#save').onclick=async()=>{const key=tab==='menu'?'menu':tab==='magazine'?'magazine':'site';$('#save').disabled=true;status.textContent='저장 중…';try{const r=await api('/api/admin/document',{method:'PUT',body:JSON.stringify({key,...state.documents[key]})});state.documents[key].revision=r.revision;dirtyKeys.delete(key);dirty=dirtyKeys.size>0;status.textContent='저장했습니다. 사이트에 반영되었습니다.'}catch(e){status.textContent=e.message}finally{$('#save').disabled=false}};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 현재 변경을 유지한 채 화면을 이동할까요?'))return;tab=b.dataset.tab;query='';status.textContent='';render()});$('#logout').onclick=async()=>{await api('/api/auth/logout',{method:'POST'}).catch(()=>{});location.href='index.html'};addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});load();})();
+function openSection(section,preview){
+ if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 현재 변경을 유지한 채 화면을 이동할까요?'))return false;
+ tab=section;orderPreview=preview;query='';status.textContent='';render();return true
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openSection(b.dataset.tab));
+import('./admin-header.mjs').then(({mountAdminHeader})=>mountAdminHeader({workspace:$('#workspace'),api,openSection}));
+$('#logout').onclick=async()=>{await api('/api/auth/logout',{method:'POST'}).catch(()=>{});location.href='index.html'};addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});load();})();

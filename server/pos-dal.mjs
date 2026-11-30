@@ -9,6 +9,19 @@ export async function list(env,kind){return ((await env.DB.prepare('SELECT * FRO
 export async function employeeByCode(env,code){return unpack(await env.DB.prepare("SELECT * FROM pos_records WHERE company_id=? AND site_id=? AND kind='employee' AND deleted_at IS NULL AND json_extract(body,'$.code')=?").bind(company(env),site,code).first())}
 export async function allEmployees(env){return ((await env.DB.prepare("SELECT * FROM pos_records WHERE company_id=? AND site_id=? AND kind='employee' ORDER BY created_at,id").bind(company(env),site).all()).results||[]).map(unpack)}
 export async function orders(env,from,to){return ((await env.DB.prepare("SELECT * FROM pos_records WHERE company_id=? AND site_id=? AND kind='order' AND deleted_at IS NULL AND json_extract(body,'$.date')>=? AND json_extract(body,'$.date')<=? ORDER BY created_at DESC,id").bind(company(env),site,from,to).all()).results||[]).map(unpack)}
+export async function newOrders(env){
+ const {results:rows=[]}=await env.DB.prepare(`
+  SELECT id, updated_at AS updatedAt,
+   json_extract(body,'$.number') AS number, json_extract(body,'$.date') AS date,
+   json_extract(body,'$.table.floor') AS floor, json_extract(body,'$.table.number') AS tableNumber,
+   COUNT(*) OVER () AS count
+  FROM pos_records
+  WHERE company_id=? AND site_id=? AND kind='order' AND deleted_at IS NULL
+   AND json_extract(body,'$.status')='pending'
+  ORDER BY updated_at DESC,id LIMIT 5
+ `).bind(company(env),site).all();
+ return {count:rows[0]?.count||0,orders:rows.map(({count,...order})=>order)};
+}
 export async function tableOrder(env,id){return unpack(await env.DB.prepare("SELECT * FROM pos_records WHERE company_id=? AND site_id=? AND kind='order' AND deleted_at IS NULL AND json_extract(body,'$.tableId')=? AND json_extract(body,'$.status') IN ('pending','confirmed')").bind(company(env),site,id).first())}
 export async function saveLocal(env,who,kind,id,data,previous,reason,deleted=false){
  const stamp=new Date().toISOString(),revision=(previous?.revision||0)+1;

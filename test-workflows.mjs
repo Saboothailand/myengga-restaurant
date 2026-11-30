@@ -69,6 +69,21 @@ test('admin cookies authorize only the admin order board while cashier cookies a
   assert.equal((await f.call('/api/admin/pos/roster',null,session)).status,200);
   assert.equal((await f.call('/api/pos/orders',null,session+'; '+f.cc)).status,200);
   await assert.rejects(()=>f.call('/api/admin/pos/orders',null,f.cc),error=>error.status===401);
+  await assert.rejects(()=>f.call('/api/admin/pos/new-orders',null,f.cc),error=>error.status===401);
+  assert.deepEqual((await f.call('/api/admin/pos/new-orders',null,session)).data,{count:0,orders:[]});
+  const insert=f.sqlite.prepare("INSERT INTO pos_records (company_id,site_id,id,kind,body,revision,created_at,updated_at,deleted_at) VALUES (?,'myengga',?,'order',?,1,?,?,?)");
+  for(let i=1;i<=9;i++){
+   const stamp='2026-10-31T00:00:0'+i+'Z';
+   insert.run(i===9?'foreign':f.env.COMPANY_ID,'order-fixture-'+i,JSON.stringify({
+    status:i===7?'confirmed':'pending',number:'MG-'+i,date:'2026-10-31',table:{floor:2,number:'A'},employee:{name:'Private fixture'}
+   }),stamp,stamp,i===8?stamp:null);
+  }
+  const summary=(await f.call('/api/admin/pos/new-orders',null,session)).data;
+  assert.equal(summary.count,6);
+  assert.deepEqual(summary.orders.map(order=>order.number),['MG-6','MG-5','MG-4','MG-3','MG-2']);
+  assert.deepEqual(summary.orders[0],{
+   id:'order-fixture-6',number:'MG-6',date:'2026-10-31',floor:2,tableNumber:'A',updatedAt:'2026-10-31T00:00:06Z',
+  });
  }finally{
   f.close();
  }

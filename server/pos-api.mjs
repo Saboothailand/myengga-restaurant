@@ -123,6 +123,10 @@ export async function posAPI(req,env){
  }
  if(p.startsWith('/api/admin/pos/')){
   const who=await admin(req,env);
+  if(p==='/api/admin/pos/new-orders'){
+   need(req.method==='GET',405);
+   return json(await dal.newOrders(env));
+  }
   if(p==='/api/admin/pos/employee-orders'){
    need(req.method==='GET',405);
    const employeeId=u.searchParams.get('employeeId');
