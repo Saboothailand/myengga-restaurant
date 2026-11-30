@@ -207,7 +207,8 @@ function draw(){
  }
 
  const identity=el('div','order-identity');
- const displayName=!employee.name||[employee.code,'Employee '+employee.code,'Staff '+employee.code].includes(employee.name)?employee.code:employee.name+' · '+employee.code;
+ const registeredName=employee.name&&![employee.code,'Employee '+employee.code,'Staff '+employee.code].includes(employee.name)?employee.name:'';
+ const displayName='Staff Number '+employee.code+(registeredName?' · '+registeredName:'');
  identity.append(el('span',null,displayName+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('signOut'),logout));
  root.append(identity);
  if(step==='floors'){
