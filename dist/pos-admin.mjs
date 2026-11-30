@@ -12,26 +12,25 @@ function table(headers,rows){const wrap=el('div',undefined,'table-wrap'),t=el('t
 function context({host,api,status,isCurrent=()=>true}){const post=(url,data)=>api(url,{method:'POST',body:JSON.stringify(data)}),error=e=>{status.textContent=e.message;const d=document.querySelector('dialog[open]');if(d){let m=d.querySelector('[role=alert]');if(!m){m=el('p');m.setAttribute('role','alert');d.prepend(m)}m.textContent=e.message}},run=fn=>async()=>{try{await fn()}catch(e){error(e)}},box=el('section',undefined,'pos-admin');host.replaceChildren(box);return {box,post,error,run,api,status,active:()=>isCurrent()&&box.isConnected}}
 function modal(title){const d=el('dialog',undefined,'pos-dialog'),h=el('div');h.append(el('h2',title));d.append(h);document.body.append(d);d.addEventListener('close',()=>d.remove());h.append(btn('닫기',()=>d.close()));d.showModal();return {d,h}}
 export async function mountTables(options){
- const c=context(options);
+ const c=context(options);let selectedFloor;
  async function draw(){
   const s=await c.api('/api/admin/pos/state');if(!c.active())return;c.box.replaceChildren();
   if(options.mode!=='devices'){
-   const floors=s.floors||[],newFloor=el('form',undefined,'card'),floorNumber=field('층수 / Floor number','','number');
+   const floors=s.floors||[];if(!floors.some(f=>f.number===selectedFloor))selectedFloor=floors[0]?.number;
+   const setup=el('div',undefined,'table-setup-grid'),newFloor=el('form',undefined,'card'),floorNumber=field('층수 / Floor number','','number');
    floorNumber.input.required=true;floorNumber.input.min=1;floorNumber.input.max=999;floorNumber.input.step=1;
    const addFloor=el('button','층 추가 / Add floor','primary');
    newFloor.append(el('h2','층 관리 · Floors'),floorNumber.node,addFloor);
-   newFloor.onsubmit=event=>{event.preventDefault();if(addFloor.disabled)return;addFloor.disabled=true;c.run(async()=>{try{await c.post('/api/admin/pos/floor',{number:Number(value(floorNumber)),label:value(floorNumber)+'층'});await draw()}finally{addFloor.disabled=false}})()};
-   c.box.append(newFloor,table(['층 / Floor','테이블 수 / Tables','관리 / Actions'],floors.map(f=>[
-    f.number+'층',s.tables.filter(t=>t.floor===f.number).length,
-    btn('층 삭제 / Delete floor',c.run(async()=>{await c.post('/api/admin/pos/floor',{number:f.number,revision:f.revision,remove:true,label:f.number+'층'});await draw();c.status.textContent='층을 보관함으로 이동했습니다.'}),'danger'),
-   ])));
-   const newTable=el('form',undefined,'card'),floor=select('층',floors.map(f=>[f.number,f.number+'층']),floors[0]?.number),number=field('테이블 번호');
+   newFloor.onsubmit=event=>{event.preventDefault();if(addFloor.disabled)return;addFloor.disabled=true;c.run(async()=>{try{await c.post('/api/admin/pos/floor',{number:Number(value(floorNumber)),label:value(floorNumber)+'층'});selectedFloor=Number(value(floorNumber));await draw()}finally{addFloor.disabled=false}})()};
+   const newTable=el('form',undefined,'card'),floor=select('층',floors.map(f=>[f.number,f.number+'층']),selectedFloor),number=field('테이블 번호');
+   const suggestNumber=()=>{const used=s.tables.filter(t=>t.floor===Number(value(floor))).map(t=>/^\d+$/.test(t.number)?Number(t.number):0).filter(Number.isSafeInteger);const next=Math.max(0,...used)+1;number.input.value=Number.isSafeInteger(next)?String(next):''};
+   floor.input.onchange=()=>{selectedFloor=Number(value(floor));suggestNumber()};suggestNumber();
    number.input.required=true;number.input.maxLength=20;
    const add=el('button','추가','primary');add.disabled=!floors.length;
    newTable.append(el('h2','테이블 추가'),floor.node,number.node,add);
    if(!floors.length)newTable.append(el('p','테이블을 추가하려면 먼저 층을 등록해 주세요.'));
-   newTable.onsubmit=event=>{event.preventDefault();if(add.disabled)return;add.disabled=true;c.run(async()=>{try{await c.post('/api/admin/pos/table',{floor:Number(value(floor)),number:value(number)});await draw()}finally{add.disabled=false}})()};
-   c.box.append(newTable,table(['층','테이블','사용','진행 중 주문','관리'],s.tables.map(t=>[t.floor+'층',t.number,t.active?'사용 중':'중지',t.openOrder||'없음',btn('삭제',c.run(async()=>{await c.post('/api/admin/pos/table',{id:t.id,revision:t.revision,remove:true,label:t.floor+'층 '+t.number+'번 테이블'});await draw();c.status.textContent='테이블을 목록에서 삭제하고 보관함으로 이동했습니다.'}),'danger')])));
+   newTable.onsubmit=event=>{event.preventDefault();if(add.disabled)return;add.disabled=true;c.run(async()=>{try{await c.post('/api/admin/pos/table',{floor:Number(value(floor)),number:value(number)});selectedFloor=Number(value(floor));await draw()}finally{add.disabled=false}})()};
+   setup.append(newFloor,newTable);c.box.append(setup,el('h2','층 목록 · Floors'),table(['층 / Floor','테이블 수 / Tables','관리 / Actions'],floors.map(f=>[f.number+'층',s.tables.filter(t=>t.floor===f.number).length,btn('층 삭제 / Delete floor',c.run(async()=>{await c.post('/api/admin/pos/floor',{number:f.number,revision:f.revision,remove:true,label:f.number+'층'});await draw();c.status.textContent='층을 보관함으로 이동했습니다.'}),'danger')])),el('h2','테이블 목록 · Tables'),table(['층','테이블','사용','진행 중 주문','관리'],s.tables.map(t=>[t.floor+'층',t.number,t.active?'사용 중':'중지',t.openOrder||'없음',btn('삭제',c.run(async()=>{await c.post('/api/admin/pos/table',{id:t.id,revision:t.revision,remove:true,label:t.floor+'층 '+t.number+'번 테이블'});await draw();c.status.textContent='테이블을 목록에서 삭제하고 보관함으로 이동했습니다.'}),'danger')])));
   }
   if(options.mode!=='tables'){
    const pair=el('div',undefined,'card'),name=field('기기 이름','모바일 주문 기기'),code=el('p');pair.append(el('h2','주문 기기 연결'),name.node,btn('연결번호 발급',c.run(async()=>{const r=await c.post('/api/admin/pos/pair',{name:value(name)});code.textContent=r.code+' · 5분 이내 주문받기 화면에 입력';})),code);c.box.append(pair);

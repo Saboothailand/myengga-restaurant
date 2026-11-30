@@ -207,8 +207,8 @@ function draw(){
  }
 
  const identity=el('div','order-identity');
- const displayName=employee.name==='Employee '+employee.code?t('name'):employee.name;
- identity.append(el('span',null,displayName+' · '+employee.code+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('signOut'),logout));
+ const displayName=!employee.name||[employee.code,'Employee '+employee.code,'Staff '+employee.code].includes(employee.name)?employee.code:employee.name+' · '+employee.code;
+ identity.append(el('span',null,displayName+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('signOut'),logout));
  root.append(identity);
  if(step==='floors'){
   root.append(el('h1',null,t('floors')));const floors=el('div','floor-grid');for(const {number:n} of config.floors||[])floors.append(button(floorLabel(n),()=>{floor=n;step='tables';draw()},'primary'));root.append(floors);if(!config.floors?.length)root.append(el('p',null,t('noFloors')));return;

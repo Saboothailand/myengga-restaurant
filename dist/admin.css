@@ -253,3 +253,10 @@ nav.admin-navigation{display:block;margin-top:22px}.admin-nav-group{display:grid
  .settings-key-row,.settings-email-fields,.settings-language-fields>.languages{grid-template-columns:minmax(0,1fr)}
  .settings-key-row>button{justify-self:start}
 }
+
+.table-setup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;margin-bottom:24px}
+.table-setup-grid>.card{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.table-setup-grid>.card>h2{margin:0 0 4px}
+.table-setup-grid>.card>label{margin:0}
+.table-setup-grid>.card>button{margin-top:auto;min-height:44px}
+@media(max-width:700px){.table-setup-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
