@@ -38,7 +38,7 @@
     "MYEONGGA_COMMERCE_ENGINE": "web-v1",
     "ORDER_DEVICE_REQUIRED": "false",
     "STAFF_USERNAME": "staff",
-    "ORDER_LOGIN_MODE": "account"
+    "ORDER_LOGIN_MODE": "numbered"
   },
   "triggers": {
     "crons": [

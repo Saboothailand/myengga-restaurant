@@ -180,8 +180,8 @@ function draw(){
   const code=field(t('pair'));code.input.inputMode='numeric';code.input.pattern='[0-9]{6}';code.input.maxLength=6;const form=el('form');form.append(code.label);const b=el('button','primary',t('connect'));b.type='submit';form.append(b);form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await api('/api/pos/pair',{code:code.input.value,clientDeviceId:window.__MG_DEVICE?.id});await load()}catch(e){report(e);b.disabled=false}};root.append(form);return;
  }
  if(step==='direct'||step==='employee'){
-  const direct=step==='direct',account=direct&&config.orderLoginMode==='account';
-  const code=field(t(account?'accountId':'employeeCode')),password=field(t(direct?'password':'personalPassword'),'password');if(account){code.input.value='staff';code.input.placeholder='staff';}
+  const direct=step==='direct',account=direct&&['account','numbered'].includes(config.orderLoginMode);
+  const code=field(t(account?'accountId':'employeeCode')),password=field(t(direct?'password':'personalPassword'),'password');if(account){code.input.placeholder=config.orderLoginMode==='numbered'?'0001': 'staff';}
   code.input.autocomplete='username';
   code.input.autocapitalize='none';
   code.input.required=true;

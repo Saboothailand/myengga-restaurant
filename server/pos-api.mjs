@@ -66,7 +66,13 @@ export async function posAPI(req,env){
   const data={...d.body,status:'paired',clientId:uuid(b.clientDeviceId)?b.clientDeviceId:null,number:'MGD-'+(uuid(b.clientDeviceId)?b.clientDeviceId:d.id).slice(0,8).toUpperCase(),codeHash:'',expires:Date.now()+365*86400000};await dal.save(env,'device-pair','device',d.id,data,d,'주문 기기 연결');const age=7*86400;return withCookie({ok:true},await auth.issue(req,env,{id:d.id},true))
  }
  if(p==='/api/pos/login'){
-  need(req.method==='POST',405);const b=await body(req,2048);await limiter(req,env,'employee-lookup',30);
+  need(req.method==='POST',405);const b=await body(req,2048);await limiter(req,env,'employee-lookup',!b.desk&&env.ORDER_LOGIN_MODE==='numbered'?600:30);
+  if(!b.desk&&!auth.deviceRequired(env)&&env.ORDER_LOGIN_MODE==='numbered'){
+   const code=String(b.code||'').trim().toLowerCase();
+   need(code==='staff'||/^0[0-9]{3}$/.test(code)&&Number(code)>=1&&Number(code)<=500,401,'주문 계정 아이디 또는 비밀번호를 확인해 주세요.');
+   const login=await auth.numberedAccountLogin(req,env,code,b.password);
+   const response=withCookie({employee:login.account},login.cookie);response.headers.append('Set-Cookie',auth.clearAccess());return response;
+  }
   if(!b.desk&&!auth.deviceRequired(env)&&env.ORDER_LOGIN_MODE==='account'){need(String(b.code||'').trim().toLowerCase()===auth.orderAccountCode(env),401,'주문 계정 아이디 또는 비밀번호를 확인해 주세요.');const login=await auth.orderAccountLogin(req,env,b.password);const response=withCookie({employee:login.account},login.cookie);response.headers.append('Set-Cookie',auth.clearAccess());return response}
   const e=await dal.employeeByCode(env,String(b.code||'').trim());need(auth.employeeActive(e),401,'직원번호와 재직 상태를 확인해 주세요.');
   let d,role='staff';

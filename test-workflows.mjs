@@ -9,6 +9,7 @@ import {catalog} from './server/pos-catalog.mjs';
 import * as auth from './server/pos-auth.mjs';
 import {passwordSignIn} from './server/auth.mjs';
 import {bangkokToday} from './dist/reservation-calendar.mjs';
+import {requestedAccounts,prepareOrderAccounts} from './scripts/prepare-order-accounts.mjs';
 import {translateAdminText} from './dist/admin-translations.mjs';
 const profile={payType:'daily',baseMinor:0,dailyMinor:50000,cutoffDay:25,payDay:5,payMonthOffset:1,ssoStatus:'not_applicable',ssoMode:'auto',workStart:'09:00',workEnd:'18:00',hireDate:'2026-11-01'};
 const admin=f=>async(path,b)=>posAPI(new Request('http://localhost'+path,{method:b?'POST':'GET',headers:{Origin:'http://localhost','Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}),{...f.env,LOCAL_ADMIN:'true'}).then(r=>r.json());
@@ -27,6 +28,34 @@ test('order account works with no HR employees and remains separate from cashier
  await assert.rejects(()=>f.call('/api/admin/pos/roster',null,cookie),e=>e.status===401);
  f.env.STAFF_PASSWORD_HASH=await auth.accessHash('rotated-order-test-password');config=(await f.call('/api/pos/config',null,cookie)).data;assert.equal(config.employee,undefined);
  }finally{f.close()}});
+test('501 numbered order accounts authenticate independently of HR and retain order-only privileges',async()=>{
+ const f=await fixture({engine:'web-v1'});
+ try{
+  f.env.ORDER_DEVICE_REQUIRED='false';f.env.ORDER_LOGIN_MODE='numbered';
+  const accounts=requestedAccounts();assert.equal(accounts.length,501);assert.equal(new Set(accounts.map(a=>a.code)).size,501);
+  assert.deepEqual(accounts[1],{code:'0001',password:'A001'});assert.deepEqual(accounts[100],{code:'0100',password:'V100'});assert.deepEqual(accounts[500],{code:'0500',password:'F500'});
+  await prepareOrderAccounts(f.env);
+  const req=new Request('https://fixture.example');
+  for(const a of accounts){const login=await auth.numberedAccountLogin(req,f.env,a.code,a.password);assert.equal(login.account.code,a.code);assert.equal(login.account.role,'staff')}
+  const archived=f.staff;await dal.save(f.env,'fixture','employee',archived.id,{...archived.body,code:'0001',active:false,employmentStatus:'terminated'},archived,'Synthetic terminated HR employee');
+  const signIn=async(code,password)=>posAPI(new Request('https://fixture.example/api/pos/login',{method:'POST',headers:{Origin:'https://fixture.example','Content-Type':'application/json'},body:JSON.stringify({code,password})}),f.env);
+  for(const [code,password] of [['0000','Z000'],['0501','G501'],['1','A001'],['0001','B001'],['staff','mg1234']])await assert.rejects(()=>signIn(code,password),e=>e.status===401);
+  const login=await signIn('0001','a001'),cookie=login.headers.get('Set-Cookie').split(';')[0];
+  const config=(await f.call('/api/pos/config',null,cookie)).data;assert.equal(config.employee.code,'0001');assert.equal(config.employee.role,'staff');
+  const c=config.catalog,v=c.categories[0].items[0].variants[0];
+  const order=(await f.call('/api/pos/orders',{requestId:crypto.randomUUID(),tableId:f.table.id,catalogVersion:c.version,items:[{menuId:v.id,quantity:2,unit:'portion'}]},cookie)).data.order;
+  assert.equal(order.employee.code,'0001');assert.equal(order.receivedBy.employee.code,'0001');assert.equal(order.totalMinor,2*v.priceMinor);
+  for(const path of ['/api/admin/pos/roster','/api/admin/pos/state'])await assert.rejects(()=>f.call(path,null,cookie),e=>e.status===401);
+  await assert.rejects(()=>f.call('/api/pos/orders',null,cookie),e=>e.status===403);
+  await assert.rejects(()=>f.call('/api/pos/order',{id:order.id,revision:order.revision,action:'confirm'},cookie),e=>e.status===403);
+  await assert.rejects(()=>signIn('0001','A001').then(async r=>{const data=await r.json();return f.call('/api/pos/login',{code:data.employee.code,password:'A001',desk:true},'')}),e=>e.status===401||e.status===403);
+  const account=await dal.get(f.env,'order-account-0001','order_account');await dal.save(f.env,'fixture','order_account',account.id,{...account.body,active:false},account,'Disable synthetic order login');
+  assert.equal((await f.call('/api/pos/config',null,cookie)).data.employee,undefined);
+  await assert.rejects(()=>signIn('0001','A001'),e=>e.status===401);
+  const foreign={...f.env,COMPANY_ID:'other-company'};await assert.rejects(()=>auth.numberedAccountLogin(req,foreign,'0002','B002'),e=>e.status===401);
+  assert.equal((await dal.history(f.env,'fixture','order_account','order-account-0500')).revisions.length,1);
+ }finally{f.close()}
+});
 test('administrator copy supports live locales, dynamic labels and personal text',()=>{
  assert.equal(translateAdminText('달력 보기','ko'),'달력 보기');
  assert.equal(translateAdminText('달력 보기','th'),'ดูปฏิทิน');
