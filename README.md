@@ -69,3 +69,5 @@
 직원 공용 계정 설정은 `scripts/configure-staff.mjs`에 비밀번호를 표준입력으로 전달합니다. `--remote`는 명가 Worker의 STAFF_PASSWORD_HASH만 갱신하며 기존 관리자/암호화 키는 변경하지 않습니다. 운영 비밀번호는 코드·문서에 기록하지 않습니다.
 
 다른 컴퓨터에서 이어가기는 `CODEX_HANDOFF.md`와 `handoff/README-KO.md`를 참조합니다. Mac/Windows 설치기는 Git bundle로 코드를 복원하고 운영 데이터를 제외한 로컬 환경을 준비합니다.
+
+현재 운영 주문 로그인은 `ORDER_LOGIN_MODE=account`입니다. 지정된 주문 전용 계정으로 바로 층/테이블을 선택하며 HR 직원 등록·재직/퇴사 상태를 검사하지 않습니다. 관리자/캐시어 권한과 분리합니다. 개인 직원 로그인 모드는 코드에 보존하되 운영 주문 계정 모드와 혼동하지 않습니다.

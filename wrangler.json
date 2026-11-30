@@ -37,7 +37,8 @@
     "OWNER_EMAIL": "poweryongin@gmail.com",
     "MYEONGGA_COMMERCE_ENGINE": "web-v1",
     "ORDER_DEVICE_REQUIRED": "false",
-    "STAFF_USERNAME": "staff"
+    "STAFF_USERNAME": "staff",
+    "ORDER_LOGIN_MODE": "account"
   },
   "triggers": {
     "crons": [

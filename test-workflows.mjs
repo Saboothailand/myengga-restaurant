@@ -12,6 +12,21 @@ import {bangkokToday} from './dist/reservation-calendar.mjs';
 import {translateAdminText} from './dist/admin-translations.mjs';
 const profile={payType:'daily',baseMinor:0,dailyMinor:50000,cutoffDay:25,payDay:5,payMonthOffset:1,ssoStatus:'not_applicable',ssoMode:'auto',workStart:'09:00',workEnd:'18:00',hireDate:'2026-11-01'};
 const admin=f=>async(path,b)=>posAPI(new Request('http://localhost'+path,{method:b?'POST':'GET',headers:{Origin:'http://localhost','Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}),{...f.env,LOCAL_ADMIN:'true'}).then(r=>r.json());
+test('order account works with no HR employees and remains separate from cashier/admin and employment status',async()=>{const f=await fixture({engine:'web-v1'});try{
+ f.env.ORDER_DEVICE_REQUIRED='false';f.env.ORDER_LOGIN_MODE='account';f.env.STAFF_USERNAME='staff';f.env.STAFF_PASSWORD_HASH=await auth.accessHash('order-only-test-password');
+ for(const employee of await dal.list(f.env,'employee'))await dal.save(f.env,'fixture','employee',employee.id,{...employee.body,active:false,employmentStatus:'terminated'},employee,'Archive synthetic HR employee',true);
+ assert.equal((await dal.list(f.env,'employee')).length,0);
+ await assert.rejects(()=>f.call('/api/pos/login',{code:'0001',password:'order-only-test-password'},''),e=>e.status===401&&!e.message.includes('재직'));
+ await assert.rejects(()=>f.call('/api/pos/login',{code:'staff',password:'wrong'},''),e=>e.status===401);
+ const response=await posAPI(new Request('https://fixture.example/api/pos/login',{method:'POST',headers:{Origin:'https://fixture.example','Content-Type':'application/json'},body:JSON.stringify({code:' StAfF ',password:'order-only-test-password'})}),f.env);
+ assert.equal(response.status,200);const cookie=response.headers.get('Set-Cookie').split(';')[0];
+ let config=(await f.call('/api/pos/config',null,cookie)).data;assert.equal(config.employee.code,'staff');assert.equal(config.employee.orderAccount,true);assert.equal(config.orderLoginMode,'account');
+ const c=config.catalog,variant=c.categories[0].items[0].variants[0];const order=(await f.call('/api/pos/orders',{requestId:crypto.randomUUID(),tableId:f.table.id,catalogVersion:c.version,items:[{menuId:variant.id,quantity:2,unit:'portion'}]},cookie)).data.order;
+ assert.equal(order.employee.code,'staff');assert.equal(order.totalMinor,variant.priceMinor*2);assert.equal(order.receivedBy.employee.code,'staff');
+ await assert.rejects(()=>f.call('/api/pos/order',{id:order.id,revision:order.revision,action:'confirm'},cookie),e=>e.status===403);
+ await assert.rejects(()=>f.call('/api/admin/pos/roster',null,cookie),e=>e.status===401);
+ f.env.STAFF_PASSWORD_HASH=await auth.accessHash('rotated-order-test-password');config=(await f.call('/api/pos/config',null,cookie)).data;assert.equal(config.employee,undefined);
+ }finally{f.close()}});
 test('administrator copy supports live locales, dynamic labels and personal text',()=>{
  assert.equal(translateAdminText('달력 보기','ko'),'달력 보기');
  assert.equal(translateAdminText('달력 보기','th'),'ดูปฏิทิน');

@@ -1,4 +1,5 @@
 const messages={
+ accountId:['아이디','ชื่อผู้ใช้','အသုံးပြုသူအမည်'],orderAccountLogin:['주문받기 로그인','เข้าสู่ระบบรับออเดอร์','အော်ဒါအကောင့် ဝင်ရန်'],orderAccountHelp:['매장 주문 계정으로 로그인해 주세요.','เข้าสู่ระบบด้วยบัญชีรับออเดอร์ของร้าน','ဆိုင်၏ အော်ဒါအကောင့်ဖြင့် ဝင်ပါ'],
  requests:['요청 사항','คำขอพิเศษ','အထူးမှာကြားချက်များ'],start:['시작','เริ่ม','စတင်မည်'],language:['언어를 선택해 주세요','เลือกภาษา','ဘာသာစကား ရွေးပါ'],employee:['직원 선택','เลือกพนักงาน','ဝန်ထမ်း ရွေးပါ'],employeeCode:['직원번호','รหัสพนักงาน','ဝန်ထမ်းနံပါတ်'],floors:['층수 선택','เลือกชั้น','အထပ် ရွေးပါ'],password:['비밀번호','รหัสผ่าน','စကားဝှက်'],next:['다음','ถัดไป','ဆက်သွားမည်'],back:['이전','กลับ','နောက်သို့'],connect:['주문 기기 연결','เชื่อมต่อเครื่องรับออเดอร์','အော်ဒါစက် ချိတ်ဆက်မည်'],pair:['관리자에게 받은 연결번호','รหัสเชื่อมต่อจากผู้ดูแล','စီမံသူထံမှ ချိတ်ဆက်ကုဒ်'],useDevice:['이 기기로 주문받기','ใช้เครื่องนี้รับออเดอร์','ဤစက်ဖြင့် အော်ဒါယူမည်'],photoConfirm:['이 직원으로 시작','ยืนยันพนักงานคนนี้','ဤဝန်ထမ်းဖြင့် စတင်မည်'],tables:['테이블 선택','เลือกโต๊ะ','စားပွဲ ရွေးပါ'],floor1:['1층','ชั้น 1','ပထမထပ်'],floor2:['2층','ชั้น 2','ဒုတိယထပ်'],table:['테이블','โต๊ะ','စားပွဲ'],menu:['메뉴 선택','เลือกอาหาร','ဟင်းလျာ ရွေးပါ'],cart:['바구니','ตะกร้า','ခြင်းတောင်း'],quantity:['수량','จำนวน','အရေအတွက်'],portion:['인분','ที่','ပွဲ'],piece:['개','ชิ้น','ခု'],note:['요청 사항','หมายเหตุ','မှတ်ချက်'],add:['담기','เพิ่มลงตะกร้า','ခြင်းထဲ ထည့်မည်'],cancel:['닫기','ปิด','ပိတ်မည်'],total:['총합','ยอดรวม','စုစုပေါင်း'],subtotal:['이번 주문','ออเดอร์ครั้งนี้','ယခုအော်ဒါ'],previous:['기존 주문','ออเดอร์เดิม','ယခင်အော်ဒါ'],confirm:['주문 확정 · 접수','ยืนยันส่งออเดอร์','အော်ဒါ ပေးပို့မည်'],success:['주문이 접수됐습니다','ส่งออเดอร์แล้ว','အော်ဒါ ပေးပို့ပြီး'],cashierWait:['캐시어 확인 대기','รอแคชเชียร์ยืนยัน','ငွေရှင်းသူ အတည်ပြုရန် စောင့်ပါ'],addon:['추가 주문','สั่งเพิ่ม','ထပ်မံမှာယူမည်'],another:['다른 테이블','โต๊ะอื่น','အခြားစားပွဲ'],logout:['직원 변경','เปลี่ยนพนักงาน','ဝန်ထမ်း ပြောင်းမည်'],empty:['선택한 메뉴가 없습니다','ยังไม่ได้เลือกอาหาร','ဟင်းလျာ မရွေးရသေးပါ'],noTables:['관리자에서 테이블을 등록해 주세요','โปรดเพิ่มโต๊ะในหน้าผู้ดูแล','စီမံသူထံတွင် စားပွဲထည့်ပါ'],error:['처리되지 않았습니다. 확인 후 다시 시도해 주세요.','ทำรายการไม่สำเร็จ โปรดตรวจสอบแล้วลองอีกครั้ง','လုပ်ဆောင်မှု မအောင်မြင်ပါ။ ပြန်လည်စစ်ဆေးပါ'],refresh:['새로 불러오기','โหลดใหม่','ပြန်လည်ဖွင့်မည်'],name:['주문 직원','พนักงานรับออเดอร์','အော်ဒါယူသောဝန်ထမ်း'],remove:['빼기','ลบ','ဖယ်မည်'],size:['종류 · 크기','ตัวเลือก / ขนาด','အမျိုးအစား / အရွယ်'],sending:['접수 중…','กำลังส่ง…','ပေးပို့နေသည်…']};
 Object.assign(messages,{
  title:['명가 · 주문받기','มยองกา · รับออเดอร์','မယောင်းဂါ · အော်ဒါလက်ခံရန်'],
@@ -179,8 +180,8 @@ function draw(){
   const code=field(t('pair'));code.input.inputMode='numeric';code.input.pattern='[0-9]{6}';code.input.maxLength=6;const form=el('form');form.append(code.label);const b=el('button','primary',t('connect'));b.type='submit';form.append(b);form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await api('/api/pos/pair',{code:code.input.value,clientDeviceId:window.__MG_DEVICE?.id});await load()}catch(e){report(e);b.disabled=false}};root.append(form);return;
  }
  if(step==='direct'||step==='employee'){
-  const direct=step==='direct';
-  const code=field(t('employeeCode')),password=field(t(direct?'password':'personalPassword'),'password');
+  const direct=step==='direct',account=direct&&config.orderLoginMode==='account';
+  const code=field(t(account?'accountId':'employeeCode')),password=field(t(direct?'password':'personalPassword'),'password');if(account){code.input.value='staff';code.input.placeholder='staff';}
   code.input.autocomplete='username';
   code.input.autocapitalize='none';
   code.input.required=true;
@@ -199,7 +200,7 @@ function draw(){
     await load();
    }catch(error){report(error);submit.disabled=false}
   };
-  root.append(el('h1',null,t(direct?'staffLogin':'employee')),form);
+  root.append(el('h1',null,t(account?'orderAccountLogin':direct?'staffLogin':'employee')));if(account)root.append(el('p','order-login-help',t('orderAccountHelp')));root.append(form);
   return;
  }
 

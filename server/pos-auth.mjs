@@ -15,6 +15,18 @@ export class OrderSessionChanged extends HttpError{
 const accessName='__Host-myengga_order_access';
 export const deviceRequired=env=>env.ORDER_DEVICE_REQUIRED!=='false';
 export const accessHash=password=>passwordHash('myengga-order-access:'+password);
+export const orderAccountCode=env=>(env.STAFF_USERNAME||'staff').trim().toLowerCase();
+const orderAccount=env=>({id:'order-account-'+orderAccountCode(env),code:orderAccountCode(env),name:'주문 계정',role:'staff',orderAccount:true});
+export async function orderAccountLogin(req,env,password){
+ need(env.STAFF_PASSWORD_HASH,503,'주문 계정 로그인 설정을 확인해 주세요.');
+ const limitKey='order-account:'+await digest(store.company(env)+'|'+(req.headers.get('CF-Connecting-IP')||'local'));
+ await rate(env,limitKey,8,900);
+ const valid=typeof password==='string'&&password.length<=100&&await passwordVerify('myengga-order-access:'+password,env.STAFF_PASSWORD_HASH);
+ need(valid,401,'주문 계정 아이디 또는 비밀번호를 확인해 주세요.');
+ await env.DB.prepare('DELETE FROM rate_limits WHERE key=?').bind(limitKey).run();
+ const account=orderAccount(env);
+ return {account,cookie:await issue(req,env,{kind:'order-account',id:account.id,role:'staff',credential:await digest(env.STAFF_PASSWORD_HASH)})};
+}
 async function verifyStaffPassword(password,prefix,hash){
  if(typeof password!=='string'||password.length>100)return false;
  if(!/^[a-zA-Z][0-9]{3}$/.test(password))return passwordVerify(prefix+password,hash);
@@ -29,6 +41,11 @@ export async function terminal(req,env){const s=await read(req,env,deviceName);i
 export async function staff(req,env){
  const s=await read(req,env,cookieName);
  need(s?.id,401,'직원번호로 시작해 주세요.');
+ if(s.kind==='order-account'){
+  need(!deviceRequired(env)&&env.ORDER_LOGIN_MODE==='account'&&env.STAFF_PASSWORD_HASH&&s.role==='staff'&&s.id===orderAccount(env).id&&s.credential===await digest(env.STAFF_PASSWORD_HASH),401,'주문 계정으로 다시 로그인해 주세요.');
+  return orderAccount(env);
+ }
+ if(s.role==='staff'&&!deviceRequired(env)&&env.ORDER_LOGIN_MODE==='account')throw new OrderSessionChanged();
  const e=await store.get(env,s.id,'employee');
  need(employeeActive(e)&&s.credential===await digest(e.id+'|'+e.body.pin_hash+'|'+e.body.role),401,'직원 연결이 변경되었습니다. 다시 시작해 주세요.');
  if(s.role==='staff'){

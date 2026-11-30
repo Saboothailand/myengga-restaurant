@@ -55,11 +55,11 @@ export async function posAPI(req,env){
    clearSession=error instanceof auth.OrderSessionChanged;
   }
   if(!employee&&(!required||!d)){
-   const locked={paired:false,devicePaired:false,deviceRequired:required};
+   const locked={paired:false,devicePaired:false,deviceRequired:required,orderLoginMode:env.ORDER_LOGIN_MODE||'employee'};
    return clearSession?withCookie(locked,auth.clear()):json(locked);
   }
   const tables=(await dal.list(env,'table')).filter(t=>t.body.active).map(t=>({...t.body,id:t.id,revision:t.revision}));
-  return json({paired:true,devicePaired:!required||!!d,deviceRequired:required,employee,tables,catalog:await catalog(env),webCommerce:webCommerce.enabled(env),device:d?{id:d.id,number:d.body.number||'MGD-'+d.id.slice(0,8).toUpperCase(),name:d.body.name}:null});
+  return json({paired:true,devicePaired:!required||!!d,deviceRequired:required,orderLoginMode:env.ORDER_LOGIN_MODE||'employee',employee,tables,catalog:await catalog(env),webCommerce:webCommerce.enabled(env),device:d?{id:d.id,number:d.body.number||'MGD-'+d.id.slice(0,8).toUpperCase(),name:d.body.name}:null});
  }
  if(p==='/api/pos/pair'){need(auth.deviceRequired(env),409,'기기 연결 기능은 사용하지 않습니다. 직원 계정으로 로그인해 주세요.');
   need(req.method==='POST',405);await limiter(req,env,'pair',5);const b=await body(req,1024);need(/^\d{6}$/.test(b.code||''),400,'연결번호를 확인해 주세요.');const hash=await digest(dal.company(env)+'|'+b.code),d=(await dal.list(env,'device')).find(d=>d.body.status==='pending'&&d.body.expires>Date.now()&&equal(d.body.codeHash,hash));need(d,401,'연결번호가 만료됐거나 올바르지 않습니다.');
@@ -67,6 +67,7 @@ export async function posAPI(req,env){
  }
  if(p==='/api/pos/login'){
   need(req.method==='POST',405);const b=await body(req,2048);await limiter(req,env,'employee-lookup',30);
+  if(!b.desk&&!auth.deviceRequired(env)&&env.ORDER_LOGIN_MODE==='account'){need(String(b.code||'').trim().toLowerCase()===auth.orderAccountCode(env),401,'주문 계정 아이디 또는 비밀번호를 확인해 주세요.');const login=await auth.orderAccountLogin(req,env,b.password);const response=withCookie({employee:login.account},login.cookie);response.headers.append('Set-Cookie',auth.clearAccess());return response}
   const e=await dal.employeeByCode(env,String(b.code||'').trim());need(auth.employeeActive(e),401,'직원번호와 재직 상태를 확인해 주세요.');
   let d,role='staff';
   const direct=!b.desk&&!auth.deviceRequired(env);
