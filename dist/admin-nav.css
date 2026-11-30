@@ -65,6 +65,7 @@ body>.admin-header{
 }
 .admin-header-actions{
  grid-area:2 / 1 / 3 / -1;
+ margin:0;
  display:flex;
  align-items:center;
  justify-content:center;
