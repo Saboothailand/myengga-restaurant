@@ -98,6 +98,19 @@
 .employee-photo-editor{grid-column:1/-1;display:flex;align-items:center;gap:24px;padding:16px;border:1px solid #6b5838;border-radius:10px}.employee-photo-preview{width:120px;height:145px;object-fit:cover;border-radius:8px;background:#282117;color:#bcb19e;text-align:center}.employee-photo-editor label{flex:1}.payroll-section{border:1px solid #6b5838;border-radius:10px;margin:24px 0;padding:20px}.payroll-section.terminated{border-left:4px solid #d76b6b}.payroll-section h3{font-size:15px;margin:24px 0 12px}.pos-dialog form>h3{grid-column:1/-1}
 @media(max-width:600px){.employee-photo-editor{gap:12px}.employee-photo-preview{width:80px;height:105px}.payroll-section{padding:12px}}
 
+.employee-photo-controls{flex:1;min-width:0}
+.employee-photo-controls input{width:100%}
+.employee-photo-controls [role=status]{margin:8px 0 0}
+.employee-photo-controls [role=status]:empty{display:none}
+.employee-camera video{display:block;width:min(100%,320px);aspect-ratio:4/3;object-fit:contain;background:#16130e;border-radius:8px;margin-bottom:8px}
+.employee-camera button{margin:0 8px 4px 0}
+.attendance-employee{display:flex;align-items:center;gap:12px;min-width:0}
+.attendance-employee label{flex:1;min-width:0}
+.attendance-employee-photo{display:grid;place-items:center;width:72px;height:84px;flex:none;border:1px solid currentColor;border-radius:8px;overflow:hidden;text-align:center;font-size:11px}
+.attendance-employee-photo span{padding:4px}
+.attendance-employee-photo img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.employee-photo-editor{flex-wrap:wrap}.employee-photo-controls{flex-basis:100%}}
+
 .employee-photo-enlarged{position:fixed;z-index:10000;width:250px;padding:10px;border:1px solid #aa8a4e;border-radius:12px;background:#17140f;color:#eee4d0;box-shadow:0 16px 50px #0009;pointer-events:none}.employee-photo-enlarged img{width:228px;height:280px;object-fit:contain;background:#111;border-radius:8px}.employee-photo-enlarged span{display:block;font-size:14px;padding:9px 4px 2px}.pos-photo[role=button]{cursor:zoom-in}.payroll-print-preview{width:min(1200px,96vw)}.payroll-print-preview iframe{width:100%;height:70vh;background:white;border:0;margin-top:18px}.payroll-print-preview button{margin-right:10px}html[data-theme=white] .employee-photo-enlarged{background:#fffdf8;color:#25231f}
 
 nav.admin-navigation{display:block;margin-top:22px}.admin-nav-group{display:grid;gap:7px;margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid #51422c}.admin-nav-group h2{font-size:12px;letter-spacing:.06em;color:#c5a365;margin:0 0 5px;font-weight:600}.admin-nav-group button,.admin-nav-group a{min-height:42px;padding:10px 12px;text-align:left}.admin-nav-group a{font-size:14px}@media(max-width:950px){nav.admin-navigation{display:flex;gap:18px;align-items:flex-start}.admin-nav-group{flex:0 0 190px;margin:0;padding:8px 12px;border:1px solid #51422c;border-radius:8px}.admin-nav-group h2{font-size:12px}}html[data-theme=white] .admin-nav-group h2{color:#765322}html[data-theme=white] .admin-nav-group{border-color:#c9b99b}
@@ -106,3 +119,86 @@ nav.admin-navigation{display:block;margin-top:22px}.admin-nav-group{display:grid
 .order-audit-event{padding:16px 0;border-bottom:1px solid #51422c}.order-audit-event p{margin:5px 0;font-size:13px}.pos-dialog .actions{gap:10px}.pos-dialog .actions button{min-height:44px}
 
 .pos-admin>.payroll-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.pos-admin>.payroll-controls>label{min-width:0;max-width:none}.pos-admin>.payroll-controls>button{width:100%}@media(max-width:650px){.pos-admin>.payroll-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.menu-request-editor{margin:12px 0}
+.menu-request-editor summary{min-height:44px;padding:10px 0;cursor:pointer}
+.menu-request-row,.menu-request-actions{display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+.menu-request-row label{flex:1 1 125px;min-width:0}
+.menu-request-actions label{flex:1 1 225px;min-width:0}
+
+.menu-category-toolbar,.menu-product-heading{
+ display:flex;
+ align-items:start;
+ justify-content:space-between;
+ gap:10px;
+}
+.menu-category-toolbar h2,.menu-product-heading h3{margin:0}
+.menu-category-toolbar button,.menu-product-price{flex:none}
+.menu-category-settings{margin:8px 0 12px}
+.menu-category-settings summary,.menu-product-dialog summary{min-height:42px;padding-block:10px;cursor:pointer}
+.menu-product-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));
+ gap:12px;
+}
+.menu-product-card{
+ display:grid;
+ grid-template-columns:clamp(76px,10vw,150px) minmax(0,1fr);
+ gap:12px;
+ padding:10px;
+ align-items:start;
+ min-width:0;
+ border:1px solid #847251;
+ border-radius:10px;
+}
+.menu-product-card>img{
+ display:block;
+ width:100%;
+ aspect-ratio:4/3;
+ object-fit:cover;
+ border-radius:6px;
+}
+.menu-product-summary{display:grid;gap:6px;min-width:0}
+.menu-product-heading{flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.menu-product-summary p{
+ display:-webkit-box;
+ -webkit-line-clamp:2;
+ -webkit-box-orient:vertical;
+ overflow:hidden;
+ overflow-wrap:anywhere;
+ margin:0;
+ line-height:1.45;
+}
+.menu-product-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.menu-product-actions button{min-height:40px;padding:6px 12px}
+.menu-product-dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.menu-product-dialog .menu-edit-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+.menu-product-dialog .image-edit{grid-template-columns:minmax(0,1fr);gap:4px}
+.menu-product-dialog .image-edit img{width:100%;height:auto;aspect-ratio:4/3}
+.menu-meta-fields,.menu-product-dialog .menu-fields{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px 12px;
+}
+.menu-meta-fields label,.menu-product-dialog .menu-fields label{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ min-width:0;
+ margin:0;
+}
+.menu-meta-fields input,.menu-product-dialog .menu-fields :is(input,textarea){
+ width:100%;
+ min-width:0;
+ margin:0;
+}
+.menu-product-dialog .menu-edit-overview .menu-fields{margin-top:10px}
+.menu-product-dialog textarea{min-height:92px;resize:vertical}
+.menu-product-dialog :is(.menu-copy-editor,.menu-request-editor){margin:0;border-top:1px solid #847251}
+.menu-product-dialog [role=alert]:empty{display:none}
+@media(max-width:600px){
+ .menu-product-dialog .menu-edit-overview{grid-template-columns:minmax(0,1fr)}
+ .menu-product-dialog .image-edit img{max-width:180px}
+ .menu-product-dialog .image-edit{grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:10px}
+}
+@media(max-width:480px){.menu-category-editor{padding:12px}}

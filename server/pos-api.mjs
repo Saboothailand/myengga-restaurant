@@ -16,7 +16,11 @@ const withCookie=(data,c)=>{const r=json(data);r.headers.append('Set-Cookie',c);
 async function siteAdmin(req,env){try{return await admin(req,env)}catch(e){if(e.status!==401)throw e;return null}}
 async function limiter(req,env,key,max=8){await rate(env,'pos:'+await digest(dal.company(env)+'|'+key+'|'+(req.headers.get('CF-Connecting-IP')||'local')),max,900)}
 function employeeView(e){const {code,name,role,active}=e.body;return {id:e.id,revision:e.revision,code,name,role,active,employmentStatus:e.body.employmentStatus||(e.body.payroll?.endDate&&e.body.payroll.endDate<=bangkokToday()?'terminated':active?'active':'paused'),photo:employeeListPhotoUrl(code),hasPhoto:!!e.body.photo_path}}
-async function operator(req,env,preferStaff=false){if(preferStaff){try{return await auth.staff(req,env)}catch{}}const a=await siteAdmin(req,env);if(a)return {id:a.user_id,name:'명가 관리자',role:'manager',admin:true};return auth.staff(req,env)}
+const adminOperator=a=>({id:a.user_id,code:'admin',name:'Site Administrator',role:'manager',admin:true});
+async function operator(req,env){
+ const a=await siteAdmin(req,env);
+ return a?adminOperator(a):auth.staff(req,env);
+}
 async function device(req,env){return auth.terminal(req,env)}
 async function requireDevice(req,env){const a=await siteAdmin(req,env);if(!auth.deviceRequired(env)){need(await auth.accessSession(req,env),401,'직원 계정으로 로그인해 주세요.');return null}const d=await device(req,env);need(a||d,401,'주문 기기를 먼저 연결해 주세요.');return d}
 async function supervisor(req,env,input,who){
@@ -42,8 +46,17 @@ export async function posAPI(req,env){
  if(p==='/api/pos/access'){need(req.method==='POST',405);need(!auth.deviceRequired(env),404);return withCookie({ok:true},await auth.accessLogin(req,env,await body(req,2048)))}
  if(p==='/api/pos/access/logout'){need(req.method==='POST',405);const r=withCookie({ok:true},auth.clearAccess());r.headers.append('Set-Cookie',auth.clear());return r}
  if(p==='/api/pos/config'){
-  need(req.method==='GET',405);const required=auth.deviceRequired(env),d=required?await device(req,env):null,a=await siteAdmin(req,env),access=required?!!d:await auth.accessSession(req,env);if(!access&&(!a||!required))return json({paired:false,devicePaired:false,admin:!!a,deviceRequired:required,staffAccess:false});
-  let employee=null;try{employee=await auth.staff(req,env)}catch{}const tables=(await dal.list(env,'table')).filter(t=>t.body.active).map(t=>({...t.body,id:t.id,revision:t.revision}));return json({paired:true,devicePaired:!required||!!d,deviceRequired:required,staffAccess:access||!!a,admin:!!a,employee,tables,catalog:await catalog(env),webCommerce:webCommerce.enabled(env),device:d?{id:d.id,number:d.body.number||'MGD-'+d.id.slice(0,8).toUpperCase(),name:d.body.name}:null})
+  need(req.method==='GET',405);
+  const a=await siteAdmin(req,env),required=auth.deviceRequired(env);
+  const d=!a&&required?await device(req,env):null;
+  const access=!a&&(required?!!d:await auth.accessSession(req,env));
+  if(!a&&!access)return json({paired:false,devicePaired:false,admin:false,deviceRequired:required,staffAccess:false});
+  let employee=a?adminOperator(a):null;
+  if(!a){
+   try{employee=await auth.staff(req,env)}catch{}
+  }
+  const tables=(await dal.list(env,'table')).filter(t=>t.body.active).map(t=>({...t.body,id:t.id,revision:t.revision}));
+  return json({paired:true,devicePaired:!required||!!d,deviceRequired:required,staffAccess:access,admin:!!a,employee,tables,catalog:await catalog(env),webCommerce:webCommerce.enabled(env),device:d?{id:d.id,number:d.body.number||'MGD-'+d.id.slice(0,8).toUpperCase(),name:d.body.name}:null});
  }
  if(p==='/api/pos/pair'){need(auth.deviceRequired(env),409,'기기 연결 기능은 사용하지 않습니다. 직원 계정으로 로그인해 주세요.');
   need(req.method==='POST',405);await limiter(req,env,'pair',5);const b=await body(req,1024);need(/^\d{6}$/.test(b.code||''),400,'연결번호를 확인해 주세요.');const hash=await digest(dal.company(env)+'|'+b.code),d=(await dal.list(env,'device')).find(d=>d.body.status==='pending'&&d.body.expires>Date.now()&&equal(d.body.codeHash,hash));need(d,401,'연결번호가 만료됐거나 올바르지 않습니다.');
@@ -52,19 +65,19 @@ export async function posAPI(req,env){
  if(p==='/api/pos/login'){
   need(req.method==='POST',405);const b=await body(req,2048);await limiter(req,env,'employee-lookup',30);
   const e=await dal.employeeByCode(env,String(b.code||'').trim());need(auth.employeeActive(e),401,'직원번호와 재직 상태를 확인해 주세요.');
-  let d,role='staff';if(b.desk){await auth.employeePassword(req,env,e,b.password||'');role=e.body.role}else{d=await requireDevice(req,env);if(auth.deviceRequired(env))need(d,401,'관리자에서 주문 기기를 연결해 주세요.')}
+  let d,role='staff';if(b.desk){await auth.employeePassword(req,env,e,b.password||'');role=e.body.role}else{d=await requireDevice(req,env);if(auth.deviceRequired(env))need(d,401,'관리자에서 주문 기기를 연결해 주세요.');await auth.verifyOrderEmployeePassword(req,env,e,b.password)}
   const age=8*3600;return withCookie({employee:employeeView(e)},await auth.loginCookie(req,env,e,role,d?.id))
  }
  if(p==='/api/pos/logout'){need(req.method==='POST',405);return withCookie({ok:true},auth.clear())}
  if(p==='/api/pos/statistics'){need(req.method==='GET',405);const who=await operator(req,env);need(['cashier','manager'].includes(who.role),403);need(webCommerce.enabled(env),503,'공통 주문 엔진을 준비 중입니다.');return statisticsAPI(req,env)}
  if(p==='/api/pos/cart'){
-  need(webCommerce.enabled(env),404);const who=await operator(req,env,true);let b;if(req.method==='POST')b=await body(req,65536);const tableId=req.method==='GET'?u.searchParams.get('table'):b.tableId,table=await dal.get(env,tableId,'table');need(table&&table.body.active,404,'테이블을 확인해 주세요.');if(req.method==='GET')return json(await webCommerce.readDraft(env,who.id,tableId));need(Array.isArray(b.items)&&b.items.length<=100&&Number.isInteger(b.revision),400);return json(await webCommerce.saveDraft(env,who.id,tableId,b.items,b.catalogVersion,b.revision))
+  need(webCommerce.enabled(env),404);const who=await operator(req,env);let b;if(req.method==='POST')b=await body(req,65536);const tableId=req.method==='GET'?u.searchParams.get('table'):b.tableId,table=await dal.get(env,tableId,'table');need(table&&table.body.active,404,'테이블을 확인해 주세요.');if(req.method==='GET')return json(await webCommerce.readDraft(env,who.id,tableId));need(Array.isArray(b.items)&&b.items.length<=100&&Number.isInteger(b.revision),400);return json(await webCommerce.saveDraft(env,who.id,tableId,b.items,b.catalogVersion,b.revision))
  }
  if(p==='/api/pos/table-order'){
   need(req.method==='GET',405);await operator(req,env);const table=await dal.get(env,u.searchParams.get('table'),'table');need(table&&table.body.active,404);const r=await dal.tableOrder(env,table.id);return json({order:r?orderView(r):null})
  }
  if(p==='/api/pos/orders'){
-  const who=await operator(req,env,req.method==='POST');
+  const who=await operator(req,env);
   if(req.method==='GET'){need(['cashier','manager'].includes(who.role),403,'캐시어 권한이 필요합니다.');if(webCommerce.enabled(env))await webCommerce.syncHistory(env);let range;try{range=orderRange(u.searchParams.get('period')||bangkokToday().slice(0,7))}catch{need(false,400,'조회 기간을 확인해 주세요.')}return json((await dal.orders(env,range.from,range.to)).map(orderView))}
   const b=await body(req,65536);need(uuid(b.requestId),400,'요청 번호를 확인해 주세요.');const id='order-'+b.requestId,old=await dal.get(env,id,'order');const requestHash=await digest(JSON.stringify({tableId:b.tableId,catalogVersion:b.catalogVersion,items:b.items}));
   if(old){need(old.body.employee.id===who.id&&old.body.requestHash===requestHash,409,'중복 요청의 내용이 다릅니다.');return json({order:orderView(old)})}
@@ -73,9 +86,8 @@ export async function posAPI(req,env){
   await dal.save(env,who.id,'order',id,data,null,'주문 접수');return json({order:orderView(await dal.get(env,id,'order'))},201)
  }
  if(p==='/api/pos/order'){
-  let who=await operator(req,env);if(req.method==='GET'){need(['cashier','manager'].includes(who.role),403);const r=await dal.get(env,u.searchParams.get('id'),'order');need(r,404);const history=await dal.history(env,who.id,'order',r.id);return json({order:orderView(r),history})}
+  const who=await operator(req,env);if(req.method==='GET'){need(['cashier','manager'].includes(who.role),403);const r=await dal.get(env,u.searchParams.get('id'),'order');need(r,404);const history=await dal.history(env,who.id,'order',r.id);return json({order:orderView(r),history})}
   const b=await body(req,65536),r=await dal.get(env,b.id,'order');need(r,404);need(['append','confirm','correct','cancel','close','settle'].includes(b.action),400,'주문 작업을 확인해 주세요.');
-  if(b.action==='append')who=await operator(req,env,true);
   let data=structuredClone(r.body),signer=who;
   if(b.action==='append'){
    need(uuid(b.requestId),400);const hash=await digest(JSON.stringify({items:b.items,catalogVersion:b.catalogVersion}));
@@ -92,6 +104,26 @@ export async function posAPI(req,env){
  }
  if(p.startsWith('/api/admin/pos/')){
   const who=await admin(req,env);
+  if(p==='/api/admin/pos/employee-orders'){
+   need(req.method==='GET',405);
+   const employeeId=u.searchParams.get('employeeId');
+   need(uuid(employeeId)&&await dal.get(env,employeeId,'employee'),404,'Employee not found.');
+   let range;
+   try{range=periodRange(u.searchParams.get('period')||bangkokToday().slice(0,7))}
+   catch{need(false,400,'Choose a valid order period.')}
+   const orders=await dal.orders(env,range.from,range.to);
+   return json(orders.flatMap(({body:o})=>{
+    const opened=o.employee?.id===employeeId;
+    const added=(o.events||[]).some(event=>event.action==='append'&&event.requestedBy?.employee?.id===employeeId);
+    const lines=o.lines.filter(line=>(line.addedBy||o.employee?.id)===employeeId);
+    if(!opened&&!added&&!lines.length)return [];
+    return [{
+     number:o.number,date:o.date,time:o.time,table:o.table,status:o.status,
+     opened,added:added||(!opened&&lines.length>0),
+     lines:lines.map(({name,variant,quantity,note,requestOptions})=>({name,variant,quantity,note,requestOptions})),
+    }];
+   }));
+  }
   if(p==='/api/admin/pos/connect-device'){need(auth.deviceRequired(env),409,'기기 연결 기능은 사용하지 않습니다. 직원 계정으로 로그인해 주세요.');need(req.method==='POST',405);const b=await body(req,1024),id=crypto.randomUUID();await dal.save(env,who.user_id,'device',id,{name:'관리자 연결 기기',number:'MGD-'+(uuid(b.clientDeviceId)?b.clientDeviceId:id).slice(0,8).toUpperCase(),clientId:uuid(b.clientDeviceId)?b.clientDeviceId:null,status:'paired',active:true,expires:Date.now()+365*86400000},null,'관리자 주문 기기 연결');return withCookie({ok:true},await auth.issue(req,env,{id},true))}
   const hr=await hrAPI(req,env,who);if(hr)return hr;const attendance=await attendanceAPI(req,env,who);if(attendance)return attendance;const backup=await backupsAPI(req,env,who,b=>supervisor(req,env,b,{id:who.user_id,role:'manager',admin:true}));if(backup)return backup;
   if(p==='/api/admin/pos/state'){need(req.method==='GET',405);return json({employees:(await dal.list(env,'employee')).map(e=>({...employeeView(e),payroll:e.body.payroll||null,photo_path:e.body.photo_path||'',hasPassword:!!e.body.pin_hash})),tables:await Promise.all((await dal.list(env,'table')).map(async t=>({...t.body,id:t.id,revision:t.revision,openOrder:(await dal.tableOrder(env,t.id))?.body.number||null}))),devices:(await dal.list(env,'device')).map(t=>({id:t.id,name:t.body.name,number:t.body.number||'MGD-'+t.id.slice(0,8).toUpperCase(),status:t.body.status,active:t.body.active,expires:t.body.expires}))})}

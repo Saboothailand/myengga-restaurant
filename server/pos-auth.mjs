@@ -10,12 +10,19 @@ const cookie=(name,value,age)=>name+'='+value+'; Path=/; Secure; HttpOnly; SameS
 const accessName='__Host-myengga_order_access';
 export const deviceRequired=env=>env.ORDER_DEVICE_REQUIRED!=='false';
 export const accessHash=password=>passwordHash('myengga-order-access:'+password);
+async function verifyStaffPassword(password,prefix,hash){
+ if(typeof password!=='string'||password.length>100)return false;
+ if(!/^[a-zA-Z][0-9]{3}$/.test(password))return passwordVerify(prefix+password,hash);
+ return await passwordVerify(prefix+password.toUpperCase(),hash)||
+  await passwordVerify(prefix+password.toLowerCase(),hash);
+}
 export async function accessSession(req,env){const s=await read(req,env,accessName);return !!(s?.kind==='order-access'&&env.STAFF_PASSWORD_HASH&&s.credential===await digest(env.STAFF_PASSWORD_HASH))}
 export async function accessLogin(req,env,input){
  need(env.STAFF_PASSWORD_HASH,503,'직원 로그인 설정을 준비 중입니다.');
  const ip=req.headers.get('CF-Connecting-IP')||'local',limitKey='order-access:'+await digest(store.company(env)+'|'+ip);
  await rate(env,limitKey,8,900);
- const valid=typeof input.password==='string'&&input.password.length<=100&&await passwordVerify('myengga-order-access:'+input.password,env.STAFF_PASSWORD_HASH);
+ const valid=input.username===(env.STAFF_USERNAME||'staff')&&
+  await verifyStaffPassword(input.password,'myengga-order-access:',env.STAFF_PASSWORD_HASH);
  need(valid&&input.username===(env.STAFF_USERNAME||'staff'),401,'아이디 또는 비밀번호를 확인해 주세요.');
  await env.DB.prepare('DELETE FROM rate_limits WHERE key=?').bind(limitKey).run();
  return cookie(accessName,await seal({kind:'order-access',credential:await digest(env.STAFF_PASSWORD_HASH),expires:Date.now()+8*3600000},key(req,env)),8*3600);
@@ -26,6 +33,24 @@ export async function issue(req,env,data,device=false){const age=device?365*8640
 export const clear=()=>cookie(cookieName,'',0);
 export async function terminal(req,env){const s=await read(req,env,deviceName);if(!s?.id)return null;const r=await store.get(env,s.id,'device');return r?.body.status==='paired'&&r.body.active&&r.body.expires>Date.now()?r:null}
 export async function staff(req,env){const s=await read(req,env,cookieName);need(s?.id,401,'직원번호로 시작해 주세요.');const e=await store.get(env,s.id,'employee');need(employeeActive(e)&&s.credential===await digest(e.id+'|'+e.body.pin_hash+'|'+e.body.role),401,'직원 연결이 변경되었습니다. 다시 시작해 주세요.');if(s.role==='staff'){if(deviceRequired(env)){const t=await terminal(req,env);need(t&&t.id===s.device,401,'주문 기기를 다시 연결해 주세요.')}else need(await accessSession(req,env),401,'직원 계정으로 로그인해 주세요.')}else need(['cashier','manager'].includes(e.body.role)&&s.role===e.body.role,403,'캐시어 권한이 필요합니다.');return {...store.safeEmployee(e),role:s.role}}
-export async function employeePassword(req,env,e,password){need(employeeActive(e)&&['cashier','manager'].includes(e.body.role),403,'캐시어·매니저 계정이 필요합니다.');const code=await digest(store.company(env)+'|'+e.id+'|'+(req.headers.get('CF-Connecting-IP')||'local'));const limitKey='pos-password:'+code;await rate(env,limitKey,5,900);const valid=await passwordVerify('m31-signature:'+store.company(env)+':'+String(password||''),e.body.pin_hash);need(valid,403,'비밀번호가 맞지 않습니다. 잠시 후 다시 시도해 주세요.');await env.DB.prepare('DELETE FROM rate_limits WHERE key=?').bind(limitKey).run();return store.safeEmployee(e)}
+async function verifyEmployeePassword(req,env,e,password,status){
+ const code=await digest(store.company(env)+'|'+e.id+'|'+(req.headers.get('CF-Connecting-IP')||'local'));
+ const limitKey='pos-password:'+code;
+ await rate(env,limitKey,5,900);
+ const prefix='m31-signature:'+store.company(env)+':';
+ const valid=status===401
+  ?await verifyStaffPassword(password,prefix,e.body.pin_hash)
+  :typeof password==='string'&&password.length<=100&&await passwordVerify(prefix+password,e.body.pin_hash);
+ need(valid,status,status===401?'Check your employee password and try again.':'비밀번호가 맞지 않습니다. 잠시 후 다시 시도해 주세요.');
+ await env.DB.prepare('DELETE FROM rate_limits WHERE key=?').bind(limitKey).run();
+}
+export async function employeePassword(req,env,e,password){
+ need(employeeActive(e)&&['cashier','manager'].includes(e.body.role),403,'캐시어·매니저 계정이 필요합니다.');
+ await verifyEmployeePassword(req,env,e,password,403);
+ return store.safeEmployee(e);
+}
+export async function verifyOrderEmployeePassword(req,env,employee,password){
+ if(employee.body.role==='staff'&&employee.body.pin_hash)await verifyEmployeePassword(req,env,employee,password,401);
+}
 export const hashPassword=(env,value)=>passwordHash('m31-signature:'+store.company(env)+':'+value);
 export async function loginCookie(req,env,e,role,device){return issue(req,env,{id:e.id,role,device,credential:await digest(e.id+'|'+e.body.pin_hash+'|'+e.body.role)})}

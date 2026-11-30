@@ -1,38 +1,173 @@
 const messages={
- start:['시작','เริ่ม','စတင်မည်'],language:['언어를 선택해 주세요','เลือกภาษา','ဘာသာစကား ရွေးပါ'],employee:['직원 선택','เลือกพนักงาน','ဝန်ထမ်း ရွေးပါ'],employeeCode:['직원번호','รหัสพนักงาน','ဝန်ထမ်းနံပါတ်'],floors:['층수 선택','เลือกชั้น','အထပ် ရွေးပါ'],password:['비밀번호','รหัสผ่าน','စကားဝှက်'],next:['다음','ถัดไป','ဆက်သွားမည်'],back:['이전','กลับ','နောက်သို့'],connect:['주문 기기 연결','เชื่อมต่อเครื่องรับออเดอร์','အော်ဒါစက် ချိတ်ဆက်မည်'],pair:['관리자에게 받은 연결번호','รหัสเชื่อมต่อจากผู้ดูแล','စီမံသူထံမှ ချိတ်ဆက်ကုဒ်'],useDevice:['이 기기로 주문받기','ใช้เครื่องนี้รับออเดอร์','ဤစက်ဖြင့် အော်ဒါယူမည်'],photoConfirm:['이 직원으로 시작','ยืนยันพนักงานคนนี้','ဤဝန်ထမ်းဖြင့် စတင်မည်'],tables:['테이블 선택','เลือกโต๊ะ','စားပွဲ ရွေးပါ'],floor1:['1층','ชั้น 1','ပထမထပ်'],floor2:['2층','ชั้น 2','ဒုတိယထပ်'],table:['테이블','โต๊ะ','စားပွဲ'],menu:['메뉴 선택','เลือกอาหาร','ဟင်းလျာ ရွေးပါ'],cart:['바구니','ตะกร้า','ခြင်းတောင်း'],quantity:['수량','จำนวน','အရေအတွက်'],portion:['인분','ที่','ပွဲ'],piece:['개','ชิ้น','ခု'],note:['요청 사항','หมายเหตุ','မှတ်ချက်'],add:['담기','เพิ่มลงตะกร้า','ခြင်းထဲ ထည့်မည်'],cancel:['닫기','ปิด','ပိတ်မည်'],total:['총합','ยอดรวม','စုစုပေါင်း'],subtotal:['이번 주문','ออเดอร์ครั้งนี้','ယခုအော်ဒါ'],previous:['기존 주문','ออเดอร์เดิม','ယခင်အော်ဒါ'],confirm:['주문 확정 · 접수','ยืนยันส่งออเดอร์','အော်ဒါ ပေးပို့မည်'],success:['주문이 접수됐습니다','ส่งออเดอร์แล้ว','အော်ဒါ ပေးပို့ပြီး'],cashierWait:['캐시어 확인 대기','รอแคชเชียร์ยืนยัน','ငွေရှင်းသူ အတည်ပြုရန် စောင့်ပါ'],addon:['추가 주문','สั่งเพิ่ม','ထပ်မံမှာယူမည်'],another:['다른 테이블','โต๊ะอื่น','အခြားစားပွဲ'],logout:['직원 변경','เปลี่ยนพนักงาน','ဝန်ထမ်း ပြောင်းမည်'],empty:['선택한 메뉴가 없습니다','ยังไม่ได้เลือกอาหาร','ဟင်းလျာ မရွေးရသေးပါ'],noTables:['관리자에서 테이블을 등록해 주세요','โปรดเพิ่มโต๊ะในหน้าผู้ดูแล','စီမံသူထံတွင် စားပွဲထည့်ပါ'],error:['처리되지 않았습니다. 확인 후 다시 시도해 주세요.','ทำรายการไม่สำเร็จ โปรดตรวจสอบแล้วลองอีกครั้ง','လုပ်ဆောင်မှု မအောင်မြင်ပါ။ ပြန်လည်စစ်ဆေးပါ'],refresh:['새로 불러오기','โหลดใหม่','ပြန်လည်ဖွင့်မည်'],name:['주문 직원','พนักงานรับออเดอร์','အော်ဒါယူသောဝန်ထမ်း'],remove:['빼기','ลบ','ဖယ်မည်'],size:['종류 · 크기','ตัวเลือก / ขนาด','အမျိုးအစား / အရွယ်'],sending:['접수 중…','กำลังส่ง…','ပေးပို့နေသည်…']};
-let lang=sessionStorage.getItem('myengga-order-language')||'th',step='language',config,employee,table,existing=null,cart=[],category='0',requestId=crypto.randomUUID(),floor=1,busy=false,draftRevision=0,cartSave=Promise.resolve();
+ requests:['요청 사항','คำขอพิเศษ','အထူးမှာကြားချက်များ'],start:['시작','เริ่ม','စတင်မည်'],language:['언어를 선택해 주세요','เลือกภาษา','ဘာသာစကား ရွေးပါ'],employee:['직원 선택','เลือกพนักงาน','ဝန်ထမ်း ရွေးပါ'],employeeCode:['직원번호','รหัสพนักงาน','ဝန်ထမ်းနံပါတ်'],floors:['층수 선택','เลือกชั้น','အထပ် ရွေးပါ'],password:['비밀번호','รหัสผ่าน','စကားဝှက်'],next:['다음','ถัดไป','ဆက်သွားမည်'],back:['이전','กลับ','နောက်သို့'],connect:['주문 기기 연결','เชื่อมต่อเครื่องรับออเดอร์','အော်ဒါစက် ချိတ်ဆက်မည်'],pair:['관리자에게 받은 연결번호','รหัสเชื่อมต่อจากผู้ดูแล','စီမံသူထံမှ ချိတ်ဆက်ကုဒ်'],useDevice:['이 기기로 주문받기','ใช้เครื่องนี้รับออเดอร์','ဤစက်ဖြင့် အော်ဒါယူမည်'],photoConfirm:['이 직원으로 시작','ยืนยันพนักงานคนนี้','ဤဝန်ထမ်းဖြင့် စတင်မည်'],tables:['테이블 선택','เลือกโต๊ะ','စားပွဲ ရွေးပါ'],floor1:['1층','ชั้น 1','ပထမထပ်'],floor2:['2층','ชั้น 2','ဒုတိယထပ်'],table:['테이블','โต๊ะ','စားပွဲ'],menu:['메뉴 선택','เลือกอาหาร','ဟင်းလျာ ရွေးပါ'],cart:['바구니','ตะกร้า','ခြင်းတောင်း'],quantity:['수량','จำนวน','အရေအတွက်'],portion:['인분','ที่','ပွဲ'],piece:['개','ชิ้น','ခု'],note:['요청 사항','หมายเหตุ','မှတ်ချက်'],add:['담기','เพิ่มลงตะกร้า','ခြင်းထဲ ထည့်မည်'],cancel:['닫기','ปิด','ပိတ်မည်'],total:['총합','ยอดรวม','စုစုပေါင်း'],subtotal:['이번 주문','ออเดอร์ครั้งนี้','ယခုအော်ဒါ'],previous:['기존 주문','ออเดอร์เดิม','ယခင်အော်ဒါ'],confirm:['주문 확정 · 접수','ยืนยันส่งออเดอร์','အော်ဒါ ပေးပို့မည်'],success:['주문이 접수됐습니다','ส่งออเดอร์แล้ว','အော်ဒါ ပေးပို့ပြီး'],cashierWait:['캐시어 확인 대기','รอแคชเชียร์ยืนยัน','ငွေရှင်းသူ အတည်ပြုရန် စောင့်ပါ'],addon:['추가 주문','สั่งเพิ่ม','ထပ်မံမှာယူမည်'],another:['다른 테이블','โต๊ะอื่น','အခြားစားပွဲ'],logout:['직원 변경','เปลี่ยนพนักงาน','ဝန်ထမ်း ပြောင်းမည်'],empty:['선택한 메뉴가 없습니다','ยังไม่ได้เลือกอาหาร','ဟင်းလျာ မရွေးရသေးပါ'],noTables:['관리자에서 테이블을 등록해 주세요','โปรดเพิ่มโต๊ะในหน้าผู้ดูแล','စီမံသူထံတွင် စားပွဲထည့်ပါ'],error:['처리되지 않았습니다. 확인 후 다시 시도해 주세요.','ทำรายการไม่สำเร็จ โปรดตรวจสอบแล้วลองอีกครั้ง','လုပ်ဆောင်မှု မအောင်မြင်ပါ။ ပြန်လည်စစ်ဆေးပါ'],refresh:['새로 불러오기','โหลดใหม่','ပြန်လည်ဖွင့်မည်'],name:['주문 직원','พนักงานรับออเดอร์','အော်ဒါယူသောဝန်ထမ်း'],remove:['빼기','ลบ','ဖယ်မည်'],size:['종류 · 크기','ตัวเลือก / ขนาด','အမျိုးအစား / အရွယ်'],sending:['접수 중…','กำลังส่ง…','ပေးပို့နေသည်…']};
+Object.assign(messages,{
+ title:['명가 · 주문받기','มยองกา · รับออเดอร์','မယောင်းဂါ · အော်ဒါလက်ခံရန်'],
+ restaurant:['명가','มยองกา','မယောင်းဂါ'],
+ languageLabel:['언어','ภาษา','ဘာသာစကား'],
+ appearance:['화면 테마','ธีมหน้าจอ','မျက်နှာပြင် အရောင်'],
+ light:['밝게','สว่าง','အလင်း'],
+ dark:['어둡게','มืด','အမှောင်'],
+ sharedLoginHelp:['공용 직원 계정으로 로그인한 뒤 다음 화면에서 직원번호를 입력하세요.','เข้าสู่ระบบด้วยบัญชีพนักงานส่วนกลาง แล้วกรอกรหัสพนักงานในหน้าถัดไป','ဤနေရာတွင် ဝန်ထမ်းသုံး ဘုံအကောင့်ဖြင့် ဝင်ပါ။ နောက်တစ်ဆင့်တွင် ဝန်ထမ်းနံပါတ်ကို ထည့်ပါ။'],
+ personalPassword:['개인 비밀번호 (설정된 경우)','รหัสผ่านส่วนตัว (ถ้ามี)','ကိုယ်ပိုင် စကားဝှက် (သတ်မှတ်ထားလျှင်)'],
+ signOut:['로그아웃','ออกจากระบบ','ထွက်မည်'],
+ admin:['관리자','ผู้ดูแล','စီမံသူ'],
+ dashboard:['관리자 화면','หน้าผู้ดูแล','စီမံသူ စာမျက်နှာ'],
+ small:['소','เล็ก','အသေး'],
+ large:['대','ใหญ่','အကြီး'],
+ loginError:['아이디 또는 비밀번호를 확인해 주세요.','ตรวจสอบชื่อผู้ใช้หรือรหัสผ่าน','အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက်ကို စစ်ဆေးပါ။'],
+ employeeLoginError:['직원번호와 비밀번호를 확인해 주세요.','ตรวจสอบรหัสพนักงานและรหัสผ่าน','ဝန်ထမ်းနံပါတ်နှင့် စကားဝှက်ကို စစ်ဆေးပါ။'],
+ tooMany:['잠시 후 다시 시도해 주세요.','โปรดลองอีกครั้งในภายหลัง','ခဏစောင့်ပြီး ထပ်ကြိုးစားပါ။'],
+ searchMenu:['메뉴 검색','ค้นหาเมนู','မီနူး ရှာရန်'],
+ noMatchingMenu:['검색 결과가 없습니다.','ไม่พบเมนูที่ตรงกัน','ကိုက်ညီသော မီနူး မတွေ့ပါ။'],
+ orderChanged:['주문 내용이 바뀌었습니다. 다시 불러와 주세요.','ออเดอร์มีการเปลี่ยนแปลง โปรดโหลดใหม่','အော်ဒါ ပြောင်းလဲထားပါသည်။ ပြန်ဖွင့်ပေးပါ။'],
+});
+let lang=sessionStorage.getItem('myengga-order-language')||'th',step='language',config,employee,table,existing=null,cart=[],category='0',menuQuery='',requestId=crypto.randomUUID(),floor=1,busy=false,draftRevision=0,cartSave=Promise.resolve();
 const root=document.querySelector('#order-screen'),message=document.querySelector('#order-message'),dialog=document.querySelector('#quantity-dialog'),language=document.querySelector('#order-language');
 const index=()=>({ko:0,th:1,my:2})[lang],t=k=>messages[k]?.[index()]||k,el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n},button=(text,fn,cls='')=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
-const money=n=>new Intl.NumberFormat(lang==='my'?'my-MM':lang==='ko'?'ko-KR':'th-TH',{minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100)+' ฿',name=o=>o?.[lang]||o?.th||o?.ko||'';
+const money=n=>new Intl.NumberFormat(lang==='my'?'my-MM':lang==='ko'?'ko-KR':'th-TH',{minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100)+(lang==='my'?' ဘတ်':' ฿'),name=o=>o?.[lang]||o?.th||o?.ko||'';
+function localizeHeader(){
+ document.title=t('title');
+ language.setAttribute('aria-label',t('languageLabel'));
+ document.querySelector('#order-app header img').alt=t('restaurant');
+ const theme=document.querySelector('#order-app .theme-switch');
+ if(theme){
+  theme.setAttribute('aria-label',t('appearance'));
+  theme.querySelector('[data-color-theme=white]').textContent=t('light');
+  theme.querySelector('[data-color-theme=black]').textContent=t('dark');
+ }
+}
+function variantLabel(variant){
+ if(variant.label==='S')return t('small');
+ if(variant.label==='L')return t('large');
+ return /^\d[\d,.]* ฿$/.test(variant.label)?'':variant.label;
+}
+document.addEventListener('DOMContentLoaded',localizeHeader);
 language.value=lang;language.onchange=()=>{lang=language.value;sessionStorage.setItem('myengga-order-language',lang);draw()};
-async function api(path,data){const r=await fetch(path,data?{method:'POST',headers:{'X-Myengga-Device':window.__MG_DEVICE?.id||'','Content-Type':'application/json'},body:JSON.stringify(data)}:{headers:{'X-Myengga-Device':window.__MG_DEVICE?.id||''}});const d=await r.json();if(!r.ok)throw Error(d.error||t('error'));return d}
+async function api(path,data){const r=await fetch(path,data?{method:'POST',headers:{'X-Myengga-Device':window.__MG_DEVICE?.id||'','Content-Type':'application/json'},body:JSON.stringify(data)}:{headers:{'X-Myengga-Device':window.__MG_DEVICE?.id||''}});const d=await r.json();if(!r.ok)throw Object.assign(Error(d.error||t('error')),{status:r.status});return d}
 function field(label,type='text',value=''){const l=el('label',null,label),i=el('input');i.type=type;i.value=value;l.append(i);return {label:l,input:i}}
-function report(e){message.textContent=lang==='ko'?e.message:t('error');if(lang!=='ko')message.title=e.message}
-async function load(){try{config=await api('/api/pos/config');employee=config.employee;if(config.deviceRequired===false&&!config.staffAccess)step='access';else if(!config.paired||!config.devicePaired)step='pair';else step='employee';draw()}catch(e){report(e)}}
+function report(error){
+ if(lang==='ko'){message.textContent=error.message;return;}
+ let key='error';
+ if(error.status===429)key='tooMany';
+ else if(error.status===409)key='orderChanged';
+ else if([401,403].includes(error.status)){
+  if(step==='access')key='loginError';
+  if(step==='employee')key='employeeLoginError';
+ }
+ message.textContent=t(key);
+}
+async function load(){try{config=await api('/api/pos/config');employee=config.employee;if(config.admin)step='floors';else if(config.deviceRequired===false&&!config.staffAccess)step='access';else if(!config.paired||!config.devicePaired)step='pair';else step='employee';draw()}catch(e){report(e)}}
 function draft(){if(!employee||!table)return;sessionStorage.setItem('myengga-order-draft',JSON.stringify({employee:employee.id,table:table.id,version:config.catalog.version,cart,requestId}));if(config.webCommerce){const items=structuredClone(cart),tableId=table.id,version=config.catalog.version;cartSave=cartSave.catch(()=>{}).then(async()=>{const r=await api('/api/pos/cart',{tableId,items,catalogVersion:version,revision:draftRevision});draftRevision=r.revision});cartSave.catch(report)}}
 async function pickTable(value){try{await cartSave.catch(()=>{});table=value;existing=(await api('/api/pos/table-order?table='+encodeURIComponent(table.id))).order;cart=[];requestId=crypto.randomUUID();draftRevision=0;if(config.webCommerce){const d=await api('/api/pos/cart?table='+encodeURIComponent(table.id));draftRevision=d.revision;if(d.catalogVersion===config.catalog.version)cart=d.items}else{try{const d=JSON.parse(sessionStorage.getItem('myengga-order-draft'));if(d.employee===employee.id&&d.table===table.id&&d.version===config.catalog.version){cart=d.cart;requestId=d.requestId}}catch{}}step='menu';draw()}catch(e){report(e)}}
 function currentVariants(){return new Map(config.catalog.categories.flatMap(c=>c.items.flatMap(m=>m.variants.map(v=>[v.id,{...v,item:m}]))))}
 function cartTotal(){const variants=currentVariants();return cart.reduce((s,x)=>s+(variants.get(x.menuId)?.priceMinor||0)*x.quantity,0)}
+function productImage(item){
+ const img=el('img');
+ const source=/^https:\/\//.test(item.image)?item.image:'/'+item.image.replace(/^\//,'');
+ img.src=/^\/assets\/.*\.jpg$/.test(source)?source.replace(/\.jpg$/,'.thumb.webp'):source;
+ if(img.src!==source)img.onerror=()=>{img.onerror=null;img.src=source};
+ img.alt='';
+ return img;
+}
+function menuTile(item){
+ const tile=button('',()=>quantity(item),'order-menu-item');
+ const img=productImage(item);
+ img.loading='lazy';
+ const price=item.variants.length>1?money(Math.min(...item.variants.map(v=>v.priceMinor)))+' +':money(item.variants[0].priceMinor);
+ tile.append(img,el('span','dish-name',name(item.name)),el('span','dish-price',price));
+ return tile;
+}
 function quantity(item,entry=null,entryIndex=-1){
- const host=document.querySelector('#quantity-content');host.replaceChildren(el('h2',null,name(item.name)));const options=el('select');options.setAttribute('aria-label',t('size'));for(const v of item.variants){const o=el('option',null,(v.label?v.label+' · ':'')+money(v.priceMinor));o.value=v.id;options.append(o)}if(entry)options.value=entry.menuId;
- const qty=field(t('quantity'),'number',entry?.quantity||1);qty.input.min='1';qty.input.max='99';qty.input.step='1';qty.input.inputMode='numeric';const unit=el('select');unit.setAttribute('aria-label',t('portion')+' / '+t('piece'));for(const key of ['portion','piece']){const o=el('option',null,t(key));o.value=key;unit.append(o)}unit.value=entry?.unit||'portion';const note=field(t('note'),'text',entry?.note||'');note.input.maxLength=200;
- host.append(options,qty.label,unit,note.label);const actions=el('div','order-actions');actions.append(button(t('cancel'),()=>dialog.close()),button(t('add'),()=>{const n=Number(qty.input.value);if(!Number.isInteger(n)||n<1||n>99){qty.input.reportValidity();return}const value={menuId:options.value,quantity:n,unit:unit.value,note:note.input.value};if(entryIndex>=0)cart[entryIndex]=value;else cart.push(value);requestId=crypto.randomUUID();draft();dialog.close();draw()},'primary'));host.append(actions);dialog.showModal();
+ const host=document.querySelector('#quantity-content');
+ const heading=el('h2',null,name(item.name));
+ heading.id='quantity-title';
+ const form=el('form');
+ const options=el('select','order-variant-select');
+ options.setAttribute('aria-label',t('size'));
+ for(const variant of item.variants){
+  const label=variantLabel(variant);
+  const option=el('option',null,(label?label+' · ':'')+money(variant.priceMinor));
+  option.value=variant.id;
+  options.append(option);
+ }
+ if(entry)options.value=entry.menuId;
+
+ const qty=field(t('quantity'),'number',entry?.quantity??1);
+ qty.input.min='1';
+ qty.input.max='99';
+ qty.input.step='1';
+ qty.input.inputMode='numeric';
+ qty.input.required=true;
+
+ const actions=el('div','order-actions');
+ const add=el('button','primary',t('add'));
+ add.type='submit';
+ actions.append(button(t('cancel'),()=>dialog.close()),add);
+ const productHeader=el('div','order-product-overview');
+ const detail=el('div','order-product-detail');
+ detail.append(heading);
+ const description=item.description?.[lang];
+ if(description)detail.append(el('p','order-product-description',description));
+ detail.append(options);
+ productHeader.append(productImage(item),detail);
+ form.append(productHeader,qty.label);
+ const requestInputs=[];
+ if(item.requestOptions.length){
+  const requests=el('fieldset','order-request-options');
+  requests.append(el('legend',null,t('requests')));
+  for(const option of item.requestOptions){
+   const choice=el('input');
+   choice.type='checkbox';
+   choice.value=option.id;
+   choice.checked=entry?.requestOptionIds?.includes(option.id)??false;
+   const label=el('label');
+   label.append(choice,document.createTextNode(name(option)));
+   requests.append(label);
+   requestInputs.push(choice);
+  }
+  form.append(requests);
+ }
+ form.append(actions);
+ form.onsubmit=event=>{
+  event.preventDefault();
+  // Keep the order API shape and preserve details on older cart entries.
+  const value={menuId:options.value,quantity:qty.input.valueAsNumber,unit:entry?.unit||'portion',note:entry?.note||'',requestOptionIds:requestInputs.filter(input=>input.checked).map(input=>input.value)};
+  if(entryIndex>=0)cart[entryIndex]=value;
+  else cart.push(value);
+  requestId=crypto.randomUUID();
+  draft();
+  dialog.close();
+  draw();
+ };
+ host.replaceChildren(form);
+ dialog.showModal();
 }
 function draw(){
- root.replaceChildren();message.textContent='';document.documentElement.lang=lang;language.value=lang;
+ root.dataset.step=step;
+ root.replaceChildren();message.textContent='';document.documentElement.lang=lang;language.value=lang;localizeHeader();
  if(step==='language'){root.append(el('h1',null,t('language')));for(const [code,label]of [['my','မြန်မာ'],['th','ไทย'],['ko','한국어']])root.append(button(label,()=>{lang=code;sessionStorage.setItem('myengga-order-language',lang);language.value=lang;load()},'language-choice'));return}
  if(step==='access'){
   const text=({ko:{title:'직원 로그인',id:'아이디',login:'로그인'},th:{title:'เข้าสู่ระบบพนักงาน',id:'ชื่อผู้ใช้',login:'เข้าสู่ระบบ'},my:{title:'ဝန်ထမ်း ဝင်ရန်',id:'အသုံးပြုသူအမည်',login:'ဝင်ရန်'}})[lang];
-  root.append(el('h1',null,text.title));const username=field(text.id),password=field(t('password'),'password');username.input.autocomplete='username';username.input.autocapitalize='none';username.input.required=true;password.input.autocomplete='current-password';password.input.required=true;const form=el('form'),submit=el('button','primary',text.login);submit.type='submit';form.append(username.label,password.label,submit);form.onsubmit=async event=>{event.preventDefault();submit.disabled=true;try{await api('/api/pos/access',{username:username.input.value.trim(),password:password.input.value});password.input.value='';await load()}catch(e){report(e);submit.disabled=false}};root.append(form);return;
+  root.append(el('h1',null,text.title),el('p',null,t('sharedLoginHelp')));const username=field(text.id),password=field(t('password'),'password');username.input.autocomplete='username';username.input.autocapitalize='none';username.input.required=true;password.input.autocomplete='current-password';password.input.required=true;const form=el('form'),submit=el('button','primary',text.login);submit.type='submit';form.append(username.label,password.label,submit);form.onsubmit=async event=>{event.preventDefault();submit.disabled=true;try{await api('/api/pos/access',{username:username.input.value.trim(),password:password.input.value});password.input.value='';await load()}catch(e){report(e);submit.disabled=false}};root.append(form);return;
  }
  if(step==='pair'){
   root.append(el('h1',null,t('connect')),el('p','device-number',window.__MG_DEVICE?.number||''));if(config?.admin)root.append(button(t('useDevice'),async()=>{try{await api('/api/admin/pos/connect-device',{clientDeviceId:window.__MG_DEVICE?.id});await load()}catch(e){report(e)}},'primary'));
   const code=field(t('pair'));code.input.inputMode='numeric';code.input.pattern='[0-9]{6}';code.input.maxLength=6;const form=el('form');form.append(code.label);const b=el('button','primary',t('connect'));b.type='submit';form.append(b);form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await api('/api/pos/pair',{code:code.input.value,clientDeviceId:window.__MG_DEVICE?.id});await load()}catch(e){report(e);b.disabled=false}};root.append(form);return;
  }
  if(step==='employee'){
-  root.append(el('h1',null,t('employee')));const code=field(t('employeeCode'));code.input.autocomplete='off';code.input.inputMode='numeric';const form=el('form');form.append(code.label);const b=el('button','primary',t('next'));b.type='submit';form.append(b);form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const r=await api('/api/pos/login',{code:code.input.value,clientDeviceId:window.__MG_DEVICE?.id});employee=r.employee;step='floors';draw()}catch(e){report(e);b.disabled=false}};root.append(form);return;
+  root.append(el('h1',null,t('employee')));const code=field(t('employeeCode'));code.input.autocomplete='off';code.input.inputMode='numeric';const password=field(t('personalPassword'),'password');password.input.autocomplete='current-password';const form=el('form');form.append(code.label,password.label);const b=el('button','primary',t('next'));b.type='submit';form.append(b);form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const r=await api('/api/pos/login',{code:code.input.value,password:password.input.value,clientDeviceId:window.__MG_DEVICE?.id});employee=r.employee;step='floors';draw()}catch(e){report(e);b.disabled=false}};root.append(form);return;
  }
- const identity=el('div','order-identity');identity.append(el('span',null,employee.name+' · '+employee.code+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('logout'),logout));if(config.deviceRequired===false)identity.append(button(({ko:'로그아웃',th:'ออกจากระบบ',my:'ထွက်မည်'})[lang],async()=>{await api('/api/pos/access/logout',{});employee=null;config=null;step='language';draw()}));root.append(identity);
+ const identity=el('div','order-identity');
+ if(config.admin){
+  const dashboard=el('a',null,t('dashboard'));
+  dashboard.href='/admin';
+  identity.append(el('span',null,t('admin')),dashboard);
+ }else{
+  const displayName=employee.name==='Employee '+employee.code?t('name'):employee.name;
+  identity.append(el('span',null,displayName+' · '+employee.code+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('logout'),logout));
+  if(config.deviceRequired===false)identity.append(button(t('signOut'),async()=>{await api('/api/pos/access/logout',{});employee=null;config=null;step='language';draw()}));
+ }
+ root.append(identity);
  if(step==='floors'){
   root.append(el('h1',null,t('floors')));const floors=el('div','floor-grid');for(const n of [1,2])floors.append(button(t(n===1?'floor1':'floor2'),()=>{floor=n;step='tables';draw()},'primary'));root.append(floors);return;
  }
@@ -44,12 +179,46 @@ function draw(){
   root.append(el('h2',null,t('success')),el('p',null,existing.number),el('p',null,t('cashierWait')),el('strong','bill-total',money(existing.totalMinor)),button(t('addon'),()=>{step='menu';draw()},'primary'),button(t('another'),()=>{step='floors';draw()}));return;
  }
  if(step==='menu'){
-  const categories=el('div','order-categories');for(const c of config.catalog.categories)categories.append(button(name(c.name),()=>{category=c.id;draw()},category===c.id?'primary':''));root.append(categories);const grid=el('div','order-menu-grid');const selected=config.catalog.categories.find(c=>c.id===category)||config.catalog.categories[0];
-  for(const m of selected.items){const b=button('',()=>quantity(m),'order-menu-item'),img=el('img');const source=/^https:\/\//.test(m.image)?m.image:'/'+m.image.replace(/^\//,'');img.src=/^\/assets\/.*\.jpg$/.test(source)?source.replace(/\.jpg$/,'.thumb.webp'):source;img.onerror=()=>{img.onerror=null;img.src=source};img.alt=name(m.name);img.loading='lazy';b.append(img,el('span','dish-name',name(m.name)),el('span','dish-price',m.variants.length>1?money(Math.min(...m.variants.map(v=>v.priceMinor)))+' +':money(m.variants[0].priceMinor)));grid.append(b)}root.append(grid);
+  const search=field(t('searchMenu'),'search',menuQuery);
+  search.label.className='order-menu-search';
+  search.input.enterKeyHint='search';
+  search.input.autocomplete='off';
+  const categories=el('div','order-categories');
+  const grid=el('div','order-menu-grid');
+  const empty=el('p',null,t('noMatchingMenu'));
+  empty.setAttribute('role','status');
+  const groups=config.catalog.categories;
+  for(const group of groups){
+   categories.append(button(name(group.name),()=>{
+    category=group.id;
+    menuQuery='';
+    search.input.value='';
+    renderItems();
+   }));
+  }
+  function renderItems(){
+   const term=menuQuery.trim().normalize('NFC').toLowerCase();
+   const group=groups.find(group=>group.id===category)||groups[0];
+   const items=term?groups.flatMap(group=>group.items.filter(item=>{
+    const terms=[...Object.values(item.name),...Object.values(item.description||{}),...Object.values(group.name)];
+    return terms.some(value=>value?.normalize('NFC').toLowerCase().includes(term));
+   })):group?.items||[];
+   [...categories.children].forEach((choice,i)=>{
+    const active=!term&&groups[i].id===group?.id;
+    choice.classList.toggle('primary',active);
+    choice.setAttribute('aria-pressed',String(active));
+   });
+   grid.replaceChildren(...items.map(menuTile));
+   empty.hidden=items.length>0;
+  }
+  search.input.oninput=()=>{menuQuery=search.input.value;renderItems()};
+  root.append(search.label,categories,grid,empty);
+  renderItems();
   const bar=el('div','cart-bar');bar.append(button(t('tables'),()=>{step='tables';draw()}),button(t('cart')+' · '+cart.reduce((n,x)=>n+x.quantity,0)+' · '+money(cartTotal()),()=>{step='cart';draw()},'primary'));root.append(bar);return;
  }
  if(step==='cart'){
-  root.append(el('h2',null,t('cart')));const variants=currentVariants();cart.forEach((x,i)=>{const v=variants.get(x.menuId);if(!v)return;const row=el('article','cart-row');row.append(el('strong',null,name(v.item.name)+(v.label?' · '+v.label:'')),el('p',null,x.quantity+' '+t(x.unit)+' · '+money(v.priceMinor*x.quantity)),el('small',null,x.note||''));const actions=el('div','order-actions');actions.append(button(t('quantity'),()=>quantity(v.item,x,i)),button(t('remove'),()=>{cart.splice(i,1);requestId=crypto.randomUUID();draft();draw()}));row.append(actions);root.append(row)});
+  root.append(el('h2',null,t('cart')));const variants=currentVariants();cart.forEach((x,i)=>{const v=variants.get(x.menuId);if(!v)return;const row=el('article','cart-row');row.append(el('strong',null,name(v.item.name)+(variantLabel(v)?' · '+variantLabel(v):'')),el('p',null,x.quantity+' × '+money(v.priceMinor)+' · '+money(v.priceMinor*x.quantity)));const requests=v.item.requestOptions.filter(option=>x.requestOptionIds?.includes(option.id)).map(name);
+   if(x.note)requests.push(x.note);if(requests.length)row.append(el('small',null,requests.join(' · ')));const actions=el('div','order-actions');actions.append(button(t('quantity'),()=>quantity(v.item,x,i)),button(t('remove'),()=>{cart.splice(i,1);requestId=crypto.randomUUID();draft();draw()}));row.append(actions);root.append(row)});
   if(!cart.length)root.append(el('p',null,t('empty')));if(existing)root.append(el('p',null,t('previous')+' '+money(existing.totalMinor)));root.append(el('p',null,t('subtotal')+' '+money(cartTotal())),el('strong','bill-total',t('total')+' '+money((existing?.totalMinor||0)+cartTotal())),button(t('back'),()=>{step='menu';draw()}));const send=button(t('confirm'),submit,'primary');send.disabled=!cart.length||busy;root.append(send);
  }
 }

@@ -2,17 +2,216 @@
 const $=s=>document.querySelector(s),node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n},edit=$('#editor'),status=$('#status');
 async function api(path,options={}){const action=await window.MGAdmin?.before(path,options);const r=await fetch(path,{...options,headers:{'X-Myengga-Device':window.__MG_DEVICE?.id||'',...(options.body instanceof Uint8Array?{}:{'Content-Type':'application/json'}),...options.headers}}).catch(error=>{if(action)window.MGAdmin?.notify('서버에 연결하지 못했습니다. 다시 시도해 주세요.',true);throw error});const d=await r.json();if(!r.ok){if(r.status===401){$('#workspace').hidden=true;$('#login').hidden=false}if(action)window.MGAdmin?.notify(d.error||'요청을 처리하지 못했습니다.',true);throw Error(d.error||'요청을 처리하지 못했습니다.')}if(action){status.textContent=action.success;window.MGAdmin?.notify(action.success)}return d}
 const change=()=>{dirty=true;dirtyKeys.add(tab==='menu'?'menu':tab==='magazine'?'magazine':'site');status.textContent='저장하지 않은 변경 사항이 있습니다.'};const data=k=>state.documents[k].body;
-function input(label,value,onchange,type='text'){const l=node('label',null,label),e=node(type==='textarea'?'textarea':'input');if(type!=='textarea')e.type=type;e.value=value??'';e.oninput=()=>{onchange(e.value);change()};l.append(e);return l}
+function input(label,value,onchange,type='text',onEdit=change){const l=node('label',null,label),e=node(type==='textarea'?'textarea':'input');if(type!=='textarea')e.type=type;e.value=value??'';e.oninput=()=>{onchange(e.value);onEdit()};l.append(e);return l}
 function languages(object){const g=node('div','languages');for(const [code,label] of [['ko','한국어'],['en','English'],['th','ไทย']])g.append(input(label,object[code]||'',v=>object[code]=v,'textarea'));return g}
 function button(text,fn,cls){const b=node('button',cls,text);b.type='button';b.onclick=fn;return b}
-function imageEditor(value,set){const box=node('div','image-edit'),img=node('img');img.src=value;img.alt='현재 이미지';const controls=node('div');controls.append(input('이미지 주소',value,v=>{set(v);img.src=v}));const label=node('label',null,'이미지 추가 · JPG / PNG / WebP · 최대 8MB'),file=node('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>8*1024*1024){status.textContent='8MB 이하 파일을 선택해 주세요.';return}file.disabled=true;try{const r=await api('/api/admin/upload',{method:'POST',body:new Uint8Array(await f.arrayBuffer()),headers:{'Content-Type':f.type}});set(r.url);change();render();status.textContent='이미지를 추가했습니다. 변경 내용 저장을 눌러 적용해 주세요.'}catch(e){status.textContent=e.message}finally{file.disabled=false}};label.append(file);controls.append(label);box.append(img,controls);return box}
+function imageEditor(value,set,{draft=false}={}){const box=node('div','image-edit'),img=node('img');img.src=value;img.alt='현재 이미지';const controls=node('div');const address=input('이미지 주소',value,v=>{set(v);img.src=v},'text',draft?()=>{}:change);controls.append(address);const label=node('label',null,'이미지 추가 · JPG / PNG / WebP · 최대 8MB'),file=node('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>8*1024*1024){status.textContent='8MB 이하 파일을 선택해 주세요.';return}file.disabled=true;try{const r=await api('/api/admin/upload',{method:'POST',body:new Uint8Array(await f.arrayBuffer()),headers:{'Content-Type':f.type}});set(r.url);img.src=r.url;address.querySelector('input').value=r.url;if(!draft){change();render();status.textContent='이미지를 추가했습니다. 변경 내용 저장을 눌러 적용해 주세요.'}}catch(e){status.textContent=e.message}finally{file.disabled=false}};label.append(file);controls.append(label);box.append(img,controls);return box}
 function select(label,choices,value,fn){const l=node('label',null,label),s=node('select');for(const [v,t]of choices){const o=node('option',null,t);o.value=v;s.append(o)}s.value=value;s.onchange=()=>fn(s.value);l.append(s);return l}
 function pages(){const filters=node('div','filters');filters.append(select('페이지',[['shared','공통 헤더 · 푸터'],['index.html','홈 · 매장 소개'],['menu.html','차림표'],['events.html','포트폴리오 · 매거진'],['privacy.html','개인정보 · 쿠키 정책'],['book.html','A4 메뉴북']],filterPage,v=>{filterPage=v;render()}),input('문구 검색',query,v=>{query=v;renderRows()}));edit.append(filters,node('p','muted','문구와 이미지를 언어별로 수정할 수 있습니다. 히어로 배너는 전용 메뉴에서 편집합니다.'));const rows=node('div');rows.id='page-rows';edit.append(rows);renderRows()}
 function renderRows(){const host=$('#page-rows');host.replaceChildren();const list=data('site').fields.filter(f=>f.page===filterPage&&(!query||JSON.stringify(f).toLowerCase().includes(query.toLowerCase())));for(const f of list){const row=node('section','row');row.append(node('h3',null,f.label));if(f.type==='image')row.append(imageEditor(f.value.ko,v=>{for(const k of ['ko','en','th'])f.value[k]=v}));else row.append(languages(f.value));host.append(row)}}
 async function deleteContent(key,label,remove){if(!await window.MGAdmin.confirm(label+'을(를) 삭제하시겠습니까?\n삭제한 내용은 이전 버전에서 복원할 수 있습니다. 이 화면에서 수정한 내용도 함께 저장됩니다.',{danger:true}))return;const before=structuredClone(state.documents[key]);edit.inert=true;$('#save').disabled=true;try{remove();const r=await api('/api/admin/document',{method:'PUT',body:JSON.stringify({key,...state.documents[key]}),skipConfirmation:true});state.documents[key].revision=r.revision;dirtyKeys.delete(key);dirty=dirtyKeys.size>0;status.textContent='삭제하고 저장했습니다. 이전 버전에서 복원할 수 있습니다.';window.MGAdmin.notify(status.textContent);render()}catch(e){state.documents[key]=before;status.textContent=e.message;window.MGAdmin.notify(e.message,true);render()}finally{edit.inert=false;$('#save').disabled=false}}
 function hero(){edit.append(node('p','muted','위에서부터 표시합니다. 이미지·제목·설명은 저장 후 홈페이지에 반영됩니다.'));data('site').hero.forEach((h,i)=>{const card=node('section','card');card.append(node('h2',null,'배너 '+(i+1)),imageEditor(h.image,v=>h.image=v));for(const [key,title]of [['eyebrow','작은 제목'],['title','제목'],['description','설명']]){card.append(node('h3',null,title),languages(h[key]))}const actions=node('div','actions');if(i>0)actions.append(button('위로',()=>{const a=data('site').hero;[a[i-1],a[i]]=[a[i],a[i-1]];change();render()}));if(data('site').hero.length>1)actions.append(button('배너 삭제',()=>deleteContent('site','배너 '+(i+1),()=>data('site').hero.splice(i,1)),'danger'));card.append(actions);edit.append(card)});edit.append(button('＋ 배너 추가',()=>{const blank=()=>({ko:'',en:'',th:''});data('site').hero.push({image:'assets/storefront-original.jpg',eyebrow:blank(),title:blank(),description:blank()});change();render()}))}
-function menu(){const filters=node('div','filters');filters.append(select('음식 분류',[['-1','전체메뉴'],...data('menu').map((c,i)=>[String(i),c.label])],String(selectedCategory),v=>{selectedCategory=Number(v);render()}),input('메뉴 검색',query,v=>{query=v;renderMenuRows()}));edit.append(filters);const host=node('div');host.id='menu-rows';edit.append(host);renderMenuRows();edit.append(button('＋ 분류 추가',()=>{const name=prompt('새 분류 이름');if(name?.trim()){data('menu').push({label:name.trim(),slug:'category-'+crypto.randomUUID().slice(0,8),items:[]});change();render()}}))}
-function renderMenuRows(){const host=$('#menu-rows');host.replaceChildren();data('menu').forEach((category,ci)=>{if(selectedCategory!==-1&&ci!==selectedCategory)return;const section=node('section','card');section.append(input('분류 이름',category.label,v=>category.label=v));category.items.forEach((m,mi)=>{if(query&&!JSON.stringify(m).toLowerCase().includes(query.toLowerCase()))return;const row=node('div','row'),g=node('div','menu-fields');for(const [key,label]of [['no','번호'],['ko','한국어 이름'],['en','English'],['th','ไทย'],['my','မြန်မာ · 주문 화면'],['price','가격 · THB']])g.append(input(label,m[key],v=>m[key]=v));row.append(g,imageEditor(m.image,v=>m.image=v),button('메뉴 삭제',()=>deleteContent('menu',m.ko+' 메뉴',()=>category.items.splice(mi,1)),'danger'));section.append(row)});section.append(button('＋ 메뉴 추가',()=>{category.items.push({commerceId:crypto.randomUUID(),no:String(Date.now()),ko:'새 메뉴',en:'',th:'',price:'0',image:'assets/galbi-plated-v2.jpg'});change();render()}));host.append(section)})}
+let menuRequests,menuDefaults;
+const menuLanguages=[['ko','Korean'],['en','English'],['th','Thai'],['my','Burmese']];
+async function menu(){
+ try{
+  [menuRequests,menuDefaults]=await Promise.all([
+   menuRequests||import('./menu-requests.mjs'),menuDefaults||api('/api/admin/menu-copy'),
+  ]);
+ }catch(error){if(tab==='menu')status.textContent=error.message;return}
+ if(tab!=='menu')return;
+ const filters=node('div','filters');
+ filters.append(
+  select('음식 분류',[['-1','전체메뉴'],...data('menu').map((c,i)=>[String(i),c.label])],String(selectedCategory),v=>{selectedCategory=Number(v);render()}),
+  input('메뉴 검색',query,v=>{query=v;renderMenuRows()},'search',()=>{}),
+ );
+ const host=node('div');
+ host.id='menu-rows';
+ edit.append(filters,host);
+ renderMenuRows();
+ edit.append(button('＋ 분류 추가',()=>{
+  const name=prompt('새 분류 이름');
+  if(name?.trim()){data('menu').push({label:name.trim(),slug:'category-'+crypto.randomUUID().slice(0,8),items:[]});change();render()}
+ }));
+}
+function menuCard(category,index,product,defaults){
+ const card=node('article','menu-product-card');
+ const image=node('img');
+ image.src=product.image;
+ image.alt='';
+ image.loading='lazy';
+ const body=node('div','menu-product-summary');
+ const heading=node('div','menu-product-heading');
+ heading.append(node('h3',null,product.ko),node('strong','menu-product-price',product.price+' ฿'));
+ const description=product.description?.ko??defaults?.description?.ko;
+ body.append(heading);
+ if(description)body.append(node('p',null,description));
+ const actions=node('div','menu-product-actions');
+ actions.append(button('Edit product',()=>editMenuProduct(category,index,product),'primary'));
+ body.append(actions);
+ card.append(image,body);
+ return card;
+}
+function renderMenuRows(){
+ const host=$('#menu-rows');
+ host.replaceChildren();
+ const term=query.trim().normalize('NFC').toLowerCase();
+ let matchCount=0;
+ data('menu').forEach((category,ci)=>{
+  if(selectedCategory!==-1&&ci!==selectedCategory)return;
+  const cards=node('div','menu-product-grid');
+  category.items.forEach((product,index)=>{
+   const defaults=menuDefaults.items[product.ko];
+   const names=[product.no,product.ko,product.en,product.th,product.my||defaults?.my,category.label,category.my||menuDefaults.categories[category.label]];
+   const descriptions=Object.values({...defaults?.description,...product.description});
+   if(term&&![...names,...descriptions].some(value=>value?.normalize('NFC').toLowerCase().includes(term)))return;
+   cards.append(menuCard(category,index,product,defaults));
+   matchCount++;
+  });
+  if(term&&!cards.childElementCount)return;
+  const section=node('section','card menu-category-editor');
+  const categoryBar=node('div','menu-category-toolbar');
+  categoryBar.append(node('h2',null,category.label));
+  const categoryFields=node('details','menu-category-settings');
+  categoryFields.append(node('summary',null,'Edit category'));
+  const fields=node('div','menu-meta-fields');
+  fields.append(
+   input('분류 이름',category.label,v=>{category.my??=menuDefaults.categories[category.label];category.label=v}),
+   input('Burmese category name',category.my||menuDefaults.categories[category.label],v=>category.my=v),
+  );
+  categoryFields.append(fields);
+  const add=button('Add product',()=>editMenuProduct(category,category.items.length));
+  categoryBar.append(add);
+  section.append(categoryBar,categoryFields,cards);
+  host.append(section);
+ });
+ if(term&&!matchCount)host.append(node('p',null,'No matching products.'));
+}
+function editMenuProduct(category,index,source){
+ const initial=source||{commerceId:crypto.randomUUID(),no:String(Date.now()),ko:'',en:'',th:'',my:'',price:'0',image:'assets/galbi-plated-v2.jpg'};
+ const draft=structuredClone(initial);
+ const defaults=menuDefaults.items[initial.ko];
+ const dialog=node('dialog','pos-dialog menu-product-dialog');
+ const heading=node('h2',null,source?source.ko:'Add product');
+ heading.id='menu-product-title';
+ dialog.setAttribute('aria-labelledby',heading.id);
+ const form=node('form');
+ const overview=node('div','menu-edit-overview');
+ overview.append(imageEditor(draft.image,value=>draft.image=value,{draft:true}));
+ const meta=node('div','menu-meta-fields');
+ const editInput=(label,value,onchange,type='text')=>input(label,value,onchange,type,()=>{});
+ meta.append(editInput('Number',draft.no,v=>draft.no=v),editInput('Price · THB',draft.price,v=>draft.price=v));
+ const names=node('div','menu-fields');
+ for(const [key,label]of menuLanguages){
+  names.append(editInput(label+' name',key==='my'?draft.my||defaults?.my:draft[key],value=>draft[key]=value));
+ }
+ const information=node('div');
+ information.append(meta,names);
+ overview.append(information);
+ const descriptions=node('details','menu-copy-editor');
+ descriptions.append(node('summary',null,'Product descriptions'));
+ const descriptionFields=node('div','menu-fields');
+ for(const [key,label]of menuLanguages){
+  const control=editInput(label,draft.description?.[key]??defaults?.description?.[key],value=>{
+   (draft.description??={})[key]=value;
+  },'textarea');
+  control.querySelector('textarea').maxLength=600;
+  descriptionFields.append(control);
+ }
+ descriptions.append(descriptionFields);
+ const actions=node('div','menu-product-actions');
+ const error=node('p');
+ error.setAttribute('role','alert');
+ const save=node('button','primary','Save product');
+ save.type='submit';
+ const cancel=button('Cancel',()=>dialog.close());
+ actions.append(cancel,save);
+ const remove=source?button('Delete product',()=>{
+  dialog.close();
+  deleteContent('menu',source.ko+' 메뉴',()=>category.items.splice(index,1));
+ },'danger'):null;
+ if(remove)actions.prepend(remove);
+ dialog.addEventListener('cancel',event=>{if(save.disabled)event.preventDefault()});
+ form.append(overview,descriptions,requestOptionsEditor(draft,()=>{}),error,actions);
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  if(save.disabled)return;
+  save.disabled=cancel.disabled=true;
+  if(remove)remove.disabled=true;
+  error.textContent='';
+  if(defaults&&draft.ko!==initial.ko){
+   draft.my||=defaults.my;
+   draft.description={...defaults.description,...draft.description};
+   draft.requestOptions??=menuRequests.menuRequestOptions(initial);
+  }
+  const documentState=state.documents.menu;
+  category.items.splice(index,source?1:0,draft);
+  try{
+   const result=await api('/api/admin/document',{method:'PUT',body:JSON.stringify({key:'menu',...documentState})});
+   documentState.revision=result.revision;
+   dirtyKeys.delete('menu');
+   dirty=dirtyKeys.size>0;
+   dialog.close();
+   renderMenuRows();
+  }catch(failure){
+   category.items.splice(index,1,...(source?[source]:[]));
+   error.textContent=failure.message;
+  }finally{
+   save.disabled=cancel.disabled=false;
+   if(remove)remove.disabled=false;
+  }
+ };
+ dialog.append(heading,form);
+ document.body.append(dialog);
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ dialog.showModal();
+}
+function requestOptionsEditor(item,onEdit=change){
+ const section=node('details','menu-request-editor');
+ const summary=node('summary');
+ const editor=node('div');
+ const languageLabels={ko:'한국어',th:'ไทย',my:'မြန်မာ'};
+ const options=()=>menuRequests.menuRequestOptions(item);
+ const updateSummary=()=>{summary.textContent='Special requests · '+options().length};
+ const replace=value=>{item.requestOptions=value;onEdit();draw()};
+ function draw(){
+  updateSummary();
+  editor.replaceChildren();
+  const current=options();
+  for(const [index,option]of current.entries()){
+   const row=node('div','menu-request-row');
+   for(const lang of menuRequests.requestLanguages){
+    const label=input(languageLabels[lang],option[lang],value=>{
+     item.requestOptions??=current;
+     option[lang]=value;
+    },'text',onEdit);
+    label.querySelector('input').maxLength=100;
+    row.append(label);
+   }
+   row.append(button('Remove',()=>replace(current.filter((_,i)=>i!==index))));
+   editor.append(row);
+  }
+  if(current.length>=menuRequests.maxRequestOptions)return;
+  const available=menuRequests.requestPresets.filter(preset=>!current.some(option=>option.id===preset.id));
+  const actions=node('div','menu-request-actions');
+  if(available.length){
+   let selected=available[0];
+   actions.append(
+    select('Preset',available.map(preset=>[preset.id,preset.ko+' / '+preset.th+' / '+preset.my]),selected.id,id=>{selected=available.find(preset=>preset.id===id)}),
+    button('Add preset',()=>replace([...current,{...selected}])),
+   );
+  }
+  actions.append(button('Add custom request',()=>{
+   replace([...current,{id:crypto.randomUUID(),ko:'',th:'',my:''}]);
+   editor.querySelectorAll('.menu-request-row')[current.length]?.querySelector('input').focus();
+  }));
+  editor.append(actions);
+ }
+ section.append(summary,editor);
+ updateSummary();
+ section.addEventListener('toggle',()=>{if(section.open)draw()});
+ return section;
+}
 function magazine(){edit.append(button('＋ 글 작성',()=>{const blank=()=>({ko:'',en:'',th:''});data('magazine').unshift({id:'article-'+Date.now(),date:new Date().toISOString().slice(0,10),publishedAt:new Date().toISOString().slice(0,10),year:new Date().getFullYear(),status:'draft',title:blank(),summary:blank(),body:blank(),publisher:{ko:'명가',en:'Myeongga',th:'มยองกา'},source:'',image:''});change();render()}));data('magazine').forEach((p,i)=>{const c=node('section','card');c.append(node('h2',null,p.title.ko||'새 글'),select('공개 상태',[['draft','비공개 초안'],['published','발행']],p.status||'published',v=>{p.status=v;change()}),input('영문 주소 slug · 발행 후에는 유지하세요',p.slug||p.id,v=>p.slug=v),input('활동 날짜',p.date,v=>{p.date=v;p.year=Number(v.slice(0,4));p.publishedAt=v},'date'));for(const[key,label]of [['title','제목'],['summary','요약'],['body','본문']]){p[key]||={ko:'',en:'',th:''};c.append(node('h3',null,label),languages(p[key]))}p.imageCaption||={ko:'',en:'',th:''};c.append(node('h3',null,'사진 설명'),languages(p.imageCaption));c.append(imageEditor(p.image||'',v=>p.image=v),input('관련 기사 주소 · 선택',p.source,v=>p.source=v));const a=node('div','actions');const preview=node('a',null,'게시글 보기 ↗');preview.href='events.html#article='+encodeURIComponent(p.id);preview.target='_blank';a.append(preview,button('글 삭제',()=>deleteContent('magazine',p.title.ko||'매거진 글',()=>data('magazine').splice(i,1)),'danger'));c.append(a);edit.append(c)})}
 function settings(){const secretCard=node('section','card'),keyLabel=node('label',null,'Resend API 키 · 입력한 키는 암호화해 저장하며 다시 표시하지 않습니다.'),keyInput=node('input');keyInput.type='password';keyInput.autocomplete='new-password';keyInput.placeholder=state.mailKeySaved?'연결된 키 있음 · 새 키 입력 시 교체':'re_...';keyLabel.append(keyInput);secretCard.append(keyLabel,button('Resend 연결 저장',async()=>{try{await api('/api/admin/mail-connection',{method:'POST',body:JSON.stringify({apiKey:keyInput.value})});keyInput.value='';status.textContent='메일 키를 암호화해 저장했습니다. 수신/발신 주소도 저장해 주세요.'}catch(e){status.textContent=e.message}}));edit.append(secretCard);const s=data('site').settings;s.brand||={ko:'명가',en:'Myeongga',th:'มยองกา'};s.description||={ko:'',en:'',th:''};edit.append(node('h2',null,'매장 이름 · 검색 소개'),languages(s.brand),languages(s.description));const iconCard=node('section','card');iconCard.append(node('h2',null,'사이트 아이콘 · 파비콘'),node('p','muted','브라우저 탭에 표시되는 작은 아이콘입니다. 정사각형 PNG를 권장합니다. 업로드 후 변경 내용 저장을 눌러 적용하세요.'),imageEditor(s.faviconURL||'/favicon.svg?v=3',v=>s.faviconURL=v),button('기본 금색 名 아이콘으로 복원',()=>{s.faviconURL='/favicon.svg?v=3';change();render()}));edit.append(iconCard);const printLogo=node('section','card');printLogo.append(node('h2',null,'급여 인쇄 로고'),imageEditor(s.payrollLogoURL||'/assets/myeongga-calligraphy-gold.svg?v=2',v=>s.payrollLogoURL=v));edit.append(printLogo);for(const [key,title]of [['address','매장 주소'],['phone','대표 전화'],['kakaoId','카카오톡 ID'],['lineId','LINE ID']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(node('p','muted','Resend API 키는 서버 비밀 설정으로 관리합니다. 아래 발신 주소는 Resend에서 인증한 주소여야 합니다.'));for(const [key,title]of [['restaurantEmail','명가 수신 이메일 · 예약 접수/확정 알림'],['fromEmail','Resend 인증 발신 이메일'],['privacyEmail','개인정보 문의 이메일'],['gaId','Google Analytics 측정 ID · G-로 시작'],['searchConsoleVerification','Google Search Console 소유권 인증 코드 · content 값만 입력']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(input('예약 정보 보관 일수 · 30~365',s.reservationRetentionDays,v=>s.reservationRetentionDays=Number(v),'number'),node('p','muted',state.mailReady?'예약 이메일 연결이 준비되었습니다.':'예약 이메일은 발신 주소·수신 주소·Resend 서버 연결이 모두 설정되면 활성화됩니다.'))}
 async function bookings(){const {mountReservationCalendar}=await import('./reservation-admin.mjs');if(tab!=='bookings')return;return mountReservationCalendar({host:edit,api,status,isCurrent:()=>tab==='bookings'})}
