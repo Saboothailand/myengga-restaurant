@@ -175,3 +175,9 @@ body .site-header{z-index:50;}
 .guide-inline-links{display:flex;flex-wrap:wrap;gap:8px 22px;}
 @media(max-width:760px){.thai-search-guide{padding-top:28px;padding-bottom:32px;}.thai-search-guide h2{font-size:20px;}.restaurant-guide-table th{width:140px;}.restaurant-guide-table th,.restaurant-guide-table td{padding:15px;}.thai-search-guide .guide-menu-links{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:520px){.restaurant-guide-table,.restaurant-guide-table tbody,.restaurant-guide-table tr,.restaurant-guide-table th,.restaurant-guide-table td{display:block;width:100%;}.restaurant-guide-table tr{border-bottom:1px solid var(--border);}.restaurant-guide-table tr:last-child{border-bottom:0;}.restaurant-guide-table th{padding:12px 15px 8px;border:0;}.restaurant-guide-table td{padding:12px 15px 17px;border:0;}.restaurant-guide-table tr:last-child th{border:0;}.guide-menu-links a{font-size:11px;padding:8px;}.thai-search-guide .guide-heading{margin-bottom:16px;}}
+
+/* Explicit hour/minute controls avoid native time-input segment and step mismatches. */
+#booking-form .booking-time-field{min-width:0;border:0;padding:0;margin:0 0 16px;color:var(--pale);font-size:13px}
+#booking-form .booking-time-field legend{padding:0;margin-bottom:9px}
+.booking-time-selects{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+#booking-form .booking-time-selects select{min-width:0}

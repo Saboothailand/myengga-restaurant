@@ -13,3 +13,11 @@ test('site-admin 310000-round login works under Workers native KDF cap, rejects 
 test('retired SSO entry points return to the site administrator',async()=>{for(const path of ['/api/auth/start','/api/auth/callback']){const r=await worker.fetch(new Request('https://myengga.m31.app'+path),{});assert.equal(r.status,303);assert.equal(r.headers.get('Location'),'https://myengga.m31.app/admin')}});
 
 test('favicon setting accepts uploaded images and rejects unsafe URLs',async()=>{const site=structuredClone(seed);site.settings.faviconURL='/media/favicon.png';assert.equal(validate('site',site),site);const env={DB:{prepare:()=>({bind:()=>({first:async()=>({body:JSON.stringify(site),revision:1})})})}};for(const path of ['/api/public/site','/site.json']){const r=await worker.fetch(new Request('https://myengga.m31.app'+path),env);assert.equal((await r.json()).settings.faviconURL,'/media/favicon.png')}site.settings.faviconURL='javascript:alert(1)';assert.throws(()=>validate('site',site))});
+
+test('reservation time accepts all 60 minute values and rejects malformed times',()=>{
+ const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()+86400000));
+ const b={requestId:crypto.randomUUID(),name:'Time fixture',email:'time@example.com',phone:'000000000',date,time:'18:26',guests:2,space:'any',notes:'',consent:true};
+ for(let minute=0;minute<60;minute++){b.time='18:'+String(minute).padStart(2,'0');assert.equal(booking(b).time,b.time)}
+ for(const time of ['00:00','09:05','23:59'])assert.equal(booking({...b,time}).time,time);
+ for(const time of ['24:00','18:60','18:99','1:05','18:5','18:26:00','-1:00',''])assert.throws(()=>booking({...b,time}));
+});
