@@ -7,6 +7,11 @@ Object.assign(messages,{
  appearance:['화면 테마','ธีมหน้าจอ','မျက်နှာပြင် အရောင်'],
  light:['밝게','สว่าง','အလင်း'],
  dark:['어둡게','มืด','အမှောင်'],
+ staffLogin:['직원 로그인','เข้าสู่ระบบพนักงาน','ဝန်ထမ်း ဝင်ရန်'],
+ signIn:['로그인','เข้าสู่ระบบ','ဝင်ရန်'],
+ sharedLogin:['공용 계정으로 로그인','เข้าสู่ระบบด้วยบัญชีส่วนกลาง','ဘုံအကောင့်ဖြင့် ဝင်ရန်'],
+ personalLogin:['직원번호로 로그인','เข้าสู่ระบบด้วยรหัสพนักงาน','ဝန်ထမ်းနံပါတ်ဖြင့် ဝင်ရန်'],
+ loading:['불러오는 중…','กำลังโหลด…','ဖွင့်နေပါသည်…'],
  sharedLoginHelp:['공용 직원 계정으로 로그인한 뒤 다음 화면에서 직원번호를 입력하세요.','เข้าสู่ระบบด้วยบัญชีพนักงานส่วนกลาง แล้วกรอกรหัสพนักงานในหน้าถัดไป','ဤနေရာတွင် ဝန်ထမ်းသုံး ဘုံအကောင့်ဖြင့် ဝင်ပါ။ နောက်တစ်ဆင့်တွင် ဝန်ထမ်းနံပါတ်ကို ထည့်ပါ။'],
  personalPassword:['개인 비밀번호 (설정된 경우)','รหัสผ่านส่วนตัว (ถ้ามี)','ကိုယ်ပိုင် စကားဝှက် (သတ်မှတ်ထားလျှင်)'],
  signOut:['로그아웃','ออกจากระบบ','ထွက်မည်'],
@@ -21,7 +26,7 @@ Object.assign(messages,{
  noMatchingMenu:['검색 결과가 없습니다.','ไม่พบเมนูที่ตรงกัน','ကိုက်ညီသော မီနူး မတွေ့ပါ။'],
  orderChanged:['주문 내용이 바뀌었습니다. 다시 불러와 주세요.','ออเดอร์มีการเปลี่ยนแปลง โปรดโหลดใหม่','အော်ဒါ ပြောင်းလဲထားပါသည်။ ပြန်ဖွင့်ပေးပါ။'],
 });
-let lang=sessionStorage.getItem('myengga-order-language')||'th',step='language',config,employee,table,existing=null,cart=[],category='0',menuQuery='',requestId=crypto.randomUUID(),floor=1,busy=false,draftRevision=0,cartSave=Promise.resolve();
+let lang=sessionStorage.getItem('myengga-order-language')||'th',step='loading',config,employee,table,existing=null,cart=[],category='0',menuQuery='',requestId=crypto.randomUUID(),floor=1,busy=false,draftRevision=0,cartSave=Promise.resolve();
 const root=document.querySelector('#order-screen'),message=document.querySelector('#order-message'),dialog=document.querySelector('#quantity-dialog'),language=document.querySelector('#order-language');
 const index=()=>({ko:0,th:1,my:2})[lang],t=k=>messages[k]?.[index()]||k,el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n},button=(text,fn,cls='')=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
 const money=n=>new Intl.NumberFormat(lang==='my'?'my-MM':lang==='ko'?'ko-KR':'th-TH',{minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100)+(lang==='my'?' ဘတ်':' ฿'),name=o=>o?.[lang]||o?.th||o?.ko||'';
@@ -52,11 +57,24 @@ function report(error){
  else if(error.status===409)key='orderChanged';
  else if([401,403].includes(error.status)){
   if(step==='access')key='loginError';
-  if(step==='employee')key='employeeLoginError';
+  if(step==='employee'||step==='direct')key='employeeLoginError';
  }
  message.textContent=t(key);
 }
-async function load(){try{config=await api('/api/pos/config');employee=config.employee;if(config.admin)step='floors';else if(config.deviceRequired===false&&!config.staffAccess)step='access';else if(!config.paired||!config.devicePaired)step='pair';else step='employee';draw()}catch(e){report(e)}}
+async function load(){
+ try{
+  config=await api('/api/pos/config');
+  employee=config.employee;
+  if(config.admin||employee?.role==='staff')step='floors';
+  else if(config.deviceRequired&&!config.devicePaired)step='pair';
+  else if(config.deviceRequired||config.staffAccess)step='employee';
+  else step='direct';
+  draw();
+ }catch(error){
+  if(step==='loading'){step='direct';draw();}
+  report(error);
+ }
+}
 function draft(){if(!employee||!table)return;sessionStorage.setItem('myengga-order-draft',JSON.stringify({employee:employee.id,table:table.id,version:config.catalog.version,cart,requestId}));if(config.webCommerce){const items=structuredClone(cart),tableId=table.id,version=config.catalog.version;cartSave=cartSave.catch(()=>{}).then(async()=>{const r=await api('/api/pos/cart',{tableId,items,catalogVersion:version,revision:draftRevision});draftRevision=r.revision});cartSave.catch(report)}}
 async function pickTable(value){try{await cartSave.catch(()=>{});table=value;existing=(await api('/api/pos/table-order?table='+encodeURIComponent(table.id))).order;cart=[];requestId=crypto.randomUUID();draftRevision=0;if(config.webCommerce){const d=await api('/api/pos/cart?table='+encodeURIComponent(table.id));draftRevision=d.revision;if(d.catalogVersion===config.catalog.version)cart=d.items}else{try{const d=JSON.parse(sessionStorage.getItem('myengga-order-draft'));if(d.employee===employee.id&&d.table===table.id&&d.version===config.catalog.version){cart=d.cart;requestId=d.requestId}}catch{}}step='menu';draw()}catch(e){report(e)}}
 function currentVariants(){return new Map(config.catalog.categories.flatMap(c=>c.items.flatMap(m=>m.variants.map(v=>[v.id,{...v,item:m}]))))}
@@ -145,18 +163,60 @@ function quantity(item,entry=null,entryIndex=-1){
 function draw(){
  root.dataset.step=step;
  root.replaceChildren();message.textContent='';document.documentElement.lang=lang;language.value=lang;localizeHeader();
- if(step==='language'){root.append(el('h1',null,t('language')));for(const [code,label]of [['my','မြန်မာ'],['th','ไทย'],['ko','한국어']])root.append(button(label,()=>{lang=code;sessionStorage.setItem('myengga-order-language',lang);language.value=lang;load()},'language-choice'));return}
+ if(step==='loading'){root.append(el('p',null,t('loading')));return}
  if(step==='access'){
-  const text=({ko:{title:'직원 로그인',id:'아이디',login:'로그인'},th:{title:'เข้าสู่ระบบพนักงาน',id:'ชื่อผู้ใช้',login:'เข้าสู่ระบบ'},my:{title:'ဝန်ထမ်း ဝင်ရန်',id:'အသုံးပြုသူအမည်',login:'ဝင်ရန်'}})[lang];
-  root.append(el('h1',null,text.title),el('p',null,t('sharedLoginHelp')));const username=field(text.id),password=field(t('password'),'password');username.input.autocomplete='username';username.input.autocapitalize='none';username.input.required=true;password.input.autocomplete='current-password';password.input.required=true;const form=el('form'),submit=el('button','primary',text.login);submit.type='submit';form.append(username.label,password.label,submit);form.onsubmit=async event=>{event.preventDefault();submit.disabled=true;try{await api('/api/pos/access',{username:username.input.value.trim(),password:password.input.value});password.input.value='';await load()}catch(e){report(e);submit.disabled=false}};root.append(form);return;
+  const usernameLabel={ko:'공용 계정 아이디',th:'ชื่อบัญชีส่วนกลาง',my:'ဘုံအကောင့်အမည်'}[lang];
+  const username=field(usernameLabel),password=field(t('password'),'password');
+  username.input.autocomplete='username';
+  username.input.autocapitalize='none';
+  username.input.required=true;
+  password.input.autocomplete='current-password';
+  password.input.required=true;
+  const form=el('form'),submit=el('button','primary',t('signIn'));
+  submit.type='submit';
+  form.append(username.label,password.label,submit);
+  form.onsubmit=async event=>{
+   event.preventDefault();
+   submit.disabled=true;
+   try{
+    await api('/api/pos/access',{username:username.input.value.trim(),password:password.input.value});
+    await load();
+   }catch(error){report(error);submit.disabled=false}
+  };
+  root.append(el('h1',null,t('sharedLogin')),el('p',null,t('sharedLoginHelp')),form,
+   button(t('personalLogin'),()=>{step='direct';draw()}));
+  return;
  }
  if(step==='pair'){
   root.append(el('h1',null,t('connect')),el('p','device-number',window.__MG_DEVICE?.number||''));if(config?.admin)root.append(button(t('useDevice'),async()=>{try{await api('/api/admin/pos/connect-device',{clientDeviceId:window.__MG_DEVICE?.id});await load()}catch(e){report(e)}},'primary'));
   const code=field(t('pair'));code.input.inputMode='numeric';code.input.pattern='[0-9]{6}';code.input.maxLength=6;const form=el('form');form.append(code.label);const b=el('button','primary',t('connect'));b.type='submit';form.append(b);form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await api('/api/pos/pair',{code:code.input.value,clientDeviceId:window.__MG_DEVICE?.id});await load()}catch(e){report(e);b.disabled=false}};root.append(form);return;
  }
- if(step==='employee'){
-  root.append(el('h1',null,t('employee')));const code=field(t('employeeCode'));code.input.autocomplete='off';code.input.inputMode='numeric';const password=field(t('personalPassword'),'password');password.input.autocomplete='current-password';const form=el('form');form.append(code.label,password.label);const b=el('button','primary',t('next'));b.type='submit';form.append(b);form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const r=await api('/api/pos/login',{code:code.input.value,password:password.input.value,clientDeviceId:window.__MG_DEVICE?.id});employee=r.employee;step='floors';draw()}catch(e){report(e);b.disabled=false}};root.append(form);return;
+ if(step==='direct'||step==='employee'){
+  const direct=step==='direct';
+  const code=field(t('employeeCode')),password=field(t(direct?'password':'personalPassword'),'password');
+  code.input.autocomplete='username';
+  code.input.autocapitalize='none';
+  code.input.required=true;
+  code.input.maxLength=30;
+  password.input.autocomplete='current-password';
+  password.input.required=direct;
+  password.input.maxLength=100;
+  const form=el('form'),submit=el('button','primary',t(direct?'signIn':'next'));
+  submit.type='submit';
+  form.append(code.label,password.label,submit);
+  form.onsubmit=async event=>{
+   event.preventDefault();
+   submit.disabled=true;
+   try{
+    await api('/api/pos/login',{code:code.input.value.trim(),password:password.input.value,direct,clientDeviceId:window.__MG_DEVICE?.id});
+    await load();
+   }catch(error){report(error);submit.disabled=false}
+  };
+  root.append(el('h1',null,t(direct?'staffLogin':'employee')),form);
+  if(direct&&config?.sharedLoginAvailable)root.append(button(t('sharedLogin'),()=>{step='access';draw()}));
+  return;
  }
+
  const identity=el('div','order-identity');
  if(config.admin){
   const dashboard=el('a',null,t('dashboard'));
@@ -165,7 +225,7 @@ function draw(){
  }else{
   const displayName=employee.name==='Employee '+employee.code?t('name'):employee.name;
   identity.append(el('span',null,displayName+' · '+employee.code+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('logout'),logout));
-  if(config.deviceRequired===false)identity.append(button(t('signOut'),async()=>{await api('/api/pos/access/logout',{});employee=null;config=null;step='language';draw()}));
+  if(config.deviceRequired===false)identity.append(button(t('signOut'),async()=>{await api('/api/pos/access/logout',{});employee=null;cart=[];sessionStorage.removeItem('myengga-order-draft');await load()}));
  }
  root.append(identity);
  if(step==='floors'){
@@ -223,5 +283,6 @@ function draw(){
  }
 }
 async function submit(){if(busy||!cart.length)return;busy=true;draw();message.textContent=t('sending');try{draft();await cartSave;const payload={requestId,catalogVersion:config.catalog.version,items:cart};let r;if(existing)r=await api('/api/pos/order',{...payload,id:existing.id,revision:existing.revision,action:'append'});else r=await api('/api/pos/orders',{...payload,tableId:table.id});existing=r.order;cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem('myengga-order-draft');step='success';draw()}catch(e){report(e);root.append(button(t('refresh'),async()=>{try{existing=(await api('/api/pos/table-order?table='+table.id)).order;const updated=await api('/api/pos/config');if(updated.catalog.version!==config.catalog.version){cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem('myengga-order-draft')}config=updated;draw()}catch(error){report(error)}}))}finally{busy=false;root.querySelectorAll('button').forEach(b=>b.disabled=false)}}
-async function logout(){try{await api('/api/pos/logout',{});employee=null;cart=[];sessionStorage.removeItem('myengga-order-draft');step='employee';draw()}catch(e){report(e)}}
+async function logout(){try{await api('/api/pos/logout',{});employee=null;cart=[];sessionStorage.removeItem('myengga-order-draft');await load()}catch(e){report(e)}}
 draw();
+load();

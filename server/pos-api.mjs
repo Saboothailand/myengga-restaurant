@@ -50,13 +50,14 @@ export async function posAPI(req,env){
   const a=await siteAdmin(req,env),required=auth.deviceRequired(env);
   const d=!a&&required?await device(req,env):null;
   const access=!a&&(required?!!d:await auth.accessSession(req,env));
-  if(!a&&!access)return json({paired:false,devicePaired:false,admin:false,deviceRequired:required,staffAccess:false});
+  const sharedLoginAvailable=!required&&!!env.STAFF_PASSWORD_HASH;
   let employee=a?adminOperator(a):null;
   if(!a){
    try{employee=await auth.staff(req,env)}catch{}
   }
+  if(!a&&!access&&(required||employee?.role!=='staff'))return json({paired:false,devicePaired:false,admin:false,deviceRequired:required,staffAccess:false,sharedLoginAvailable});
   const tables=(await dal.list(env,'table')).filter(t=>t.body.active).map(t=>({...t.body,id:t.id,revision:t.revision}));
-  return json({paired:true,devicePaired:!required||!!d,deviceRequired:required,staffAccess:access,admin:!!a,employee,tables,catalog:await catalog(env),webCommerce:webCommerce.enabled(env),device:d?{id:d.id,number:d.body.number||'MGD-'+d.id.slice(0,8).toUpperCase(),name:d.body.name}:null});
+  return json({paired:true,devicePaired:!required||!!d,deviceRequired:required,staffAccess:access,sharedLoginAvailable,admin:!!a,employee,tables,catalog:await catalog(env),webCommerce:webCommerce.enabled(env),device:d?{id:d.id,number:d.body.number||'MGD-'+d.id.slice(0,8).toUpperCase(),name:d.body.name}:null});
  }
  if(p==='/api/pos/pair'){need(auth.deviceRequired(env),409,'기기 연결 기능은 사용하지 않습니다. 직원 계정으로 로그인해 주세요.');
   need(req.method==='POST',405);await limiter(req,env,'pair',5);const b=await body(req,1024);need(/^\d{6}$/.test(b.code||''),400,'연결번호를 확인해 주세요.');const hash=await digest(dal.company(env)+'|'+b.code),d=(await dal.list(env,'device')).find(d=>d.body.status==='pending'&&d.body.expires>Date.now()&&equal(d.body.codeHash,hash));need(d,401,'연결번호가 만료됐거나 올바르지 않습니다.');
@@ -65,8 +66,22 @@ export async function posAPI(req,env){
  if(p==='/api/pos/login'){
   need(req.method==='POST',405);const b=await body(req,2048);await limiter(req,env,'employee-lookup',30);
   const e=await dal.employeeByCode(env,String(b.code||'').trim());need(auth.employeeActive(e),401,'직원번호와 재직 상태를 확인해 주세요.');
-  let d,role='staff';if(b.desk){await auth.employeePassword(req,env,e,b.password||'');role=e.body.role}else{d=await requireDevice(req,env);if(auth.deviceRequired(env))need(d,401,'관리자에서 주문 기기를 연결해 주세요.');await auth.verifyOrderEmployeePassword(req,env,e,b.password)}
-  const age=8*3600;return withCookie({employee:employeeView(e)},await auth.loginCookie(req,env,e,role,d?.id))
+  let d,role='staff';
+  const direct=!b.desk&&b.direct===true;
+  if(b.desk){
+   await auth.employeePassword(req,env,e,b.password||'');
+   role=e.body.role;
+  }else if(direct){
+   need(!auth.deviceRequired(env),401,'관리자에서 주문 기기를 연결해 주세요.');
+   await auth.verifyOrderEmployeePassword(req,env,e,b.password,true);
+  }else{
+   d=await requireDevice(req,env);
+   if(auth.deviceRequired(env))need(d,401,'관리자에서 주문 기기를 연결해 주세요.');
+   await auth.verifyOrderEmployeePassword(req,env,e,b.password);
+  }
+  const response=withCookie({employee:employeeView(e)},await auth.loginCookie(req,env,e,role,d?.id,direct));
+  if(direct)response.headers.append('Set-Cookie',auth.clearAccess());
+  return response;
  }
  if(p==='/api/pos/logout'){need(req.method==='POST',405);return withCookie({ok:true},auth.clear())}
  if(p==='/api/pos/statistics'){need(req.method==='GET',405);const who=await operator(req,env);need(['cashier','manager'].includes(who.role),403);need(webCommerce.enabled(env),503,'공통 주문 엔진을 준비 중입니다.');return statisticsAPI(req,env)}

@@ -32,7 +32,25 @@ async function read(req,env,name){try{const value=(req.headers.get('Cookie')||''
 export async function issue(req,env,data,device=false){const age=device?365*86400:8*3600;return cookie(device?deviceName:cookieName,await seal({...data,expires:Date.now()+age*1000},key(req,env)),age)}
 export const clear=()=>cookie(cookieName,'',0);
 export async function terminal(req,env){const s=await read(req,env,deviceName);if(!s?.id)return null;const r=await store.get(env,s.id,'device');return r?.body.status==='paired'&&r.body.active&&r.body.expires>Date.now()?r:null}
-export async function staff(req,env){const s=await read(req,env,cookieName);need(s?.id,401,'직원번호로 시작해 주세요.');const e=await store.get(env,s.id,'employee');need(employeeActive(e)&&s.credential===await digest(e.id+'|'+e.body.pin_hash+'|'+e.body.role),401,'직원 연결이 변경되었습니다. 다시 시작해 주세요.');if(s.role==='staff'){if(deviceRequired(env)){const t=await terminal(req,env);need(t&&t.id===s.device,401,'주문 기기를 다시 연결해 주세요.')}else need(await accessSession(req,env),401,'직원 계정으로 로그인해 주세요.')}else need(['cashier','manager'].includes(e.body.role)&&s.role===e.body.role,403,'캐시어 권한이 필요합니다.');return {...store.safeEmployee(e),role:s.role}}
+export async function staff(req,env){
+ const s=await read(req,env,cookieName);
+ need(s?.id,401,'직원번호로 시작해 주세요.');
+ const e=await store.get(env,s.id,'employee');
+ need(employeeActive(e)&&s.credential===await digest(e.id+'|'+e.body.pin_hash+'|'+e.body.role),401,'직원 연결이 변경되었습니다. 다시 시작해 주세요.');
+ if(s.role==='staff'){
+  if(deviceRequired(env)){
+   const t=await terminal(req,env);
+   need(t&&t.id===s.device,401,'주문 기기를 다시 연결해 주세요.');
+  }else if(s.direct===true){
+   need(e.body.pin_hash,401,'직원 계정으로 로그인해 주세요.');
+  }else{
+   need(await accessSession(req,env),401,'직원 계정으로 로그인해 주세요.');
+  }
+ }else{
+  need(['cashier','manager'].includes(e.body.role)&&s.role===e.body.role,403,'캐시어 권한이 필요합니다.');
+ }
+ return {...store.safeEmployee(e),role:s.role};
+}
 async function verifyEmployeePassword(req,env,e,password,status){
  const code=await digest(store.company(env)+'|'+e.id+'|'+(req.headers.get('CF-Connecting-IP')||'local'));
  const limitKey='pos-password:'+code;
@@ -49,8 +67,9 @@ export async function employeePassword(req,env,e,password){
  await verifyEmployeePassword(req,env,e,password,403);
  return store.safeEmployee(e);
 }
-export async function verifyOrderEmployeePassword(req,env,employee,password){
- if(employee.body.role==='staff'&&employee.body.pin_hash)await verifyEmployeePassword(req,env,employee,password,401);
+export async function verifyOrderEmployeePassword(req,env,employee,password,direct=false){
+ if(direct)need(employee.body.pin_hash,401,'Check your employee number and password.');
+ if(direct||employee.body.role==='staff'&&employee.body.pin_hash)await verifyEmployeePassword(req,env,employee,password,401);
 }
 export const hashPassword=(env,value)=>passwordHash('m31-signature:'+store.company(env)+':'+value);
-export async function loginCookie(req,env,e,role,device){return issue(req,env,{id:e.id,role,device,credential:await digest(e.id+'|'+e.body.pin_hash+'|'+e.body.role)})}
+export async function loginCookie(req,env,e,role,device,direct=false){return issue(req,env,{id:e.id,role,device,direct,credential:await digest(e.id+'|'+e.body.pin_hash+'|'+e.body.role)})}

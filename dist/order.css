@@ -37,7 +37,7 @@
 #order-screen{
  text-align:center;
 }
-#order-screen:is([data-step=language],[data-step=access],[data-step=pair],[data-step=employee],[data-step=floors]){
+#order-screen:is([data-step=direct],[data-step=access],[data-step=pair],[data-step=employee],[data-step=floors]){
  max-width:520px;
  margin-inline:auto;
 }
@@ -45,11 +45,8 @@
  max-width:760px;
  margin-inline:auto;
 }
-#order-screen:is([data-step=language],[data-step=access],[data-step=pair],[data-step=employee]){
+#order-screen:is([data-step=direct],[data-step=access],[data-step=pair],[data-step=employee]){
  padding-block-start:clamp(12px,4vw,36px);
-}
-#order-screen[data-step=language]>button{
- margin-inline:0;
 }
 #order-screen>form label,
 .cart-row{
