@@ -37,8 +37,8 @@
 .booking-navigation>.booking-choice{margin:0;min-width:100px;max-width:165px;}
 .booking-navigation>.booking-choice select,.booking-navigation>button{height:44px;margin:0;line-height:1.2;padding:10px 14px;}
 .booking-views{margin-top:14px;}
-.booking-views>button{display:inline-flex;align-items:center;gap:7px;min-height:44px;}
-.booking-views svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
+.booking-views>button,.booking-export-controls>button{display:inline-flex;align-items:center;gap:7px;min-height:44px;}
+.booking-views svg,.booking-export-controls svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
 .booking-controls>.muted{margin:12px 0 0;}
 .booking-summary-link{text-align:left;display:block;}
 .booking-summary-link:hover{background:#282117;border-color:#c5a365;}
