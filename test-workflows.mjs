@@ -56,6 +56,32 @@ test('501 numbered order accounts authenticate independently of HR and retain or
   assert.equal((await dal.history(f.env,'fixture','order_account','order-account-0500')).revisions.length,1);
  }finally{f.close()}
 });
+test('order codes link to HR cards without sharing HR credentials or cashier privileges',async()=>{
+ const f=await fixture({engine:'web-v1'});try{
+  f.env.ORDER_DEVICE_REQUIRED='false';f.env.ORDER_LOGIN_MODE='numbered';
+  const a=await dal.save(f.env,'fixture','order_account','order-account-0001',{code:'0001',name:'Staff 0001',active:true,pin_hash:await auth.hashPassword(f.env,'A001')},null,'Synthetic order login');
+  const login=await auth.numberedAccountLogin(new Request('https://fixture.example'),f.env,'0001','A001'),cookie=login.cookie.split(';')[0];
+  assert.equal(login.account.hasEmployeeCard,false);
+  const config=(await f.call('/api/pos/config',null,cookie)).data,c=config.catalog,v=c.categories[0].items[0].variants[0];
+  let order=(await f.call('/api/pos/orders',{requestId:crypto.randomUUID(),tableId:f.table.id,catalogVersion:c.version,items:[{menuId:v.id,quantity:1,unit:'portion'}]},cookie)).data.order;
+  const e=await dal.save(f.env,'fixture','employee',crypto.randomUUID(),{code:'0001',name:'HR Employee One',role:'manager',active:false,employmentStatus:'terminated',pin_hash:await auth.hashPassword(f.env,'different-HR-secret'),photo_path:'private-photo',payroll:profile},null,'Synthetic HR card');
+  const linked=(await f.call('/api/pos/config',null,cookie)).data.employee;
+  assert.equal(linked.employeeId,e.id);assert.equal(linked.name,e.body.name);assert.equal(linked.role,'staff');assert.equal(linked.hasEmployeeCard,true);assert.equal(linked.id,a.id);assert.equal(linked.payroll,undefined);
+  const api=admin(f),links=await api('/api/admin/pos/order-accounts');assert.deepEqual(links,[{code:'0001',active:true,employeeId:e.id,employeeName:e.body.name}]);assert.equal(JSON.stringify(links).includes('pin_hash'),false);
+  let history=await api('/api/admin/pos/employee-orders?'+new URLSearchParams({employeeId:e.id,period:bangkokToday().slice(0,7)}));assert.equal(history.length,1);assert.equal(history[0].opened,true);assert.equal(history[0].lines.length,1);
+  order=(await f.call('/api/pos/order',{id:order.id,revision:order.revision,action:'append',requestId:crypto.randomUUID(),catalogVersion:c.version,items:[{menuId:v.id,quantity:2,unit:'portion'}]},cookie)).data.order;
+  assert.equal(order.events.at(-1).requestedBy.employee.employeeId,e.id);assert.equal(order.events.at(-1).requestedBy.employee.name,e.body.name);assert.equal(order.lines.at(-1).addedByEmployeeId,e.id);
+  history=await api('/api/admin/pos/employee-orders?'+new URLSearchParams({employeeId:e.id,period:bangkokToday().slice(0,7)}));assert.equal(history[0].added,true);assert.equal(history[0].lines.length,2);
+  await assert.rejects(()=>f.call('/api/pos/order',{id:order.id,revision:order.revision,action:'confirm'},cookie),e=>e.status===403);
+  await assert.rejects(()=>f.call('/api/admin/pos/order-accounts',null,cookie),e=>e.status===401);
+  await assert.rejects(()=>auth.numberedAccountLogin(new Request('https://fixture.example'),f.env,'0001','different-HR-secret'),e=>e.status===401);
+  const renamed=await dal.save(f.env,'fixture','employee',e.id,{...e.body,name:'Updated HR Name'},e,'Synthetic name edit');
+  assert.equal((await f.call('/api/pos/config',null,cookie)).data.employee.name,'Updated HR Name');
+  await dal.save(f.env,'fixture','employee',e.id,renamed.body,renamed,'Synthetic HR archive',true);
+  assert.equal((await f.call('/api/pos/config',null,cookie)).data.employee.hasEmployeeCard,false);
+  assert.equal((await dal.get(f.env,order.id,'order')).body.events.at(-1).requestedBy.employee.employeeId,e.id);
+ }finally{f.close()}
+});
 test('administrator copy supports live locales, dynamic labels and personal text',()=>{
  assert.equal(translateAdminText('달력 보기','ko'),'달력 보기');
  assert.equal(translateAdminText('달력 보기','th'),'ดูปฏิทิน');

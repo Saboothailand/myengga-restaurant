@@ -23,7 +23,7 @@ async function supervisor(req,env,input,who){
  if(who.admin&&!input.approverCode){await passwordSignIn(req,env,{username:'admin',password:input.password});return who}
  const e=await dal.employeeByCode(env,String(input.approverCode||who.code||'').trim());return auth.employeePassword(req,env,e,input.password||'');
 }
-async function trace(req,env,who){const device=auth.deviceRequired(env)?await auth.terminal(req,env):null,client=req.headers.get('X-Myengga-Device');return {employee:{id:who.id,code:who.code||'admin',name:who.name,role:who.role},device:device?{id:device.id,number:device.body.number||'MGD-'+device.id.slice(0,8).toUpperCase(),name:device.body.name,paired:true}:{id:uuid(client)?client:'unknown',number:uuid(client)?'MGD-'+client.slice(0,8).toUpperCase():'기기 미확인',paired:false}}}
+async function trace(req,env,who){const device=auth.deviceRequired(env)?await auth.terminal(req,env):null,client=req.headers.get('X-Myengga-Device');return {employee:{id:who.id,code:who.code||'admin',name:who.name,role:who.role,...(who.orderAccount?{employeeId:who.employeeId,orderAccountId:who.id}: {})},device:device?{id:device.id,number:device.body.number||'MGD-'+device.id.slice(0,8).toUpperCase(),name:device.body.name,paired:true}:{id:uuid(client)?client:'unknown',number:uuid(client)?'MGD-'+client.slice(0,8).toUpperCase():'기기 미확인',paired:false}}}
 function changes(before,after){const old=new Map((before||[]).map(l=>[l.id,l])),next=new Map((after||[]).map(l=>[l.id,l]));return [...new Set([...old.keys(),...next.keys()])].flatMap(id=>{const a=old.get(id),b=next.get(id);return a?.quantity===b?.quantity?[]:[{id,name:(b||a).name,before:a?.quantity||0,after:b?.quantity||0,unit:(b||a).unit,unitPriceMinor:(b||a).unitPriceMinor}]})}
 const orderView=r=>({...r.body,id:r.id,revision:r.revision,createdAt:r.created_at,updatedAt:r.updated_at});
 const matchRevision=(r,n)=>need(r&&Number.isInteger(n)&&r.revision===n,409,'다른 직원이 주문을 변경했습니다. 새로고침해 주세요.');
@@ -107,7 +107,7 @@ export async function posAPI(req,env){
   const b=await body(req,65536);need(uuid(b.requestId),400,'요청 번호를 확인해 주세요.');const id='order-'+b.requestId,old=await dal.get(env,id,'order');const requestHash=await digest(JSON.stringify({tableId:b.tableId,catalogVersion:b.catalogVersion,items:b.items}));
   if(old){need(old.body.employee.id===who.id&&old.body.requestHash===requestHash,409,'중복 요청의 내용이 다릅니다.');return json({order:orderView(old)})}
   const table=await dal.get(env,b.tableId,'table');need(table&&table.body.active,400,'테이블을 확인해 주세요.');need(!await dal.tableOrder(env,table.id),409,'이미 열린 주문이 있습니다. 추가 주문으로 진행해 주세요.');
-  const c=await catalog(env);need(c.version===b.catalogVersion,409,'메뉴가 변경됐습니다. 메뉴를 다시 불러와 주세요.');const lines=linesFromCatalog(c,b.items,who),stamp=new Date(),receivedBy=await trace(req,env,who),data={status:'pending',number:'MG-'+bangkokToday().replaceAll('-','')+'-'+b.requestId.slice(0,8).toUpperCase(),tableId:table.id,table:{floor:table.body.floor,number:table.body.number},employee:{id:who.id,code:who.code||'admin',name:who.name},date:bangkokToday(),time:new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(stamp),lines,totalMinor:total(lines),confirmedRevision:0,requestHash,requests:{},receivedBy,events:[{action:'create',at:stamp.toISOString(),requestedBy:receivedBy,changes:changes([],lines)}]};
+  const c=await catalog(env);need(c.version===b.catalogVersion,409,'메뉴가 변경됐습니다. 메뉴를 다시 불러와 주세요.');const lines=linesFromCatalog(c,b.items,who),stamp=new Date(),receivedBy=await trace(req,env,who),data={status:'pending',number:'MG-'+bangkokToday().replaceAll('-','')+'-'+b.requestId.slice(0,8).toUpperCase(),tableId:table.id,table:{floor:table.body.floor,number:table.body.number},employee:{id:who.id,code:who.code||'admin',name:who.name,...(who.orderAccount?{employeeId:who.employeeId,orderAccountId:who.id}: {})},date:bangkokToday(),time:new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(stamp),lines,totalMinor:total(lines),confirmedRevision:0,requestHash,requests:{},receivedBy,events:[{action:'create',at:stamp.toISOString(),requestedBy:receivedBy,changes:changes([],lines)}]};
   await dal.save(env,who.id,'order',id,data,null,'주문 접수');return json({order:orderView(await dal.get(env,id,'order'))},201)
  }
  if(p==='/api/pos/order'){
@@ -137,15 +137,17 @@ export async function posAPI(req,env){
   if(p==='/api/admin/pos/employee-orders'){
    need(req.method==='GET',405);
    const employeeId=u.searchParams.get('employeeId');
-   need(uuid(employeeId)&&await dal.get(env,employeeId,'employee'),404,'Employee not found.');
+   const employee=uuid(employeeId)&&await dal.get(env,employeeId,'employee');need(employee,404,'Employee not found.');
+   const accountId='order-account-'+employee.body.code;
+   const matchesActor=actor=>actor?.employeeId?actor.employeeId===employeeId:actor?.id===employeeId||actor?.id===accountId;
    let range;
    try{range=periodRange(u.searchParams.get('period')||bangkokToday().slice(0,7))}
    catch{need(false,400,'Choose a valid order period.')}
    const orders=await dal.orders(env,range.from,range.to);
    return json(orders.flatMap(({body:o})=>{
-    const opened=o.employee?.id===employeeId;
-    const added=(o.events||[]).some(event=>event.action==='append'&&event.requestedBy?.employee?.id===employeeId);
-    const lines=o.lines.filter(line=>(line.addedBy||o.employee?.id)===employeeId);
+    const opened=matchesActor(o.employee);
+    const added=(o.events||[]).some(event=>event.action==='append'&&matchesActor(event.requestedBy?.employee));
+    const lines=o.lines.filter(line=>line.addedByEmployeeId?line.addedByEmployeeId===employeeId:line.addedBy?[employeeId,accountId].includes(line.addedBy):matchesActor(o.employee));
     if(!opened&&!added&&!lines.length)return [];
     return [{
      number:o.number,date:o.date,time:o.time,table:o.table,status:o.status,

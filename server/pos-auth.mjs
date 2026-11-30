@@ -27,7 +27,10 @@ export async function orderAccountLogin(req,env,password){
  const account=orderAccount(env);
  return {account,cookie:await issue(req,env,{kind:'order-account',id:account.id,role:'staff',credential:await digest(env.STAFF_PASSWORD_HASH)})};
 }
-const numberedAccountView=r=>({id:r.id,code:r.body.code,name:r.body.name,role:'staff',orderAccount:true});
+async function numberedAccountView(env,r){
+ const employee=await store.employeeByCode(env,r.body.code);
+ return {id:r.id,code:r.body.code,name:employee?.body.name||r.body.name,role:'staff',orderAccount:true,employeeId:employee?.id||null,employeeCode:employee?.body.code||r.body.code,hasEmployeeCard:!!employee};
+}
 export async function numberedAccountLogin(req,env,code,password){
  const account=await store.get(env,'order-account-'+code,'order_account');
  const limitKey='order-numbered:'+await digest(store.company(env)+'|'+code+'|'+(req.headers.get('CF-Connecting-IP')||'local'));
@@ -35,7 +38,7 @@ export async function numberedAccountLogin(req,env,code,password){
  const valid=account?.body.active&&await verifyStaffPassword(password,'m31-signature:'+store.company(env)+':',account.body.pin_hash);
  need(valid,401,'주문 계정 아이디 또는 비밀번호를 확인해 주세요.');
  await env.DB.prepare('DELETE FROM rate_limits WHERE key=?').bind(limitKey).run();
- return {account:numberedAccountView(account),cookie:await issue(req,env,{kind:'numbered-order-account',id:account.id,role:'staff',credential:await digest(account.body.pin_hash)})};
+ return {account:await numberedAccountView(env,account),cookie:await issue(req,env,{kind:'numbered-order-account',id:account.id,role:'staff',credential:await digest(account.body.pin_hash)})};
 }
 async function verifyStaffPassword(password,prefix,hash){
  if(typeof password!=='string'||password.length>100)return false;
@@ -55,7 +58,7 @@ export async function staff(req,env){
   need(!deviceRequired(env)&&env.ORDER_LOGIN_MODE==='numbered'&&s.role==='staff',401,'주문 계정으로 다시 로그인해 주세요.');
   const account=await store.get(env,s.id,'order_account');
   need(account?.body.active&&s.credential===await digest(account.body.pin_hash),401,'주문 계정으로 다시 로그인해 주세요.');
-  return numberedAccountView(account);
+  return numberedAccountView(env,account);
  }
  if(s.kind==='order-account'){
   need(!deviceRequired(env)&&env.ORDER_LOGIN_MODE==='account'&&env.STAFF_PASSWORD_HASH&&s.role==='staff'&&s.id===orderAccount(env).id&&s.credential===await digest(env.STAFF_PASSWORD_HASH),401,'주문 계정으로 다시 로그인해 주세요.');

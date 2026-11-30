@@ -53,8 +53,9 @@ async function employeeOrders(c,employee){
  await draw();
 }
 function monthDates(period,p){const y=Number(period.slice(0,4)),m=Number(period.slice(5)),day=(ym,day)=>new Date(Date.UTC(y,ym-1,Math.min(day,new Date(Date.UTC(y,ym,0)).getUTCDate()))).toISOString().slice(0,10);const end=day(m,p.cutoffDay||31),prev=day(m-1,p.cutoffDay||31);return {start:p.cutoffDay?new Date(Date.parse(prev+'T12:00:00Z')+86400000).toISOString().slice(0,10):period+'-01',end}}
-async function employeeEditor(c,e,refresh){const existing=!!e;e=e||{id:crypto.randomUUID(),code:'',name:'',role:'staff',active:true,employmentStatus:'active'};const p={...profileDefaults(),...e.payroll},{d,h}=modal(existing?'Edit employee account':'Add employee account'),form=el('form');let imagePath=e.photo_path||'',uploadedPhoto;
+async function employeeEditor(c,e,refresh,accountCode=''){const existing=!!e;e=e||{id:crypto.randomUUID(),code:accountCode,name:'',role:'staff',active:true,employmentStatus:'active'};const p={...profileDefaults(),...e.payroll},{d,h}=modal(existing?'Edit employee account':'Add employee account'),form=el('form');let imagePath=e.photo_path||'',uploadedPhoto;
  const photoEditor=createEmployeePhotoEditor(d,e);
+ if(accountCode)h.append(el('p','주문 계정 '+accountCode+'와 직원코드로 연결됩니다. 주문 비밀번호는 그대로 유지됩니다.'));
  if(existing)h.append(btn('Order history',c.run(()=>employeeOrders(c,e))));
  const code=field('Employee ID',e.code),name=field('Employee name',isUnassigned(e)?'':e.name),role=select('역할',[['staff','일반 직원'],['cashier','캐시어'],['manager','매니저']],e.role),state=select('Employment status',[['active','Employed'],['terminated','Resigned'],['paused','Suspended']],employment(e)),password=field(e.hasPassword?'New personal password · optional':'Personal password','','password');
  code.input.required=true;
@@ -64,7 +65,7 @@ async function employeeEditor(c,e,refresh){const existing=!!e;e=e||{id:crypto.ra
  password.input.autocomplete='new-password';
  password.input.minLength=4;
  password.input.maxLength=100;
- const updatePasswordRequirement=()=>{password.input.required=!existing&&value(state)==='active'};
+ const updatePasswordRequirement=()=>{password.input.required=!existing&&!accountCode&&value(state)==='active'};
  state.input.addEventListener('change',updatePasswordRequirement);
  updatePasswordRequirement();
  form.append(code.node,name.node,state.node,password.node,role.node,photoEditor.node,el('h3','급여 기본 설정'));
@@ -103,9 +104,17 @@ export async function mountEmployees(options){
  const c=context(options);
  let filter='all',query='';
  async function draw(){
-  const employees=await c.api('/api/admin/pos/roster');
+  const [employees,orderAccounts]=await Promise.all([c.api('/api/admin/pos/roster'),c.api('/api/admin/pos/order-accounts')]);
   if(!c.active())return;
   c.box.replaceChildren();
+  const unlinked=orderAccounts.filter(a=>!a.employeeId&&a.code!=='staff');
+  const connections=el('details'),summary=el('summary','주문 계정 · 직원카드 연결 / Employee cards');
+  connections.append(summary,el('p','같은 직원코드의 HR 직원카드에 이름·사진·근무·급여 정보를 등록하면 주문 이력과 자동 연결됩니다. 주문 로그인 권한은 별도로 유지됩니다.'));
+  if(unlinked.length){const account=select('직원카드 미등록 주문 계정',unlinked.map(a=>[a.code,a.code]),unlinked[0].code);connections.append(account.node,btn('선택한 번호로 직원카드 등록',c.run(()=>employeeEditor(c,null,draw,value(account)))))}
+  else connections.append(el('p','모든 개인 주문 계정이 직원카드와 연결되어 있습니다.'));
+  const linked=orderAccounts.filter(a=>a.employeeId);if(linked.length)connections.append(table(['주문 계정 / Account','직원카드 / Employee'],linked.map(a=>[a.code,a.employeeName])));
+  c.box.append(connections);
+
   const controls=el('div',undefined,'filters');
   const search=field('Find employee by ID or name',query,'search');
   const state=select('Employment status',[
@@ -119,7 +128,7 @@ export async function mountEmployees(options){
     (filter==='all'||(filter==='unassigned'?isUnassigned(e):employment(e)===filter))&&
     (!term||[e.code,e.name].some(value=>value.toLowerCase().includes(term))));
    rows.sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));
-   list.replaceChildren(table(['Photo','Employee ID','Employee name','Employment status','Personal password','Role','Pay type','Pay','Shift','Hire date','Actions','Resignation date'],rows.map(e=>{
+   list.replaceChildren(table(['Photo','Employee ID','Employee name','Employment status','주문 계정 / Order account','HR password','Role','Pay type','Pay','Shift','Hire date','Actions','Resignation date'],rows.map(e=>{
     const actions=el('div',undefined,'actions');
     actions.append(
      btn('Edit account',c.run(()=>employeeEditor(c,e,draw))),
@@ -132,7 +141,7 @@ export async function mountEmployees(options){
     );
     return [
      photo(e),e.code,isUnassigned(e)?'Unassigned':e.name,statuses[employment(e)],
-     e.hasPassword?'Set':'Not set',labels[e.role],e.payroll?.payType==='daily'?'Daily':'Monthly',
+     orderAccounts.some(a=>a.employeeId===e.id)?e.code+' · 연결됨':'—',e.hasPassword?'Set':'Not set',labels[e.role],e.payroll?.payType==='daily'?'Daily':'Monthly',
      e.payroll?money(e.payroll.payType==='daily'?e.payroll.dailyMinor:e.payroll.baseMinor):'—',
      (e.payroll?.workStart||'—')+' ~ '+(e.payroll?.workEnd||'—'),e.payroll?.hireDate||'—',actions,e.payroll?.endDate||'—',
     ];

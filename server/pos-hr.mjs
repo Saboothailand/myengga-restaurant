@@ -34,6 +34,11 @@ export async function hrAPI(req,env,who){
  if(p==='/api/admin/pos/payroll-settings'){
   const old=await dal.get(env,'payroll-ot-policy','policy');if(req.method==='GET')return json({revision:old?.revision||0,body:old?.body||DEFAULT_OT_SALARY_CONFIG});const b=await body(req,2048);need(b.revision===(old?.revision||0),409);const keys=Object.keys(DEFAULT_OT_SALARY_CONFIG),next=Object.fromEntries(keys.map(k=>[k,b.body?.[k]]));for(const[k,v]of Object.entries(next))need(Number.isFinite(v)&&v>0&&v<=(k==='standard_work_days_per_month'?31:k==='standard_work_hours_per_day'?24:10),400,'OT 계산 기준을 확인해 주세요.');return json(await dal.save(env,who.user_id,'policy','payroll-ot-policy',next,old,'관리자 OT 계산 기준 변경'))
  }
+ if(p==='/api/admin/pos/order-accounts'){
+  need(req.method==='GET',405);
+  const employees=new Map((await dal.list(env,'employee')).map(e=>[e.body.code,e]));
+  return json((await dal.list(env,'order_account')).map(a=>{const e=employees.get(a.body.code);return {code:a.body.code,active:a.body.active,employeeId:e?.id||null,employeeName:e?.body.name||null}}));
+ }
  if(p==='/api/admin/pos/roster'){
   need(req.method==='GET',405);return json((await dal.allEmployees(env)).map(e=>({id:e.id,code:e.body.code,name:e.body.name,role:e.body.role,active:e.body.active,revision:e.revision,deleted:!!e.deleted_at,employmentStatus:e.body.employmentStatus||(e.body.payroll?.endDate&&e.body.payroll.endDate<=bangkokToday()?'terminated':e.body.active?'active':'paused'),payroll:e.body.payroll||null,hasPhoto:!!e.body.photo_path,photo_path:e.body.photo_path||'',photo:'/api/hr/employees/'+encodeURIComponent(e.body.code)+'/photo?employeeId='+encodeURIComponent(e.id),hasPassword:!!e.body.pin_hash})))
  }
