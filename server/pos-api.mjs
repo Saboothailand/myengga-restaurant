@@ -51,11 +51,14 @@ export async function posAPI(req,env){
   const d=!a&&required?await device(req,env):null;
   const access=!a&&(required?!!d:await auth.accessSession(req,env));
   const sharedLoginAvailable=!required&&!!env.STAFF_PASSWORD_HASH;
-  let employee=a?adminOperator(a):null;
+  let employee=a?adminOperator(a):null,clearSession=false;
   if(!a){
-   try{employee=await auth.staff(req,env)}catch{}
+   try{employee=await auth.staff(req,env)}catch(error){clearSession=error instanceof auth.OrderSessionChanged}
   }
-  if(!a&&!access&&(required||employee?.role!=='staff'))return json({paired:false,devicePaired:false,admin:false,deviceRequired:required,staffAccess:false,sharedLoginAvailable});
+  if(!a&&!access&&(required||employee?.role!=='staff')){
+   const locked={paired:false,devicePaired:false,admin:false,deviceRequired:required,staffAccess:false,sharedLoginAvailable};
+   return clearSession?withCookie(locked,auth.clear()):json(locked);
+  }
   const tables=(await dal.list(env,'table')).filter(t=>t.body.active).map(t=>({...t.body,id:t.id,revision:t.revision}));
   return json({paired:true,devicePaired:!required||!!d,deviceRequired:required,staffAccess:access,sharedLoginAvailable,admin:!!a,employee,tables,catalog:await catalog(env),webCommerce:webCommerce.enabled(env),device:d?{id:d.id,number:d.body.number||'MGD-'+d.id.slice(0,8).toUpperCase(),name:d.body.name}:null});
  }

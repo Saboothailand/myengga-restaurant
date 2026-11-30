@@ -25,6 +25,7 @@ Object.assign(messages,{
  searchMenu:['메뉴 검색','ค้นหาเมนู','မီနူး ရှာရန်'],
  noMatchingMenu:['검색 결과가 없습니다.','ไม่พบเมนูที่ตรงกัน','ကိုက်ညီသော မီနူး မတွေ့ပါ။'],
  orderChanged:['주문 내용이 바뀌었습니다. 다시 불러와 주세요.','ออเดอร์มีการเปลี่ยนแปลง โปรดโหลดใหม่','အော်ဒါ ပြောင်းလဲထားပါသည်။ ပြန်ဖွင့်ပေးပါ။'],
+ sessionEnded:['세션이 종료되었습니다. 직원번호로 다시 로그인해 주세요.','เซสชันสิ้นสุดแล้ว โปรดเข้าสู่ระบบด้วยรหัสพนักงานอีกครั้ง','ဝင်ထားသည့်အချိန် ကုန်ဆုံးပါပြီ။ ဝန်ထမ်းနံပါတ်ဖြင့် ပြန်ဝင်ပါ။'],
 });
 let lang=sessionStorage.getItem('myengga-order-language')||'th',step='loading',config,employee,table,existing=null,cart=[],category='0',menuQuery='',requestId=crypto.randomUUID(),floor=1,busy=false,draftRevision=0,cartSave=Promise.resolve();
 const root=document.querySelector('#order-screen'),message=document.querySelector('#order-message'),dialog=document.querySelector('#quantity-dialog'),language=document.querySelector('#order-language');
@@ -48,9 +49,25 @@ function variantLabel(variant){
 }
 document.addEventListener('DOMContentLoaded',localizeHeader);
 language.value=lang;language.onchange=()=>{lang=language.value;sessionStorage.setItem('myengga-order-language',lang);draw()};
-async function api(path,data){const r=await fetch(path,data?{method:'POST',headers:{'X-Myengga-Device':window.__MG_DEVICE?.id||'','Content-Type':'application/json'},body:JSON.stringify(data)}:{headers:{'X-Myengga-Device':window.__MG_DEVICE?.id||''}});const d=await r.json();if(!r.ok)throw Object.assign(Error(d.error||t('error')),{status:r.status});return d}
+async function api(path,data){
+ const headers={'X-Myengga-Device':window.__MG_DEVICE?.id||''};
+ const r=await fetch(path,data?{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(data)}:{headers});
+ const result=await r.json();
+ if(r.status===401&&employee?.role==='staff'&&!config?.admin){
+  employee=null;
+  table=null;
+  cart=[];
+  step=config?.deviceRequired?'pair':'direct';
+  if(dialog.open)dialog.close();
+  draw();
+  throw Object.assign(Error(t('sessionEnded')),{sessionEnded:true});
+ }
+ if(!r.ok)throw Object.assign(Error(result.error||t('error')),{status:r.status});
+ return result;
+}
 function field(label,type='text',value=''){const l=el('label',null,label),i=el('input');i.type=type;i.value=value;l.append(i);return {label:l,input:i}}
 function report(error){
+ if(error.sessionEnded){message.textContent=t('sessionEnded');return;}
  if(lang==='ko'){message.textContent=error.message;return;}
  let key='error';
  if(error.status===429)key='tooMany';
@@ -224,8 +241,7 @@ function draw(){
   identity.append(el('span',null,t('admin')),dashboard);
  }else{
   const displayName=employee.name==='Employee '+employee.code?t('name'):employee.name;
-  identity.append(el('span',null,displayName+' · '+employee.code+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('logout'),logout));
-  if(config.deviceRequired===false)identity.append(button(t('signOut'),async()=>{await api('/api/pos/access/logout',{});employee=null;cart=[];sessionStorage.removeItem('myengga-order-draft');await load()}));
+  identity.append(el('span',null,displayName+' · '+employee.code+(config.deviceRequired===false?'':' · '+(config.device?.number||window.__MG_DEVICE?.number||''))),button(t('signOut'),logout));
  }
  root.append(identity);
  if(step==='floors'){
@@ -282,7 +298,7 @@ function draw(){
   if(!cart.length)root.append(el('p',null,t('empty')));if(existing)root.append(el('p',null,t('previous')+' '+money(existing.totalMinor)));root.append(el('p',null,t('subtotal')+' '+money(cartTotal())),el('strong','bill-total',t('total')+' '+money((existing?.totalMinor||0)+cartTotal())),button(t('back'),()=>{step='menu';draw()}));const send=button(t('confirm'),submit,'primary');send.disabled=!cart.length||busy;root.append(send);
  }
 }
-async function submit(){if(busy||!cart.length)return;busy=true;draw();message.textContent=t('sending');try{draft();await cartSave;const payload={requestId,catalogVersion:config.catalog.version,items:cart};let r;if(existing)r=await api('/api/pos/order',{...payload,id:existing.id,revision:existing.revision,action:'append'});else r=await api('/api/pos/orders',{...payload,tableId:table.id});existing=r.order;cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem('myengga-order-draft');step='success';draw()}catch(e){report(e);root.append(button(t('refresh'),async()=>{try{existing=(await api('/api/pos/table-order?table='+table.id)).order;const updated=await api('/api/pos/config');if(updated.catalog.version!==config.catalog.version){cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem('myengga-order-draft')}config=updated;draw()}catch(error){report(error)}}))}finally{busy=false;root.querySelectorAll('button').forEach(b=>b.disabled=false)}}
-async function logout(){try{await api('/api/pos/logout',{});employee=null;cart=[];sessionStorage.removeItem('myengga-order-draft');await load()}catch(e){report(e)}}
+async function submit(){if(busy||!cart.length)return;busy=true;draw();message.textContent=t('sending');try{draft();await cartSave;const payload={requestId,catalogVersion:config.catalog.version,items:cart};let r;if(existing)r=await api('/api/pos/order',{...payload,id:existing.id,revision:existing.revision,action:'append'});else r=await api('/api/pos/orders',{...payload,tableId:table.id});existing=r.order;cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem('myengga-order-draft');step='success';draw()}catch(e){report(e);if(!e.sessionEnded)root.append(button(t('refresh'),async()=>{try{existing=(await api('/api/pos/table-order?table='+table.id)).order;const updated=await api('/api/pos/config');if(updated.catalog.version!==config.catalog.version){cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem('myengga-order-draft')}config=updated;draw()}catch(error){report(error)}}))}finally{busy=false;root.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+async function logout(){try{await api(config.deviceRequired?'/api/pos/logout':'/api/pos/access/logout',{});employee=null;table=null;cart=[];sessionStorage.removeItem('myengga-order-draft');await load()}catch(e){report(e)}}
 draw();
 load();

@@ -83,38 +83,50 @@ test('site administrator can enter order taking and cashier using a single sessi
   f.close();
  }
 });
-test('direct employee login works without a shared cookie and grants only order staff access',async()=>{
+test('direct employee login remembers the browser and IP and grants only order staff access',async()=>{
  const f=await fixture({engine:'web-v1'});
  try{
   f.env.ORDER_DEVICE_REQUIRED='false';
   f.env.STAFF_PASSWORD_HASH=await auth.accessHash('shared-fixture-password');
+  const device=crypto.randomUUID(),ip='192.0.2.10';
+  const call=(path,body,cookie='',browser=device,network=ip)=>posAPI(new Request('https://fixture.example'+path,{
+   method:body?'POST':'GET',
+   headers:{Origin:'https://fixture.example','Content-Type':'application/json',Cookie:cookie,'X-Myengga-Device':browser,'CF-Connecting-IP':network},
+   body:body?JSON.stringify(body):undefined,
+  }),f.env);
   const code=f.staff.body.code;
-  const direct=password=>f.call('/api/pos/login',{code,password,direct:true},'');
+  const direct=password=>call('/api/pos/login',{code,password,direct:true});
   await assert.rejects(()=>direct('a101'),error=>error.status===401);
   const employee=await dal.get(f.env,f.staff.id,'employee');
   const updated=await dal.save(f.env,'fixture','employee',employee.id,{...employee.body,pin_hash:await auth.hashPassword(f.env,'A101')},employee,'Set direct login password');
   await assert.rejects(()=>direct('wrong'),error=>error.status===401);
-  const login=await posAPI(new Request('https://fixture.example/api/pos/login',{
-   method:'POST',headers:{Origin:'https://fixture.example','Content-Type':'application/json'},
-   body:JSON.stringify({code,password:'a101',direct:true}),
-  }),f.env);
+  await assert.rejects(()=>call('/api/pos/login',{code,password:'a101',direct:true},'',''),error=>error.status===400);
+  const login=await direct('a101');
   assert.equal(login.status,200);
-  const cookie=login.headers.get('Set-Cookie').split(';')[0];
-  const config=(await f.call('/api/pos/config',null,cookie)).data;
+  assert.match(login.headers.getSetCookie()[0],/Max-Age=2592000/);
+  const cookie=login.headers.getSetCookie()[0].split(';')[0];
+  const config=await (await call('/api/pos/config',null,cookie)).json();
   assert.equal(config.staffAccess,false);
   assert.equal(config.employee.id,employee.id);
   assert.equal(config.employee.role,'staff');
-  assert.equal((await f.call('/api/pos/table-order?table='+f.table.id,null,cookie)).status,200);
-  await assert.rejects(()=>f.call('/api/pos/orders',null,cookie),error=>error.status===403);
-  await assert.rejects(()=>f.call('/api/admin/pos/roster',null,cookie),error=>error.status===401);
+  const tablePath='/api/pos/table-order?table='+f.table.id;
+  assert.equal((await call(tablePath,null,cookie)).status,200);
+  for(const [browser,network]of [[crypto.randomUUID(),ip],[device,'192.0.2.11']]){
+   const changed=await call('/api/pos/config',null,cookie,browser,network);
+   assert.equal((await changed.json()).employee,undefined);
+   assert.match(changed.headers.get('Set-Cookie'),/Max-Age=0/);
+   await assert.rejects(()=>call(tablePath,null,cookie,browser,network),error=>error.status===401);
+  }
+  await assert.rejects(()=>call('/api/pos/orders',null,cookie),error=>error.status===403);
+  await assert.rejects(()=>call('/api/admin/pos/roster',null,cookie),error=>error.status===401);
 
   f.env.ORDER_DEVICE_REQUIRED='true';
   await assert.rejects(()=>direct('A101'),error=>error.status===401);
-  await assert.rejects(()=>f.call('/api/pos/table-order?table='+f.table.id,null,cookie),error=>error.status===401);
+  await assert.rejects(()=>call(tablePath,null,cookie),error=>error.status===401);
   f.env.ORDER_DEVICE_REQUIRED='false';
   await dal.save(f.env,'fixture','employee',employee.id,{...updated.body,active:false},updated,'Deactivate employee');
-  assert.equal((await f.call('/api/pos/config',null,cookie)).data.employee,undefined);
-  await assert.rejects(()=>f.call('/api/pos/table-order?table='+f.table.id,null,cookie),error=>error.status===401);
+  assert.equal((await (await call('/api/pos/config',null,cookie)).json()).employee,undefined);
+  await assert.rejects(()=>call(tablePath,null,cookie),error=>error.status===401);
  }finally{
   f.close();
  }
