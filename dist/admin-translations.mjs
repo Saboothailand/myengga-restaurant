@@ -620,6 +620,8 @@ export const messages={
  "Language selection": {"en": "Language selection", "th": "เลือกภาษา", "ko": "언어 선택"},
  "Site Administrator": {"en": "Site Administrator", "th": "ผู้ดูแลเว็บไซต์", "ko": "사이트 관리자"},
  // Shared labels and messages
+ "Restaurant name": {"en": "Restaurant name", "th": "ชื่อร้าน", "ko": "매장 이름"},
+ "Search description": {"en": "Search description", "th": "คำอธิบายสำหรับการค้นหา", "ko": "검색 소개"},
  "로컬 미리보기": {"en": "Local preview", "th": "ตัวอย่างในเครื่อง"},
  "관리자 계정으로 로그인해 주세요.": {"en": "Sign in with an administrator account.", "th": "ลงชื่อเข้าใช้ด้วยบัญชีผู้ดูแล"},
  "관리자 계정으로 다시 로그인해 주세요.": {"en": "Sign in with your administrator account again.", "th": "ลงชื่อเข้าใช้ด้วยบัญชีผู้ดูแลอีกครั้ง"},

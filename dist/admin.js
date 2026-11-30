@@ -4,7 +4,7 @@ async function api(path,options={}){const action=await window.MGAdmin?.before(pa
 const adminText=source=>window.MGAdminLanguage?.t(source)||source;
 const change=()=>{dirty=true;dirtyKeys.add(tab==='menu'?'menu':tab==='magazine'?'magazine':'site');status.textContent='저장하지 않은 변경 사항이 있습니다.'};const data=k=>state.documents[k].body;
 function input(label,value,onchange,type='text',onEdit=change){const l=node('label',null,label),e=node(type==='textarea'?'textarea':'input');if(type!=='textarea')e.type=type;e.value=value??'';e.oninput=()=>{onchange(e.value);onEdit()};l.append(e);return l}
-function languages(object){const g=node('div','languages');for(const [code,label] of [['ko','한국어'],['en','English'],['th','ไทย']])g.append(input(label,object[code]||'',v=>object[code]=v,'textarea'));return g}
+function languages(object,type='textarea'){const g=node('div','languages');for(const [code,label] of [['ko','한국어'],['en','English'],['th','ไทย']])g.append(input(label,object[code]||'',v=>object[code]=v,type));return g}
 function button(text,fn,cls){const b=node('button',cls,text);b.type='button';b.onclick=fn;return b}
 function imageEditor(value,set,{draft=false}={}){const box=node('div','image-edit'),img=node('img');img.src=value;img.alt='현재 이미지';const controls=node('div');const address=input('이미지 주소',value,v=>{set(v);img.src=v},'text',draft?()=>{}:change);controls.append(address);const label=node('label',null,'이미지 추가 · JPG / PNG / WebP · 최대 8MB'),file=node('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>8*1024*1024){status.textContent='8MB 이하 파일을 선택해 주세요.';return}file.disabled=true;try{const r=await api('/api/admin/upload',{method:'POST',body:new Uint8Array(await f.arrayBuffer()),headers:{'Content-Type':f.type}});set(r.url);img.src=r.url;address.querySelector('input').value=r.url;if(!draft){change();render();status.textContent='이미지를 추가했습니다. 변경 내용 저장을 눌러 적용해 주세요.'}}catch(e){status.textContent=e.message}finally{file.disabled=false}};label.append(file);controls.append(label);box.append(img,controls);return box}
 function select(label,choices,value,fn){const l=node('label',null,label),s=node('select');for(const [v,t]of choices){const o=node('option',null,t);o.value=v;s.append(o)}s.value=value;s.onchange=()=>fn(s.value);l.append(s);return l}
@@ -225,7 +225,7 @@ function requestOptionsEditor(item,onEdit=change){
 }
 function magazine(){edit.append(button('＋ 글 작성',()=>{const blank=()=>({ko:'',en:'',th:''});data('magazine').unshift({id:'article-'+Date.now(),date:new Date().toISOString().slice(0,10),publishedAt:new Date().toISOString().slice(0,10),year:new Date().getFullYear(),status:'draft',title:blank(),summary:blank(),body:blank(),publisher:{ko:'명가',en:'Myeongga',th:'มยองกา'},source:'',image:''});change();render()}));data('magazine').forEach((p,i)=>{const c=node('section','card');c.append(p.title.ko||p.title.en||p.title.th?menuCopyNode('h2',p.title):node('h2',null,'새 글'),select('공개 상태',[['draft','비공개 초안'],['published','발행']],p.status||'published',v=>{p.status=v;change()}),input('영문 주소 slug · 발행 후에는 유지하세요',p.slug||p.id,v=>p.slug=v),input('활동 날짜',p.date,v=>{p.date=v;p.year=Number(v.slice(0,4));p.publishedAt=v},'date'));for(const[key,label]of [['title','제목'],['summary','요약'],['body','본문']]){p[key]||={ko:'',en:'',th:''};c.append(node('h3',null,label),languages(p[key]))}p.imageCaption||={ko:'',en:'',th:''};c.append(node('h3',null,'사진 설명'),languages(p.imageCaption));c.append(imageEditor(p.image||'',v=>p.image=v),input('관련 기사 주소 · 선택',p.source,v=>p.source=v));const a=node('div','actions');const preview=node('a',null,'게시글 보기 ↗');preview.href='events.html#article='+encodeURIComponent(p.id);preview.target='_blank';a.append(preview,button('글 삭제',()=>deleteContent('magazine',p.title.ko||'매거진 글',()=>data('magazine').splice(i,1)),'danger'));c.append(a);edit.append(c)})}
 function reservationMailSettings(settings){
- const section=node('section','card');
+ const section=node('section','card settings-card');
  section.id='resend-connection';
  const heading=node('h2',null,'Reservation email · Resend');
  heading.tabIndex=-1;
@@ -245,20 +245,34 @@ function reservationMailSettings(settings){
   }catch(error){status.textContent=error.message}
   finally{saveKey.disabled=false}
  });
- const addresses=node('div','menu-meta-fields');
+ const credentials=node('div','settings-key-row');
+ credentials.append(keyLabel,saveKey);
+ const addresses=node('div','settings-email-fields');
  addresses.append(
   input('Restaurant email · receives reservation notices',settings.restaurantEmail,v=>settings.restaurantEmail=v,'email'),
   input('From email · verified sender',settings.fromEmail,v=>settings.fromEmail=v,'email'),
  );
  const saveAddresses=button('Save email addresses',()=>$('#save').click());
- section.append(heading,info,keyLabel,saveKey,addresses,saveAddresses);
+ const delivery=node('div','settings-delivery');
+ delivery.append(addresses,saveAddresses);
+ section.append(heading,info,credentials,delivery);
  return section;
 }
 function settings(){
  const s=data('site').settings;
  edit.append(reservationMailSettings(s));
  if(location.hash==='#resend-connection')document.getElementById('resend-connection').scrollIntoView({block:'start'});
- s.brand||={ko:'명가',en:'Myeongga',th:'มยองกา'};s.description||={ko:'',en:'',th:''};edit.append(node('h2',null,'매장 이름 · 검색 소개'),languages(s.brand),languages(s.description));const iconCard=node('section','card');iconCard.append(node('h2',null,'사이트 아이콘 · 파비콘'),node('p','muted','브라우저 탭에 표시되는 작은 아이콘입니다. 정사각형 PNG를 권장합니다. 업로드 후 변경 내용 저장을 눌러 적용하세요.'),imageEditor(s.faviconURL||'/favicon.svg?v=3',v=>s.faviconURL=v),button('기본 금색 名 아이콘으로 복원',()=>{s.faviconURL='/favicon.svg?v=3';change();render()}));edit.append(iconCard);const printLogo=node('section','card');printLogo.append(node('h2',null,'급여 인쇄 로고'),imageEditor(s.payrollLogoURL||'/assets/myeongga-calligraphy-gold.svg?v=2',v=>s.payrollLogoURL=v));edit.append(printLogo);for(const [key,title]of [['address','매장 주소'],['phone','대표 전화'],['kakaoId','카카오톡 ID'],['lineId','LINE ID']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(node('p','muted','Resend API 키는 서버 비밀 설정으로 관리합니다. 아래 발신 주소는 Resend에서 인증한 주소여야 합니다.'));for(const [key,title]of [['privacyEmail','개인정보 문의 이메일'],['gaId','Google Analytics 측정 ID · G-로 시작'],['searchConsoleVerification','Google Search Console 소유권 인증 코드 · content 값만 입력']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(input('예약 정보 보관 일수 · 30~365',s.reservationRetentionDays,v=>s.reservationRetentionDays=Number(v),'number'))}
+ s.brand||={ko:'명가',en:'Myeongga',th:'มยองกา'};
+ s.description||={ko:'',en:'',th:''};
+ const identity=node('section','card settings-card');
+ identity.append(node('h2',null,'매장 이름 · 검색 소개'));
+ for(const [label,values,type] of [['Restaurant name',s.brand,'text'],['Search description',s.description,'textarea']]){
+  const fields=node('fieldset','settings-language-fields');
+  fields.append(node('legend',null,label),languages(values,type));
+  identity.append(fields);
+ }
+ edit.append(identity);
+ const iconCard=node('section','card');iconCard.append(node('h2',null,'사이트 아이콘 · 파비콘'),node('p','muted','브라우저 탭에 표시되는 작은 아이콘입니다. 정사각형 PNG를 권장합니다. 업로드 후 변경 내용 저장을 눌러 적용하세요.'),imageEditor(s.faviconURL||'/favicon.svg?v=3',v=>s.faviconURL=v),button('기본 금색 名 아이콘으로 복원',()=>{s.faviconURL='/favicon.svg?v=3';change();render()}));edit.append(iconCard);const printLogo=node('section','card');printLogo.append(node('h2',null,'급여 인쇄 로고'),imageEditor(s.payrollLogoURL||'/assets/myeongga-calligraphy-gold.svg?v=2',v=>s.payrollLogoURL=v));edit.append(printLogo);for(const [key,title]of [['address','매장 주소'],['phone','대표 전화'],['kakaoId','카카오톡 ID'],['lineId','LINE ID']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(node('p','muted','Resend API 키는 서버 비밀 설정으로 관리합니다. 아래 발신 주소는 Resend에서 인증한 주소여야 합니다.'));for(const [key,title]of [['privacyEmail','개인정보 문의 이메일'],['gaId','Google Analytics 측정 ID · G-로 시작'],['searchConsoleVerification','Google Search Console 소유권 인증 코드 · content 값만 입력']])edit.append(input(title,s[key],v=>s[key]=v));edit.append(input('예약 정보 보관 일수 · 30~365',s.reservationRetentionDays,v=>s.reservationRetentionDays=Number(v),'number'))}
 async function bookings(){
  const [{mountReservationCalendar},mail]=await Promise.all([
   import('./reservation-admin.mjs?v=20261130b'),api('/api/booking-config').catch(()=>null),

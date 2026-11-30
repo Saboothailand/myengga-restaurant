@@ -204,3 +204,52 @@ nav.admin-navigation{display:block;margin-top:22px}.admin-nav-group{display:grid
  .menu-product-dialog .image-edit{grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:10px}
 }
 @media(max-width:480px){.menu-category-editor{padding:12px}}
+
+.settings-card{
+ container:settings / inline-size;
+ padding:clamp(16px,3vw,24px);
+}
+.settings-card>h2{margin:0 0 12px}
+.settings-card>p{margin:0 0 18px}
+.settings-key-row,.settings-email-fields,.settings-language-fields>.languages{
+ display:grid;
+ gap:14px;
+}
+.settings-key-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.settings-email-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.settings-delivery{
+ display:grid;
+ gap:14px;
+ margin-top:20px;
+ padding-top:20px;
+ border-top:1px solid var(--admin-divider,#51422c);
+}
+.settings-delivery>button{justify-self:start}
+.settings-card label{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ margin:0;
+ min-width:0;
+ line-height:1.5;
+}
+.settings-card :is(input,textarea){
+ margin:0;
+ margin-top:auto;
+ min-height:44px;
+}
+.settings-card button{min-height:44px}
+.settings-language-fields{
+ min-width:0;
+ border:0;
+ margin:0;
+ padding:0;
+}
+.settings-language-fields+.settings-language-fields{margin-top:18px}
+.settings-language-fields>legend{margin-bottom:8px;padding:0;font-size:14px;font-weight:600}
+.settings-language-fields>.languages{grid-template-columns:repeat(3,minmax(0,1fr))}
+.settings-language-fields textarea{min-height:8rem;resize:vertical}
+@container settings (max-width:540px){
+ .settings-key-row,.settings-email-fields,.settings-language-fields>.languages{grid-template-columns:minmax(0,1fr)}
+ .settings-key-row>button{justify-self:start}
+}
