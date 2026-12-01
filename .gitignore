@@ -11,3 +11,6 @@ revision-before-separate-pages/
 preview*.jpg
 qa-menu-*.jpg
 templates/*.zip
+# Generated deliverables can include private account lists and local captures.
+/output/
+/tmp/
