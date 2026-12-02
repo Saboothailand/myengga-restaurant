@@ -268,3 +268,12 @@ nav.admin-navigation{display:block;margin-top:22px}.admin-nav-group{display:grid
 #password-login input{margin:0}
 #password-login button{justify-self:start;min-height:44px}
 #login #login-message{margin:16px 0 0}
+
+.kitchen-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.kitchen-columns>section{min-width:0}
+.kitchen-columns h3{margin:0}
+.kitchen-columns .card{overflow-wrap:anywhere}
+.table-service-qr{display:block;background:#fff;width:min(100%,320px);height:auto;margin:16px 0}
+.table-service-qr~a{display:inline-block;margin:0 12px 10px 0}
+.service-print-frame{position:fixed;width:1px;height:1px;border:0;opacity:0;pointer-events:none}
+@media(max-width:685px){.kitchen-columns{grid-template-columns:1fr}}

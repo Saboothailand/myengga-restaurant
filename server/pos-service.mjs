@@ -1,0 +1,156 @@
+import qrCode from 'qrcode-generator';
+import * as dal from './pos-dal.mjs';
+import {hex,need} from './security.mjs';
+import {equal} from './vendor/gmp/accounts-security.mjs';
+
+const sessionId=tableId=>'guest-table-'+tableId;
+const sessionDuration=3*60*60*1000;
+const uuid=value=>typeof value==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value);
+const isOpen=entry=>!!entry?.body.open&&entry.body.expires>Date.now();
+async function isCurrentSession(env,entry){
+ if(!isOpen(entry))return false;
+ const {tableId,openedAt}=entry.body;
+ const closed=await env.DB.prepare(`
+  SELECT 1 AS found FROM pos_records
+  WHERE company_id=? AND site_id=? AND kind='order' AND deleted_at IS NULL
+    AND json_extract(body,'$.tableId')=? AND json_extract(body,'$.serviceClosedAt')>=?
+  LIMIT 1
+ `).bind(dal.company(env),dal.site,tableId,openedAt).first();
+ return !closed;
+}
+
+const encoder=new TextEncoder();
+
+async function signature(env,tableId,nonce){
+ need(env.ACCOUNTS_SESSION_WRAP_KEY,503,'Table ordering is unavailable.');
+ const key=await crypto.subtle.importKey('raw',encoder.encode(env.ACCOUNTS_SESSION_WRAP_KEY),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return hex(new Uint8Array(await crypto.subtle.sign('HMAC',key,encoder.encode(['guest-table-v1',dal.company(env),dal.site,tableId,nonce].join('|')))));
+}
+
+export async function guestTable(req,env){
+ const token=req.headers.get('X-Myengga-Guest')||'';
+ const [tableId,nonce,mac,extra]=token.split('.');
+ need(!extra&&token.length===138&&uuid(tableId)&&uuid(nonce)&&/^[a-f0-9]{64}$/.test(mac),401,'Scan an active table QR code to order.');
+ need(equal(mac,await signature(env,tableId,nonce)),401,'Scan an active table QR code to order.');
+ const [session,table]=await Promise.all([dal.get(env,sessionId(tableId),'guest_session'),dal.get(env,tableId,'table')]);
+ need(table?.body.active&&session?.body.nonce===nonce&&await isCurrentSession(env,session),401,'This table session has ended. Ask the cashier for a new QR code.');
+ return {table,who:{id:'guest-'+nonce,code:'guest',name:'Table guest',role:'guest'}};
+}
+
+export async function guestSessions(env){
+ const {results=[]}=await env.DB.prepare(`
+  SELECT s.body FROM pos_records s
+  WHERE s.company_id=? AND s.site_id=? AND s.kind='guest_session' AND s.deleted_at IS NULL
+    AND json_extract(s.body,'$.open')=1 AND json_extract(s.body,'$.expires')>?
+    AND NOT EXISTS (
+      SELECT 1 FROM pos_records o
+      WHERE o.company_id=s.company_id AND o.site_id=s.site_id AND o.kind='order' AND o.deleted_at IS NULL
+        AND json_extract(o.body,'$.tableId')=json_extract(s.body,'$.tableId')
+        AND json_extract(o.body,'$.serviceClosedAt')>=json_extract(s.body,'$.openedAt')
+    )
+ `).bind(dal.company(env),dal.site,Date.now()).all();
+ return Object.fromEntries(results.map(row=>{const {tableId,expires}=JSON.parse(row.body);return [tableId,{expires}];}));
+}
+
+export async function setGuestSession(env,origin,actor,{tableId,action}){
+ need(uuid(tableId)&&['open','close','show'].includes(action),400,'Choose a table and an action.');
+ const [table,old]=await Promise.all([dal.get(env,tableId,'table'),dal.get(env,sessionId(tableId),'guest_session')]);
+ need(table?.body.active,404,'This table is unavailable.');
+ if(action==='close'){
+  if(old?.body.open)await dal.save(env,actor,'guest_session',sessionId(tableId),{...old.body,open:false},old,'Close table QR session');
+  return {open:false};
+ }
+ let session=old;
+ if(!await isCurrentSession(env,session)){
+  need(action==='open',409,'Open a table QR session first.');
+  session=await dal.save(env,actor,'guest_session',sessionId(tableId),{tableId,nonce:crypto.randomUUID(),open:true,openedAt:new Date().toISOString(),expires:Date.now()+sessionDuration},old,'Open table QR session');
+ }
+ const {nonce,expires}=session.body;
+ const url=new URL('/table-order',origin);
+ url.hash=[tableId,nonce,await signature(env,tableId,nonce)].join('.');
+ const qr=qrCode(0,'M');
+ qr.addData(url.href);
+ qr.make();
+ return {open:true,expires,url:url.href,svg:qr.createSvgTag(4,16)};
+}
+
+const kitchenLine=({id,name,variant,quantity,note,requestOptions})=>({id,name,variant,quantity,note,requestOptions});
+export function preserveKitchenBaseline(order){
+ if(order.status==='confirmed'&&!order.kitchenSent)order.kitchenSent=order.lines.map(kitchenLine);
+}
+const kitchenAction=action=>({confirm:'Order',correct:'Correction',cancel:'Cancellation'})[action];
+
+export function queueKitchen(order,previous,action,at){
+ if(!kitchenAction(action))return;
+ if(action==='correct'&&order.status!=='confirmed')return;
+ const sent=previous.kitchenSent||[];
+ if(action!=='confirm'&&!sent.length)return;
+ const next=action==='cancel'?[]:order.lines.map(kitchenLine);
+ const oldById=new Map(sent.map(line=>[line.id,line]));
+ const nextById=new Map(next.map(line=>[line.id,line]));
+ const lines=[];
+ for(const id of new Set([...oldById.keys(),...nextById.keys()])){
+  const old=oldById.get(id), current=nextById.get(id);
+  const difference=(current?.quantity||0)-(old?.quantity||0);
+  if(difference)lines.push({...current||old,quantity:difference});
+ }
+ if(!lines.length)return;
+ order.kitchenSent=next;
+ const tickets=order.kitchenTickets??=[];
+ tickets.push({id:crypto.randomUUID(),kind:action==='confirm'&&sent.length?'Additional order':kitchenAction(action),status:'queued',at,lines});
+}
+
+export function kitchenOrder(order){
+ const {number,table,kitchenTickets}=order;
+ return kitchenTickets?.map(ticket=>({...ticket,number,table}))||[];
+}
+
+export async function listKitchen(env){
+ const {results=[]}=await env.DB.prepare(`
+  SELECT id, body FROM pos_records WHERE company_id=? AND site_id=? AND kind='order'
+    AND deleted_at IS NULL AND json_type(body,'$.kitchenTickets')='array'
+    AND (updated_at>=? OR EXISTS (
+      SELECT 1 FROM json_each(body,'$.kitchenTickets') WHERE json_extract(value,'$.status')!='printed'
+    )) ORDER BY updated_at DESC
+ `).bind(dal.company(env),dal.site,new Date(Date.now()-2*86400000).toISOString()).all();
+ return results.flatMap(({id,body})=>kitchenOrder(JSON.parse(body)).map(ticket=>({...ticket,orderId:id}))).sort((a,b)=>a.at.localeCompare(b.at));
+}
+
+export const printBridgeEnabled=env=>typeof env.KITCHEN_PRINT_DEVICE_KEY==='string'&&env.KITCHEN_PRINT_DEVICE_KEY.length>=32;
+
+export async function advanceKitchen(env,who,{orderId,ticketId,action,result},bridge=false){
+ const actions=bridge?['print-result']:['receive','print','queue-print'];
+ need(typeof orderId==='string'&&orderId.length<=80&&uuid(ticketId)&&actions.includes(action),400,'Choose an order ticket and an action.');
+ const old=await dal.get(env,orderId,'order');
+ const order=old&&structuredClone(old.body);
+ const ticket=order?.kitchenTickets?.find(item=>item.id===ticketId);
+ need(ticket,404,'Kitchen ticket not found.');
+ if(ticket.status==='printed'||(action==='receive'&&ticket.status==='received'))return {status:ticket.status};
+ const at=new Date().toISOString(),actor={id:who.id,code:who.code,name:who.name,role:who.role};
+ if(action==='receive'){
+  ticket.status='received';ticket.receivedAt=at;ticket.receivedBy=actor.name;
+ }else{
+  need(ticket.status==='received',409,'Receive the ticket before printing.');
+  if(action==='queue-print'){
+   need(printBridgeEnabled(env),503,'The M31 printer is not connected.');
+   if(ticket.printState==='queued')return {status:ticket.status};
+   need(!ticket.printState,409,'Check the previous print result and use manual printing if needed.');
+   ticket.printState='queued';
+  }else if(action==='print-result'){
+   need(['printed','failed','unknown'].includes(result),400,'Choose a valid print result.');
+   if(ticket.printState===result)return {status:ticket.status};
+   need(ticket.printState==='queued',409,'This print job is no longer queued.');
+   ticket.printState=result;
+  }else{
+   need(ticket.printState!=='queued',409,'The M31 printer is already processing this ticket.');
+  }
+  if(action==='print'||(bridge&&result==='printed')){
+   ticket.status='printed';ticket.printedAt=at;ticket.printedBy=actor.name;
+  }
+ }
+ const event={action:'kitchen_'+action,ticketId,at,requestedBy:{employee:actor},changes:[],...(bridge?{result}:{})};
+ order.lastAction={...event,by:actor.id};
+ order.events=[...(order.events||[]),event];
+ await dal.save(env,actor.id,'order',orderId,order,old,'Kitchen ticket '+action);
+ return {status:ticket.status};
+}

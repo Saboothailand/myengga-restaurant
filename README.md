@@ -71,3 +71,9 @@
 다른 컴퓨터에서 이어가기는 `CODEX_HANDOFF.md`와 `handoff/README-KO.md`를 참조합니다. Mac/Windows 설치기는 Git bundle로 코드를 복원하고 운영 데이터를 제외한 로컬 환경을 준비합니다.
 
 현재 운영 주문 로그인은 `ORDER_LOGIN_MODE=account`입니다. 지정된 주문 전용 계정으로 바로 층/테이블을 선택하며 HR 직원 등록·재직/퇴사 상태를 검사하지 않습니다. 관리자/캐시어 권한과 분리합니다. 개인 직원 로그인 모드는 코드에 보존하되 운영 주문 계정 모드와 혼동하지 않습니다.
+
+## Table QR ordering and kitchen tickets
+
+- Use **Table QR sessions** in the cashier or admin workspace to open and print a code for a table. The code expires after three hours and stops accepting orders when the table closes or the cashier ends the QR session.
+- Staff and guest orders both go to the cashier for confirmation. The kitchen screen lists approved tickets, tracks receipt and printing, and shows only changed quantities on additional or correction tickets. Confirm physical printing in the browser workflow.
+- For an existing M31 Print iPad station, configure a dedicated `KITCHEN_PRINT_DEVICE_KEY` Worker secret (at least 32 characters) and the same device key in the app. Set the server to `https://myengga.m31.app` and choose Print mode. A received ticket can then be sent to the station as an A5 job. Use one station per device key.

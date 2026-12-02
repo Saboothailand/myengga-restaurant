@@ -3,7 +3,7 @@ import {document,save} from './dal.mjs';
 import {digest} from './vendor/gmp/accounts-security.mjs';
 import {need} from './security.mjs';
 import {maxRequestOptions,menuRequestOptions} from '../dist/menu-requests.mjs';
-export async function catalog(env){
+export async function catalog(env,{english=false}={}){
  let snapshot=await document(env,'menu');if(snapshot.body.some(c=>c.items.some(m=>!m.commerceId))){const next=structuredClone(snapshot.body);for(const c of next)for(const m of c.items)m.commerceId||=crypto.randomUUID();try{await save(env,'menu',next,snapshot.revision,'commerce-catalog-initialization')}catch(e){if(e.status!==409)throw e}snapshot=await document(env,'menu')}const menu=snapshot.body,copy=await menuCopy(env);
  const messages=await env.ASSETS.fetch(new Request('https://assets.local/locales.json')).then(r=>r.json());
  const categories=menu.map((c,ci)=>({id:String(ci),name:{ko:c.label,th:messages[c.label]?.th||c.label,my:c.my||myCategories[c.label]||c.label},items:c.items.map(m=>{
@@ -12,7 +12,12 @@ export async function catalog(env){
   return {id:m.commerceId,name:{ko:m.ko,th:m.th,my:m.my||copy[m.ko]?.my||m.ko},description:{...copy[m.ko]?.description,...m.description},image:m.image,requestOptions:menuRequestOptions(m),variants:amounts.map((price,i)=>({id:m.commerceId+'-'+i,label:amounts.length===1?'':variantLabels[i],priceMinor:price}))}
  })}));
  const orderingData=categories.map(c=>({...c,items:c.items.map(({description,...item})=>item)}));
- return {categories,version:await digest(JSON.stringify(orderingData))};
+ const version=await digest(JSON.stringify(orderingData));
+ if(english)categories.forEach((category,index)=>{
+  category.name.en=messages[menu[index].label]?.en||category.name.th;
+  category.items.forEach((item,itemIndex)=>{item.name.en=menu[index].items[itemIndex].en||item.name.th;});
+ });
+ return {categories,version};
 }
 export function orderLineRequests(product,ids=[]){
  const error='Choose available requests for this menu item.';
