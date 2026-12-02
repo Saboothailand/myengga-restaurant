@@ -27,7 +27,8 @@ function ticketHTML(ticket){
   const notes=[...(line.requestOptions||[]).map(option=>option.th||option.ko),line.note].filter(Boolean).join(' · ');
   return '<li><strong>'+escapeHTML((line.quantity<0?'−':'+')+Math.abs(line.quantity)+' × '+description)+'</strong>'+(notes?'<br>'+escapeHTML(notes):'')+'</li>';
  }).join('');
- return '<!doctype html><html lang="th"><meta charset="utf-8"><title>'+title+'</title><style>body{margin:12mm;font:17px/1.55 system-ui;color:#111}h1{font-size:24px}li{margin-bottom:8px}</style><main><h1>'+title+'</h1><p>'+table+'</p><ul>'+lines+'</ul></main></html>';
+ const ordered=ticket.orderedAt?'<p>Order time (Bangkok): '+escapeHTML(ticket.orderedAt)+'</p>':'';
+ return '<!doctype html><html lang="th"><meta charset="utf-8"><title>'+title+'</title><style>body{margin:12mm;font:17px/1.55 system-ui;color:#111}h1{font-size:24px}li{margin-bottom:8px}</style><main><h1>'+title+'</h1><p>'+table+'</p>'+ordered+'<ul>'+lines+'</ul></main></html>';
 }
 
 export async function kitchenPrintAPI(req,env){
@@ -42,7 +43,7 @@ export async function kitchenPrintAPI(req,env){
   const jobId=u.searchParams.get('job')||'';
   need(/^[a-f0-9-]{36}$/i.test(jobId)&&Number.isSafeInteger(expiry)&&expiry>Date.now()&&expiry<=Date.now()+900000&&/^[a-f0-9]{64}$/.test(sig)&&equal(sig,await receiptSignature(env,orderId,ticketId,jobId,expiry)),401,'The print link has expired.');
   const order=await get(env,orderId,'order');
-  const ticket=order&&kitchenOrder(order.body).find(item=>item.id===ticketId&&item.printState==='queued');
+  const ticket=order&&kitchenOrder(order.body).find(item=>item.id===ticketId&&item.status==='received'&&item.printState==='queued');
   need(ticket,409,'This print job has already been taken.');
   await advanceKitchen(env,printer,{orderId,ticketId,jobId,action:'claim-print'},true);
   return new Response(ticketHTML(ticket),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private,no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'}});
@@ -55,7 +56,7 @@ export async function kitchenPrintAPI(req,env){
  if(path==='/api/print-queue'){
   need(req.method==='GET',405);
   const expiry=Date.now()+900000;
-  const pending=(await listKitchen(env)).filter(ticket=>ticket.printState==='queued'&&['queued','received'].includes(ticket.status)).slice(0,15);
+  const pending=(await listKitchen(env)).filter(ticket=>ticket.status==='received'&&ticket.printState==='queued').slice(0,15);
   const jobs=await Promise.all(pending.map(async ticket=>{
    const jobId=crypto.randomUUID();
    const url=new URL('/kitchen-print/'+ticket.orderId+'/'+ticket.id,u.origin);

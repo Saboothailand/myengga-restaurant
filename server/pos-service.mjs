@@ -80,7 +80,7 @@ export function preserveKitchenBaseline(order){
 }
 const kitchenAction=action=>({confirm:'Order',correct:'Correction',cancel:'Cancellation'})[action];
 
-export function queueKitchen(order,previous,action,at,autoPrint=false){
+export function queueKitchen(order,previous,action,at){
  if(!kitchenAction(action))return;
  if(action==='correct'&&order.status!=='confirmed')return;
  const sent=previous.kitchenSent||[];
@@ -97,12 +97,12 @@ export function queueKitchen(order,previous,action,at,autoPrint=false){
  if(!lines.length)return;
  order.kitchenSent=next;
  const tickets=order.kitchenTickets??=[];
- tickets.push({id:crypto.randomUUID(),kind:action==='confirm'&&sent.length?'Additional order':kitchenAction(action),status:'queued',at,lines,...(autoPrint&&action==='confirm'?{printState:'queued'}:{})});
+ tickets.push({id:crypto.randomUUID(),kind:action==='confirm'&&sent.length?'Additional order':kitchenAction(action),status:'queued',at,lines});
 }
 
 export function kitchenOrder(order){
- const {number,table,kitchenTickets}=order;
- return kitchenTickets?.map(ticket=>({...ticket,number,table}))||[];
+ const {number,table,date,time,kitchenTickets}=order;
+ return kitchenTickets?.map(ticket=>({...ticket,number,table,orderedAt:[date,time].filter(Boolean).join(' ')}))||[];
 }
 
 export async function listKitchen(env){
@@ -128,19 +128,20 @@ export async function advanceKitchen(env,who,{orderId,ticketId,action,result,job
  if(action!=='claim-print'&&(ticket.status==='printed'||(action==='receive'&&ticket.status==='received')))return {status:ticket.status};
  const at=new Date().toISOString(),actor={id:who.id,code:who.code,name:who.name,role:who.role};
  if(action==='receive'){
+  if(ticket.status==='queued'&&ticket.printState==='queued')delete ticket.printState;
   ticket.status='received';ticket.receivedAt=at;ticket.receivedBy=actor.name;
  }else{
-  need(ticket.status==='received'||(['claim-print','release-print'].includes(action)&&ticket.status==='queued'),409,'Receive the ticket before printing.');
+  need(ticket.status==='received'||(['queue-print','release-print'].includes(action)&&ticket.status==='queued'),409,'Receive the ticket before printing.');
   if(action==='queue-print'){
    need(printBridgeEnabled(env),503,'The M31 printer is not connected.');
-   if(ticket.printState==='queued')return {status:ticket.status};
-   need(!ticket.printState,409,'Check the previous print result and use manual printing if needed.');
-   ticket.printState='queued';
-  }else if(action==='claim-print'){
-   need(uuid(jobId)&&ticket.printState==='queued',409,'This print job has already been taken.');
+   if(ticket.printState==='queued'&&ticket.status==='received')return {status:ticket.status};
+   need(!ticket.printState||(ticket.status==='queued'&&ticket.printState==='queued'),409,'Check the previous print result and use manual printing if needed.');
    if(ticket.status==='queued'){
     ticket.status='received';ticket.receivedAt=at;ticket.receivedBy=actor.name;
    }
+   ticket.printState='queued';
+  }else if(action==='claim-print'){
+   need(uuid(jobId)&&ticket.printState==='queued',409,'This print job has already been taken.');
    ticket.printState='printing';
    ticket.printJobId=jobId;
    ticket.printStartedAt=at;

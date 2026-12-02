@@ -326,7 +326,7 @@ async function orders(){
  if(tab==='orders')return mountOrderBoard({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='orders',preview});
 }
 async function tableService(section){
- const {mountGuestTables,mountKitchen}=await import('./table-service.mjs?v=3');
+ const {mountGuestTables,mountKitchen}=await import('./table-service.mjs?v=4');
  if(tab!==section)return;
  return (section==='service'?mountGuestTables:mountKitchen)({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab===section});
 }

@@ -63,7 +63,7 @@ export async function mountGuestTables(options){
 
 function ticketContent(ticket){
  const body=el('div');
- body.append(el('h3',ticket.kind+' · '+ticket.number),el('p','Floor '+ticket.table.floor+' · Table '+ticket.table.number),el('p',formatBangkokTime(ticket.at)));
+ body.append(el('h3',ticket.kind+' · '+ticket.number),el('p','Floor '+ticket.table.floor+' · Table '+ticket.table.number),el('p',ticket.orderedAt?'Order time (Bangkok): '+ticket.orderedAt:formatBangkokTime(ticket.at)));
  const lines=el('ul');
  for(const line of ticket.lines){
   const description=[line.name?.th||line.name?.ko||line.name?.en,line.variant].filter(Boolean).join(' · ');
@@ -107,7 +107,8 @@ export async function mountKitchen(options){
      await draw();
     });
     if(ticket.receivedAt)card.append(el('p','Received '+formatBangkokTime(ticket.receivedAt)+' · '+ticket.receivedBy));
-    if(['queued','printing'].includes(ticket.printState)&&ticket.status!=='printed'){
+    const legacyQueue=ticket.status==='queued'&&ticket.printState==='queued';
+    if(['queued','printing'].includes(ticket.printState)&&ticket.status==='received'){
       card.append(el('p',ticket.printState==='queued'?'Queued for M31 Print':'M31 Print is processing this ticket.'));
       if(canRelease(ticket))actions.append(btn('Release to manual printing',c.run(async()=>{
        const message=ticket.printState==='printing'?'Check the printer before releasing this job. It may already have printed.':'Remove this ticket from the automatic print queue?';
@@ -116,14 +117,19 @@ export async function mountKitchen(options){
       })));
     }else{
      if(ticket.printState==='failed'||ticket.printState==='unknown')card.append(el('p','Check the printer. Automatic printing was not confirmed.'));
-     if(ticket.status==='queued')actions.append(btn('Receive ticket',update('receive'),'primary'));
-     else{
-      actions.append(btn(ticket.status==='printed'?'Reprint':'Print ticket',()=>printView(ticket.number,ticketContent(ticket),true)));
-      if(ticket.status==='received'){
-       if(ticket.printBridge&&!ticket.printState)actions.append(btn('Send to M31 Print',update('queue-print')));
-       actions.append(btn('Mark as printed',update('print'),'primary'));
-      }else if(ticket.printedAt)card.append(el('p','Printed '+formatBangkokTime(ticket.printedAt)+' · '+ticket.printedBy));
-     }
+     actions.append(btn(ticket.status==='printed'?'Reprint':'Print ticket',c.run(async()=>{
+      if(ticket.status!=='printed'&&ticket.printBridge&&(!ticket.printState||legacyQueue)){
+       await update('queue-print')();
+       return;
+      }
+      if(ticket.status==='queued'){
+       await c.post('/api/pos/kitchen',{orderId:ticket.orderId,ticketId:ticket.id,action:'receive'});
+       await draw();
+      }
+      printView(ticket.number,ticketContent(ticket),true);
+     }),'primary'));
+     if(ticket.status==='received')actions.append(btn('Mark as printed',update('print')));
+     else if(ticket.printedAt)card.append(el('p','Printed '+formatBangkokTime(ticket.printedAt)+' · '+ticket.printedBy));
     }
     card.append(actions);
     (ticket.status==='printed'?printed:pending).push(card);

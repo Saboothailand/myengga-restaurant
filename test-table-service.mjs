@@ -63,7 +63,7 @@ test('table QR stays scoped, follows cashier approval, and records kitchen recei
   const added=updated.find(t=>t.id!==ticket.id);
   assert.equal(added.kind,'Additional order');
   assert.equal(added.status,'queued');
-  assert.equal(added.printState,'queued');
+  assert.equal(added.printState,undefined);
   assert.deepEqual(added.lines.map(l=>l.quantity),[1]);
 
   const print=async(path,result,auth=true)=>{
@@ -73,6 +73,9 @@ test('table QR stays scoped, follows cashier approval, and records kitchen recei
   };
   await assert.rejects(()=>print('/api/print-queue',null,false),{status:401});
   assert.deepEqual(await (await print('/api/device/ping')).json(),{company_name:'Myeongga',modes:['print']});
+  assert.deepEqual((await (await print('/api/print-queue')).json()).jobs,[]);
+  assert.deepEqual(await cashier('kitchen',{orderId:order.id,ticketId:added.id,action:'queue-print'}),{status:'received'});
+  assert.equal((await cashier('kitchen')).find(t=>t.id===added.id).receivedBy,f.cashier.body.name);
   await assert.rejects(()=>cashier('kitchen',{orderId:order.id,ticketId:added.id,action:'print'}),{status:409});
   const {jobs}=await (await print('/api/print-queue')).json();
   assert.equal(jobs.length,1);
@@ -84,7 +87,9 @@ test('table QR stays scoped, follows cashier approval, and records kitchen recei
   assert.equal(attempts.filter(attempt=>attempt.status==='fulfilled').length,1);
   const winner=attempts.findIndex(attempt=>attempt.status==='fulfilled');
   const [accepted,rejected]=winner===0?[jobs[0],secondPoll]:[secondPoll,jobs[0]];
-  assert.match(await attempts[winner].value.text(),/Table 1/);
+  const receiptHTML=await attempts[winner].value.text();
+  assert.match(receiptHTML,/Table 1/);
+  assert.match(receiptHTML,/Order time \(Bangkok\):/);
   assert.equal(attempts[1-winner].reason.status,409);
   assert.equal((await cashier('kitchen')).find(t=>t.id===added.id).status,'received');
   assert.deepEqual(await (await print('/api/print-queue/'+rejected.id+'/done',{status:'failed'})).json(),{status:'ignored'});
@@ -98,6 +103,7 @@ test('table QR stays scoped, follows cashier approval, and records kitchen recei
   ({order}=await cashier('order',{id:order.id,revision:order.revision,action:'confirm'}));
   const manual=order.kitchenTickets.at(-1);
   const manualUpdate={orderId:order.id,ticketId:manual.id};
+  await cashier('kitchen',{...manualUpdate,action:'queue-print'});
   const released=(await (await print('/api/print-queue')).json()).jobs[0];
   await cashier('kitchen',{...manualUpdate,action:'release-print'});
   await assert.rejects(()=>print(released.print_url,null,false),{status:409});
