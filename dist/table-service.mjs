@@ -92,7 +92,9 @@ export async function mountKitchen(options){
   try{
    const tickets=await c.api('/api/pos/kitchen');
    if(!c.active())return;
-   const nextSignature=JSON.stringify(tickets);
+   const now=Date.now();
+   const canRelease=ticket=>ticket.printState==='queued'||(ticket.printState==='printing'&&now-Date.parse(ticket.printStartedAt)>=120000);
+   const nextSignature=JSON.stringify(tickets.map(ticket=>[ticket,canRelease(ticket)]));
    if(nextSignature===signature)return;
    signature=nextSignature;
    const pending=[],printed=[];
@@ -107,8 +109,13 @@ export async function mountKitchen(options){
     if(ticket.status==='queued')actions.append(btn('Receive ticket',update('receive'),'primary'));
     else{
      if(ticket.receivedAt)card.append(el('p','Received '+formatBangkokTime(ticket.receivedAt)+' · '+ticket.receivedBy));
-     if(ticket.printState==='queued'&&ticket.status!=='printed'){
-      card.append(el('p','Queued for M31 Print'));
+     if(['queued','printing'].includes(ticket.printState)&&ticket.status!=='printed'){
+      card.append(el('p',ticket.printState==='queued'?'Queued for M31 Print':'M31 Print is processing this ticket.'));
+      if(canRelease(ticket))actions.append(btn('Release to manual printing',c.run(async()=>{
+       const message=ticket.printState==='printing'?'Check the printer before releasing this job. It may already have printed.':'Remove this ticket from the automatic print queue?';
+       if(!await window.MGAdmin.confirm(message,{title:'Release to manual printing',accept:'Release ticket'}))return;
+       await update('release-print')();
+      })));
      }else{
       if(ticket.printState==='failed'||ticket.printState==='unknown')card.append(el('p','Check the printer. Automatic printing was not confirmed.'));
       actions.append(btn(ticket.status==='printed'?'Reprint':'Print ticket',()=>printView(ticket.number,ticketContent(ticket),true)));

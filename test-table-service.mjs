@@ -76,15 +76,34 @@ test('table QR stays scoped, follows cashier approval, and records kitchen recei
   await assert.rejects(()=>cashier('kitchen',{orderId:order.id,ticketId:added.id,action:'print'}),{status:409});
   const {jobs}=await (await print('/api/print-queue')).json();
   assert.equal(jobs.length,1);
-  assert.equal(jobs[0].id,added.id);
   assert.equal(jobs[0].paper,'A5');
-  const receipt=await print(jobs[0].print_url,null,false);
-  assert.match(await receipt.text(),/Table 1/);
+  const secondPoll=(await (await print('/api/print-queue')).json()).jobs[0];
+  assert.notEqual(jobs[0].id,secondPoll.id);
   await assert.rejects(()=>print(jobs[0].print_url+'x',null,false),{status:401});
+  const attempts=await Promise.allSettled([jobs[0],secondPoll].map(job=>print(job.print_url,null,false)));
+  assert.equal(attempts.filter(attempt=>attempt.status==='fulfilled').length,1);
+  const winner=attempts.findIndex(attempt=>attempt.status==='fulfilled');
+  const [accepted,rejected]=winner===0?[jobs[0],secondPoll]:[secondPoll,jobs[0]];
+  assert.match(await attempts[winner].value.text(),/Table 1/);
+  assert.equal(attempts[1-winner].reason.status,409);
+  assert.deepEqual(await (await print('/api/print-queue/'+rejected.id+'/done',{status:'failed'})).json(),{status:'ignored'});
+  await assert.rejects(()=>cashier('kitchen',{orderId:order.id,ticketId:added.id,action:'release-print'}),{status:409});
   for(let retry=0;retry<2;retry++){
-   assert.deepEqual(await (await print('/api/print-queue/'+added.id+'/done',{status:'printed'})).json(),{status:'printed'});
+   assert.deepEqual(await (await print('/api/print-queue/'+accepted.id+'/done',{status:'printed'})).json(),{status:'printed'});
   }
   assert.deepEqual((await (await print('/api/print-queue')).json()).jobs,[]);
+  ({order}=await guest('table-order?table='+f.table.id));
+  ({order}=await guest('order',{...addPayload,revision:order.revision,requestId:crypto.randomUUID()}));
+  ({order}=await cashier('order',{id:order.id,revision:order.revision,action:'confirm'}));
+  const manual=order.kitchenTickets.at(-1);
+  const manualUpdate={orderId:order.id,ticketId:manual.id};
+  await cashier('kitchen',{...manualUpdate,action:'receive'});
+  await cashier('kitchen',{...manualUpdate,action:'queue-print'});
+  const released=(await (await print('/api/print-queue')).json()).jobs[0];
+  await cashier('kitchen',{...manualUpdate,action:'release-print'});
+  await assert.rejects(()=>print(released.print_url,null,false),{status:409});
+  assert.deepEqual(await cashier('kitchen',{...manualUpdate,action:'print'}),{status:'printed'});
+
   ({order}=await guest('table-order?table='+f.table.id));
   ({order}=await cashier('order',{id:order.id,revision:order.revision,action:'close'}));
   assert.equal(order.status,'closed');

@@ -118,14 +118,14 @@ export async function listKitchen(env){
 
 export const printBridgeEnabled=env=>typeof env.KITCHEN_PRINT_DEVICE_KEY==='string'&&env.KITCHEN_PRINT_DEVICE_KEY.length>=32;
 
-export async function advanceKitchen(env,who,{orderId,ticketId,action,result},bridge=false){
- const actions=bridge?['print-result']:['receive','print','queue-print'];
+export async function advanceKitchen(env,who,{orderId,ticketId,action,result,jobId},bridge=false){
+ const actions=bridge?['claim-print','print-result']:['receive','print','queue-print','release-print'];
  need(typeof orderId==='string'&&orderId.length<=80&&uuid(ticketId)&&actions.includes(action),400,'Choose an order ticket and an action.');
  const old=await dal.get(env,orderId,'order');
  const order=old&&structuredClone(old.body);
  const ticket=order?.kitchenTickets?.find(item=>item.id===ticketId);
  need(ticket,404,'Kitchen ticket not found.');
- if(ticket.status==='printed'||(action==='receive'&&ticket.status==='received'))return {status:ticket.status};
+ if(action!=='claim-print'&&(ticket.status==='printed'||(action==='receive'&&ticket.status==='received')))return {status:ticket.status};
  const at=new Date().toISOString(),actor={id:who.id,code:who.code,name:who.name,role:who.role};
  if(action==='receive'){
   ticket.status='received';ticket.receivedAt=at;ticket.receivedBy=actor.name;
@@ -136,19 +136,28 @@ export async function advanceKitchen(env,who,{orderId,ticketId,action,result},br
    if(ticket.printState==='queued')return {status:ticket.status};
    need(!ticket.printState,409,'Check the previous print result and use manual printing if needed.');
    ticket.printState='queued';
+  }else if(action==='claim-print'){
+   need(uuid(jobId)&&ticket.printState==='queued',409,'This print job has already been taken.');
+   ticket.printState='printing';
+   ticket.printJobId=jobId;
+   ticket.printStartedAt=at;
+  }else if(action==='release-print'){
+   need(['queued','printing'].includes(ticket.printState),409,'This print job is not waiting.');
+   need(ticket.printState==='queued'||Date.now()-Date.parse(ticket.printStartedAt)>=120000,409,'Wait two minutes before releasing an unconfirmed print job.');
+   ticket.printState='unknown';
   }else if(action==='print-result'){
    need(['printed','failed','unknown'].includes(result),400,'Choose a valid print result.');
    if(ticket.printState===result)return {status:ticket.status};
-   need(ticket.printState==='queued',409,'This print job is no longer queued.');
+   need(ticket.printJobId===jobId&&ticket.printState==='printing',409,'This print job is no longer active.');
    ticket.printState=result;
   }else{
-   need(ticket.printState!=='queued',409,'The M31 printer is already processing this ticket.');
+   need(!['queued','printing'].includes(ticket.printState),409,'The M31 printer is already processing this ticket.');
   }
   if(action==='print'||(bridge&&result==='printed')){
    ticket.status='printed';ticket.printedAt=at;ticket.printedBy=actor.name;
   }
  }
- const event={action:'kitchen_'+action,ticketId,at,requestedBy:{employee:actor},changes:[],...(bridge?{result}:{})};
+ const event={action:'kitchen_'+action,ticketId,at,requestedBy:{employee:actor},changes:[],...(action==='print-result'?{result}:{})};
  order.lastAction={...event,by:actor.id};
  order.events=[...(order.events||[]),event];
  await dal.save(env,actor.id,'order',orderId,order,old,'Kitchen ticket '+action);
