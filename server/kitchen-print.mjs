@@ -55,7 +55,7 @@ export async function kitchenPrintAPI(req,env){
  if(path==='/api/print-queue'){
   need(req.method==='GET',405);
   const expiry=Date.now()+900000;
-  const pending=(await listKitchen(env)).filter(ticket=>ticket.status==='received'&&ticket.printState==='queued').slice(0,15);
+  const pending=(await listKitchen(env)).filter(ticket=>ticket.printState==='queued'&&['queued','received'].includes(ticket.status)).slice(0,15);
   const jobs=await Promise.all(pending.map(async ticket=>{
    const jobId=crypto.randomUUID();
    const url=new URL('/kitchen-print/'+ticket.orderId+'/'+ticket.id,u.origin);

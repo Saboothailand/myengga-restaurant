@@ -322,11 +322,11 @@ const orderManagementAPI=(path,options)=>api(path.replace(/^\/api\/pos\//,'/api/
 let orderPreview;
 async function orders(){
  const preview=orderPreview;orderPreview=undefined;
- const {mountOrderBoard}=await import('./pos-admin.mjs?v=table-service-1');
+ const {mountOrderBoard}=await import('./pos-admin.mjs?v=table-service-3');
  if(tab==='orders')return mountOrderBoard({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='orders',preview});
 }
 async function tableService(section){
- const {mountGuestTables,mountKitchen}=await import('./table-service.mjs?v=2');
+ const {mountGuestTables,mountKitchen}=await import('./table-service.mjs?v=3');
  if(tab!==section)return;
  return (section==='service'?mountGuestTables:mountKitchen)({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab===section});
 }

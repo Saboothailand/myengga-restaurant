@@ -45,7 +45,11 @@ function kitchenSummary(order){
  const pending=tickets.filter(ticket=>ticket.status!=='printed');
  if(!tickets.length)return '—';
  if(!pending.length)return kitchenState.printed;
- return (pending.some(ticket=>ticket.status==='queued')?kitchenState.queued:kitchenState.received)+' ('+pending.length+')';
+ const waiting=pending.some(ticket=>ticket.printState==='failed'||ticket.printState==='unknown')?'Check printer'
+  :pending.some(ticket=>ticket.printState==='printing')?'Printing'
+  :pending.some(ticket=>ticket.printState==='queued')?'Queued to print'
+  :pending.some(ticket=>ticket.status==='queued')?kitchenState.queued:kitchenState.received;
+ return waiting+' ('+pending.length+')';
 }
 export async function mountOrderBoard(options){const c=context(options);let mode='month',period=options.preview?.date?.slice(0,7)||today().slice(0,7),filter='all',rows=[];
  async function detail(id){const r=await c.api('/api/pos/order?id='+encodeURIComponent(id)),o=r.order;if(!c.active())return;const {d,h}=modal(o.number);h.append(el('p',o.date+' '+o.time+' · '+o.table.floor+'층 '+o.table.number+'번 · '+o.employee.name),el('strong',labels[o.status]+' · '+money(o.totalMinor)),el('p','Kitchen: '+kitchenSummary(o)));

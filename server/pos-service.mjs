@@ -80,7 +80,7 @@ export function preserveKitchenBaseline(order){
 }
 const kitchenAction=action=>({confirm:'Order',correct:'Correction',cancel:'Cancellation'})[action];
 
-export function queueKitchen(order,previous,action,at){
+export function queueKitchen(order,previous,action,at,autoPrint=false){
  if(!kitchenAction(action))return;
  if(action==='correct'&&order.status!=='confirmed')return;
  const sent=previous.kitchenSent||[];
@@ -97,7 +97,7 @@ export function queueKitchen(order,previous,action,at){
  if(!lines.length)return;
  order.kitchenSent=next;
  const tickets=order.kitchenTickets??=[];
- tickets.push({id:crypto.randomUUID(),kind:action==='confirm'&&sent.length?'Additional order':kitchenAction(action),status:'queued',at,lines});
+ tickets.push({id:crypto.randomUUID(),kind:action==='confirm'&&sent.length?'Additional order':kitchenAction(action),status:'queued',at,lines,...(autoPrint&&action==='confirm'?{printState:'queued'}:{})});
 }
 
 export function kitchenOrder(order){
@@ -130,7 +130,7 @@ export async function advanceKitchen(env,who,{orderId,ticketId,action,result,job
  if(action==='receive'){
   ticket.status='received';ticket.receivedAt=at;ticket.receivedBy=actor.name;
  }else{
-  need(ticket.status==='received',409,'Receive the ticket before printing.');
+  need(ticket.status==='received'||(['claim-print','release-print'].includes(action)&&ticket.status==='queued'),409,'Receive the ticket before printing.');
   if(action==='queue-print'){
    need(printBridgeEnabled(env),503,'The M31 printer is not connected.');
    if(ticket.printState==='queued')return {status:ticket.status};
@@ -138,6 +138,9 @@ export async function advanceKitchen(env,who,{orderId,ticketId,action,result,job
    ticket.printState='queued';
   }else if(action==='claim-print'){
    need(uuid(jobId)&&ticket.printState==='queued',409,'This print job has already been taken.');
+   if(ticket.status==='queued'){
+    ticket.status='received';ticket.receivedAt=at;ticket.receivedBy=actor.name;
+   }
    ticket.printState='printing';
    ticket.printJobId=jobId;
    ticket.printStartedAt=at;

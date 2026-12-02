@@ -162,7 +162,7 @@ export async function posAPI(req,env){
   }
   const at=new Date().toISOString();
   if(data.status==='closed'&&r.body.status!=='closed')data.serviceClosedAt=at;
-  queueKitchen(data,r.body,b.action,at);
+  queueKitchen(data,r.body,b.action,at,printBridgeEnabled(env));
   const event={action:b.action,at,requestedBy:await trace(req,env,who),approvedBy:{id:signer.id,code:signer.code||'admin',name:signer.name,role:signer.role},reason:b.reason||'',changes:changes(r.body.lines,b.action==='cancel'?[]:data.lines)};data.lastAction={...event,by:signer.id};data.events=[...(data.events||[]),event];
   await dal.save(env,signer.id,'order',r.id,data,r,(b.reason||b.action)+(signer.id!==who.id?' · 요청 직원 '+who.id:''));return json({order:viewOrder(await dal.get(env,r.id,'order'))})
  }

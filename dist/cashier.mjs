@@ -1,6 +1,6 @@
 import {mountSales} from './sales-admin.mjs';
-import {mountOrderBoard} from './pos-admin.mjs?v=table-service-1';
-import {mountGuestTables,mountKitchen} from './table-service.mjs?v=2';
+import {mountOrderBoard} from './pos-admin.mjs?v=table-service-3';
+import {mountGuestTables,mountKitchen} from './table-service.mjs?v=3';
 const status=document.querySelector('#desk-status'),host=document.querySelector('#desk-board'),form=document.querySelector('#desk-login'),logout=document.querySelector('#desk-logout');
 async function api(path,options={}){const action=await window.MGAdmin?.before(path,options);const r=await fetch(path,{...options,headers:{'X-Myengga-Device':window.__MG_DEVICE?.id||'','Content-Type':'application/json',...options.headers}}).catch(error=>{if(action)window.MGAdmin?.notify('서버에 연결하지 못했습니다. 다시 시도해 주세요.',true);throw error}),d=await r.json();if(!r.ok){if(r.status===401){form.hidden=false;logout.hidden=true;host.replaceChildren()}if(action)window.MGAdmin?.notify(d.error||'요청을 처리하지 못했습니다.',true);throw Error(d.error||'요청을 처리하지 못했습니다.')}if(action){status.textContent=action.success;window.MGAdmin?.notify(action.success)}return d}
 const views={
