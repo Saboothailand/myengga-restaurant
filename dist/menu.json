@@ -760,11 +760,18 @@
       },
       {
         "no": "—",
-        "ko": "막걸리 (대)",
-        "en": "Makgeolli, large",
+        "ko": "막걸리",
+        "en": "Makgeolli",
         "price": "300",
-        "th": "มักกอลลี ขวดใหญ่",
-        "image": "assets/menu-088-v2.jpg"
+        "th": "มักกอลลี",
+        "image": "assets/menu-088-v2.jpg",
+        "my": "မက္ကောလီ",
+        "description": {
+          "ko": "쌀로 빚은 한국 전통주",
+          "en": "Korean rice wine",
+          "th": "เหล้าข้าวเกาหลี",
+          "my": "ကိုရီးယား ဆန်အရက်"
+        }
       },
       {
         "no": "—",
@@ -800,11 +807,51 @@
       },
       {
         "no": "—",
-        "ko": "양주",
-        "en": "Whisky",
-        "price": "2,500",
-        "th": "วิสกี้",
-        "image": "assets/menu-093-v2.jpg"
+        "commerceId": "d9795321-e721-43ea-8537-f1d62a33db17",
+        "ko": "화요 17도",
+        "en": "Hwayo 17%",
+        "th": "ฮวาโย 17%",
+        "my": "ဟွာယို 17%",
+        "price": "590",
+        "image": "assets/myeongga-calligraphy-gold.svg",
+        "description": {
+          "ko": "한국 프리미엄 증류식 소주 · 17도",
+          "en": "Premium Korean distilled soju · 17% ABV",
+          "th": "โซจูกลั่นพรีเมียมจากเกาหลี · แอลกอฮอล์ 17%",
+          "my": "ကိုရီးယား ပရီမီယံ ပေါင်းခံဆိုဂျူ · 17%"
+        }
+      },
+      {
+        "no": "—",
+        "commerceId": "d9795321-e721-43ea-8537-f1d62a33db25",
+        "ko": "화요 25도",
+        "en": "Hwayo 25%",
+        "th": "ฮวาโย 25%",
+        "my": "ဟွာယို 25%",
+        "price": "890",
+        "image": "assets/myeongga-calligraphy-gold.svg",
+        "description": {
+          "ko": "한국 프리미엄 증류식 소주 · 25도",
+          "en": "Premium Korean distilled soju · 25% ABV",
+          "th": "โซจูกลั่นพรีเมียมจากเกาหลี · แอลกอฮอล์ 25%",
+          "my": "ကိုရီးယား ပရီမီယံ ပေါင်းခံဆိုဂျူ · 25%"
+        }
+      },
+      {
+        "no": "—",
+        "commerceId": "d9795321-e721-43ea-8537-f1d62a33db41",
+        "ko": "화요 41도",
+        "en": "Hwayo 41%",
+        "th": "ฮวาโย 41%",
+        "my": "ဟွာယို 41%",
+        "price": "1,500",
+        "image": "assets/myeongga-calligraphy-gold.svg",
+        "description": {
+          "ko": "한국 프리미엄 증류식 소주 · 41도",
+          "en": "Premium Korean distilled soju · 41% ABV",
+          "th": "โซจูกลั่นพรีเมียมจากเกาหลี · แอลกอฮอล์ 41%",
+          "my": "ကိုရီးယား ပရီမီယံ ပေါင်းခံဆိုဂျူ · 41%"
+        }
       },
       {
         "no": "—",
