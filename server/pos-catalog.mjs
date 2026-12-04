@@ -9,9 +9,9 @@ export async function catalog(env,{english=false}={}){
  const categories=menu.map((c,ci)=>({id:String(ci),name:{ko:c.label,th:messages[c.label]?.th||c.label,my:c.my||myCategories[c.label]||c.label},items:c.items.map(m=>{
   const amounts=[...m.price.matchAll(/\d[\d,]*(?:\.\d{1,2})?/g)].map(x=>Math.round(Number(x[0].replaceAll(',',''))*100));need(amounts.length&&amounts.every(n=>Number.isSafeInteger(n)&&n>=0),503,'메뉴 가격을 확인해 주세요.');
   const variantLabels=amounts.length===2&&/S\s*\d/.test(m.price)?['S','L']:amounts.map(n=>(n/100).toLocaleString('en')+' ฿');
-  return {id:m.commerceId,name:{ko:m.ko,th:m.th,my:m.my||copy[m.ko]?.my||m.ko},description:{...copy[m.ko]?.description,...m.description},image:m.image,requestOptions:menuRequestOptions(m),variants:amounts.map((price,i)=>({id:m.commerceId+'-'+i,label:amounts.length===1?'':variantLabels[i],priceMinor:price}))}
+  return {id:m.commerceId,number:m.no,name:{ko:m.ko,th:m.th,my:m.my||copy[m.ko]?.my||m.ko},description:{...copy[m.ko]?.description,...m.description},image:m.image,requestOptions:menuRequestOptions(m),variants:amounts.map((price,i)=>({id:m.commerceId+'-'+i,label:amounts.length===1?'':variantLabels[i],priceMinor:price}))}
  })}));
- const orderingData=categories.map(c=>({...c,items:c.items.map(({description,...item})=>item)}));
+ const orderingData=categories.map(c=>({...c,items:c.items.map(({description,number,...item})=>item)}));
  const version=await digest(JSON.stringify(orderingData));
  if(english)categories.forEach((category,index)=>{
   category.name.en=messages[menu[index].label]?.en||category.name.th;

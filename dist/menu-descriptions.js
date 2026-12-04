@@ -1,4 +1,9 @@
 window.MENU_DESCRIPTIONS = {
+  "막창": {
+    ko: "숯불에 노릇하게 구워 즐기는 고소한 막창",
+    th: "ไส้หมูย่างถ่านหอมกรุ่น",
+    en: "Pork intestines grilled over charcoal"
+  },
   "콜라 / 사이다": {
     ko: "시원하게 즐기는 코카콜라 또는 스프라이트",
     th: "โค้กหรือสไปรท์แช่เย็น สดชื่น",

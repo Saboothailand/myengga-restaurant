@@ -21,7 +21,7 @@ const presetById = new Map(requestPresets.map(option => [option.id, option]));
 
 const assignments = new Map();
 for (const [items, options] of [
-  ['등심|생갈비|안창살|곱창|우설|갈비살|차돌박이|삼겹살|항정살|목살|돼지생갈비|새우구이|시사모구이|오징어구이|생선구이', ['dipping-sauce-on-side']],
+  ['등심|생갈비|안창살|곱창|막창|우설|갈비살|차돌박이|삼겹살|항정살|목살|돼지생갈비|새우구이|시사모구이|오징어구이|생선구이', ['dipping-sauce-on-side']],
   ['양념갈비|L.A. 갈비|떡갈비|갈비찜|돼지갈비|닭불고기|잡채', ['without-sesame']],
   ['야채불고기|불고기|숯불고기', ['without-onion', 'without-sesame']],
   ['육회', ['without-sesame']],

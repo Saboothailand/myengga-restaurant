@@ -1,6 +1,6 @@
 // Coordinates retain the photo/text arrangements of the supplied original menus.
 // Names locate live products; prices and images always come from the menu document.
-const p=(name,x,y,w,h,badge)=>({name,x,y,w,h,badge});
+const p=(name,x,y,w,h)=>({name,x,y,w,h});
 const r=(name,x,y,options={})=>({name,x,y,w:685,...options});
 const stack=(names,x,y,h,gap=20,w=685)=>names.map((name,i)=>p(name,x,y+i*(h+gap),w,h));
 const rows=(names,x,y,step,options={})=>names.map((name,i)=>r(name,x,y+i*step,options));
@@ -11,7 +11,7 @@ export const menuBoardSpecs=[
   rows:[...rows(['등심','생갈비','양념갈비','안창살'],824,895,285),r('갈비찜',824,2035,{priceMode:'first',variants:[{amount:1,label:'Large / 대'}]})]},
  {key:'beef-bbq',category:'소고기',ko:'숯불구이',en:'KOREAN CHARCOAL BBQ',num:'02',titleY:295,
   photos:[...stack(['L.A. 갈비','우설','갈비살','차돌박이'],91,435,310),p('떡갈비',824,1550,685,360),p('육회',824,1930,685,360)],
-  rows:[...rows(['곱창','L.A. 갈비','우설','갈비살','차돌박이','떡갈비'],824,435,175),...rows(['야채불고기','불고기','숯불고기','육회'],91,1755,145,{compact:true})]},
+  rows:[...rows(['막창','L.A. 갈비','우설','갈비살','차돌박이','떡갈비'],824,435,175),...rows(['야채불고기','불고기','숯불고기','육회'],91,1755,145,{compact:true})]},
  {key:'pork',category:'돼지고기',ko:'돼지고기',en:'PORK SELECTION',num:'03',titleY:295,
   photos:[...stack(['삼겹살','고추장삼겹살','목살'],91,435,390),...grid(['항정살','돼지생갈비','보쌈','돼지갈비'],824,1393,334,404)],
   rows:[...rows(['보쌈','돼지생갈비','돼지갈비'],91,1689,208),...rows(['삼겹살','항정살','고추장삼겹살','목살'],824,435,231)]},
@@ -40,8 +40,8 @@ export const menuBoardSpecs=[
   photos:[...stack(['떡만두국','떡라면','김밥','떡볶이'],91,435,285),p('구절판',824,435,685,500)],
   rows:[r('떡볶이',91,1685,{variants:[{name:'치즈떡볶이',label:'치즈떡볶이 / Cheese'}]}),r('회무침',91,2050),...rows(['구절판','떡만두국','떡라면','짜장면'],824,975,245),r('김밥',824,1955,{variants:[{name:'갈비김밥',label:'갈비김밥 / Galbi Gimbap'}]})]},
  {key:'sashimi',category:'회 · 별미',ko:'회와 별미',en:'SEAFOOD SPECIALTIES',num:'12',titleY:755,
-  photos:[p('활어회 (대)',91,295,1418,430,'81'),...stack(['활어회 (중)','연어장','간장새우'],91,895,350,20),p('양념게장',91,2025,460,300,'86'),p('간장게장',570,2025,460,300,'86'),p('보리비빔밥',1049,2025,460,300,'83')],
-  rows:[r('활어회 (대)',824,895,{heading:'활어회',roman:'Hwe',number:'81',priceNames:['활어회 (대)','활어회 (중)'],description:'Live sashimi · Large / Medium'}),r('회덮밥',824,1075,{number:'82'}),r('보리비빔밥',824,1255,{number:'83'}),r('연어장',824,1435,{number:'84'}),r('간장게장',824,1615,{heading:'간장·양념게장',roman:'Gae Jang',number:'86',priceNames:['간장게장','양념게장'],description:'Soy-marinated crab / Spicy marinated crab'}),r('간장새우',824,1795,{number:'87'})]},
+  photos:[p('활어회 (대)',91,295,1418,430),...stack(['활어회 (중)','연어장','간장새우'],91,895,350,20),p('양념게장',91,2025,460,300),p('간장게장',570,2025,460,300),p('보리비빔밥',1049,2025,460,300)],
+  rows:[r('활어회 (대)',824,895,{heading:'활어회',roman:'Hwe',priceNames:['활어회 (대)','활어회 (중)'],description:'Live sashimi · Large / Medium'}),r('회덮밥',824,1075,{}),r('보리비빔밥',824,1255,{}),r('연어장',824,1435,{}),r('간장게장',824,1615,{heading:'간장·양념게장',roman:'Gae Jang',priceNames:['간장게장','양념게장'],description:'Soy-marinated crab / Spicy marinated crab'}),r('간장새우',824,1795,{})]},
  {key:'drinks',category:'음료 · 주류',ko:'음료 및 주류',en:'BEVERAGES & SPIRITS',num:'13',titleY:295,
   photos:[p('소주',91,435,460,310),p('맥주',570,435,460,310),p('막걸리',1049,435,460,310)],
   sections:[{x:91,y:785,label:'KOREAN SPIRITS'},{x:837,y:785,label:'TEA & REFRESHMENTS'}],

@@ -44,11 +44,19 @@
       },
       {
         "no": "6",
-        "ko": "곱창",
-        "en": "Grilled beef tripe",
+        "ko": "막창",
+        "en": "Grilled pork intestines",
         "price": "350",
-        "th": "ไส้วัวย่าง",
-        "image": "assets/menu-006-v2.jpg"
+        "th": "ไส้หมูย่าง",
+        "image": "assets/menu-006-v2.jpg",
+        "my": "ဝက်အူကင်",
+        "description": {
+          "ko": "숯불에 노릇하게 구워 즐기는 고소한 막창",
+          "en": "Pork intestines grilled over charcoal",
+          "th": "ไส้หมูย่างถ่านหอมกรุ่น",
+          "my": "မီးသွေးဖြင့် ကင်ထားသော ဝက်အူကင်"
+        },
+        "roman": "Mak Chang"
       },
       {
         "no": "7",
@@ -745,7 +753,7 @@
         "image": "assets/gimbap-v2.jpg"
       },
       {
-        "no": "84",
+        "no": "73-1",
         "ko": "치즈떡볶이",
         "en": "Cheese tteokbokki",
         "price": "350",
@@ -784,7 +792,7 @@
         "image": "assets/menu-076-v2.jpg"
       },
       {
-        "no": "82",
+        "no": "81",
         "ko": "활어회 (중)",
         "en": "Sliced raw fish, medium",
         "price": "1,800",
@@ -792,7 +800,7 @@
         "image": "assets/menu-077-v2.jpg"
       },
       {
-        "no": "83",
+        "no": "82",
         "ko": "회덮밥",
         "en": "Raw fish rice bowl",
         "price": "380",
@@ -808,7 +816,7 @@
         "image": "assets/menu-079-v2.jpg"
       },
       {
-        "no": "85",
+        "no": "83",
         "ko": "보리비빔밥",
         "en": "Barley bibimbap",
         "price": "300",
@@ -816,7 +824,7 @@
         "image": "assets/menu-080-v2.jpg"
       },
       {
-        "no": "—",
+        "no": "86",
         "ko": "양념게장",
         "en": "Spicy marinated crab",
         "price": "700",
@@ -824,7 +832,7 @@
         "image": "assets/yangnyeom-gejang-v2.jpg"
       },
       {
-        "no": "—",
+        "no": "86",
         "ko": "간장게장",
         "en": "Soy marinated crab",
         "price": "700",
@@ -832,7 +840,7 @@
         "image": "assets/ganjang-gejang-plated-v2.jpg"
       },
       {
-        "no": "—",
+        "no": "87",
         "ko": "간장새우",
         "en": "Soy marinated shrimp",
         "price": "390",

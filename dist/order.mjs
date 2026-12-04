@@ -1,3 +1,4 @@
+import {menuNumber,numberedMenuName,compareMenuNumbers} from './menu-number.mjs';
 import {layoutText} from './table-layout.mjs?v=20261204';
 const messages={
  noFloors:['관리자에서 층을 등록해 주세요.','โปรดเพิ่มชั้นในหน้าผู้ดูแล','စီမံသူထံတွင် အထပ်ထည့်ပါ။'],
@@ -143,12 +144,12 @@ function menuTile(item){
  const img=productImage(item);
  img.loading='lazy';
  const price=item.variants.length>1?money(Math.min(...item.variants.map(v=>v.priceMinor)))+' +':money(item.variants[0].priceMinor);
- tile.append(img,el('span','dish-name',name(item.name)),el('span','dish-price',price));
+ tile.append(img,el('span','dish-name',numberedMenuName(item,name(item.name))),el('span','dish-price',price));
  return tile;
 }
 function quantity(item,entry=null,entryIndex=-1){
  const host=document.querySelector('#quantity-content');
- const heading=el('h2',null,name(item.name));
+ const heading=el('h2',null,numberedMenuName(item,name(item.name)));
  heading.id='quantity-title';
  const form=el('form');
  const options=el('select','order-variant-select');
@@ -282,7 +283,8 @@ function draw(){
    const term=menuQuery.trim().normalize('NFC').toLowerCase();
    const group=groups.find(group=>group.id===category)||groups[0];
    const items=term?groups.flatMap(group=>group.items.filter(item=>{
-    const terms=[...Object.values(item.name),...Object.values(item.description||{}),...Object.values(group.name)];
+    if(/^\d+(?:-\d+)?$/.test(term))return menuNumber(item)===term;
+    const terms=[menuNumber(item),...Object.values(item.name),...Object.values(item.description||{}),...Object.values(group.name)];
     return terms.some(value=>value?.normalize('NFC').toLowerCase().includes(term));
    })):group?.items||[];
    [...categories.children].forEach((choice,i)=>{
@@ -290,7 +292,7 @@ function draw(){
     choice.classList.toggle('primary',active);
     choice.setAttribute('aria-pressed',String(active));
    });
-   grid.replaceChildren(...items.map(menuTile));
+   grid.replaceChildren(...[...items].sort(compareMenuNumbers).map(menuTile));
    empty.hidden=items.length>0;
   }
   search.input.oninput=()=>{menuQuery=search.input.value;renderItems()};
@@ -299,7 +301,7 @@ function draw(){
   const bar=el('div','cart-bar');if(!guestMode)bar.append(button(t('tables'),()=>{step='tables';draw()}));bar.append(button(t('cart')+' · '+cart.reduce((n,x)=>n+x.quantity,0)+' · '+money(cartTotal()),()=>{step='cart';draw()},'primary'));root.append(bar);return;
  }
  if(step==='cart'){
-  root.append(el('h2',null,t('cart')));const variants=currentVariants();cart.forEach((x,i)=>{const v=variants.get(x.menuId);if(!v)return;const row=el('article','cart-row');row.append(el('strong',null,name(v.item.name)+(variantLabel(v)?' · '+variantLabel(v):'')),el('p',null,x.quantity+' × '+money(v.priceMinor)+' · '+money(v.priceMinor*x.quantity)));const requests=v.item.requestOptions.filter(option=>x.requestOptionIds?.includes(option.id)).map(name);
+  root.append(el('h2',null,t('cart')));const variants=currentVariants();cart.forEach((x,i)=>{const v=variants.get(x.menuId);if(!v)return;const row=el('article','cart-row');row.append(el('strong',null,numberedMenuName(v.item,name(v.item.name))+(variantLabel(v)?' · '+variantLabel(v):'')),el('p',null,x.quantity+' × '+money(v.priceMinor)+' · '+money(v.priceMinor*x.quantity)));const requests=v.item.requestOptions.filter(option=>x.requestOptionIds?.includes(option.id)).map(name);
    if(x.note)requests.push(x.note);if(requests.length)row.append(el('small',null,requests.join(' · ')));const actions=el('div','order-actions');actions.append(button(t('quantity'),()=>quantity(v.item,x,i)),button(t('remove'),()=>{cart.splice(i,1);requestId=crypto.randomUUID();draft();draw()}));row.append(actions);root.append(row)});
   if(!cart.length)root.append(el('p',null,t('empty')));if(existing)root.append(el('p',null,t('previous')+' '+money(existing.totalMinor)));root.append(el('p',null,t('subtotal')+' '+money(cartTotal())),el('strong','bill-total',t('total')+' '+money((existing?.totalMinor||0)+cartTotal())),button(t('back'),()=>{step='menu';draw()}));const send=button(t('confirm'),submit,'primary');send.disabled=!cart.length||busy;root.append(send);
  }
