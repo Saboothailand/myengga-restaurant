@@ -75,3 +75,12 @@ The first menu-book page now reuses the latest previously created `myeongga-camp
 The browser PDF download now records each image's actual dimensions and selects landscape A4 for the banner cover, followed by portrait A4 menu pages. A separate fourteen-page PDF (`output/pdf/Myeongga-Menu-Book-14-Pages.pdf`) combines the landscape cover and thirteen existing print boards without re-rendering the menu pages. Existing thirteen-page and eight-page collections are retained.
 
 Validation: fourteen existing complete-menu/numbering/SEO tests and Worker dry-run passed. Local browser at 390×844 visibly displayed the banner as page 1/16, next/previous moved between cover and first beef page, and the full PDF downloaded without console errors. Reopening the downloaded PDF verified sixteen pages, landscape cover with 1684×1190 image, then portrait pages with 1190×1684 images. The separate fourteen-page print file's cover was rendered and visually inspected. No menu/D1 data was changed.
+
+
+## Follow-up: portrait A4 cover with regular and discounted prices
+
+The user requested an A4 cover and an explicit discount. The first page is now an editable 1600×2263 portrait composition matching A4 proportions, with the existing site `menu-001-v2.jpg` photograph and brush logo. The photograph is contained in full without regenerating food details. English headings and short Korean supporting lines accompany a crossed-out regular price of 1,350 THB and a prominent special price of 980 THB / 200 g, consistent with the supplied original offer. The earlier landscape campaign asset remains available for reference.
+
+The fourteen-page printable collection is rebuilt with a portrait A4 cover followed by the same thirteen original menu pages. The online book remains sixteen pages including its existing two extra menu pages. Browser PDF dimensions now follow each canvas, so the new cover also exports as portrait A4. This changes cover typesetting only, not catalog or checkout prices.
+
+Local browser: first-page discount text and portrait composition visibly reviewed; full sixteen-page download completed without console errors. The printable cover JPG is exported from the same renderer used by the website. Prior fourteen-page PDF retained in local temporary output. All existing numbering and product identities remain unchanged.
