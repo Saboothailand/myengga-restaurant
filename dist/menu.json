@@ -269,6 +269,108 @@
     "label": "탕",
     "items": [
       {
+        "no": "30",
+        "ko": "삼계탕",
+        "roman": "Samgyetang",
+        "en": "Ginseng chicken soup",
+        "price": "S 350 · L 420",
+        "th": "ซัมเกทัง",
+        "my": "ကြက်သားဂျင်ဆင်းဟင်းရည်",
+        "image": "assets/soup-30-20261204.jpg",
+        "description": {
+          "ko": "인삼과 닭을 푹 고아 낸 삼계탕",
+          "en": "Ginseng chicken soup",
+          "th": "ซุปไก่ตุ๋นโสม",
+          "my": "ဂျင်ဆင်းနှင့် ကြက်သားပြုတ်ဟင်းရည်"
+        },
+        "commerceId": "8a202612-0400-4000-8000-000000000030"
+      },
+      {
+        "no": "31",
+        "ko": "갈비탕",
+        "roman": "Galbi Tang",
+        "en": "Beef short rib soup",
+        "price": "380",
+        "th": "คัลบีทัง",
+        "my": "အမဲနံရိုးဟင်းရည်",
+        "image": "assets/soup-31-20261204.jpg",
+        "description": {
+          "ko": "소갈비를 푹 고아 낸 맑은 탕",
+          "en": "Beef short rib soup",
+          "th": "ซุปซี่โครงเนื้อ",
+          "my": "အမဲနံရိုးပြုတ်ဟင်းရည်"
+        },
+        "commerceId": "8a202612-0400-4000-8000-000000000031"
+      },
+      {
+        "no": "32",
+        "ko": "꼬리곰탕",
+        "roman": "Kkori Gom Tang",
+        "en": "Korean oxtail soup",
+        "price": "350",
+        "th": "ซุปหางวัว",
+        "my": "အမဲအမြီးဟင်းရည်",
+        "image": "assets/soup-32-20261204.jpg",
+        "description": {
+          "ko": "소꼬리를 푹 고아 낸 곰탕",
+          "en": "Korean oxtail soup",
+          "th": "ซุปหางวัวตุ๋น",
+          "my": "အမဲအမြီးပြုတ်ဟင်းရည်"
+        },
+        "commerceId": "8a202612-0400-4000-8000-000000000032"
+      },
+      {
+        "no": "33",
+        "ko": "설렁탕",
+        "roman": "Seolleongtang",
+        "en": "Milky ox bone soup",
+        "price": "350",
+        "th": "ซุปกระดูกวัว",
+        "my": "အမဲအရိုးဟင်းရည်",
+        "image": "assets/soup-33-20261204.jpg",
+        "description": {
+          "ko": "소뼈를 오래 고아 낸 뽀얀 국물",
+          "en": "Milky ox bone soup",
+          "th": "ซุปกระดูกวัวน้ำขาว",
+          "my": "အမဲအရိုးကို အချိန်ကြာကြာပြုတ်ထားသော ဟင်းရည်"
+        },
+        "commerceId": "8a202612-0400-4000-8000-000000000033"
+      },
+      {
+        "no": "34",
+        "ko": "육개장",
+        "roman": "Yukgaejang",
+        "en": "Spicy shredded beef soup",
+        "price": "350",
+        "th": "ซุปเนื้อรสเผ็ด",
+        "my": "အစပ်အမဲသားဟင်းရည်",
+        "image": "assets/soup-34-20261204.jpg",
+        "description": {
+          "ko": "소고기와 채소를 넣은 얼큰한 탕",
+          "en": "Spicy shredded beef soup",
+          "th": "ซุปเนื้อฉีกและผักรสเผ็ด",
+          "my": "အမဲသားနှင့် ဟင်းသီးဟင်းရွက် အစပ်ဟင်းရည်"
+        },
+        "commerceId": "8a202612-0400-4000-8000-000000000034"
+      },
+      {
+        "no": "35",
+        "ko": "국밥",
+        "roman": "Gukbap",
+        "en": "Korean-style beef soup with rice",
+        "price": "300",
+        "th": "ซุปเนื้อพร้อมข้าว",
+        "my": "ထမင်းနှင့်အမဲသားဟင်းရည်",
+        "image": "assets/soup-35-20261204.jpg",
+        "description": {
+          "ko": "소고기 국물에 밥을 곁들인 국밥",
+          "en": "Korean-style beef soup with rice",
+          "th": "ซุปเนื้อสไตล์เกาหลีเสิร์ฟพร้อมข้าว",
+          "my": "ကိုရီးယားအမဲသားဟင်းရည်နှင့် ထမင်း"
+        },
+        "commerceId": "8a202612-0400-4000-8000-000000000035"
+      },
+      {
         "no": "36",
         "ko": "닭개장",
         "en": "Spicy chicken soup",
@@ -412,7 +514,7 @@
         "no": "53",
         "ko": "칡냉면",
         "en": "Arrowroot cold noodles",
-        "price": "350",
+        "price": "380",
         "th": "บะหมี่เย็นเส้นแป้งคุดสุ",
         "image": "assets/menu-048-v2.jpg"
       },
@@ -785,7 +887,7 @@
         "no": "—",
         "ko": "복분자",
         "en": "Bokbunja",
-        "price": "700 / 800",
+        "price": "800",
         "th": "ไวน์ราสป์เบอร์รีเกาหลี",
         "image": "assets/menu-090-v2.jpg"
       },
