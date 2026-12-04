@@ -66,3 +66,12 @@ The menu book displays one page at a time on both mobile and desktop. New Korean
 Verification: 14 complete-menu, numbering and SEO tests passed. Actual browser checks at 390×844 and 1440×1000 verified a single canvas, one-page previous/next movement, category selection, 100→125% zoom and resulting scroll bounds, fit controls and full-screen enter/exit. The sixteen-page A4 PDF downloaded successfully with no book-tab console errors. Touch pinch/swipe behavior is implemented but was not tested on a physical touch device. The rice board exported with no layout warnings; both PDF collections, image ZIPs and overview were refreshed, and the rendered PDF rice page was visually inspected.
 
 Viewer release: commit `0b4cb1f`, Worker `68b04564-aed5-4c07-9209-7e8f2b6290c7`. Post-deployment checks confirm all four changed public modules/styles match local bytes, the localized book route returns HTTP 200 with one H1, and live menu JSON is unchanged. The operating mobile book visibly shows rice items 57–64 as one page and 100→125% zoom with scrollable overflow.
+
+
+## Follow-up: existing Premium Beef banner as front cover
+
+The first menu-book page now reuses the latest previously created `myeongga-campaign-02-reference-v2.png` artwork as `assets/premium-beef-cover-20261204.png`. Its bytes are unchanged: no food image generation, retouching, text replacement or cropping. The cover retains its original landscape aspect in the browser, replacing the generic cover rather than adding another online page; online book count remains sixteen (cover + thirteen boards + two existing extra pages). Direct category links still open their selected page.
+
+The browser PDF download now records each image's actual dimensions and selects landscape A4 for the banner cover, followed by portrait A4 menu pages. A separate fourteen-page PDF (`output/pdf/Myeongga-Menu-Book-14-Pages.pdf`) combines the landscape cover and thirteen existing print boards without re-rendering the menu pages. Existing thirteen-page and eight-page collections are retained.
+
+Validation: fourteen existing complete-menu/numbering/SEO tests and Worker dry-run passed. Local browser at 390×844 visibly displayed the banner as page 1/16, next/previous moved between cover and first beef page, and the full PDF downloaded without console errors. Reopening the downloaded PDF verified sixteen pages, landscape cover with 1684×1190 image, then portrait pages with 1190×1684 images. The separate fourteen-page print file's cover was rendered and visually inspected. No menu/D1 data was changed.
