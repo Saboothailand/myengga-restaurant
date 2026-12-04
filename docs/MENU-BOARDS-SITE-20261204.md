@@ -21,6 +21,6 @@
 
 ## 운영 적용
 
-- 기존 Worker m31-myengga 버전 b7696d7f-31f3-4346-975b-665b2855a915.
+- 기존 Worker m31-myengga. 최초 적용 b7696d7f-31f3-4346-975b-665b2855a915, 서체 라이선스 파일 포함 최종 배포 acf5f251-3eef-443f-9b1d-f06bc913cd0a. 기능 소스 커밋 a50bd73.
 - D1 menu revision3, site revision7. DAL save로 이전 문서와 GMP 감사 이력 보존. 적용 전 비공개 로컬 스냅샷도 .local에 보관(커밋 제외).
 - 반영 스크립트의 순수 변경 함수 scripts/menu-board-update.mjs. 실제 운영 자격증명/스냅샷/실행 도구는 .local에만 보관.
