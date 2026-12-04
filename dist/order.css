@@ -13,6 +13,9 @@
  font-size:1.125rem;
 }
 #quantity-dialog .order-actions>button{flex:1}
+.table-grid button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.table-layout-note{word-break:keep-all;overflow-wrap:break-word;display:block;margin-top:8px;font-size:.75rem;line-height:1.6;font-weight:400}
+.selected-table-layout{text-align:center;line-height:1.7;margin:0 0 18px}
 .order-request-options{
  min-inline-size:0;
  margin:0 0 18px;

@@ -1,0 +1,214 @@
+{
+  "site": "myengga",
+  "confirmedDate": "2026-12-04",
+  "tables": [
+    {
+      "floor": 1,
+      "number": "1",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 1,
+      "number": "2",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 1,
+      "number": "3",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 1,
+      "number": "4",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 1,
+      "number": "5",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 1,
+      "number": "6",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 1,
+      "number": "7",
+      "room": "",
+      "adjacentNumbers": [
+        "8"
+      ],
+      "connectedRooms": []
+    },
+    {
+      "floor": 1,
+      "number": "8",
+      "room": "",
+      "adjacentNumbers": [
+        "7"
+      ],
+      "connectedRooms": []
+    },
+    {
+      "floor": 2,
+      "number": "9",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 2,
+      "number": "10",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 2,
+      "number": "11",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 2,
+      "number": "12",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 2,
+      "number": "13",
+      "room": "",
+      "adjacentNumbers": [
+        "14"
+      ],
+      "connectedRooms": []
+    },
+    {
+      "floor": 2,
+      "number": "14",
+      "room": "",
+      "adjacentNumbers": [
+        "13"
+      ],
+      "connectedRooms": []
+    },
+    {
+      "floor": 2,
+      "number": "15",
+      "room": "A",
+      "adjacentNumbers": [
+        "16"
+      ],
+      "connectedRooms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "floor": 2,
+      "number": "16",
+      "room": "A",
+      "adjacentNumbers": [
+        "15"
+      ],
+      "connectedRooms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "floor": 2,
+      "number": "17",
+      "room": "B",
+      "adjacentNumbers": [
+        "18"
+      ],
+      "connectedRooms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "floor": 2,
+      "number": "18",
+      "room": "B",
+      "adjacentNumbers": [
+        "17"
+      ],
+      "connectedRooms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "floor": 3,
+      "number": "19",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 3,
+      "number": "20",
+      "room": "",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 3,
+      "number": "21",
+      "room": "3/1",
+      "adjacentNumbers": [],
+      "connectedRooms": []
+    },
+    {
+      "floor": 3,
+      "number": "22",
+      "room": "3/2",
+      "adjacentNumbers": [],
+      "connectedRooms": [
+        "3/2",
+        "3/3",
+        "3/4"
+      ]
+    },
+    {
+      "floor": 3,
+      "number": "23",
+      "room": "3/3",
+      "adjacentNumbers": [],
+      "connectedRooms": [
+        "3/2",
+        "3/3",
+        "3/4"
+      ]
+    },
+    {
+      "floor": 3,
+      "number": "24",
+      "room": "3/4",
+      "adjacentNumbers": [],
+      "connectedRooms": [
+        "3/2",
+        "3/3",
+        "3/4"
+      ]
+    }
+  ]
+}

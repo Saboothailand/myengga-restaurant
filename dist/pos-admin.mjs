@@ -1,3 +1,4 @@
+import {layoutText} from './table-layout.mjs?v=20261204';
 import {downloadCSV} from './admin-export.mjs';
 import {formatBangkokTime} from './pos-time.mjs';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -13,8 +14,10 @@ function context({host,api,status,isCurrent=()=>true}){const post=(url,data)=>ap
 function modal(title){const d=el('dialog',undefined,'pos-dialog'),h=el('div');h.append(el('h2',title));d.append(h);document.body.append(d);d.addEventListener('close',()=>d.remove());h.append(btn('닫기',()=>d.close()));d.showModal();return {d,h}}
 export async function mountTables(options){
  const c=context(options);let selectedFloor;
+ async function editLayout(t){const {d,h}=modal(t.floor+'층 '+t.number+'번 · 배치 수정'),room=field('방 이름 / Room',t.room||''),joined=field('붙임 테이블 번호 / Adjacent tables',(t.adjacentNumbers||[]).join(', ')),connected=field('연결 가능한 방 / Connecting rooms',(t.connectedRooms||[]).join(', '));h.append(room.node,joined.node,connected.node,el('p','여러 번호·방은 쉼표로 구분하세요. 번호와 주문은 테이블별로 유지됩니다.'),btn('배치 저장',c.run(async()=>{const list=f=>value(f).split(',').map(v=>v.trim()).filter(Boolean);await c.post('/api/admin/pos/table',{...t,room:value(room),adjacentNumbers:list(joined),connectedRooms:list(connected),label:t.floor+'층 '+t.number+'번 배치'});d.close();await draw();c.status.textContent='테이블 배치를 저장했습니다.'}),'primary'))}
+
  async function draw(){
-  const s=await c.api('/api/admin/pos/state');if(!c.active())return;c.box.replaceChildren();
+  const s=await c.api('/api/admin/pos/state');if(!c.active())return;s.tables.sort((a,b)=>a.floor-b.floor||a.number.localeCompare(b.number,undefined,{numeric:true}));c.box.replaceChildren();
   if(options.mode!=='devices'){
    const floors=s.floors||[];if(!floors.some(f=>f.number===selectedFloor))selectedFloor=floors[0]?.number;
    const setup=el('div',undefined,'table-setup-grid'),newFloor=el('form',undefined,'card'),floorNumber=field('층수 / Floor number','','number');
@@ -30,7 +33,7 @@ export async function mountTables(options){
    newTable.append(el('h2','테이블 추가'),floor.node,number.node,add);
    if(!floors.length)newTable.append(el('p','테이블을 추가하려면 먼저 층을 등록해 주세요.'));
    newTable.onsubmit=event=>{event.preventDefault();if(add.disabled)return;add.disabled=true;c.run(async()=>{try{await c.post('/api/admin/pos/table',{floor:Number(value(floor)),number:value(number)});selectedFloor=Number(value(floor));await draw()}finally{add.disabled=false}})()};
-   setup.append(newFloor,newTable);c.box.append(setup,el('h2','층 목록 · Floors'),table(['층 / Floor','테이블 수 / Tables','관리 / Actions'],floors.map(f=>[f.number+'층',s.tables.filter(t=>t.floor===f.number).length,btn('층 삭제 / Delete floor',c.run(async()=>{await c.post('/api/admin/pos/floor',{number:f.number,revision:f.revision,remove:true,label:f.number+'층'});await draw();c.status.textContent='층을 보관함으로 이동했습니다.'}),'danger')])),el('h2','테이블 목록 · Tables'),table(['층','테이블','사용','진행 중 주문','관리'],s.tables.map(t=>[t.floor+'층',t.number,t.active?'사용 중':'중지',t.openOrder||'없음',btn('삭제',c.run(async()=>{await c.post('/api/admin/pos/table',{id:t.id,revision:t.revision,remove:true,label:t.floor+'층 '+t.number+'번 테이블'});await draw();c.status.textContent='테이블을 목록에서 삭제하고 보관함으로 이동했습니다.'}),'danger')])));
+   setup.append(newFloor,newTable);c.box.append(setup,el('h2','층 목록 · Floors'),table(['층 / Floor','테이블 수 / Tables','관리 / Actions'],floors.map(f=>[f.number+'층',s.tables.filter(t=>t.floor===f.number).length,btn('층 삭제 / Delete floor',c.run(async()=>{await c.post('/api/admin/pos/floor',{number:f.number,revision:f.revision,remove:true,label:f.number+'층'});await draw();c.status.textContent='층을 보관함으로 이동했습니다.'}),'danger')])),el('h2','테이블 목록 · Tables'),table(['층','테이블','방 · 붙임 · 연결 안내','사용','진행 중 주문','배치','관리'],s.tables.map(t=>[t.floor+'층',t.number,layoutText(t)||'—',t.active?'사용 중':'중지',t.openOrder||'없음',btn('배치 수정',c.run(()=>editLayout(t))),btn('삭제',c.run(async()=>{await c.post('/api/admin/pos/table',{id:t.id,revision:t.revision,remove:true,label:t.floor+'층 '+t.number+'번 테이블'});await draw();c.status.textContent='테이블을 목록에서 삭제하고 보관함으로 이동했습니다.'}),'danger')])));
   }
   if(options.mode!=='tables'){
    const pair=el('div',undefined,'card'),name=field('기기 이름','모바일 주문 기기'),code=el('p');pair.append(el('h2','주문 기기 연결'),name.node,btn('연결번호 발급',c.run(async()=>{const r=await c.post('/api/admin/pos/pair',{name:value(name)});code.textContent=r.code+' · 5분 이내 주문받기 화면에 입력';})),code);c.box.append(pair);
