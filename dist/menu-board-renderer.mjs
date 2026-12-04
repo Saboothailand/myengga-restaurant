@@ -1,3 +1,4 @@
+import {paintMenuPaper} from './menu-paper.mjs';
 import {menuNumber,numberedMenuName} from './menu-number.mjs';
 export async function menuBoardFonts(){
  await Promise.all([document.fonts.load('38px MenuMyeongjo','명가 차림표'),document.fonts.load('28px "Noto Serif Thai"','เมนู ฿')]);await document.fonts.ready;
@@ -42,8 +43,7 @@ export async function drawMenuBoard(plan,loadImage){
   }
   if(bottom>2350)warnings.push('text below safe area: '+name);
  };
- c.fillStyle='#11110f';c.fillRect(0,0,1600,2500);c.strokeStyle='#a88e59';c.strokeRect(48,48,1504,2404);
- for(const[x,y]of[[59,59],[1518,59],[59,2418],[1518,2418]])c.strokeRect(x,y,23,23);
+ paintMenuPaper(c,1600,2500);
  const logo=await loadImage('assets/myeongga-calligraphy-gold.svg');if(logo)c.drawImage(logo,630,87,340,112);else warnings.push('logo missing');
  c.textAlign='center';line('MYEONG GA · KOREAN TOWN',800,232,'20px "Times New Roman",serif',gold);c.textAlign='left';
  rule(91,plan.titleY,1418);rule(91,plan.titleY+110,1418);c.fillStyle='#b5965410';c.fillRect(91,plan.titleY,1418,110);

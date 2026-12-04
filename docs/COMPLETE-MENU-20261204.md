@@ -84,3 +84,14 @@ The user requested an A4 cover and an explicit discount. The first page is now a
 The fourteen-page printable collection is rebuilt with a portrait A4 cover followed by the same thirteen original menu pages. The online book remains sixteen pages including its existing two extra menu pages. Browser PDF dimensions now follow each canvas, so the new cover also exports as portrait A4. This changes cover typesetting only, not catalog or checkout prices.
 
 Local browser: first-page discount text and portrait composition visibly reviewed; full sixteen-page download completed without console errors. The printable cover JPG is exported from the same renderer used by the website. Prior fourteen-page PDF retained in local temporary output. All existing numbering and product identities remain unchanged.
+
+
+## Follow-up: charcoal geometric paper from supplied menu references
+
+The user supplied three luxury menu references. The shared menu paper now uses a charcoal base, restrained geometric deboss lines inspired by the third reference, fine fibres, and thin muted-gold double rules inspired by the first reference. Pattern contrast is stronger near page edges and reduced behind readable menu copy. These are original vector marks drawn by `menu-paper.mjs`; no reference screenshot or other restaurant branding is copied into the menu.
+
+The same paper is applied to thirteen menu boards, the A4 premium cover and the two existing extra book pages. Layouts, original food photos, fonts, numbers and prices are retained. The cover still shows crossed-out 1,350 THB and special 980 THB / 200 g. No catalog, D1, commerce, staff or other operating records are modified.
+
+All fourteen cover/board browser exports report zero layout warnings. Original JPGs and PDFs are preserved in local backups. Thirteen-page and eight-page print collections, fourteen-page cover edition, standalone drinks PDF, image ZIPs and overview are refreshed. Exported JPEGs are checked for complete end markers and decoded successfully; the initial batch DOM extraction truncated long data URLs, so final files were re-exported individually and checked before PDF generation. The book-tab export does not use this proof extraction path. Final cover/rice PDF renders and overview are visually checked. Physical paper texture or foil printing is not claimed; this is a printed visual pattern.
+
+Pattern release checks: fourteen complete-menu, numbering and SEO tests passed; Worker dry-run passed. All thirteen final board images plus the cover decode successfully, with no layout warnings.

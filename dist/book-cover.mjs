@@ -1,3 +1,4 @@
+import {paintMenuPaper,menuPaperColor} from './menu-paper.mjs';
 // Editable A4 portrait cover. The website food photograph and brush logo are reused unchanged.
 export async function drawBookCover(loadImage){
  const [photo,logo]=await Promise.all([loadImage('assets/menu-001-v2.jpg'),loadImage('assets/myeongga-calligraphy-gold.svg')]);
@@ -6,15 +7,15 @@ export async function drawBookCover(loadImage){
  const c=canvas.getContext('2d'),cream='#f0e7d3',gold='#d4b574';
  const text=(value,x,y,font,color=cream)=>{c.font=font;c.fillStyle=color;c.fillText(value,x,y)};
  const rule=y=>{c.strokeStyle='#9d814b';c.lineWidth=2;c.beginPath();c.moveTo(90,y);c.lineTo(1510,y);c.stroke()};
- c.fillStyle='#0c0c0a';c.fillRect(0,0,1600,2263);
+ paintMenuPaper(c,1600,2263);
  c.drawImage(logo,590,72,420,139);c.textAlign='center';
  text('MYEONG GA · KOREAN TOWN',800,262,'29px "Times New Roman",serif',gold);
  text('PREMIUM BEEF',800,415,'138px "Times New Roman",serif');
  text('프리미엄 소고기',800,486,'46px MenuMyeongjo,serif',gold);
  // Contain the entire original photograph: no crop or regenerated food details.
  const height=1600*photo.height/photo.width;c.drawImage(photo,0,520,1600,height);
- let fade=c.createLinearGradient(0,520,0,610);fade.addColorStop(0,'#0c0c0a');fade.addColorStop(1,'#0c0c0a00');c.fillStyle=fade;c.fillRect(0,520,1600,90);
- fade=c.createLinearGradient(0,520+height-100,0,520+height);fade.addColorStop(0,'#0c0c0a00');fade.addColorStop(1,'#0c0c0a');c.fillStyle=fade;c.fillRect(0,520+height-100,1600,100);
+ let fade=c.createLinearGradient(0,520,0,610);fade.addColorStop(0,menuPaperColor);fade.addColorStop(1,menuPaperColor+'00');c.fillStyle=fade;c.fillRect(0,520,1600,90);
+ fade=c.createLinearGradient(0,520+height-100,0,520+height);fade.addColorStop(0,menuPaperColor+'00');fade.addColorStop(1,menuPaperColor);c.fillStyle=fade;c.fillRect(0,520+height-100,1600,100);
  text('Rich marbling. Deep flavor. A tender finish.',800,1640,'italic 43px "Times New Roman",serif',cream);
  text('깊은 풍미, 부드러운 여운.',800,1701,'37px MenuMyeongjo,serif',gold);
  rule(1760);c.textAlign='left';
@@ -28,7 +29,7 @@ export async function drawBookCover(loadImage){
  text('THB',1510,2090,'67px "Times New Roman",serif',gold);
  text('200 g',1510,2180,'49px "Times New Roman",serif',cream);
  c.textAlign='left';text('CHARCOAL GRILL · KOREAN BBQ',100,2190,'28px "Times New Roman",serif',gold);
- c.strokeStyle='#9d814b';c.lineWidth=1;c.strokeRect(42,42,1516,2179);
+
  canvas.setAttribute('role','img');canvas.setAttribute('aria-label','PREMIUM BEEF · 프리미엄 소고기 · 정상가 1,350 THB · 특별 할인가 980 THB · 200 g');
  return canvas;
 }
