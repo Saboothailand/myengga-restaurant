@@ -1106,9 +1106,9 @@
       "type": "text",
       "label": "CRAFTED BY FIRE. SHARED WITH HEART.",
       "value": {
-        "ko": "불로 완성하고, 마음으로 나누다",
-        "th": "ปรุงด้วยไฟ แบ่งปันด้วยใจ",
-        "en": "CRAFTED BY FIRE. SHARED WITH HEART."
+        "ko": "숯불구이 전문 · KOREAN CHARCOAL BBQ",
+        "en": "KOREAN CHARCOAL BBQ",
+        "th": "ปิ้งย่างเกาหลีด้วยเตาถ่าน"
       }
     },
     {
@@ -1117,9 +1117,9 @@
       "type": "text",
       "label": "한 점의 풍미가,",
       "value": {
-        "ko": "한 점의 풍미가,",
-        "th": "รสชาติในหนึ่งคำ",
-        "en": "The flavour of one bite,"
+        "ko": "숯불로 굽는 명가",
+        "en": "Grilled over real charcoal.",
+        "th": "มยองกา ปิ้งย่างด้วยถ่านจริง"
       }
     },
     {
@@ -1128,9 +1128,9 @@
       "type": "text",
       "label": "한 끼의 기억이 되도록.",
       "value": {
-        "ko": "한 끼의 기억이 되도록.",
-        "th": "กลายเป็นความทรงจำของหนึ่งมื้อ",
-        "en": "a memory that lasts beyond the meal."
+        "ko": "숯향으로 완성하는 한 점.",
+        "en": "Savour the charcoal-grilled flavour.",
+        "th": "หอมกลิ่นถ่าน อร่อยในทุกคำ"
       }
     },
     {
@@ -3804,6 +3804,17 @@
         "ko": "assets/room-floor-3-4.jpg",
         "en": "assets/room-floor-3-4.jpg",
         "th": "assets/room-floor-3-4.jpg"
+      }
+    },
+    {
+      "id": "text-8cefb789a564",
+      "page": "index.html",
+      "type": "text",
+      "label": "숯불 사용 안내",
+      "value": {
+        "ko": "명가는 숯을 피워 고기를 굽습니다.",
+        "en": "At Myeong Ga, we cook our barbecue over charcoal.",
+        "th": "ที่มยองกา เราใช้ถ่านในการปิ้งย่างเนื้อ"
       }
     }
   ],

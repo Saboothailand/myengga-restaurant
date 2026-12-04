@@ -181,3 +181,6 @@ body .site-header{z-index:50;}
 #booking-form .booking-time-field legend{padding:0;margin-bottom:9px}
 .booking-time-selects{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
 #booking-form .booking-time-selects select{min-width:0}
+
+/* Clear charcoal cooking message for visitors. */
+.interlude>div:last-child{width:min(1050px,100%);padding:28px 22px}.interlude .eyebrow{font-size:clamp(11px,1.2vw,14px);letter-spacing:.12em;color:#dfc28a}.interlude h2{font-size:clamp(29px,4vw,48px);line-height:1.5;word-break:keep-all;overflow-wrap:break-word}.interlude .charcoal-note{margin:22px auto 0;max-width:48ch;font-size:clamp(14px,1.5vw,18px);line-height:1.8;color:#f3ebdd;text-wrap:balance}.interlude h2 em{color:#dfc28a}@media(max-width:480px){.interlude{min-height:460px;height:auto;padding:44px 0}.interlude h2{font-size:29px}.interlude .eyebrow{letter-spacing:.07em}.interlude .charcoal-note{font-size:14px}}
