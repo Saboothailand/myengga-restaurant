@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import worker from './server/worker.mjs';import {validate,booking} from './server/validation.mjs';import {admin} from './server/auth.mjs';
 const seed=JSON.parse(await readFile(new URL('./dist/site.json',import.meta.url)));const menu=JSON.parse(await readFile(new URL('./dist/menu.json',import.meta.url)));
-test('seed content and every original menu validate',()=>{assert.equal(validate('site',seed),seed);assert.equal(validate('menu',menu),menu);assert.equal(menu.reduce((n,c)=>n+c.items.length,0),109)});
+test('seed content and every original menu validate',()=>{assert.equal(validate('site',seed),seed);assert.equal(validate('menu',menu),menu);assert.equal(menu.reduce((n,c)=>n+c.items.length,0),111)});
 test('stored script URLs and unknown documents rejected',()=>{const s=structuredClone(seed);s.hero[0].image='javascript:alert(1)';assert.throws(()=>validate('site',s));assert.throws(()=>validate('permissions',{}));const m=structuredClone(menu);m[0].items[0].price='-1';assert.throws(()=>validate('menu',m));});
 test('production cannot use local admin even with forged local flag',async()=>{await assert.rejects(()=>admin(new Request('https://myengga.m31.app/api/admin/state'),{LOCAL_ADMIN:'true'}),e=>e.status===401)});
 test('unauthenticated admin access fails closed',async()=>{const r=await worker.fetch(new Request('https://myengga.m31.app/api/admin/state'),{});assert.equal(r.status,401)});

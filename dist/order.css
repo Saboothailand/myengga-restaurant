@@ -102,3 +102,6 @@ html[lang=my] #order-app header>.theme-switch button{white-space:nowrap}
  #quantity-dialog{padding:14px}
  #quantity-dialog .order-variant-select{min-height:48px;font-size:1rem}
 }
+
+/* Same focal crop as the printed menu board. */
+.order-menu-item img[src$="saenggalbi-v2.jpg"],.order-menu-item img[src$="saenggalbi-v2.thumb.webp"]{transform:scale(1.3);transform-origin:right center;clip-path:inset(11.538462% 0 11.538462% 23.076923%)}
