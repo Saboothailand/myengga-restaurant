@@ -46,7 +46,7 @@ if(l==='th'){
 }
 html=translateMarkup(html,l,messages);
 if(kind==='menu'&&l==='th')html=html.replace(/<h1>([\s\S]*?)<\/h1>/,(_,old)=>'<h1 data-menu-page-heading>'+(category>=0?old:'เมนูอาหารเกาหลีและราคา <em>มยองกา</em>')+'</h1>');
-if(kind==='menu-book')html=html.replace('<div class="controls">','<h1 style="font-size:24px;text-align:center;margin:20px 12px">'+escape(titles[l][kind])+'</h1><div class="controls">');
+if(kind==='menu-book')html=html.replace(/(<h1 id="book-title"[^>]*>)[\s\S]*?<\/h1>/,'$1'+escape(titles[l][kind])+'</h1>');
 
 if(kind==='home'&&l==='th'){
  const links=menu.map((c,i)=>'<a href="/th/menu/'+categorySlug(c,i)+'">'+escape(tr(c.label,l,messages))+'</a>').join(' ');

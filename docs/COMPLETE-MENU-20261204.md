@@ -55,3 +55,12 @@ The user noted that menu 5 had no photograph on the beef board. The first board 
 The browser-rendered first page exported with zero layout warnings. The original menu JSON and commerce data are unchanged; this is a board-layout correction. The existing numbering and complete-menu tests passed (7 tests), and Worker dry-run passed. Both PDF collections, both image ZIPs and the new-eight overview are refreshed; the rendered first PDF page is visually reviewed. The old first-page JPG remains in local output for reference.
 
 Galbi Jjim layout release: Worker `38d1c06b-33fe-44ec-8456-ef8726675dd1`. Live board module is checked against the deployed local source.
+
+
+## Follow-up: rice/soup alignment and single-page zoom viewer
+
+Rice/soup board 09 now pairs every original item 57–64 with its own unchanged website photograph, title, number, description and price in eight horizontal rows. Previously the photos of 58/60/61/63 were offset beside other numbered descriptions; photos of 59/62/64 were missing from the printed board. No menu document, price, product ID, photograph content or D1 revision changed.
+
+The menu book displays one page at a time on both mobile and desktop. New Korean/English/Thai controls provide 25–400% zoom relative to page width, fit page, fit width, and full screen with a fixed-viewport fallback for browsers without native full screen. Mobile starts at fit width. Native 1600×2500 board canvases keep zoomed type sharp; A4 download renders separately at the existing 1190×1684 size. Zoom supports panning and two-finger pinch; page swipes only navigate while not zoomed. Stable scrollbar space prevents fit-width feedback when a scrollbar appears. A hidden localized primary heading preserves one H1 without taking mobile viewing space.
+
+Verification: 14 complete-menu, numbering and SEO tests passed. Actual browser checks at 390×844 and 1440×1000 verified a single canvas, one-page previous/next movement, category selection, 100→125% zoom and resulting scroll bounds, fit controls and full-screen enter/exit. The sixteen-page A4 PDF downloaded successfully with no book-tab console errors. Touch pinch/swipe behavior is implemented but was not tested on a physical touch device. The rice board exported with no layout warnings; both PDF collections, image ZIPs and overview were refreshed, and the rendered PDF rice page was visually inspected.
