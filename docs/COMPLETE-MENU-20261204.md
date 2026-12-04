@@ -95,3 +95,10 @@ The same paper is applied to thirteen menu boards, the A4 premium cover and the 
 All fourteen cover/board browser exports report zero layout warnings. Original JPGs and PDFs are preserved in local backups. Thirteen-page and eight-page print collections, fourteen-page cover edition, standalone drinks PDF, image ZIPs and overview are refreshed. Exported JPEGs are checked for complete end markers and decoded successfully; the initial batch DOM extraction truncated long data URLs, so final files were re-exported individually and checked before PDF generation. The book-tab export does not use this proof extraction path. Final cover/rice PDF renders and overview are visually checked. Physical paper texture or foil printing is not claimed; this is a printed visual pattern.
 
 Pattern release checks: fourteen complete-menu, numbering and SEO tests passed; Worker dry-run passed. All thirteen final board images plus the cover decode successfully, with no layout warnings.
+
+
+## Follow-up: black invitation-style menu reference
+
+The user selected the second reference's restrained invitation-menu concept in black. It supersedes the charcoal geometric direction: the shared paper is now solid near-black with a single fine ivory frame. Header blocks are removed, category subtitles use classical italic serif lettering, and copy/rules use ivory and warm grey. The existing brush logo remains the brand mark. Photo positions, menu numbers, prices and the A4 page composition remain intact; the premium cover retains the crossed-out regular and special prices.
+
+The updated cover and thirteen boards exported with no layout warnings, decoded JPEG end markers and no proof-tab console errors. Previous pattern exports and PDFs are preserved in local backups. All PDF collections, image ZIPs, standalone drinks PDF and overview are refreshed. Ten complete-menu and SEO checks plus Worker dry-run passed for this release; final cover/beef PDF renders are visually reviewed. No food pixels are regenerated and no operating catalog/D1 data is edited.

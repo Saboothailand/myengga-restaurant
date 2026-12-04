@@ -7,11 +7,11 @@ const roman={등심:'Deung Shim',생갈비:'Saeng Galbi',양념갈비:'Yangnyeom
 const amounts=price=>String(price).match(/\d[\d,]*(?:\.\d{1,2})?/g)||[];
 export async function drawMenuBoard(plan,loadImage){
  const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=2500;
- const c=canvas.getContext('2d'),cream='#eee6d5',gold='#c6ad78',warnings=[];
+ const c=canvas.getContext('2d'),cream='#f2ede3',gold='#ddd3c0',warnings=[];
  const byName=name=>plan.items.find(m=>m.ko===name);
  const line=(value,x,y,font,color=cream)=>{c.font=font;c.fillStyle=color;c.fillText(String(value),x,y)};
  const width=(value,font)=>{c.font=font;return c.measureText(String(value)).width};
- const rule=(x,y,w)=>{c.strokeStyle='#86714a';c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.stroke()};
+ const rule=(x,y,w)=>{c.strokeStyle='#d7cdb850';c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.stroke()};
  const money=(value,right,y,size=48)=>{const s=String(value);const w=width(s,`${size}px "Times New Roman",Times,serif`);c.textAlign='right';line(s,right-32,y,`${size}px "Times New Roman",Times,serif`);line('฿',right,y,`${Math.round(size*.84)}px "Noto Serif Thai",serif`);c.textAlign='left';return w+37};
  const single=(text,x,y,w,size,family,color)=>{const fit=Math.min(1,w/Math.max(1,width(text,`${size}px ${family}`)));line(text,x,y,`${Math.floor(size*fit)}px ${family}`,color)};
  const photo=async box=>{
@@ -33,8 +33,8 @@ export async function drawMenuBoard(plan,loadImage){
   if(fit<.63)warnings.push('small title: '+name);
   line(name,cursor,y+47,`${Math.floor(size*fit)}px MenuMyeongjo,serif`);cursor+=kWidth*fit+13;line(en,cursor,y+47,`${Math.floor(28*fit)}px "Times New Roman",serif`);
   rule(x,y+68,w);
-  const desc=box.description||m.en;single(desc,x,y+(box.compact?103:111),w,box.compact?26:29,'"Times New Roman",serif','#d4c9b5');
-  single(m.th||'',x,y+(box.compact?139:158),w,26,'"Noto Serif Thai",serif','#bfae8b');
+  const desc=box.description||m.en;single(desc,x,y+(box.compact?103:111),w,box.compact?26:29,'"Times New Roman",serif','#d6cfc3');
+  single(m.th||'',x,y+(box.compact?139:158),w,26,'"Noto Serif Thai",serif','#c7bfb0');
   let bottom=y+(box.compact?151:173);
   for(const [i,v]of(box.variants||[]).entries()){
    const amount=v.name?byName(v.name)?.price:amounts(m.price)[v.amount];if(!amount)continue;const baseline=y+208+i*55;
@@ -45,10 +45,10 @@ export async function drawMenuBoard(plan,loadImage){
  };
  paintMenuPaper(c,1600,2500);
  const logo=await loadImage('assets/myeongga-calligraphy-gold.svg');if(logo)c.drawImage(logo,630,87,340,112);else warnings.push('logo missing');
- c.textAlign='center';line('MYEONG GA · KOREAN TOWN',800,232,'20px "Times New Roman",serif',gold);c.textAlign='left';
- rule(91,plan.titleY,1418);rule(91,plan.titleY+110,1418);c.fillStyle='#b5965410';c.fillRect(91,plan.titleY,1418,110);
- const kw=width(plan.ko,'49px MenuMyeongjo,serif'),ew=width(plan.en,'31px "Times New Roman",serif'),start=(1600-kw-ew-35)/2;
- line(plan.ko,start,plan.titleY+71,'49px MenuMyeongjo,serif');line(plan.en,start+kw+35,plan.titleY+70,'31px "Times New Roman",serif',gold);
+ c.textAlign='center';line('The Myeongga Table',800,232,'italic 28px "Times New Roman",serif',gold);c.textAlign='left';
+ rule(91,plan.titleY+110,1418);
+ const kw=width(plan.ko,'49px MenuMyeongjo,serif'),ew=width(plan.en,'italic 36px "Times New Roman",serif'),start=(1600-kw-ew-35)/2;
+ line(plan.ko,start,plan.titleY+71,'49px MenuMyeongjo,serif');line(plan.en,start+kw+35,plan.titleY+70,'italic 36px "Times New Roman",serif',gold);
  await Promise.all(plan.photos.map(box=>photo(box)));
  for(const section of plan.sections||[])line(section.label,section.x,section.y,'19px "Times New Roman",serif',gold);
  plan.rows.forEach(row);
