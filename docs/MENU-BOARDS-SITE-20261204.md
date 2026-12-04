@@ -24,3 +24,10 @@
 - 기존 Worker m31-myengga. 최초 적용 b7696d7f-31f3-4346-975b-665b2855a915, 서체 라이선스 파일 포함 최종 배포 acf5f251-3eef-443f-9b1d-f06bc913cd0a. 기능 소스 커밋 a50bd73.
 - D1 menu revision3, site revision7. DAL save로 이전 문서와 GMP 감사 이력 보존. 적용 전 비공개 로컬 스냅샷도 .local에 보관(커밋 제외).
 - 반영 스크립트의 순수 변경 함수 scripts/menu-board-update.mjs. 실제 운영 자격증명/스냅샷/실행 도구는 .local에만 보관.
+
+## 갈비탕 솥뚜껑 제거
+
+- 사용자 요청으로 갈비탕 사진의 우측 상단 뚜껑만 built-in image_gen으로 제거. 입력 soup-31-20261204.jpg, 새 파일 soup-31-nolid-20261204.jpg. 원래 파일은 유지.
+- 편집 지시: Remove only the propped black pot lid; fill the area with the same warm wooden tabletop. Keep the soup, beef, broth, daikon, scallions, bowl, rim, black trivet, framing, angle, colors and lighting. No lid or new objects.
+- 운영 menu revision4에서 갈비탕 image만 변경. 380THB와 commerceId 유지, 이전 문서/감사 이력 보존. 메뉴북·메뉴판 미리보기·주문 카탈로그는 동일 이미지 필드를 사용.
+- Worker a6c48ab6-36bf-432d-ba04-0fd13a800064 배포. 메뉴 관련2개 테스트/구문/공백 검사 통과. 수정 탕류 메뉴판 브라우저 검수 및 별도 JPG 저장. 운영 메뉴 주소/새 이미지200 및 로컬과 동일한 바이트 확인.

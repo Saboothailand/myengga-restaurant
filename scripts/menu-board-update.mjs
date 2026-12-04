@@ -13,7 +13,7 @@ export function patchMenuForBoards(menu){
  if(!soups)throw Error('Soup category missing');
  for(const [no,ko,roman,en,price,th,my,descKo,descTh,descMy] of soupEntries){
   const current=next.flatMap(c=>c.items).find(m=>m.ko===ko);
-  const values={no,ko,roman,en,price,th,my,image:`assets/soup-${no}-20261204.jpg`,description:{ko:descKo,en,th:descTh,my:descMy}};
+  const values={no,ko,roman,en,price,th,my,image:no==='31'?'assets/soup-31-nolid-20261204.jpg':`assets/soup-${no}-20261204.jpg`,description:{ko:descKo,en,th:descTh,my:descMy}};
   if(current)Object.assign(current,values,{commerceId:current.commerceId||`8a202612-0400-4000-8000-0000000000${no}`});
   else{if(next.flatMap(c=>c.items).some(m=>m.no===no))throw Error('Menu number conflict '+no);soups.items.push({...values,commerceId:`8a202612-0400-4000-8000-0000000000${no}`})}
  }

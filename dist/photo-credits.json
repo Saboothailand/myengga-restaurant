@@ -158,5 +158,13 @@
     "license": "Generated image",
     "source": "Owner-supplied original menu composition reference",
     "changes": "New generated photograph matching the referenced dish, angle and presentation; not a documentary restaurant photograph."
+  },
+  {
+    "file": "soup-31-nolid-20261204.jpg",
+    "title": "갈비탕 · 뚜껑 제거",
+    "artist": "AI-edited at restaurant owner request",
+    "license": "Generated image",
+    "source": "soup-31-20261204.jpg",
+    "changes": "Removed the propped pot lid; preserved the soup, bowl and trivet."
   }
 ]
