@@ -6,9 +6,9 @@ const stack=(names,x,y,h,gap=20,w=685)=>names.map((name,i)=>p(name,x,y+i*(h+gap)
 const rows=(names,x,y,step,options={})=>names.map((name,i)=>r(name,x,y+i*step,options));
 const grid=(names,x,y,w,h,gap=18)=>names.map((name,i)=>p(name,x+(i%2)*(w+gap),y+Math.floor(i/2)*(h+gap),w,h));
 export const menuBoardSpecs=[
- {key:'beef',category:'소고기',ko:'소고기',en:'PREMIUM BEEF',num:'01',titleY:755,
-  photos:[p('등심',91,295,1418,430),...stack(['생갈비','양념갈비','안창살'],91,895,445)],
-  rows:[...rows(['등심','생갈비','양념갈비','안창살'],824,895,285),r('갈비찜',824,2035,{priceMode:'first',variants:[{amount:1,label:'Large / 대'}]})]},
+ {key:'beef',category:'소고기',ko:'소고기',en:'PREMIUM BEEF',num:'01',titleY:295,
+  photos:stack(['등심','생갈비','양념갈비','안창살','갈비찜'],91,435,360,20,560),
+  rows:[...rows(['등심','생갈비','양념갈비','안창살'],715,495,380,{w:794}),r('갈비찜',715,1980,{w:794,priceMode:'first',variants:[{amount:1,label:'Large / 대'}]})]},
  {key:'beef-bbq',category:'소고기',ko:'숯불구이',en:'KOREAN CHARCOAL BBQ',num:'02',titleY:295,
   photos:[...stack(['L.A. 갈비','우설','갈비살','차돌박이'],91,435,310),p('떡갈비',824,1550,685,360),p('육회',824,1930,685,360)],
   rows:[...rows(['막창','L.A. 갈비','우설','갈비살','차돌박이','떡갈비'],824,435,175),...rows(['야채불고기','불고기','숯불고기','육회'],91,1755,145,{compact:true})]},

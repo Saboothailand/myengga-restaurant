@@ -47,3 +47,11 @@ Photo badges, printed rows, inline variants, public menu headings and staff orde
 - Local browser: 6/Mak Chang, 82/raw fish rice, 73-1/cheese tteokbokki searches each return the intended single menu; BBQ, snack and seafood boards exported without layout warnings. The standalone static menu page logs a pre-existing reservation-dialog handler error; menu search and previews still worked. This is not claimed as a full reservation UI test.
 - Updated BBQ/snack PDF pages visually checked; both PDF collections and image ZIPs refreshed. A UTF-8 menu-number audit CSV is retained in local output.
 - Worker dry-run passed; deployed version `8ead115b-5c42-4faa-a5ae-819bd29af3a9`. Operating HTML, menu document and numbered UI modules are checked after deployment. Physical printing and a full staff browser order submission were not repeated for this label change.
+
+## Follow-up: include Galbi Jjim photograph
+
+The user noted that menu 5 had no photograph on the beef board. The first board is rebuilt as five horizontal photo-and-description rows in original number order 1–5, with matching photo badges. It uses the existing website `assets/menu-005-v2.jpg` for Galbi Jjim; no food photograph was generated or modified. Small 850 THB and large 1,600 THB remain beside the fifth photo. Moving the title above all five rows replaces the previous oversized hero/offset list arrangement and aligns every dish with its own description.
+
+The browser-rendered first page exported with zero layout warnings. The original menu JSON and commerce data are unchanged; this is a board-layout correction. The existing numbering and complete-menu tests passed (7 tests), and Worker dry-run passed. Both PDF collections, both image ZIPs and the new-eight overview are refreshed; the rendered first PDF page is visually reviewed. The old first-page JPG remains in local output for reference.
+
+Galbi Jjim layout release: Worker `38d1c06b-33fe-44ec-8456-ef8726675dd1`. Live board module is checked against the deployed local source.
