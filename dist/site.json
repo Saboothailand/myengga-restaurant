@@ -1258,33 +1258,33 @@
       "id": "image-5e5d28f9efb2",
       "page": "index.html",
       "type": "image",
-      "label": "단체 모임 공간 콘셉트",
+      "label": "3층 다목적 룸 · 대표 사진",
       "value": {
-        "ko": "assets/space-group-v2.jpg",
-        "en": "assets/space-group-v2.jpg",
-        "th": "assets/space-group-v2.jpg"
+        "ko": "assets/room-floor-3-5.jpg",
+        "en": "assets/room-floor-3-5.jpg",
+        "th": "assets/room-floor-3-5.jpg"
       }
     },
     {
       "id": "text-cbe96fb12c66",
       "page": "index.html",
       "type": "text",
-      "label": "단체 모임",
+      "label": "3층 다목적 룸",
       "value": {
-        "ko": "단체 모임",
-        "en": "Group gathering",
-        "th": "งานเลี้ยงกลุ่ม"
+        "ko": "3층 다목적 룸",
+        "en": "3F Multipurpose Rooms",
+        "th": "ห้องอเนกประสงค์ ชั้น 3"
       }
     },
     {
       "id": "text-c0aad3de9c4b",
       "page": "index.html",
       "type": "text",
-      "label": "회식과 가족 행사, 여럿이 함께하는 만남.",
+      "label": "가족 식사부터 회식과 단체 모임까지. 공간을 연결해 다양하게 이용하는 3층 룸.",
       "value": {
-        "ko": "회식과 가족 행사, 여럿이 함께하는 만남.",
-        "en": "For team meals, family occasions and gatherings.",
-        "th": "สำหรับมื้ออาหารทีม งานครอบครัว และการพบปะ"
+        "ko": "가족 식사부터 회식과 단체 모임까지. 공간을 연결해 다양하게 이용하는 3층 룸.",
+        "en": "Third-floor rooms for family meals and group gatherings, with flexible connecting spaces.",
+        "th": "ห้องชั้น 3 สำหรับมื้ออาหารครอบครัวและงานเลี้ยงกลุ่ม พร้อมพื้นที่ที่เปิดเชื่อมต่อกันได้"
       }
     },
     {
@@ -3771,6 +3771,39 @@
         "ko": "메뉴북 · 책자로 보기 ↗",
         "en": "Menu book · Browse the pages ↗",
         "th": "หนังสือเมนู · เปิดอ่าน ↗"
+      }
+    },
+    {
+      "id": "image-room-floor-3-1",
+      "page": "index.html",
+      "type": "image",
+      "label": "3층 다목적 룸 · 추가 사진 1",
+      "value": {
+        "ko": "assets/room-floor-3-1.jpg",
+        "en": "assets/room-floor-3-1.jpg",
+        "th": "assets/room-floor-3-1.jpg"
+      }
+    },
+    {
+      "id": "image-room-floor-3-3",
+      "page": "index.html",
+      "type": "image",
+      "label": "3층 다목적 룸 · 추가 사진 3",
+      "value": {
+        "ko": "assets/room-floor-3-3.jpg",
+        "en": "assets/room-floor-3-3.jpg",
+        "th": "assets/room-floor-3-3.jpg"
+      }
+    },
+    {
+      "id": "image-room-floor-3-4",
+      "page": "index.html",
+      "type": "image",
+      "label": "3층 다목적 룸 · 추가 사진 4",
+      "value": {
+        "ko": "assets/room-floor-3-4.jpg",
+        "en": "assets/room-floor-3-4.jpg",
+        "th": "assets/room-floor-3-4.jpg"
       }
     }
   ],
