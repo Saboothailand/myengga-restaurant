@@ -27,3 +27,9 @@ The company-scoped menu was read at revision 4 and saved through the normal DAL 
 - Post-release HTTP checks verify live menu prices, oyster absence, new salmon asset, board modules/book source equality, public menu book, beef catalog and order entry return HTTP 200.
 
 Local deliverables (ignored by Git) are in `output/menu-design/complete-menu/` and `output/pdf/`: thirteen individual JPGs, a new-eight-page selection, image ZIPs and A4 PDF collections. Use the source code and current menu document for later edits rather than repeatedly modifying a flattened image. Unrelated `download_v2.py` and `references/` were not included in this release.
+
+## Follow-up: natural salmon presentation
+
+The user rejected the decorative salmon arrangement. A built-in image_gen edit removes the tall carrot rose, lemon display and microgreens; salmon sits loosely in soy marinade with a few ordinary onion/chili slices, restrained color and natural texture. The original asset is retained and the replacement uses a new URL, `assets/salmon-jang-natural-20261204.jpg`, avoiding stale image caches. The full prompt and generated PNG are retained under local output; public credits distinguish this generated image from documentary photos.
+
+Only the salmon image reference changes in the menu. Its 500 THB price, commerce ID, translations and all unrelated products remain unchanged. The live menu moves from revision 5 to 6 through the audited DAL, preserving the previous version. Both menu PDF collections, the seafood board, overview and image ZIPs were refreshed; the drinks PDF is unchanged. Local browser export had no layout warnings, the updated PDF seafood page was visually inspected and the three complete-menu/catalog tests passed. Worker dry-run passed; deployed version `59296390-0975-494a-83fc-ae649cf6a521`.
