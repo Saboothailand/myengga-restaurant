@@ -41,3 +41,16 @@ test('sitemap covers all published pages in every language with Thai x-default',
 test('unknown categories and unpublished article paths return actual 404',async()=>{
  for(const path of ['/th/menu/not-real','/th/magazine/not-real'])assert.equal((await localizedPage(new Request(env.APP_ORIGIN+path),env)).status,404);
 });
+test('dish catalogue and menu book remain separate public pages and navigation items',async()=>{
+ for(const language of ['ko','en','th']){
+  const dishes=await page('/'+language+'/menu');
+  assert.match(dishes,/id="menu-photos"/);
+  assert.match(dishes,/type="search"/);
+  assert.ok(!dishes.includes('menu-catalog-reader.mjs'));
+  assert.match(dishes,new RegExp('href="/'+language+'/menu" class="nav-menu-link"'));
+  assert.match(dishes,new RegExp('href="/'+language+'/menu-book" class="nav-book-link"'));
+  const book=await page('/'+language+'/menu-book');
+  assert.match(book,/id="book-viewer"/);
+  assert.ok(!book.includes('id="menu-photos"'));
+ }
+});

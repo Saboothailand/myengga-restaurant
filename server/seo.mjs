@@ -45,6 +45,8 @@ if(l==='th'){
  }
 }
 html=translateMarkup(html,l,messages);
+// Separate navigation: dishes/search remain on /menu; the book has its own item.
+html=html.replace(/(<a[^>]*data-menu-book-nav[^>]*>)[\s\S]*?<\/a>/g,'$1'+({ko:'메뉴',en:'Menu Book',th:'หนังสือเมนู'})[l]+'</a>');
 if(kind==='menu'&&l==='th')html=html.replace(/<h1>([\s\S]*?)<\/h1>/,(_,old)=>'<h1 data-menu-page-heading>'+(category>=0?old:'เมนูอาหารเกาหลีและราคา <em>มยองกา</em>')+'</h1>');
 if(kind==='menu-book')html=html.replace(/(<h1 id="book-title"[^>]*>)[\s\S]*?<\/h1>/,'$1'+escape(titles[l][kind])+'</h1>');
 
