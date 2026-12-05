@@ -13,6 +13,9 @@ if(query.get('embedded')==='1'){
  document.documentElement.classList.add('embedded-book');
 
 }
+// Keep theme switching available in view options after the theme script mounts it.
+function moveThemeControl(){const group=document.querySelector('header .theme-switch');if(group)document.querySelector('.book-actions').append(group);}
+if(document.readyState==='complete')moveThemeControl();else document.addEventListener('DOMContentLoaded',moveThemeControl,{once:true});
 $('download').onclick=()=>{location.href='/downloads/Myeongga_Menu_15Pages.pdf?v=20261205-fonts';};
 function pageURL(index){return `/assets/menu-book-20261205-fonts/page-${String(index+1).padStart(2,'0')}.jpg`;}
 function show(index){

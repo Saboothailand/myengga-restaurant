@@ -41,3 +41,7 @@ Shared header source and all public pages using that header carry the two separa
 ## Compact header
 
 Removed the extra QR/PDF header row. The standalone menu book header now aligns the catalogue back link, logo and White/Black switch in a single row. QR and PDF actions keep their existing IDs and behavior inside the view-options panel; the obsolete embedded-only duplicate action generation is removed. Browser verified one 36px header grid row (53px with padding/border) at phone widths 320px and 390px, and both moved actions render in the expanded panel. Menu artwork/PDF/font release is unchanged.
+
+## Hide duplicate logo header
+
+User requested the logo-header area be hidden to avoid duplicated branding above the menu artwork. Standalone book now hides its browser-page header entirely and starts with the page-navigation toolbar. Catalogue-back link moves into view options; the theme control mounts normally and is relocated there after DOMContentLoaded. QR/PDF and zoom controls remain available. Browser at 390px verified header height 0, page 10 artwork, and back/theme actions present inside the options panel. Printed artwork and all final fonts remain unchanged.
