@@ -7,7 +7,7 @@ const words={
 export function createBookViewer({root,viewport,surface,language,onNavigate}){
  const t=words[language]||words.ko,$=id=>document.getElementById(id);
  let mode=matchMedia('(max-width:760px)').matches?'width':'page',factor=1,pageWidth=0,expanded=false,nativeExpanded=false,resizeFrame;
- const canvas=()=>surface.querySelector('canvas');
+ const canvas=()=>surface.querySelector('canvas, img');
  const fitWidth=()=>Math.max(1,viewport.clientWidth-24);
  const isZoomed=()=>pageWidth>fitWidth()+2;
  const controls=[$('zoom-out'),$('zoom-in'),$('fit-page'),$('fit-width')];
