@@ -54,3 +54,7 @@ User reports continued silence in iPhone Kakao even with silent mode off and med
 `server/page-audio.mjs` now serves only the five known page sounds through explicit single-byte-range handling: 206 + exact bytes + Content-Range/Length, 416 for unsatisfiable requests, HEAD support, suffix/open-ended ranges and If-Range handling. Unsupported multi-ranges return the full response as HTTP permits. Versioned sound5 asset URLs invalidate prior media cache entries. No audio waveform, menu artwork or page design changed.
 
 Targeted tests: 25/25 (including exact two-byte iPhone probe, suffix/open-ended/bounded ranges, invalid ranges, validators and HEAD). Local first-turn native media playback advances currentTime (.1733 s) without errors. Physical iPhone/Kakao output remains a separate user/device verification; do not equate an Audio.play resolution with audible output there.
+
+## User acceptance — 2026-12-05
+
+After the sound5 byte-range fix, the user confirmed: “들린다” (the sound is audible) in the previously reported iPhone Kakao context, and requested final commit/push/deployment. The confirmed functional commit is `3e7df8e`. This supersedes the earlier lack of user-device output confirmation for that environment; it does not establish physical-device testing for every Android model/browser. The fix is on the canonical menu-book page, not restricted to the `?v=sound5` cache-refresh link. Default sound remains ON.
