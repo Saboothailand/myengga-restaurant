@@ -40,7 +40,7 @@ test('uploaded BGM waits for activation and delay, loops, then releases audio',a
  const delays=[],loops=[],instances=[];class AudioMock{constructor(url){this.url=url;this.plays=0;this.pauses=0;instances.push(this);}play(){this.plays++;return Promise.resolve();}pause(){this.pauses++;}removeAttribute(){}}
  const timers={setTimeout(fn,ms){delays.push({fn,ms});return 1;},setInterval(fn,ms){loops.push({fn,ms});return 2;},clearTimeout(){},clearInterval(){}};
  const a=createBookAudio({bg_music_enabled:true,bg_music_source_type:'upload',bg_music_file_url:'https://example.com/music.mp3',bg_music_start_at_seconds:5,bg_music_play_delay_seconds:2,bg_music_loop_seconds:30},{AudioClass:AudioMock,timers});
- assert.equal(delays.length,0);a.activate();a.activate();assert.equal(delays.length,1);assert.equal(delays[0].ms,2000);await delays[0].fn();assert.equal(instances[0].plays,1);assert.equal(instances[0].volume,.45);assert.equal(instances[0].currentTime,5);assert.equal(loops[0].ms,30000);instances[0].currentTime=50;loops[0].fn();assert.equal(instances[0].currentTime,5);a.destroy();assert.ok(instances[0].pauses>0);
+ assert.equal(delays.length,0);a.activate();a.activate();assert.equal(delays.length,1);assert.equal(delays[0].ms,2000);await delays[0].fn();const music=instances.find(a=>a.url==='https://example.com/music.mp3');assert.equal(music.plays,1);assert.equal(music.volume,.45);assert.equal(music.currentTime,5);assert.equal(loops[0].ms,30000);music.currentTime=50;loops[0].fn();assert.equal(music.currentTime,5);a.destroy();assert.ok(music.pauses>0);
 });
 test('link overlays suppress swipes and engine propagation but allow one tap',()=>{
  const block=new EventTarget(),node={tagName:'A',href:'https://example.com',closest:()=>node},state={swipeUntil:0},opened=[];let now=1000,engineCalls=0;
@@ -64,4 +64,12 @@ test('page audio preloads PCM and resumes the context on interaction before asyn
 test('blocked audio reports the rejection and a later user gesture can retry',async()=>{
  let blocked=true,now=0;const states=[];const player=createPageTurnPlayer(()=> 'page-turn-soft-1',()=>true,{now:()=>now,createContext:()=>null,makeAudio:()=>({play:()=>blocked?Promise.reject(Object.assign(Error(),{name:'NotAllowedError'})):Promise.resolve(),pause(){}}),onState:s=>states.push(s)});
  player.play();await new Promise(resolve=>setImmediate(resolve));assert.equal(states.at(-1),'blocked');blocked=false;now=200;player.play();await new Promise(resolve=>setImmediate(resolve));assert.equal(states.at(-1),'playing');player.destroy();
+});
+
+test('default sound is ON and native media play starts synchronously even while Web Audio remains suspended',async()=>{
+ let plays=0;const states=[];const media={preload:'',load(){},setAttribute(){},play(){plays++;return Promise.resolve();},pause(){},removeAttribute(){}};
+ const context={state:'suspended',resume:()=>new Promise(()=>{}),decodeAudioData:async()=>({}),close:()=>Promise.resolve()};
+ const player=createPageTurnPlayer(()=> 'page-turn-soft-1',()=>true,{preferMedia:true,makeAudio:()=>media,createContext:()=>context,fetchAudio:async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)}),onState:s=>states.push(s)});
+ assert.equal(media.preload,'auto');assert.equal(plays,0);player.play();assert.equal(plays,1,'play must run before returning from the gesture');await new Promise(resolve=>setImmediate(resolve));assert.equal(states.at(-1),'playing');assert.equal(media.muted,false);player.destroy();
+ class MockAudio{load(){}setAttribute(){}pause(){}removeAttribute(){}}const a=createBookAudio(undefined,{AudioClass:MockAudio});assert.equal(a.soundOn,true);assert.equal(a.soundAvailable,true);a.destroy();
 });

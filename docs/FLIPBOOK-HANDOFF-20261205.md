@@ -36,3 +36,9 @@ The original implementation swallowed audio play rejections and did not unlock a
 Evidence: the original MP3 decoded to 0.4516 s of non-silent audio (peak .6966) in the browser; HTML Audio accepted playback and advanced currentTime. The corrected local book reports `playing` after a real next-page click; no console errors. Targeted tests cover preload, context activation, throttle, mute, blocked playback/retry and cleanup (18/18 including SEO). No claim is made that hardware output or a physical iPhone silent switch was tested.
 
 Final mouse regression: dragging the bottom-right corner from pages 1–2 commits pages 3–4 and records one successful sound start. Clicking Next then commits pages 5–6 and records exactly two total starts, confirming no duplicate cue. Sound on/off/preview controls also verified locally.
+
+## iPhone Kakao in-app first-turn follow-up
+
+The user reports silence specifically in iPhone Kakao's browser. Sound remains enabled by default on every fresh load. Prefer a preloaded, connected, inline native HTML audio element and invoke play synchronously in the navigation/release user gesture, with Web Audio as fallback. This avoids waiting for a potentially suspended AudioContext resume promise before attempting native playback. The options label explicitly says the sound is ON. No autoplay before a user gesture is promised, and no website change can override the host app's OS audio session or device volume.
+
+Local browser evidence without touching sound settings: default aria-pressed=true; first Next click produced paused=false, muted=false, currentTime=.1636 on the native audio element and exactly one playback cue. Targeted API/SEO/audio tests 19/19 and deployment dry-run passed. A regression holds AudioContext.resume pending indefinitely and verifies native play still occurs synchronously. A physical iPhone/Kakao device remains untested; desktop playback state is not evidence of hardware output in that app.
