@@ -1,4 +1,4 @@
-import {createBookViewer} from './book-viewer.mjs?v=20261205-catalog';
+import {createBookViewer} from './book-viewer.mjs?v=20261205-page-footer';
 const language=window.__MG_PAGE?.language||document.documentElement.lang||'ko';
 const labels={ko:['표지','프리미엄 소고기','소고기','숯불구이','돼지고기','구이','탕류 1','탕류 2','찌개 · 구이','면류','밥 · 국','요리','별미','회 · 별미','음료 · 주류'],en:['Cover','Premium Beef','Beef','Korean BBQ','Pork','Grill','Soups 1','Soups 2','Stews & Grill','Noodles','Rice & Soup','Specialties','More Specialties','Sashimi & Specialties','Beverages & Spirits'],th:['ปก','เนื้อพรีเมียม','เนื้อวัว','ปิ้งย่างเกาหลี','เนื้อหมู','ปิ้งย่าง','ซุป 1','ซุป 2','สตูว์และปิ้งย่าง','เส้น','ข้าวและซุป','อาหารจานพิเศษ','อาหารจานพิเศษเพิ่มเติม','ซาชิมิและอาหารพิเศษ','เครื่องดื่มและสุรา']};
 const titles=labels[language]||labels.en,$=id=>document.getElementById(id),surface=$('book'),select=$('book-category');
@@ -7,6 +7,7 @@ const t=status[language]||status.en;let current=0,request=0;
 for(let i=0;i<titles.length;i++)select.add(new Option(`${i+1}. ${titles[i]}`,i));
 const viewer=createBookViewer({root:$('book-viewer'),viewport:$('book-viewport'),surface,language,onNavigate:delta=>show(current+delta)});
 $('qr-link').textContent=t[3];
+$('book-footer').setAttribute('aria-label',({ko:'페이지 이동',en:'Page navigation',th:'เปลี่ยนหน้า'})[language]||'Page navigation');
 $('options-label').textContent=({ko:'확대 · 보기 설정',en:'Zoom · View options',th:'ซูม · ตัวเลือกการแสดงผล'})[language]||'View options';
 const query=new URLSearchParams(location.search);
 if(query.get('embedded')==='1'){

@@ -45,3 +45,9 @@ Removed the extra QR/PDF header row. The standalone menu book header now aligns 
 ## Hide duplicate logo header
 
 User requested the logo-header area be hidden to avoid duplicated branding above the menu artwork. Standalone book now hides its browser-page header entirely and starts with the page-navigation toolbar. Catalogue-back link moves into view options; the theme control mounts normally and is relocated there after DOMContentLoaded. QR/PDF and zoom controls remain available. Browser at 390px verified header height 0, page 10 artwork, and back/theme actions present inside the options panel. Printed artwork and all final fonts remain unchanged.
+
+## Persistent page footer
+
+User requested better height treatment or a footer for the empty area beneath portrait pages. Previous/next buttons and page count now occupy a persistent footer at the bottom of the viewer. The top toolbar retains category selection and view options. Artwork remains proportional and is vertically centered within the remaining viewport instead of leaving the entire spare height below it. Footer includes safe-area padding and remains present in the expanded viewer, but is hidden in print.
+
+Browser at 390×844 verified the footer bottom equals the viewport bottom (844px), page 4 artwork is centered, and clicking the bottom next button moves to page 5 and updates its count. Existing ten viewport/SEO tests passed. Menu image assets, PDF, typography, separate catalogue page and QR destination are unchanged.
