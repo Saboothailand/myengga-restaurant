@@ -1,3 +1,4 @@
+import {catalogPageSize,CATALOG_SWIPE_PX} from './catalog-viewport.mjs';
 const words={
  ko:{previous:'이전 페이지',next:'다음 페이지',category:'분류',out:'축소',in:'확대',page:'한 장 맞춤',width:'너비 맞춤',expand:'꽉차게 보기',restore:'원래 화면',hint:'좌우로 밀어 페이지를 넘기세요. 확대 후에는 화면을 밀어 이동할 수 있습니다. 두 손가락으로 확대·축소할 수 있습니다.'},
  en:{previous:'Previous page',next:'Next page',category:'Category',out:'Zoom out',in:'Zoom in',page:'Fit page',width:'Fit width',expand:'Full screen',restore:'Exit full screen',hint:'Swipe to turn pages. Pan while zoomed in. Pinch with two fingers to zoom.'},
@@ -6,9 +7,9 @@ const words={
 
 export function createBookViewer({root,viewport,surface,language,onNavigate}){
  const t=words[language]||words.ko,$=id=>document.getElementById(id);
- let mode=matchMedia('(max-width:760px)').matches?'width':'page',factor=1,pageWidth=0,expanded=false,nativeExpanded=false,resizeFrame;
+ let mode='width',factor=1,pageWidth=0,expanded=false,nativeExpanded=false,resizeFrame;
  const canvas=()=>surface.querySelector('canvas, img');
- const fitWidth=()=>Math.max(1,viewport.clientWidth-24);
+ const fitWidth=()=>Math.max(1,viewport.clientWidth);
  const isZoomed=()=>pageWidth>fitWidth()+2;
  const controls=[$('zoom-out'),$('zoom-in'),$('fit-page'),$('fit-width')];
  $('previous').setAttribute('aria-label',t.previous);$('next').setAttribute('aria-label',t.next);
@@ -20,11 +21,11 @@ export function createBookViewer({root,viewport,surface,language,onNavigate}){
  function layout(reset=false){
   const sheet=canvas();if(!sheet)return;
   const ratio=sheet.height/sheet.width,available=fitWidth();
-  pageWidth=mode==='page'?Math.max(1,Math.min(available,(viewport.clientHeight-24)/ratio)):mode==='width'?available:available*factor;
+  pageWidth=catalogPageSize(available,viewport.clientHeight,ratio,mode,factor).width;
   const height=pageWidth*ratio;
   sheet.style.width=pageWidth+'px';sheet.style.height=height+'px';
-  surface.style.width=Math.max(viewport.clientWidth,pageWidth+24)+'px';
-  surface.style.height=Math.max(viewport.clientHeight,height+24)+'px';
+  surface.style.width=Math.max(viewport.clientWidth,pageWidth)+'px';
+  surface.style.height=Math.max(viewport.clientHeight,height)+'px';
   const percent=Math.round(pageWidth/available*100);
   $('zoom-value').value=percent+'%';$('zoom-value').textContent=percent+'%';
   root.dataset.fit=mode;root.dataset.zoom=String(percent);root.dataset.zoomed=String(isZoomed());
@@ -110,7 +111,7 @@ export function createBookViewer({root,viewport,surface,language,onNavigate}){
   if(event.touches.length<2)pinch=null;
   if(event.touches.length||multiTouch||!touch)return;
   const end=event.changedTouches[0],dx=end.clientX-touch.x,dy=end.clientY-touch.y,elapsed=Date.now()-touch.time;
-  if(!touch.zoomed&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&elapsed<700)onNavigate(dx<0?1:-1);
+  if(!touch.zoomed&&Math.abs(dx)>CATALOG_SWIPE_PX&&Math.abs(dx)>Math.abs(dy)*1.5&&elapsed<700)onNavigate(dx<0?1:-1);
   else if(Math.abs(dx)<10&&Math.abs(dy)<10&&elapsed<300){
    if(Date.now()-lastTap<300){event.preventDefault();if(isZoomed())fit('width');else zoom(2,{x:end.clientX,y:end.clientY});lastTap=0}else lastTap=Date.now();
   }

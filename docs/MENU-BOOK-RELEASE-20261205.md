@@ -15,3 +15,11 @@ Publication PDF retains vector cover text/decorations. Only the newly overlaid s
 Validation before release: all 69 existing tests passed; JavaScript syntax checks and deployment dry-run passed. Browser at 390×844 confirmed page navigation, 125% zoom, page 14 selection, full-screen toggle and QR page. Narrow header wrapping found during browser review was corrected. Native QR decoding and final public HTTP checks are recorded separately in local release evidence.
 
 Book artwork is intentionally fixed to the approved version; future menu edits require a new approved PDF and regenerated previews. Do not silently rebuild the artwork from live data. Authentication, HR, orders, payroll and reservations are unchanged.
+
+## Full-width menu catalogue follow-up
+
+The main `/{language}/menu` page now opens the approved book immediately in the available viewport beneath the measured fixed site header. Existing search/category content remains available in a disclosure; category URLs keep their existing behavior. Book rendering defaults to full available width on phone and desktop; users can choose whole-page fitting in the compact view-options disclosure. No approved artwork or PDF was changed.
+
+The provided QR M31 reference exists at `gmp-reference/src/components/publishing/PbFlipbookViewer.tsx`, with viewport math and touch utilities in `src/lib/publishing/pb-a4-viewport.ts` and `pb-mobile-touch.ts`. `dist/catalog-viewport.mjs` adapts its measured viewport approach and 22px swipe threshold for this vanilla JavaScript site. The Next.js/React viewer and its commercial/customer portal are not installed into the restaurant site.
+
+Validation: viewport/aspect tests and SEO tests passed (9 total). Browser checked the embedded menu at 390×844, previous/next, 125% zoom, expanding/collapsing view options, and fixed-header clearance. At desktop 1440×900 the image occupies the iframe's usable width (1410px excluding the vertical scrollbar). Existing PDF/photo assets remain identical to the previous release.

@@ -1,0 +1,7 @@
+.menu-catalog-reader{width:100%;height:calc(100vh - var(--menu-header-height,90px));height:calc(100dvh - var(--menu-header-height,90px));margin:0;padding:0;background:#0b0b0b}
+.menu-catalog-reader iframe{display:block;width:100%;height:100%;border:0}
+.menu-reader-links{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;padding:12px 20px;border-bottom:1px solid var(--border)}
+.menu-reader-links a,.menu-browse-options>summary{font:inherit;color:var(--gold,#c9a76a);font-size:14px}
+.menu-browse-options>summary{padding:18px 5%;cursor:pointer}.menu-browse-options[open]>summary{border-bottom:1px solid var(--border)}
+.catalog-reader-page #main{padding:0;max-width:none;width:100%}
+.catalog-reader-page #main{padding-top:var(--menu-header-height,90px)}
