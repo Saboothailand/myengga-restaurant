@@ -40,3 +40,31 @@ body>header{display:none}
 #book-viewer[data-spread=true] .book-spread{box-shadow:0 6px 30px #0006}
 @media print{#book .book-spread{display:block;width:auto!important;height:auto!important}#book .book-spread>img{width:auto!important;height:297mm!important}}
 .controls label>span{flex:none;white-space:nowrap}
+
+/* Functional engine layer; original menu art and existing toolbar/footer remain. */
+.book-engine-active #book-viewport{position:relative;overflow:hidden;touch-action:none}
+.book-engine-active #book{display:flex;position:relative;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;padding:0}
+.book-flip-layer{flex:none;transform-origin:center;transition:transform .18s ease;will-change:transform}
+.book-panning .book-flip-layer{transition:none}
+.book-flip-host,.book-flip-page{position:relative;overflow:hidden}
+.book-flip-page{background:var(--book-bg)}
+#book .book-flip-page>img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:top;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.book-flip-host.stf__parent{min-width:0!important;margin:0}
+.book-flip-host .stf__wrapper,.book-flip-host .stf__block{overflow:hidden}
+.book-pan-shield{position:absolute;inset:0;z-index:50;display:none;touch-action:none}
+.book-engine-active[data-zoomed=true] .book-pan-shield{display:block;cursor:grab}
+.book-panning .book-pan-shield{cursor:grabbing}
+.zoom-tools .book-help{display:block;grid-column:1/-1;flex-basis:100%;margin:0;padding:6px 0;color:var(--book-muted);font-size:11px;text-align:center}
+.zoom-tools{flex-wrap:wrap}#page-sound{grid-column:1/-1}
+#book-status.book-loading:before{content:'';display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:middle;border:2px solid var(--book-muted);border-top-color:transparent;border-radius:50%;animation:book-spin .8s linear infinite}
+@keyframes book-spin{to{transform:rotate(360deg)}}
+.book-page-error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--book-bg);color:var(--book-text);font:14px sans-serif}
+.book-overlays{position:absolute;inset:0;z-index:20;pointer-events:none}
+.pb-page-overlay-hit{position:absolute;pointer-events:auto;touch-action:manipulation}
+.book-overlay-text{display:flex;align-items:center;justify-content:center;background:var(--book-panel);border:1px solid var(--book-border);color:var(--book-text);font:12px sans-serif;text-align:center;padding:2px;text-decoration:none}
+#book .book-overlay-icon img{width:100%;height:100%;object-fit:contain}.book-overlay-hotspot{background:transparent}
+.book-overlays iframe{width:100%;height:100%;border:0}.book-audio-player{position:absolute;width:1px;height:1px;left:-9999px;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.book-flip-layer{transition:none}#book-status.book-loading:before{animation:none}}
+/* Keep curl pages and the zoom shield below the existing options panel. */
+.book-engine-active #book-viewport{z-index:0}
+.book-flip-host .stf__wrapper{position:relative;width:100%;height:100%}

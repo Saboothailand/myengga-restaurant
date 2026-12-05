@@ -1,3 +1,4 @@
+import {menuBookView} from './menu-book.mjs';
 import {OrderSessionChanged,clear as clearOrderSession} from './pos-auth.mjs';
 import {menuCopy,myCategories} from './menu-copy.mjs';
 import {createSnapshot} from './backups.mjs';
@@ -17,6 +18,10 @@ const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(
 async function limited(req,env,type,max){const ip=req.headers.get('CF-Connecting-IP')||'local';await db.rate(env,type+':'+await digest(ip+'|'+day()+'|myengga'),max)}
 async function seedSite(env){return (await db.document(env,'site')).body}
 async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
+ if(req.method==='GET'&&['/api/menu-book','/api/publishing/view/myeongga/menu-book'].includes(p)){const view=await menuBookView(env);return json(view||{error:'Not found'},view?200:404);}
+ if(req.method==='GET'&&p==='/myeongga/menu-book')return Response.redirect(u.origin+'/th/menu-book',302);
+ if(['GET','HEAD'].includes(req.method)&&(p==='/downloads/Myeongga_Menu_15Pages.pdf'||p.startsWith('/assets/menu-book-20'))){const view=await menuBookView(env);if(!view||(p.endsWith('.pdf')&&!view.download_pdf_url))return new Response('Not found',{status:404});}
+ if(p==='/menu-book-config.json')return new Response('Not found',{status:404});
  const printing=await kitchenPrintAPI(req,env);if(printing)return printing;
  const pos=await posAPI(req,env);if(pos)return pos;
  if(req.method==='GET'&&/^\/(ko|th|en)(?:\/.*)?\/$/.test(p))return Response.redirect(u.origin+p.replace(/\/+$/,'')+u.search,301);

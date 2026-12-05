@@ -1,0 +1,28 @@
+{
+  "source": "https://registry.npmjs.org/page-flip/2.0.7",
+  "version": "2.0.7",
+  "npm": {
+    "version": "2.0.7",
+    "url": "https://registry.npmjs.org/page-flip/-/page-flip-2.0.7.tgz",
+    "integrity": "sha512-96lQFUUz7r/LZzEUZJ3yBIMEKU9+m8HMFDzTvTdD6P7Ag/wXINjp9n0W7b4wanwnDbQETo4uNUoL3zMqpFxwGA=="
+  },
+  "license": "MIT; page-flip-LICENSE.txt",
+  "handoff": "TalkFile_saboo-2flipbook-handoff.zip.zip",
+  "handoffSha256": "ec2ccadaa5472e916557cce16ae0bcaa7126eace7e655d6d2347a127110b47d4",
+  "sounds": "Existing supplied project gmp-reference/public/sounds/pb (unchanged)",
+  "upstreamSha256": "b718faafca6856bff51629baedeff601e2cc59482e951105bdbd6e46978cca38",
+  "sha256": "9e2d25e7cdf2935ecf2e8ab443bea9df745f01b39fc4506daa31252ed4dec7f9",
+  "localPatch": {
+    "reason": "Upstream destroy leaves the render requestAnimationFrame loop running after responsive rebuilds. Track and cancel the frame on destroy; no rendering/design changes.",
+    "replacements": [
+      {
+        "from": "start(){this.update();const t=e=>{this.render(e),requestAnimationFrame(t)};requestAnimationFrame(t)}",
+        "to": "start(){this.stopped=false;this.update();const t=e=>{if(this.stopped)return;this.render(e);this.frame=requestAnimationFrame(t)};this.frame=requestAnimationFrame(t)}stop(){this.stopped=true;cancelAnimationFrame(this.frame)}"
+      },
+      {
+        "from": "destroy(){this.ui.destroy(),this.block.remove()}",
+        "to": "destroy(){this.render.stop();this.ui.destroy();this.block.remove()}"
+      }
+    ]
+  }
+}

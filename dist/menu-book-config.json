@@ -1,0 +1,117 @@
+{
+  "company_id": "6a7b1abe-505f-466f-abd5-a1c5f8b3e8ea",
+  "document": {
+    "id": "myeongga-menu-15-pages",
+    "type": "catalogue",
+    "title_en": "Myeong Ga · Korean Barbecue Menu",
+    "title_ko": "명가 메뉴",
+    "title_th": "เมนูมยองกา · ปิ้งย่างเกาหลี",
+    "visibility": "public",
+    "published_at": "2026-12-05T00:00:00Z",
+    "starts_at": null,
+    "expires_at": null,
+    "page_count": 15,
+    "category_slug": "myeongga",
+    "document_slug": "menu-book"
+  },
+  "allowPdfDownload": true,
+  "audio": {
+    "page_turn_sound_enabled": true,
+    "page_turn_sound": "page-turn-soft-1",
+    "bg_music_enabled": false,
+    "bg_music_source_type": "none"
+  },
+  "pages": [
+    {
+      "sort_order": 1,
+      "image_url": "/assets/menu-book-20261205-fonts/page-01.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 2,
+      "image_url": "/assets/menu-book-20261205-fonts/page-02.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 3,
+      "image_url": "/assets/menu-book-20261205-fonts/page-03.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 4,
+      "image_url": "/assets/menu-book-20261205-fonts/page-04.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 5,
+      "image_url": "/assets/menu-book-20261205-fonts/page-05.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 6,
+      "image_url": "/assets/menu-book-20261205-fonts/page-06.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 7,
+      "image_url": "/assets/menu-book-20261205-fonts/page-07.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 8,
+      "image_url": "/assets/menu-book-20261205-fonts/page-08.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 9,
+      "image_url": "/assets/menu-book-20261205-fonts/page-09.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 10,
+      "image_url": "/assets/menu-book-20261205-fonts/page-10.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 11,
+      "image_url": "/assets/menu-book-20261205-fonts/page-11.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 12,
+      "image_url": "/assets/menu-book-20261205-fonts/page-12.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 13,
+      "image_url": "/assets/menu-book-20261205-fonts/page-13.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 14,
+      "image_url": "/assets/menu-book-20261205-fonts/page-14.jpg",
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 15,
+      "image_url": "/assets/menu-book-20261205-fonts/page-15.jpg",
+      "overlays": [],
+      "contact": null
+    }
+  ],
+  "download_pdf_url": "/downloads/Myeongga_Menu_15Pages.pdf"
+}

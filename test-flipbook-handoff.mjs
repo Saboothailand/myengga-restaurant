@@ -1,0 +1,55 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import {documentAvailable,audioFromRow,computeBookLayout,visiblePages,pageIndicator,clampZoom,nextZoom,safeURL,overlayBox,isTap,touchNavigation} from './dist/flipbook-contract.mjs';
+import {createPageTurnPlayer,createBookAudio} from './dist/flipbook-audio.mjs';
+import {guardOverlays} from './dist/flipbook-overlays.mjs';
+import {menuBookView} from './server/menu-book.mjs';import worker from './server/worker.mjs';
+const original=JSON.parse(await readFile('dist/menu-book-config.json'));
+function envWith(config){return {COMPANY_ID:original.company_id,APP_ORIGIN:'https://myengga.m31.app',ASSETS:{fetch:async request=>{const path=new URL(request.url).pathname;if(path==='/menu-book-config.json')return Response.json(config);try{return new Response(await readFile('dist'+path));}catch{return new Response('Not found',{status:404});}}}};}
+test('menu publication contract uses own company artwork and optional PDF',async()=>{
+ const env=envWith(original);const view=await menuBookView(env);assert.equal(view.pages.length,15);assert.equal(view.pages[0].image_url,'https://myengga.m31.app/assets/menu-book-20261205-fonts/page-01.jpg');assert.equal(view.audio.pageTurnSound,'page-turn-soft-1');assert.equal(view.audio.bgMusicEnabled,false);
+ assert.equal(await menuBookView({...env,COMPANY_ID:'other-company'}),null);
+ const disabled=structuredClone(original);disabled.allowPdfDownload=false;assert.equal((await menuBookView(envWith(disabled))).download_pdf_url,null);
+ const api=await worker.fetch(new Request(env.APP_ORIGIN+'/api/publishing/view/myeongga/menu-book'),env);assert.equal(api.status,200);assert.equal((await api.json()).document.page_count,15);
+ assert.equal((await worker.fetch(new Request(env.APP_ORIGIN+'/downloads/Myeongga_Menu_15Pages.pdf'),envWith(disabled))).status,404);
+});
+test('private, not-started, expired and invalid-date books fail closed',async()=>{
+ const now=Date.parse('2026-12-05T10:00:00Z');
+ for(const update of [{visibility:'private'},{starts_at:'2027-01-01T00:00:00Z'},{expires_at:'2020-01-01T00:00:00Z'},{starts_at:'invalid'}]){
+  const c=structuredClone(original);Object.assign(c.document,update);assert.equal(documentAvailable(c.document,now),false);assert.equal(await menuBookView(envWith(c),now),null);
+ }
+ const privateConfig=structuredClone(original);privateConfig.document.visibility='private';const env=envWith(privateConfig);
+ for(const path of ['/api/menu-book','/downloads/Myeongga_Menu_15Pages.pdf','/assets/menu-book-20261205-fonts/page-01.jpg'])assert.equal((await worker.fetch(new Request(env.APP_ORIGIN+path),env)).status,404);
+ assert.equal((await worker.fetch(new Request(env.APP_ORIGIN+'/menu-book-config.json'),env)).status,404);assert.equal((await worker.fetch(new Request(env.APP_ORIGIN+'/downloads/Myeongga_Menu_15Pages.pdf',{method:'HEAD'}),env)).status,404);
+});
+test('handoff pairs begin 1–2 and fit available height; phone stays one page',()=>{
+ const desktop=computeBookLayout(1280,700),phone=computeBookLayout(390,600,{padding:4});assert.equal(desktop.isSpread,true);assert.equal(phone.isSpread,false);assert.ok(desktop.bookWidth<=1280&&desktop.bookHeight<=700);assert.ok(phone.bookWidth<=390&&phone.bookHeight<=600);
+ assert.deepEqual(visiblePages(0,15,true),[0,1]);assert.equal(pageIndicator(0,15,true),'1–2 / 15');assert.equal(pageIndicator(14,15,true),'15 / 15');assert.equal(pageIndicator(3,15,false),'4 / 15');
+ assert.equal(nextZoom(1),1.5);assert.equal(nextZoom(1.5),2);assert.equal(clampZoom(9),2);assert.equal(clampZoom(.5),1);
+});
+test('audio normalization, safe links and overlay bounds follow the contract',()=>{
+ const a=audioFromRow({page_turn_sound_enabled:false,page_turn_sound:'none',bg_music_enabled:true,bg_music_source_type:'upload',bg_music_loop_seconds:0,bg_music_start_at_seconds:-3});assert.equal(a.pageTurnSoundEnabled,false);assert.equal(a.bgMusicEnabled,true);assert.ok(a.bgMusicLoopSeconds>=1);assert.equal(a.bgMusicStartAtSeconds,0);
+ for(const url of [null,'','javascript:alert(1)','data:text/html,abc'])assert.equal(safeURL(url,'https://myengga.m31.app'),null);
+ assert.equal(safeURL('/ko/menu','https://myengga.m31.app'),'https://myengga.m31.app/ko/menu');
+ assert.deepEqual(overlayBox({x_pct:90,y_pct:95,w_pct:50,h_pct:50,z_index:2}),{left:'90%',top:'95%',width:'10%',height:'5%',zIndex:'2'});assert.equal(overlayBox({x_pct:'bad'}),null);assert.equal(isTap(11,11),true);assert.equal(isTap(12,0),false);
+});
+test('page sound is throttled to 120ms, at .55 volume, and honors mute',()=>{
+ let now=0,on=true,plays=0,volume;const player=createPageTurnPlayer(()=> 'page-turn-soft-1',()=>on,{now:()=>now,makeAudio:()=>({set volume(v){volume=v;},currentTime:0,play(){plays++;return Promise.resolve();},pause(){}})});
+ player.play();now=119;player.play();assert.equal(plays,1);now=120;player.play();assert.equal(plays,2);assert.equal(volume,.55);on=false;now=300;player.play();assert.equal(plays,2);player.destroy();
+});
+test('uploaded BGM waits for activation and delay, loops, then releases audio',async()=>{
+ const delays=[],loops=[],instances=[];class AudioMock{constructor(url){this.url=url;this.plays=0;this.pauses=0;instances.push(this);}play(){this.plays++;return Promise.resolve();}pause(){this.pauses++;}removeAttribute(){}}
+ const timers={setTimeout(fn,ms){delays.push({fn,ms});return 1;},setInterval(fn,ms){loops.push({fn,ms});return 2;},clearTimeout(){},clearInterval(){}};
+ const a=createBookAudio({bg_music_enabled:true,bg_music_source_type:'upload',bg_music_file_url:'https://example.com/music.mp3',bg_music_start_at_seconds:5,bg_music_play_delay_seconds:2,bg_music_loop_seconds:30},{AudioClass:AudioMock,timers});
+ assert.equal(delays.length,0);a.activate();a.activate();assert.equal(delays.length,1);assert.equal(delays[0].ms,2000);await delays[0].fn();assert.equal(instances[0].plays,1);assert.equal(instances[0].volume,.45);assert.equal(instances[0].currentTime,5);assert.equal(loops[0].ms,30000);instances[0].currentTime=50;loops[0].fn();assert.equal(instances[0].currentTime,5);a.destroy();assert.ok(instances[0].pauses>0);
+});
+test('link overlays suppress swipes and engine propagation but allow one tap',()=>{
+ const block=new EventTarget(),node={tagName:'A',href:'https://example.com',closest:()=>node},state={swipeUntil:0},opened=[];let now=1000,engineCalls=0;
+ const remove=guardOverlays(block,state,{open:(...a)=>opened.push(a),now:()=>now});block.addEventListener('mousedown',()=>engineCalls++);
+ const emit=(type,fields={})=>{const e=new Event(type,{bubbles:true,cancelable:true});for(const [k,v]of Object.entries({target:node,...fields}))Object.defineProperty(e,k,{value:v});block.dispatchEvent(e);return e;};
+ emit('mousedown');assert.equal(engineCalls,0);
+ emit('touchstart',{touches:[{clientX:0,clientY:0}]});emit('touchend',{touches:[],changedTouches:[{clientX:1,clientY:1}]});assert.equal(opened.length,1);
+ now=1200;emit('touchstart',{touches:[{clientX:0,clientY:0}]});emit('touchend',{touches:[],changedTouches:[{clientX:50,clientY:0}]});assert.equal(opened.length,1);
+ state.swipeUntil=1500;assert.equal(emit('click').defaultPrevented,true);remove();emit('mousedown');assert.equal(engineCalls,1);
+});
+
+test('mobile swipe threshold, vertical movement and edge taps stay distinct',()=>{assert.equal(touchNavigation(-40,5,200,390),1);assert.equal(touchNavigation(40,5,200,390),-1);assert.equal(touchNavigation(-30,2,200,390),0);assert.equal(touchNavigation(-40,70,200,390),0);assert.equal(touchNavigation(0,0,20,390),-1);assert.equal(touchNavigation(0,0,370,390),1);assert.equal(touchNavigation(0,0,195,390),0);});
