@@ -51,3 +51,9 @@ User requested the logo-header area be hidden to avoid duplicated branding above
 User requested better height treatment or a footer for the empty area beneath portrait pages. Previous/next buttons and page count now occupy a persistent footer at the bottom of the viewer. The top toolbar retains category selection and view options. Artwork remains proportional and is vertically centered within the remaining viewport instead of leaving the entire spare height below it. Footer includes safe-area padding and remains present in the expanded viewer, but is hidden in print.
 
 Browser at 390×844 verified the footer bottom equals the viewport bottom (844px), page 4 artwork is centered, and clicking the bottom next button moves to page 5 and updates its count. Existing ten viewport/SEO tests passed. Menu image assets, PDF, typography, separate catalogue page and QR destination are unchanged.
+
+## Desktop two-page spreads
+
+At widths 1024px and above, the menu book starts with a single cover and then shows 2–3, 4–5, …, 14–15 side by side. Desktop initially fits the complete spread to the available height/width. Phone/tablet below the breakpoint retains one-page width fitting. Resize preserves the selected page and updates grouping; previous/next, arrows and swipes use complete visible ranges, and the footer displays the spread range. Zoom/pan acts on the shared spread container so both pages scale together. Menu artwork and downloadable PDF remain unchanged.
+
+`dist/book-pagination.mjs` centralizes cover/grouping/navigation logic. Tests cover complete traversal for 1/2/14/15-page books without duplicates or skips, paired backwards movement, end limits and phone single-page selection. All 12 pagination/viewport/SEO tests passed. Browser at 1440×900 showed paired pages at 552.95×782px each, verified 2–3 → 4–5 movement and shared zoom, 390px single-page resize, and final 14–15 spread with next disabled.

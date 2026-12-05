@@ -33,3 +33,10 @@ body>header{display:none}
 .book-footer button{font-size:28px;line-height:1;padding:4px;min-height:44px}
 .book-footer #page-number{text-align:center;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
 @media print{.book-footer{display:none!important}}
+
+/* One cover, paired desktop pages, and a single mobile page share zoom/pan. */
+#book .book-spread{display:flex;flex:none;align-items:stretch;justify-content:center}
+#book .book-spread>img{width:calc(100% / var(--page-count));height:100%;object-fit:contain;flex:none;min-width:0}
+#book-viewer[data-spread=true] .book-spread{box-shadow:0 6px 30px #0006}
+@media print{#book .book-spread{display:block;width:auto!important;height:auto!important}#book .book-spread>img{width:auto!important;height:297mm!important}}
+.controls label>span{flex:none;white-space:nowrap}

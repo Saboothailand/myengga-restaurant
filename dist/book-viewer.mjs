@@ -1,14 +1,14 @@
 import {catalogPageSize,CATALOG_SWIPE_PX} from './catalog-viewport.mjs';
 const words={
- ko:{previous:'이전 페이지',next:'다음 페이지',category:'분류',out:'축소',in:'확대',page:'한 장 맞춤',width:'너비 맞춤',expand:'꽉차게 보기',restore:'원래 화면',hint:'좌우로 밀어 페이지를 넘기세요. 확대 후에는 화면을 밀어 이동할 수 있습니다. 두 손가락으로 확대·축소할 수 있습니다.'},
+ ko:{previous:'이전 페이지',next:'다음 페이지',category:'분류',out:'축소',in:'확대',page:'전체 맞춤',width:'너비 맞춤',expand:'꽉차게 보기',restore:'원래 화면',hint:'좌우로 밀어 페이지를 넘기세요. 확대 후에는 화면을 밀어 이동할 수 있습니다. 두 손가락으로 확대·축소할 수 있습니다.'},
  en:{previous:'Previous page',next:'Next page',category:'Category',out:'Zoom out',in:'Zoom in',page:'Fit page',width:'Fit width',expand:'Full screen',restore:'Exit full screen',hint:'Swipe to turn pages. Pan while zoomed in. Pinch with two fingers to zoom.'},
  th:{previous:'หน้าก่อนหน้า',next:'หน้าถัดไป',category:'หมวด',out:'ย่อ',in:'ขยาย',page:'พอดีหน้า',width:'พอดีความกว้าง',expand:'เต็มหน้าจอ',restore:'ออกจากเต็มจอ',hint:'ปัดซ้ายหรือขวาเพื่อเปลี่ยนหน้า ลากเพื่อเลื่อนเมื่อขยาย ใช้สองนิ้วเพื่อย่อหรือขยาย'},
 };
 
 export function createBookViewer({root,viewport,surface,language,onNavigate}){
  const t=words[language]||words.ko,$=id=>document.getElementById(id);
- let mode='width',factor=1,pageWidth=0,expanded=false,nativeExpanded=false,resizeFrame;
- const canvas=()=>surface.querySelector('canvas, img');
+ let mode=matchMedia('(min-width:1024px)').matches?'page':'width',factor=1,pageWidth=0,expanded=false,nativeExpanded=false,resizeFrame;
+ const canvas=()=>surface.querySelector('.book-spread, canvas, img');
  const fitWidth=()=>Math.max(1,viewport.clientWidth);
  const isZoomed=()=>pageWidth>fitWidth()+2;
  const controls=[$('zoom-out'),$('zoom-in'),$('fit-page'),$('fit-width')];
@@ -20,7 +20,7 @@ export function createBookViewer({root,viewport,surface,language,onNavigate}){
 
  function layout(reset=false){
   const sheet=canvas();if(!sheet)return;
-  const ratio=sheet.height/sheet.width,available=fitWidth();
+  const ratio=Number(sheet.dataset.aspect)||sheet.height/sheet.width,available=fitWidth();
   pageWidth=catalogPageSize(available,viewport.clientHeight,ratio,mode,factor).width;
   const height=pageWidth*ratio;
   sheet.style.width=pageWidth+'px';sheet.style.height=height+'px';
