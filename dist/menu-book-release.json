@@ -1,0 +1,18 @@
+{
+  "version": "20261205-fonts",
+  "pages": 15,
+  "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
+  "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
+  "cover": "Approved B (unchanged)",
+  "promotion": "Unchanged",
+  "fonts": {
+    "Korean": "MenuMyeongjo (menu-myeongjo.ttf)",
+    "EnglishAndPrices": "Times New Roman",
+    "ThaiAndBaht": "Noto Serif Thai"
+  },
+  "salmon": "Natural pink correction retained",
+  "previewPrefix": "/assets/menu-book-20261205-fonts/page-",
+  "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
+  "pdfSha256": "efd910ae4d87296c295601a1b6ae14347f47a16d96e60af2d8ae5f853b7b425c",
+  "bytes": 23483983
+}

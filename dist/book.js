@@ -14,8 +14,8 @@ if(query.get('embedded')==='1'){
  const tools=document.querySelector('.zoom-tools');
  for(const [href,label] of [['/downloads/Myeongga_Menu_15Pages.pdf',({ko:'PDF 다운로드',en:'Download PDF',th:'ดาวน์โหลด PDF'})[language]||'PDF'],['/menu-qr',t[3]]]){const link=document.createElement('a');link.href=href;link.textContent=label;tools.append(link);}
 }
-$('download').onclick=()=>{location.href='/downloads/Myeongga_Menu_15Pages.pdf?v=20261205-salmon';};
-function pageURL(index){return `/assets/menu-book-20261205/page-${String(index+1).padStart(2,'0')}.jpg`;}
+$('download').onclick=()=>{location.href='/downloads/Myeongga_Menu_15Pages.pdf?v=20261205-fonts';};
+function pageURL(index){return `/assets/menu-book-20261205-fonts/page-${String(index+1).padStart(2,'0')}.jpg`;}
 function show(index){
  if(index<0||index>=titles.length)return;
  current=index;const token=++request;select.value=String(index);$('page-number').textContent=`${index+1} / ${titles.length}`;

@@ -23,3 +23,11 @@ The main `/{language}/menu` page now opens the approved book immediately in the 
 The provided QR M31 reference exists at `gmp-reference/src/components/publishing/PbFlipbookViewer.tsx`, with viewport math and touch utilities in `src/lib/publishing/pb-a4-viewport.ts` and `pb-mobile-touch.ts`. `dist/catalog-viewport.mjs` adapts its measured viewport approach and 22px swipe threshold for this vanilla JavaScript site. The Next.js/React viewer and its commercial/customer portal are not installed into the restaurant site.
 
 Validation: viewport/aspect tests and SEO tests passed (9 total). Browser checked the embedded menu at 390×844, previous/next, 125% zoom, expanding/collapsing view options, and fixed-header clearance. At desktop 1440×900 the image occupies the iframe's usable width (1410px excluding the vertical scrollbar). Existing PDF/photo assets remain identical to the previous release.
+
+## Authoritative typography correction
+
+The user reported the published fonts did not match the final text-layout work. The earlier release had selected the old body artwork, while the later text revision was still labeled review locally. The user's correction makes the last text revision the publication source: `Myeongga_Menu_Text_Review_15Pages.pdf` plus the existing natural-pink salmon overlay. It uses MenuMyeongjo for Korean, Times New Roman for English/numerals and Noto Serif Thai for Thai/the baht glyph, with the larger text and last name/price alignment.
+
+`dist/menu-book-release.json` records the authoritative source checksum, font choices, preview prefix and downloadable PDF checksum. Preview assets have a new `menu-book-20261205-fonts` path and the script URL is versioned `20261205-fonts`, preventing prior image URLs from supplying the old typography. Cover and promotion content/image streams remain identical; pages 3–15 match the final typography source, retaining only the previously requested salmon photo overlay on page 14. The PDF and viewer are rendered from the same publication artifact.
+
+The final publication PDF is 23,483,983 bytes, SHA-256 `efd910ae4d87296c295601a1b6ae14347f47a16d96e60af2d8ae5f853b7b425c`. Prior PDF was backed up locally before replacement. The existing Drive file is updated in place without changing its sharing or folder.
