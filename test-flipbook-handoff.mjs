@@ -73,3 +73,14 @@ test('default sound is ON and native media play starts synchronously even while 
  assert.equal(media.preload,'auto');assert.equal(plays,0);player.play();assert.equal(plays,1,'play must run before returning from the gesture');await new Promise(resolve=>setImmediate(resolve));assert.equal(states.at(-1),'playing');assert.equal(media.muted,false);player.destroy();
  class MockAudio{load(){}setAttribute(){}pause(){}removeAttribute(){}}const a=createBookAudio(undefined,{AudioClass:MockAudio});assert.equal(a.soundOn,true);assert.equal(a.soundAvailable,true);a.destroy();
 });
+
+test('native playback success stays ON when an Android-style secondary Web Audio resume is rejected',async()=>{
+ const states=[];const context={state:'suspended',resume:()=>Promise.reject(Object.assign(Error(),{name:'NotAllowedError'})),decodeAudioData:async()=>({}),close:()=>Promise.resolve()};
+ const player=createPageTurnPlayer(()=> 'page-turn-soft-1',()=>true,{preferMedia:true,makeAudio:()=>({load(){},play:()=>Promise.resolve(),pause(){}}),createContext:()=>context,fetchAudio:async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)}),onState:s=>states.push(s)});
+ player.play();await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(states,['playing']);player.destroy();
+});
+test('native media rejection can use an activated Web Audio fallback exactly once',async()=>{
+ const states=[];let starts=0;const context={state:'running',destination:{},decodeAudioData:async()=>({}),createBufferSource:()=>({connect(){},start(){starts++;},stop(){}}),createGain:()=>({gain:{},connect(){}}),close:()=>Promise.resolve()};
+ const player=createPageTurnPlayer(()=> 'page-turn-soft-1',()=>true,{preferMedia:true,makeAudio:()=>({load(){},play:()=>Promise.reject(Object.assign(Error(),{name:'NotAllowedError'})),pause(){}}),createContext:()=>context,fetchAudio:async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)}),onState:s=>states.push(s)});
+ player.play();await new Promise(resolve=>setImmediate(resolve));assert.equal(starts,1);assert.deepEqual(states,['playing']);player.destroy();
+});
