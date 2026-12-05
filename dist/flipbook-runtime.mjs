@@ -1,6 +1,6 @@
 import {PageFlip} from './vendor/page-flip-2.0.7.mjs';
 import {computeBookLayout,visiblePages,pageIndicator,clampZoom,nextZoom,downloadFileName,safeURL,documentAvailable,touchNavigation} from './flipbook-contract.mjs';
-import {createBookAudio} from './flipbook-audio.mjs?v=20261205-sound4';
+import {createBookAudio} from './flipbook-audio.mjs?v=20261205-sound5';
 import {renderOverlays,guardOverlays} from './flipbook-overlays.mjs';
 const text={
  ko:{loading:'불러오는 중…',failed:'메뉴를 불러오지 못했습니다.',retry:'다시 시도',empty:'표시할 페이지가 없습니다.',prev:'이전 페이지',next:'다음 페이지',category:'분류',options:'확대 · 보기 설정',zoom:'확대',more:'더 확대',out:'축소',original:'원래 크기',fit:'전체 맞춤',width:'너비 맞춤',expand:'꽉차게 보기',restore:'원래 화면',qr:'QR 코드',download:'PDF 다운로드',sound:'넘김 소리 켜짐',muted:'넘김 소리 꺼짐',hints:['핀치로 확대 · 드래그로 이동 · 원래 크기로 복원','좌우로 밀어 페이지 이동 · 두 손가락으로 확대','드래그로 이동 · 원래 크기 또는 Esc로 복원','드래그로 이동 · 더 확대할 수 있습니다','모서리를 드래그하거나 가장자리를 클릭해 넘기세요','좌우로 밀거나 가장자리를 눌러 페이지 이동']},

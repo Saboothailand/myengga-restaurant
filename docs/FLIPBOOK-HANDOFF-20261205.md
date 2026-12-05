@@ -46,3 +46,11 @@ Local browser evidence without touching sound settings: default aria-pressed=tru
 ## Android compatibility
 
 The same default-ON, synchronous native play path is used on Android Chrome and app WebViews; there is no iOS-only user-agent branch. A rejected secondary AudioContext resume no longer reports blocked when the primary native media path succeeds. Native rejection still falls back to activated Web Audio exactly once. Regression tests cover both outcomes: 21/21 targeted tests passing; deployment dry-run passed. This is policy/logic compatibility coverage, not a physical Android or Kakao device audio-output test. Official references: https://developer.android.com/reference/android/webkit/WebSettings#setMediaPlaybackRequiresUserGesture(boolean) and https://developer.chrome.com/blog/autoplay .
+
+## Confirmed media byte-serving defect
+
+User reports continued silence in iPhone Kakao even with silent mode off and media volume raised. Live requests with iPhone/Kakao UA and `Range: bytes=0-1` returned HTTP 200 with all 18,060 bytes, no Content-Range and no Accept-Ranges. This is a concrete media-serving compatibility defect, separate from the earlier JavaScript activation fixes. Apple directs iOS media hosts to support byte-range requests: https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/CreatingVideoforSafarioniPhone/CreatingVideoforSafarioniPhone.html . It is not yet proof of the sole cause on the user's physical device.
+
+`server/page-audio.mjs` now serves only the five known page sounds through explicit single-byte-range handling: 206 + exact bytes + Content-Range/Length, 416 for unsatisfiable requests, HEAD support, suffix/open-ended ranges and If-Range handling. Unsupported multi-ranges return the full response as HTTP permits. Versioned sound5 asset URLs invalidate prior media cache entries. No audio waveform, menu artwork or page design changed.
+
+Targeted tests: 25/25 (including exact two-byte iPhone probe, suffix/open-ended/bounded ranges, invalid ranges, validators and HEAD). Local first-turn native media playback advances currentTime (.1733 s) without errors. Physical iPhone/Kakao output remains a separate user/device verification; do not equate an Audio.play resolution with audible output there.
