@@ -11,8 +11,7 @@ $('options-label').textContent=({ko:'확대 · 보기 설정',en:'Zoom · View o
 const query=new URLSearchParams(location.search);
 if(query.get('embedded')==='1'){
  document.documentElement.classList.add('embedded-book');
- const tools=document.querySelector('.zoom-tools');
- for(const [href,label] of [['/downloads/Myeongga_Menu_15Pages.pdf',({ko:'PDF 다운로드',en:'Download PDF',th:'ดาวน์โหลด PDF'})[language]||'PDF'],['/menu-qr',t[3]]]){const link=document.createElement('a');link.href=href;link.textContent=label;tools.append(link);}
+
 }
 $('download').onclick=()=>{location.href='/downloads/Myeongga_Menu_15Pages.pdf?v=20261205-fonts';};
 function pageURL(index){return `/assets/menu-book-20261205-fonts/page-${String(index+1).padStart(2,'0')}.jpg`;}

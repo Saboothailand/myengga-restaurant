@@ -37,3 +37,7 @@ The final publication PDF is 23,483,983 bytes, SHA-256 `efd910ae4d87296c295601a1
 User clarified that the menu is a separate navigation item from the dish catalogue. The previous automatic embedding was a misunderstanding and is withdrawn. `/ko/menu` (차림표) again displays its original dish photos, categories and search immediately, without a book iframe or inline printed-board previews. The new separate `메뉴` navigation item opens `/ko/menu-book`. English labels are Menu and Menu Book; Thai labels are เมนูอาหาร and หนังสือเมนู. Existing page URLs, QR destination and final typography PDF/images are unchanged.
 
 Shared header source and all public pages using that header carry the two separate links. The old auto-embedding module is inert for cached HTML. SEO tests explicitly verify separate navigation, the catalogue search/photo markup and the independent book viewer for all three languages. Local browser navigation from 차림표 → 메뉴 verified the two different screens.
+
+## Compact header
+
+Removed the extra QR/PDF header row. The standalone menu book header now aligns the catalogue back link, logo and White/Black switch in a single row. QR and PDF actions keep their existing IDs and behavior inside the view-options panel; the obsolete embedded-only duplicate action generation is removed. Browser verified one 36px header grid row (53px with padding/border) at phone widths 320px and 390px, and both moved actions render in the expanded panel. Menu artwork/PDF/font release is unchanged.
