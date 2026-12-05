@@ -28,3 +28,11 @@ User scope: implement the supplied SABOO flipbook handoff without changing the a
 ## Configuration
 
 Only `dist/menu-book-config.json` supplies the live menu document, page order, publication window, download flag, audio and optional overlays. Update this file and deploy through the existing workflow. Do not insert QA overlays/audio into production or expose operational/HR data through this public contract.
+
+## Page sound follow-up
+
+The original implementation swallowed audio play rejections and did not unlock a reusable audio context on interaction. It also only cued sound on the engine's `flipping` state, while a mouse user-fold can commit a page without that state. The correction preloads/decodes the original MP3 into Web Audio, resumes on pointer/touch/click/keyboard interaction, and plays at .55 gain, retaining HTML Audio as fallback. Committed user-folds/category changes also cue sound without duplicating normal button-flip audio. Mute is respected; enabling sound previews it. Blocked playback displays an enable-sound action rather than silently failing. Versioned module imports invalidate the prior audio implementation.
+
+Evidence: the original MP3 decoded to 0.4516 s of non-silent audio (peak .6966) in the browser; HTML Audio accepted playback and advanced currentTime. The corrected local book reports `playing` after a real next-page click; no console errors. Targeted tests cover preload, context activation, throttle, mute, blocked playback/retry and cleanup (18/18 including SEO). No claim is made that hardware output or a physical iPhone silent switch was tested.
+
+Final mouse regression: dragging the bottom-right corner from pages 1–2 commits pages 3–4 and records one successful sound start. Clicking Next then commits pages 5–6 and records exactly two total starts, confirming no duplicate cue. Sound on/off/preview controls also verified locally.

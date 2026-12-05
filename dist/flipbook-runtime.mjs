@@ -1,6 +1,6 @@
 import {PageFlip} from './vendor/page-flip-2.0.7.mjs';
 import {computeBookLayout,visiblePages,pageIndicator,clampZoom,nextZoom,downloadFileName,safeURL,documentAvailable,touchNavigation} from './flipbook-contract.mjs';
-import {createBookAudio} from './flipbook-audio.mjs';
+import {createBookAudio} from './flipbook-audio.mjs?v=20261205-sound2';
 import {renderOverlays,guardOverlays} from './flipbook-overlays.mjs';
 const text={
  ko:{loading:'불러오는 중…',failed:'메뉴를 불러오지 못했습니다.',retry:'다시 시도',empty:'표시할 페이지가 없습니다.',prev:'이전 페이지',next:'다음 페이지',category:'분류',options:'확대 · 보기 설정',zoom:'확대',more:'더 확대',out:'축소',original:'원래 크기',fit:'전체 맞춤',width:'너비 맞춤',expand:'꽉차게 보기',restore:'원래 화면',qr:'QR 코드',download:'PDF 다운로드',sound:'넘김 소리',muted:'소리 꺼짐',hints:['핀치로 확대 · 드래그로 이동 · 원래 크기로 복원','좌우로 밀어 페이지 이동 · 두 손가락으로 확대','드래그로 이동 · 원래 크기 또는 Esc로 복원','드래그로 이동 · 더 확대할 수 있습니다','모서리를 드래그하거나 가장자리를 클릭해 넘기세요','좌우로 밀거나 가장자리를 눌러 페이지 이동']},
@@ -13,7 +13,7 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
  if(!documentAvailable(doc))throw Error('Document unavailable');
  const state={index:0,scale:1,pan:{x:0,y:0},flipState:'read',orientation:'portrait',swipeUntil:0,suppressLinkUntil:0,activated:false,expanded:false};
  let book,layout,layoutKey='',removeGuards=()=>{},resizeFrame,destroyed=false,drag,pinch,touchPan,swipe,fullScreenNative=false;
- const audio=createBookAudio(data.audio),select=$('book-category'),hint=$('viewer-hint');options.append(hint);
+ const audio=createBookAudio(data.audio,{onSoundState:status=>{root.dataset.soundState=status;if(status==='playing')root.dataset.soundPlays=String(Number(root.dataset.soundPlays||0)+1);const button=$('page-sound');if(button){if(status==='blocked')button.textContent=({ko:'▶ 소리 켜기',en:'▶ Enable sound',th:'▶ เปิดเสียง'})[language]||'▶ Enable sound';button.title=status==='blocked'?({ko:'소리 버튼을 눌러 다시 활성화해 주세요.',en:'Tap the sound button to enable audio.',th:'แตะปุ่มเสียงเพื่อเปิดเสียง'})[language]||'Tap to enable audio':'';}}}),select=$('book-category'),hint=$('viewer-hint');options.append(hint);
  hint.classList.add('book-help');$('qr-link').textContent=t.qr;$('options-label').textContent=t.options;$('category-label').textContent=t.category;
  $('previous').setAttribute('aria-label',t.prev);$('next').setAttribute('aria-label',t.next);$('book-footer').setAttribute('aria-label',t.prev+' / '+t.next);
  $('zoom-out').setAttribute('aria-label',t.out);$('fit-width').textContent=t.width;$('expand-view').textContent=t.expand;
@@ -65,9 +65,9 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
   const host=document.createElement('div');host.className='book-flip-host';host.style.width=next.bookWidth+'px';host.style.height=next.bookHeight+'px';layer.style.width=next.bookWidth+'px';layer.style.height=next.bookHeight+'px';layer.append(host);
   state.flipState='read';state.orientation=next.isSpread?'landscape':'portrait';
   book=new PageFlip(host,{width:next.pageWidth,height:next.pageHeight,size:'fixed',minWidth:next.pageWidth,maxWidth:next.pageWidth,minHeight:next.pageHeight,maxHeight:next.pageHeight,startPage:index,drawShadow:true,flippingTime:780,usePortrait:!next.isSpread,singlePage:!next.isSpread,startZIndex:0,autoSize:false,maxShadowOpacity:.1,showCover:false,mobileScrollSupport:false,clickEventForward:pages.some(p=>p.overlays?.length),useMouseEvents:true,swipeDistance:mobile?36:48,showPageCorners:false,disableFlipByClick:state.scale>1.02});
-  const instance=book;
-  book.on('init',()=>{if(book!==instance||destroyed)return;book.turnToPage(index);state.index=book.getCurrentPageIndex();surface.setAttribute('aria-busy','false');$('book-status').textContent='';update();});
-  book.on('flip',e=>{if(book!==instance||destroyed)return;state.index=e.data;state.swipeUntil=performance.now()+120;update();if(state.activated)history.replaceState(null,'',location.pathname+location.search+'#page='+(state.index+1));});
+  const instance=book;let initializing=true;
+  book.on('init',()=>{if(book!==instance||destroyed)return;book.turnToPage(index);state.index=book.getCurrentPageIndex();surface.setAttribute('aria-busy','false');$('book-status').textContent='';initializing=false;update();});
+  book.on('flip',e=>{if(book!==instance||destroyed)return;if(!initializing&&state.activated&&state.flipState!=='flipping')audio.pageTurn();state.index=e.data;state.swipeUntil=performance.now()+120;update();if(state.activated)history.replaceState(null,'',location.pathname+location.search+'#page='+(state.index+1));});
   book.on('changeState',e=>{if(book!==instance||destroyed)return;if(['fold_corner','user_fold'].includes(e.data))return;if(e.data==='flipping'&&state.flipState!=='flipping'){state.swipeUntil=performance.now()+120;if(state.activated)audio.pageTurn();}state.flipState=e.data;update();});
   book.on('changeOrientation',e=>{if(book!==instance||destroyed)return;state.orientation=e.data;update();});
   book.loadFromHTML(pages.map(makePage));removeGuards=guardOverlays(host.querySelector('.stf__block'),state);
@@ -76,7 +76,7 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
  $('previous').onclick=()=>navigate(-1);$('next').onclick=()=>navigate(1);
  select.onchange=()=>{if(!book||busy())return;activate();book.turnToPage(Number(select.value));};
  $('zoom-in').onclick=()=>{activate();setScale(nextZoom(state.scale));};$('zoom-out').onclick=()=>setScale(state.scale>1.5?1.5:1);
- $('fit-page').onclick=reset;$('fit-width').onclick=()=>{if(layout)setScale(stage.clientWidth/layout.bookWidth);};sound.onclick=()=>{activate();audio.toggleSound();update();};
+ $('fit-page').onclick=reset;$('fit-width').onclick=()=>{if(layout)setScale(stage.clientWidth/layout.bookWidth);};sound.onclick=()=>{const blocked=root.dataset.soundState==='blocked';activate();if(!blocked)audio.toggleSound();update();if(audio.soundOn){audio.activate();audio.pageTurn();}};
  async function expanded(value){state.expanded=value;root.classList.toggle('is-expanded',value);$('expand-view').textContent=value?t.restore:t.expand;$('expand-view').setAttribute('aria-pressed',String(value));if(!value&&document.fullscreenElement===root)await document.exitFullscreen().catch(()=>{});requestAnimationFrame(()=>build());}
  $('expand-view').onclick=async()=>{if(state.expanded){await expanded(false);return;}await expanded(true);try{await root.requestFullscreen?.();fullScreenNative=document.fullscreenElement===root;}catch{}};
  const fullscreen=()=>{if(document.fullscreenElement===root)fullScreenNative=true;else if(fullScreenNative){fullScreenNative=false;expanded(false);}};
@@ -86,7 +86,7 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();navigate(e.key==='ArrowRight'?1:-1);}
   if(e.key==='+'||e.key==='='){e.preventDefault();activate();setScale(nextZoom(state.scale));}if(e.key==='-'){e.preventDefault();setScale(state.scale>1.5?1.5:1);}if(e.key==='0')reset();
  };document.addEventListener('keydown',keys);
- const firstInteraction=()=>activate();root.addEventListener('pointerdown',firstInteraction);root.addEventListener('keydown',firstInteraction);
+ const firstInteraction=()=>activate();root.addEventListener('pointerdown',firstInteraction);root.addEventListener('touchend',firstInteraction,{passive:true});root.addEventListener('click',firstInteraction);root.addEventListener('keydown',firstInteraction);
  shield.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,pan:{...state.pan}};shield.setPointerCapture(e.pointerId);root.classList.add('book-panning');e.preventDefault();});
  shield.addEventListener('pointermove',e=>{if(!drag)return;state.pan={x:drag.pan.x+e.clientX-drag.x,y:drag.pan.y+e.clientY-drag.y};transform();});
  const endDrag=()=>{drag=null;root.classList.remove('book-panning');};shield.addEventListener('pointerup',endDrag);shield.addEventListener('pointercancel',endDrag);
@@ -98,7 +98,7 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
  for(const [name,fn]of [['touchstart',touchStart],['touchmove',touchMove],['touchend',touchEnd],['touchcancel',touchEnd]])stage.addEventListener(name,fn,{passive:false,capture:true});
  const observer=new ResizeObserver(()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>build());});observer.observe(stage);observer.observe(root);
  const hashChange=()=>{const n=Number(location.hash.match(/page=(\d+)/)?.[1])-1;if(Number.isInteger(n)&&n>=0&&n<pages.length&&!busy())book?.turnToPage(n);};window.addEventListener('hashchange',hashChange);
- function destroy(){if(destroyed)return;destroyed=true;cancelAnimationFrame(resizeFrame);observer.disconnect();removeGuards();book?.destroy();audio.destroy();document.removeEventListener('keydown',keys);document.removeEventListener('fullscreenchange',fullscreen);window.removeEventListener('hashchange',hashChange);window.removeEventListener('pagehide',pageHide);for(const [name,fn]of [['touchstart',touchStart],['touchmove',touchMove],['touchend',touchEnd],['touchcancel',touchEnd]])stage.removeEventListener(name,fn,true);root.removeEventListener('pointerdown',firstInteraction);root.removeEventListener('keydown',firstInteraction);}
+ function destroy(){if(destroyed)return;destroyed=true;cancelAnimationFrame(resizeFrame);observer.disconnect();removeGuards();book?.destroy();audio.destroy();document.removeEventListener('keydown',keys);document.removeEventListener('fullscreenchange',fullscreen);window.removeEventListener('hashchange',hashChange);window.removeEventListener('pagehide',pageHide);for(const [name,fn]of [['touchstart',touchStart],['touchmove',touchMove],['touchend',touchEnd],['touchcancel',touchEnd]])stage.removeEventListener(name,fn,true);root.removeEventListener('pointerdown',firstInteraction);root.removeEventListener('touchend',firstInteraction);root.removeEventListener('click',firstInteraction);root.removeEventListener('keydown',firstInteraction);}
  const pageHide=e=>{if(e.persisted)audio.pause();else destroy();};window.addEventListener('pagehide',pageHide);
  if(!pages.length){surface.replaceChildren();const empty=document.createElement('p');empty.textContent=t.empty;surface.append(empty);surface.setAttribute('aria-busy','false');$('book-status').textContent='';update();return {destroy};}
  // Load all original images once; the engine keeps its own HTML nodes for page curls.

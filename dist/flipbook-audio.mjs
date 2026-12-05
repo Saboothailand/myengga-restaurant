@@ -9,15 +9,20 @@ function youtubeAPI(){
   const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.onerror=()=>{youtubePromise=null;reject(Error('Video audio unavailable'));};document.head.append(script);
  });return youtubePromise;
 }
-export function createPageTurnPlayer(getId,isOn,{makeAudio=url=>new Audio(url),now=Date.now}={}){
- let last=-Infinity;const pool=new Map();
- return {play(){if(!isOn()||now()-last<120)return;let id=getId();if(id==='random')id=sounds[Math.floor(Math.random()*sounds.length)];if(!sounds.includes(id))return;last=now();
-  try{const url='/sounds/pb/'+id+'.mp3';let a=pool.get(url);if(!a){a=makeAudio(url);pool.set(url,a);}a.volume=.55;a.currentTime=0;a.play()?.catch(()=>{});}catch{}
- },destroy(){for(const a of pool.values()){a.pause();a.removeAttribute?.('src');}pool.clear();}};
+export function createPageTurnPlayer(getId,isOn,{makeAudio=url=>new Audio(url),now=Date.now,createContext=()=>{const C=globalThis.AudioContext||globalThis.webkitAudioContext;return C?new C():null;},fetchAudio=globalThis.fetch,onState=()=>{}}={}){
+ let last=-Infinity,context,destroyed=false;const pool=new Map(),buffers=new Map(),pending=new Map(),sources=new Set();
+ const selected=()=>{let id=getId();if(id==='random')id=sounds[Math.floor(Math.random()*sounds.length)];return sounds.includes(id)?id:null;};
+ function load(id){if(!context||!id)return Promise.resolve(null);if(buffers.has(id))return Promise.resolve(buffers.get(id));if(pending.has(id))return pending.get(id);const task=fetchAudio('/sounds/pb/'+id+'.mp3').then(r=>{if(!r.ok)throw Error('Sound unavailable');return r.arrayBuffer();}).then(b=>context.decodeAudioData(b)).then(buffer=>{if(!destroyed)buffers.set(id,buffer);return buffer;}).catch(()=>null);pending.set(id,task);return task;}
+ function prepare(){if(destroyed)return;try{if(context===undefined)context=createContext();if(context){const id=selected();if(getId()==='random')sounds.forEach(load);else load(id);}}catch{context=null;}}
+ function unlock(){prepare();if(context&&context.state!=='running'){try{context.resume()?.catch(()=>onState('blocked'));}catch{onState('blocked');}}}
+ function fallback(id){try{const url='/sounds/pb/'+id+'.mp3';let a=pool.get(url);if(!a){a=makeAudio(url);a.preload='auto';pool.set(url,a);}a.volume=.55;a.currentTime=0;const result=a.play();result?.then(()=>onState('playing')).catch(e=>onState(e.name==='NotAllowedError'?'blocked':'error'));}catch{onState('error');}}
+ function render(buffer){if(destroyed||!isOn())return;try{const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer;gain.gain.value=.55;source.connect(gain);gain.connect(context.destination);sources.add(source);source.onended=()=>{sources.delete(source);source.disconnect();gain.disconnect();};source.start();onState('playing');}catch{onState('error');}}
+ prepare();
+ return {unlock,play(){if(destroyed||!isOn()||now()-last<120)return;const id=selected();if(!id)return;last=now();unlock();if(!context){fallback(id);return;}const ready=load(id);let resumed;try{resumed=context.state==='running'?undefined:context.resume();}catch{fallback(id);return;}Promise.resolve(resumed).then(()=>ready).then(buffer=>{if(destroyed||!isOn())return;if(buffer&&context.state==='running')render(buffer);else fallback(id);}).catch(()=>{if(!destroyed&&isOn())fallback(id);});},destroy(){destroyed=true;for(const source of sources){try{source.stop();}catch{}}sources.clear();context?.close?.()?.catch(()=>{});for(const a of pool.values()){a.pause();a.removeAttribute?.('src');}pool.clear();buffers.clear();pending.clear();}};
 }
-export function createBookAudio(row,{AudioClass=globalThis.Audio,timers=globalThis,loadYouTube=youtubeAPI,origin=globalThis.location?.origin||'https://myengga.m31.app'}={}){
+export function createBookAudio(row,{AudioClass=globalThis.Audio,timers=globalThis,loadYouTube=youtubeAPI,origin=globalThis.location?.origin||'https://myengga.m31.app',onSoundState=()=>{}}={}){
  const config=audioFromRow(row);let soundOn=true,activated=false,armed=false,started=false,destroyed=false,delay,loop,music,player,holder,generation=0;
- const effect=createPageTurnPlayer(()=>config.pageTurnSound,()=>soundOn&&config.pageTurnSoundEnabled&&activated,{makeAudio:url=>new AudioClass(url)});
+ const effect=createPageTurnPlayer(()=>config.pageTurnSound,()=>soundOn&&config.pageTurnSoundEnabled&&activated,{makeAudio:url=>new AudioClass(url),onState:onSoundState});
  async function start(){
   if(destroyed||started||!config.bgMusicEnabled)return;started=true;const token=generation;
   try{
@@ -36,7 +41,7 @@ export function createBookAudio(row,{AudioClass=globalThis.Audio,timers=globalTh
    }else started=false;
   }catch{if(token===generation){started=false;armed=false;}}
  }
- function activate(){activated=true;if(!armed&&config.bgMusicEnabled&&config.bgMusicSourceType!=='none'){armed=true;delay=timers.setTimeout(start,config.bgMusicPlayDelaySeconds*1000);}}
+ function activate(){activated=true;if(soundOn&&config.pageTurnSoundEnabled)effect.unlock();if(!armed&&config.bgMusicEnabled&&config.bgMusicSourceType!=='none'){armed=true;delay=timers.setTimeout(start,config.bgMusicPlayDelaySeconds*1000);}}
  function pause(){generation++;timers.clearTimeout(delay);timers.clearInterval(loop);music?.pause();music?.removeAttribute?.('src');music=null;player?.destroy?.();player=null;holder?.remove();holder=null;started=false;armed=false;}
  return {config,soundAvailable:config.pageTurnSoundEnabled&&config.pageTurnSound!=='none',activate,pageTurn:()=>effect.play(),get soundOn(){return soundOn;},toggleSound(){soundOn=!soundOn;return soundOn;},pause,destroy(){destroyed=true;pause();effect.destroy();music?.removeAttribute?.('src');player?.destroy?.();holder?.remove();}};
 }

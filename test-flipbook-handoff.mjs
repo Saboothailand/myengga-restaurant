@@ -53,3 +53,15 @@ test('link overlays suppress swipes and engine propagation but allow one tap',()
 });
 
 test('mobile swipe threshold, vertical movement and edge taps stay distinct',()=>{assert.equal(touchNavigation(-40,5,200,390),1);assert.equal(touchNavigation(40,5,200,390),-1);assert.equal(touchNavigation(-30,2,200,390),0);assert.equal(touchNavigation(-40,70,200,390),0);assert.equal(touchNavigation(0,0,20,390),-1);assert.equal(touchNavigation(0,0,370,390),1);assert.equal(touchNavigation(0,0,195,390),0);});
+
+test('page audio preloads PCM and resumes the context on interaction before asynchronous flips',async()=>{
+ const states=[],tracks=[];let enabled=true,now=0,resumes=0,fetches=0,closed=0;
+ const context={state:'suspended',destination:{},resume(){resumes++;this.state='running';return Promise.resolve();},decodeAudioData:async()=>({duration:.45}),createBufferSource(){const source={connect(){},disconnect(){},start(){tracks.push(this);},stop(){}};return source;},createGain(){return {gain:{value:0},connect(){},disconnect(){}};},close(){closed++;return Promise.resolve();}};
+ const player=createPageTurnPlayer(()=> 'page-turn-soft-1',()=>enabled,{now:()=>now,createContext:()=>context,fetchAudio:async()=>{fetches++;return {ok:true,arrayBuffer:async()=>new ArrayBuffer(8)};},onState:s=>states.push(s),makeAudio:()=>{throw Error('No fallback expected');}});
+ await new Promise(resolve=>setImmediate(resolve));assert.equal(fetches,1);assert.equal(tracks.length,0);player.unlock();assert.equal(resumes,1);player.play();await new Promise(resolve=>setImmediate(resolve));assert.equal(tracks.length,1);assert.equal(states.at(-1),'playing');assert.equal(tracks[0].buffer.duration,.45);
+ now=50;player.play();await new Promise(resolve=>setImmediate(resolve));assert.equal(tracks.length,1);enabled=false;now=200;player.play();assert.equal(tracks.length,1);player.destroy();assert.equal(closed,1);
+});
+test('blocked audio reports the rejection and a later user gesture can retry',async()=>{
+ let blocked=true,now=0;const states=[];const player=createPageTurnPlayer(()=> 'page-turn-soft-1',()=>true,{now:()=>now,createContext:()=>null,makeAudio:()=>({play:()=>blocked?Promise.reject(Object.assign(Error(),{name:'NotAllowedError'})):Promise.resolve(),pause(){}}),onState:s=>states.push(s)});
+ player.play();await new Promise(resolve=>setImmediate(resolve));assert.equal(states.at(-1),'blocked');blocked=false;now=200;player.play();await new Promise(resolve=>setImmediate(resolve));assert.equal(states.at(-1),'playing');player.destroy();
+});
