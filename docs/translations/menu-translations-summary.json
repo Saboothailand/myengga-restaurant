@@ -1,0 +1,21 @@
+{
+  "menuCount": 111,
+  "unmatched": [],
+  "categoryCount": 11,
+  "variantCount": 114,
+  "requestCount": 12,
+  "blankCells": {
+    "ko": 0,
+    "th": 0,
+    "en": 0,
+    "my": 0
+  },
+  "initialDictionaryCopies": 98,
+  "copiedMyanmarLastRun": 0,
+  "languageCellsAdded": {
+    "ko": 125,
+    "th": 125,
+    "en": 137,
+    "my": 223
+  }
+}

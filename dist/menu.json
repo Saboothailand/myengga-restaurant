@@ -8,7 +8,16 @@
         "en": "Charcoal-grilled rib eye",
         "price": "750",
         "th": "สันนอกวัว",
-        "image": "assets/menu-001-v2.jpg"
+        "image": "assets/menu-001-v2.jpg",
+        "my": "အမဲနံရိုးအသားကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "2",
@@ -16,7 +25,16 @@
         "en": "Beef short ribs (unseasoned)",
         "price": "850",
         "th": "ซี่โครงเนื้อไม่หมัก",
-        "image": "assets/saenggalbi-v2.jpg"
+        "image": "assets/saenggalbi-v2.jpg",
+        "my": "အမဲနံရိုးကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "3",
@@ -24,7 +42,16 @@
         "en": "Beef short ribs (marinated)",
         "price": "750",
         "th": "ซี่โครงเนื้อหมัก",
-        "image": "assets/galbi-plated-v2.jpg"
+        "image": "assets/galbi-plated-v2.jpg",
+        "my": "နှပ်ထားသောအမဲနံရိုးကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "4",
@@ -32,7 +59,16 @@
         "en": "Flank steak",
         "price": "580",
         "th": "เนื้อส่วนกระบังลม",
-        "image": "assets/menu-004-v2.jpg"
+        "image": "assets/menu-004-v2.jpg",
+        "my": "အမဲဝမ်းဗိုက်သားကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "5",
@@ -40,7 +76,22 @@
         "en": "Braised beef ribs in soy sauce",
         "price": "S 850 · L 1,600",
         "th": "ซี่โครงเนื้อตุ๋นซีอิ๊ว",
-        "image": "assets/menu-005-v2.jpg"
+        "image": "assets/menu-005-v2.jpg",
+        "my": "ပဲငံပြာရည်အမဲနံရိုးနှပ်",
+        "variantLabels": [
+          {
+            "ko": "소",
+            "th": "เล็ก",
+            "en": "Small",
+            "my": "အသေး"
+          },
+          {
+            "ko": "대",
+            "th": "ใหญ่",
+            "en": "Large",
+            "my": "အကြီး"
+          }
+        ]
       },
       {
         "no": "6",
@@ -56,7 +107,15 @@
           "th": "ไส้หมูย่างถ่านหอมกรุ่น",
           "my": "မီးသွေးဖြင့် ကင်ထားသော ဝက်အူကင်"
         },
-        "roman": "Mak Chang"
+        "roman": "Mak Chang",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "7",
@@ -64,7 +123,16 @@
         "en": "Marinated L.A.-cut beef ribs",
         "price": "650",
         "th": "ซี่โครงเนื้อแอลเอหมัก",
-        "image": "assets/menu-007-v2.jpg"
+        "image": "assets/menu-007-v2.jpg",
+        "my": "L.A. အမဲနံရိုးကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "8",
@@ -72,7 +140,16 @@
         "en": "Grilled beef tongue",
         "price": "480",
         "th": "ลิ้นวัว",
-        "image": "assets/menu-008-v2.jpg"
+        "image": "assets/menu-008-v2.jpg",
+        "my": "အမဲလျှာကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "9",
@@ -80,7 +157,16 @@
         "en": "Thin-sliced rib meat",
         "price": "580",
         "th": "เนื้อซี่โครง",
-        "image": "assets/menu-009-v2.jpg"
+        "image": "assets/menu-009-v2.jpg",
+        "my": "အမဲနံရိုးသားပါးကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "10",
@@ -88,7 +174,16 @@
         "en": "Thin-sliced brisket",
         "price": "430",
         "th": "เนื้ออกวัวสไลซ์",
-        "image": "assets/menu-010-v2.jpg"
+        "image": "assets/menu-010-v2.jpg",
+        "my": "အမဲရင်ပုံသားပါးကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "11",
@@ -96,7 +191,16 @@
         "en": "Grilled minced beef patties",
         "price": "380",
         "th": "ต็อกคัลบี",
-        "image": "assets/menu-011-v2.jpg"
+        "image": "assets/menu-011-v2.jpg",
+        "my": "အမဲသားကြိတ်ကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "12",
@@ -104,7 +208,16 @@
         "en": "Bulgogi with vegetables",
         "price": "520",
         "th": "บูลโกกิผักรวม",
-        "image": "assets/menu-012-v2.jpg"
+        "image": "assets/menu-012-v2.jpg",
+        "my": "ဟင်းသီးဟင်းရွက်ပူလ်ဂိုဂီ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "12-1",
@@ -112,7 +225,16 @@
         "en": "Marinated beef",
         "price": "480",
         "th": "บูลโกกิ",
-        "image": "assets/bulgogi-v2.jpg"
+        "image": "assets/bulgogi-v2.jpg",
+        "my": "ပူလ်ဂိုဂီ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "13",
@@ -120,7 +242,16 @@
         "en": "Charcoal-grilled bulgogi",
         "price": "520",
         "th": "บูลโกกิย่างถ่าน",
-        "image": "assets/menu-014-v2.jpg"
+        "image": "assets/menu-014-v2.jpg",
+        "my": "မီးသွေးပူလ်ဂိုဂီ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "14",
@@ -128,10 +259,26 @@
         "en": "Korean beef tartare",
         "price": "420",
         "th": "ยุกฮเว",
-        "image": "assets/yukhoe-v2.jpg"
+        "image": "assets/yukhoe-v2.jpg",
+        "my": "ကိုရီးယားအမဲသားစိမ်းသုပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "beef"
+    "slug": "beef",
+    "names": {
+      "ko": "소고기",
+      "th": "เนื้อวัว",
+      "en": "Beef",
+      "my": "အမဲသား"
+    },
+    "my": "အမဲသား"
   },
   {
     "label": "돼지고기",
@@ -142,7 +289,16 @@
         "en": "Grilled pork belly",
         "price": "320",
         "th": "หมูสามชั้น",
-        "image": "assets/samgyeopsal-v2.jpg"
+        "image": "assets/samgyeopsal-v2.jpg",
+        "my": "ဝက်သုံးထပ်သားကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "16",
@@ -150,7 +306,16 @@
         "en": "Pork jowl",
         "price": "350",
         "th": "คอหมูส่วนมันแทรก",
-        "image": "assets/menu-017-v2.jpg"
+        "image": "assets/menu-017-v2.jpg",
+        "my": "ဝက်ပါးသားကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "17",
@@ -158,7 +323,16 @@
         "en": "Pork belly in sweet chili paste (not spicy)",
         "price": "320",
         "th": "หมูสามชั้นหมักโคชูจัง",
-        "image": "assets/menu-018-v2.jpg"
+        "image": "assets/menu-018-v2.jpg",
+        "my": "ငရုတ်နှစ်ဝက်သုံးထပ်သား",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "18",
@@ -166,7 +340,16 @@
         "en": "Pork shoulder butt",
         "price": "320",
         "th": "สันคอหมู",
-        "image": "assets/menu-019-v2.jpg"
+        "image": "assets/menu-019-v2.jpg",
+        "my": "ဝက်ပခုံးသားကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "19",
@@ -174,7 +357,16 @@
         "en": "Steamed pork with fresh kimchi",
         "price": "520",
         "th": "โพซัม",
-        "image": "assets/menu-020-v2.jpg"
+        "image": "assets/menu-020-v2.jpg",
+        "my": "ဝက်သားပေါင်းနှင့်ကင်ချီ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "20",
@@ -182,7 +374,16 @@
         "en": "Grilled pork spare ribs",
         "price": "320",
         "th": "ซี่โครงหมูไม่หมัก",
-        "image": "assets/menu-021-v2.jpg"
+        "image": "assets/menu-021-v2.jpg",
+        "my": "ဝက်နံရိုးကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "21",
@@ -190,10 +391,26 @@
         "en": "Marinated pork ribs",
         "price": "320",
         "th": "ซี่โครงหมูหมัก",
-        "image": "assets/menu-022-v2.jpg"
+        "image": "assets/menu-022-v2.jpg",
+        "my": "နှပ်ထားသောဝက်နံရိုးကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "pork"
+    "slug": "pork",
+    "names": {
+      "ko": "돼지고기",
+      "th": "เนื้อหมู",
+      "en": "Pork",
+      "my": "ဝက်သား"
+    },
+    "my": "ဝက်သား"
   },
   {
     "label": "구이",
@@ -204,7 +421,16 @@
         "en": "Boiled beef shank",
         "price": "430",
         "th": "เนื้อน่องลายต้ม",
-        "image": "assets/menu-023-v2.jpg"
+        "image": "assets/menu-023-v2.jpg",
+        "my": "အမဲခြေသလုံးသားပြုတ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "23",
@@ -212,7 +438,16 @@
         "en": "Marinated duck BBQ",
         "price": "330",
         "th": "เป็ดหมักย่าง",
-        "image": "assets/menu-024-v2.jpg"
+        "image": "assets/menu-024-v2.jpg",
+        "my": "ဘဲသားကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "24",
@@ -220,7 +455,16 @@
         "en": "Marinated chicken BBQ",
         "price": "280",
         "th": "ไก่หมักย่าง",
-        "image": "assets/menu-025-v2.jpg"
+        "image": "assets/menu-025-v2.jpg",
+        "my": "ကြက်သားကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "25",
@@ -228,7 +472,16 @@
         "en": "Sauced roast chicken",
         "price": "280",
         "th": "ไก่บูลโกกิ",
-        "image": "assets/menu-026-v2.jpg"
+        "image": "assets/menu-026-v2.jpg",
+        "my": "ကြက်ပူလ်ဂိုဂီ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "26",
@@ -236,7 +489,16 @@
         "en": "Grilled shrimp",
         "price": "350",
         "th": "กุ้งย่าง",
-        "image": "assets/menu-027-v2.jpg"
+        "image": "assets/menu-027-v2.jpg",
+        "my": "ပုစွန်ကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "27",
@@ -244,7 +506,16 @@
         "en": "Roasted capelin",
         "price": "280",
         "th": "ปลาไข่ย่าง",
-        "image": "assets/menu-028-v2.jpg"
+        "image": "assets/menu-028-v2.jpg",
+        "my": "ရှီရှာမိုငါးကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "28",
@@ -252,7 +523,16 @@
         "en": "Grilled marinated squid",
         "price": "290",
         "th": "ปลาหมึกหมักย่าง",
-        "image": "assets/menu-029-v2.jpg"
+        "image": "assets/menu-029-v2.jpg",
+        "my": "ကင်းမွန်ကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "29",
@@ -260,7 +540,16 @@
         "en": "Squid with vinegar chili sauce",
         "price": "450",
         "th": "ปลาหมึกลวก",
-        "image": "assets/menu-030-v2.jpg"
+        "image": "assets/menu-030-v2.jpg",
+        "my": "ကင်းမွန်ပြုတ်ချဉ်စပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "49",
@@ -268,10 +557,26 @@
         "en": "Grilled fish",
         "price": "280",
         "th": "ปลาย่าง",
-        "image": "assets/grilled-fish-v2.jpg"
+        "image": "assets/grilled-fish-v2.jpg",
+        "my": "ငါးကင်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "grill"
+    "slug": "grill",
+    "names": {
+      "ko": "구이",
+      "th": "อาหารย่าง",
+      "en": "Grilled dishes",
+      "my": "အကင်"
+    },
+    "my": "အကင်"
   },
   {
     "label": "탕",
@@ -291,7 +596,21 @@
           "th": "ซุปไก่ตุ๋นโสม",
           "my": "ဂျင်ဆင်းနှင့် ကြက်သားပြုတ်ဟင်းရည်"
         },
-        "commerceId": "8a202612-0400-4000-8000-000000000030"
+        "commerceId": "8a202612-0400-4000-8000-000000000030",
+        "variantLabels": [
+          {
+            "ko": "소",
+            "th": "เล็ก",
+            "en": "Small",
+            "my": "အသေး"
+          },
+          {
+            "ko": "대",
+            "th": "ใหญ่",
+            "en": "Large",
+            "my": "အကြီး"
+          }
+        ]
       },
       {
         "no": "31",
@@ -308,7 +627,15 @@
           "th": "ซุปซี่โครงเนื้อ",
           "my": "အမဲနံရိုးပြုတ်ဟင်းရည်"
         },
-        "commerceId": "8a202612-0400-4000-8000-000000000031"
+        "commerceId": "8a202612-0400-4000-8000-000000000031",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "32",
@@ -325,7 +652,15 @@
           "th": "ซุปหางวัวตุ๋น",
           "my": "အမဲအမြီးပြုတ်ဟင်းရည်"
         },
-        "commerceId": "8a202612-0400-4000-8000-000000000032"
+        "commerceId": "8a202612-0400-4000-8000-000000000032",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "33",
@@ -342,7 +677,15 @@
           "th": "ซุปกระดูกวัวน้ำขาว",
           "my": "အမဲအရိုးကို အချိန်ကြာကြာပြုတ်ထားသော ဟင်းရည်"
         },
-        "commerceId": "8a202612-0400-4000-8000-000000000033"
+        "commerceId": "8a202612-0400-4000-8000-000000000033",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "34",
@@ -359,7 +702,15 @@
           "th": "ซุปเนื้อฉีกและผักรสเผ็ด",
           "my": "အမဲသားနှင့် ဟင်းသီးဟင်းရွက် အစပ်ဟင်းရည်"
         },
-        "commerceId": "8a202612-0400-4000-8000-000000000034"
+        "commerceId": "8a202612-0400-4000-8000-000000000034",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "35",
@@ -376,7 +727,15 @@
           "th": "ซุปเนื้อสไตล์เกาหลีเสิร์ฟพร้อมข้าว",
           "my": "ကိုရီးယားအမဲသားဟင်းရည်နှင့် ထမင်း"
         },
-        "commerceId": "8a202612-0400-4000-8000-000000000035"
+        "commerceId": "8a202612-0400-4000-8000-000000000035",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "36",
@@ -384,7 +743,16 @@
         "en": "Spicy chicken soup",
         "price": "300",
         "th": "ซุปไก่เผ็ด",
-        "image": "assets/menu-032-v2.jpg"
+        "image": "assets/menu-032-v2.jpg",
+        "my": "ကြက်သားစပ်ဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "37",
@@ -392,7 +760,16 @@
         "en": "Soybean soup with cabbage and beef",
         "price": "300",
         "th": "ซุปผักกาดและเนื้อ",
-        "image": "assets/menu-033-v2.jpg"
+        "image": "assets/menu-033-v2.jpg",
+        "my": "အမဲသားဂေါ်ဖီပဲဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "38",
@@ -400,7 +777,16 @@
         "en": "Bean sprout kimchi soup",
         "price": "300",
         "th": "ซุปถั่วงอกกิมจิ",
-        "image": "assets/menu-034-v2.jpg"
+        "image": "assets/menu-034-v2.jpg",
+        "my": "ပဲပင်ပေါက်ကင်ချီဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "39",
@@ -408,7 +794,16 @@
         "en": "Dried pollack stew",
         "price": "350",
         "th": "ซุปปลาพอลล็อกแห้ง",
-        "image": "assets/menu-035-v2.jpg"
+        "image": "assets/menu-035-v2.jpg",
+        "my": "ငါးခြောက်ဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "40",
@@ -416,7 +811,16 @@
         "en": "Seafood soup (2–3 people)",
         "price": "1,300",
         "th": "ซุปทะเล",
-        "image": "assets/menu-036-v2.jpg"
+        "image": "assets/menu-036-v2.jpg",
+        "my": "ပင်လယ်စာဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "41",
@@ -424,7 +828,16 @@
         "en": "Pork bone soup with potato",
         "price": "380",
         "th": "ซุปกระดูกหมูมันฝรั่ง",
-        "image": "assets/gamjatang-v2.jpg"
+        "image": "assets/gamjatang-v2.jpg",
+        "my": "အာလူးဝက်ရိုးဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "46",
@@ -432,10 +845,26 @@
         "en": "Beef knee bone soup",
         "price": "350",
         "th": "ซุปเอ็นข้อเข่าวัว",
-        "image": "assets/menu-038-v2.jpg"
+        "image": "assets/menu-038-v2.jpg",
+        "my": "အမဲဒူးရိုးဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "soups"
+    "slug": "soups",
+    "names": {
+      "ko": "탕",
+      "th": "ซุป",
+      "en": "Soups",
+      "my": "ဟင်းရည်"
+    },
+    "my": "ဟင်းရည်"
   },
   {
     "label": "찌개",
@@ -446,7 +875,16 @@
         "en": "Soybean paste stew",
         "price": "250",
         "th": "ซุปเต้าเจี้ยวเกาหลี",
-        "image": "assets/menu-039-v2.jpg"
+        "image": "assets/menu-039-v2.jpg",
+        "my": "ပဲနှစ်ဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "43",
@@ -454,7 +892,16 @@
         "en": "Soft tofu stew",
         "price": "250",
         "th": "ซุปเต้าหู้อ่อน",
-        "image": "assets/menu-040-v2.jpg"
+        "image": "assets/menu-040-v2.jpg",
+        "my": "တို့ဟူးပျော့ဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "44",
@@ -462,7 +909,16 @@
         "en": "Kimchi stew with pork",
         "price": "250",
         "th": "ซุปกิมจิ",
-        "image": "assets/kimchi-stew-v2.jpg"
+        "image": "assets/kimchi-stew-v2.jpg",
+        "my": "ဝက်သားကင်ချီဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "45",
@@ -470,7 +926,16 @@
         "en": "Soy pulp stew",
         "price": "300",
         "th": "ซุปกากถั่วเหลือง",
-        "image": "assets/menu-042-v2.jpg"
+        "image": "assets/menu-042-v2.jpg",
+        "my": "ပဲဖတ်ဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "47",
@@ -478,7 +943,16 @@
         "en": "Army stew (2–3 people)",
         "price": "650",
         "th": "บูแดจิเก",
-        "image": "assets/menu-043-v2.jpg"
+        "image": "assets/menu-043-v2.jpg",
+        "my": "ဘူဒယ်ဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "48",
@@ -486,10 +960,26 @@
         "en": "Soybean stew with seafood",
         "price": "380",
         "th": "ซุปเต้าเจี้ยวทะเล",
-        "image": "assets/menu-044-v2.jpg"
+        "image": "assets/menu-044-v2.jpg",
+        "my": "ပင်လယ်စာပဲနှစ်ဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "stews"
+    "slug": "stews",
+    "names": {
+      "ko": "찌개",
+      "th": "ซุปหม้อร้อน",
+      "en": "Stews",
+      "my": "ဟင်းအိုး"
+    },
+    "my": "ဟင်းအိုး"
   },
   {
     "label": "면",
@@ -500,7 +990,16 @@
         "en": "Cold noodles in broth",
         "price": "300",
         "th": "บะหมี่เย็นน้ำ",
-        "image": "assets/mul-naengmyeon-v2.jpg"
+        "image": "assets/mul-naengmyeon-v2.jpg",
+        "my": "ဟင်းရည်ခေါက်ဆွဲအေး",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "51",
@@ -508,7 +1007,16 @@
         "en": "Spicy mixed cold noodles",
         "price": "300",
         "th": "บะหมี่เย็นยำเผ็ด",
-        "image": "assets/bibim-naengmyeon-v2.jpg"
+        "image": "assets/bibim-naengmyeon-v2.jpg",
+        "my": "ခေါက်ဆွဲအေးစပ်သုပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "52",
@@ -516,7 +1024,16 @@
         "en": "Cold noodles with raw fish",
         "price": "380",
         "th": "บะหมี่เย็นปลาดิบ",
-        "image": "assets/menu-047-v2.jpg"
+        "image": "assets/menu-047-v2.jpg",
+        "my": "ငါးစိမ်းခေါက်ဆွဲအေး",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "53",
@@ -524,7 +1041,16 @@
         "en": "Arrowroot cold noodles",
         "price": "380",
         "th": "บะหมี่เย็นเส้นแป้งคุดสุ",
-        "image": "assets/menu-048-v2.jpg"
+        "image": "assets/menu-048-v2.jpg",
+        "my": "ဥမြစ်ခေါက်ဆွဲအေး",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "54",
@@ -532,7 +1058,16 @@
         "en": "Warm noodle soup",
         "price": "300",
         "th": "บะหมี่น้ำร้อน",
-        "image": "assets/menu-049-v2.jpg"
+        "image": "assets/menu-049-v2.jpg",
+        "my": "ခေါက်ဆွဲဟင်းရည်ပူ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "55",
@@ -540,7 +1075,16 @@
         "en": "Cold soybean noodles",
         "price": "350",
         "th": "บะหมี่เย็นน้ำนมถั่วเหลือง",
-        "image": "assets/menu-050-v2.jpg"
+        "image": "assets/menu-050-v2.jpg",
+        "my": "ပဲနို့ခေါက်ဆွဲအေး",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "56",
@@ -548,10 +1092,26 @@
         "en": "Knife-cut noodles with seafood",
         "price": "300",
         "th": "บะหมี่เส้นสดทะเล",
-        "image": "assets/menu-051-v2.jpg"
+        "image": "assets/menu-051-v2.jpg",
+        "my": "ပင်လယ်စာလက်လုပ်ခေါက်ဆွဲ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "noodles"
+    "slug": "noodles",
+    "names": {
+      "ko": "면",
+      "th": "เส้น",
+      "en": "Noodles",
+      "my": "ခေါက်ဆွဲ"
+    },
+    "my": "ခေါက်ဆွဲ"
   },
   {
     "label": "밥 · 국",
@@ -562,7 +1122,16 @@
         "en": "Fish roe rice in stone bowl",
         "price": "300",
         "th": "ข้าวไข่ปลาในหม้อหิน",
-        "image": "assets/menu-052-v2.jpg"
+        "image": "assets/menu-052-v2.jpg",
+        "my": "ကျောက်အိုးငါးဥထမင်း",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "58",
@@ -570,7 +1139,16 @@
         "en": "Bibimbap with beef tartare",
         "price": "420",
         "th": "ข้าวยำเนื้อดิบ",
-        "image": "assets/menu-053-v2.jpg"
+        "image": "assets/menu-053-v2.jpg",
+        "my": "အမဲသားစိမ်းဘီဘင်ဘပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "59",
@@ -578,7 +1156,16 @@
         "en": "Bibimbap",
         "price": "300",
         "th": "ข้าวยำเกาหลี",
-        "image": "assets/menu-054-v2.jpg"
+        "image": "assets/menu-054-v2.jpg",
+        "my": "ဘီဘင်ဘပ်ထမင်းသုပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "60",
@@ -586,7 +1173,16 @@
         "en": "Stone pot bibimbap",
         "price": "300",
         "th": "ข้าวยำหม้อหิน",
-        "image": "assets/bibimbap-v2.jpg"
+        "image": "assets/bibimbap-v2.jpg",
+        "my": "ကျောက်အိုးဘီဘင်ဘပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "61",
@@ -594,7 +1190,16 @@
         "en": "Bulgogi bibimbap",
         "price": "420",
         "th": "ข้าวยำบูลโกกิ",
-        "image": "assets/menu-056-v2.jpg"
+        "image": "assets/menu-056-v2.jpg",
+        "my": "ပူလ်ဂိုဂီဘီဘင်ဘပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "62",
@@ -602,7 +1207,16 @@
         "en": "Kimchi stone pot bibimbap",
         "price": "300",
         "th": "ข้าวยำกิมจิหม้อหิน",
-        "image": "assets/menu-057-v2.jpg"
+        "image": "assets/menu-057-v2.jpg",
+        "my": "ကင်ချီကျောက်အိုးဘီဘင်ဘပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "63",
@@ -610,7 +1224,16 @@
         "en": "Squid bibimbap",
         "price": "350",
         "th": "ข้าวยำปลาหมึก",
-        "image": "assets/menu-058-v2.jpg"
+        "image": "assets/menu-058-v2.jpg",
+        "my": "ကင်းမွန်ဘီဘင်ဘပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "64",
@@ -618,7 +1241,16 @@
         "en": "Seaweed soup with beef",
         "price": "300",
         "th": "ซุปสาหร่ายเนื้อ",
-        "image": "assets/menu-059-v2.jpg"
+        "image": "assets/menu-059-v2.jpg",
+        "my": "ပင်လယ်ရေမှော်အမဲဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -626,10 +1258,26 @@
         "en": "Half ginseng chicken soup",
         "price": "350",
         "th": "ซุปไก่โสมครึ่งตัว",
-        "image": "assets/bangyetang-v2.jpg"
+        "image": "assets/bangyetang-v2.jpg",
+        "my": "ဂျင်ဆင်းကြက်သားဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "rice"
+    "slug": "rice",
+    "names": {
+      "ko": "밥 · 국",
+      "th": "ข้าวและซุป",
+      "en": "Rice & soup",
+      "my": "ထမင်းနှင့်ဟင်းရည်"
+    },
+    "my": "ထမင်းနှင့်ဟင်းရည်"
   },
   {
     "label": "요리 · 전",
@@ -640,7 +1288,16 @@
         "en": "Spicy stir-fried pork (not spicy)",
         "price": "450",
         "th": "หมูผัดซอสเผ็ด",
-        "image": "assets/menu-061-v2.jpg"
+        "image": "assets/menu-061-v2.jpg",
+        "my": "ဝက်သားစပ်ကြော်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "66",
@@ -648,7 +1305,16 @@
         "en": "Stir-fried kimchi with tofu",
         "price": "420",
         "th": "เต้าหู้กับกิมจิผัด",
-        "image": "assets/menu-062-v2.jpg"
+        "image": "assets/menu-062-v2.jpg",
+        "my": "တို့ဟူးနှင့်ကင်ချီကြော်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "67",
@@ -656,7 +1322,16 @@
         "en": "Glass noodles with vegetables",
         "price": "350",
         "th": "จับแช",
-        "image": "assets/japchae-v2.jpg"
+        "image": "assets/japchae-v2.jpg",
+        "my": "ဂျပ်ချဲပဲကြာဆံကြော်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "68",
@@ -664,7 +1339,16 @@
         "en": "Stir-fried octopus",
         "price": "480",
         "th": "ปลาหมึกสายผัด",
-        "image": "assets/menu-064-v2.jpg"
+        "image": "assets/menu-064-v2.jpg",
+        "my": "ရေဘဝဲစပ်ကြော်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "69",
@@ -672,7 +1356,16 @@
         "en": "Stir-fried squid",
         "price": "450",
         "th": "ปลาหมึกผัด",
-        "image": "assets/menu-065-v2.jpg"
+        "image": "assets/menu-065-v2.jpg",
+        "my": "ကင်းမွန်စပ်ကြော်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "70",
@@ -680,7 +1373,16 @@
         "en": "Seafood green onion pancake",
         "price": "350",
         "th": "แพนเค้กต้นหอมทะเล",
-        "image": "assets/pajeon-v2.jpg"
+        "image": "assets/pajeon-v2.jpg",
+        "my": "ပင်လယ်စာကြက်သွန်မြိတ်မုန့်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "71",
@@ -688,7 +1390,16 @@
         "en": "Mung bean pancake",
         "price": "300",
         "th": "แพนเค้กถั่วเขียว",
-        "image": "assets/menu-067-v2.jpg"
+        "image": "assets/menu-067-v2.jpg",
+        "my": "ပဲတီမုန့်ကြော်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "72",
@@ -696,7 +1407,16 @@
         "en": "Kimchi pancake",
         "price": "280",
         "th": "แพนเค้กกิมจิ",
-        "image": "assets/menu-068-v2.jpg"
+        "image": "assets/menu-068-v2.jpg",
+        "my": "ကင်ချီမုန့်ကြော်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "75",
@@ -704,10 +1424,26 @@
         "en": "Nine-section platter",
         "price": "750",
         "th": "คูจอลพัน",
-        "image": "assets/menu-069-v2.jpg"
+        "image": "assets/menu-069-v2.jpg",
+        "my": "ကိုးမျိုးစားစရာဗန်း",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "sides"
+    "slug": "sides",
+    "names": {
+      "ko": "요리 · 전",
+      "th": "อาหารจานพิเศษและแพนเค้ก",
+      "en": "Specialties & pancakes",
+      "my": "ဟင်းလျာနှင့်မုန့်ကြော်"
+    },
+    "my": "ဟင်းလျာနှင့်မုန့်ကြော်"
   },
   {
     "label": "분식",
@@ -718,7 +1454,16 @@
         "en": "Spicy rice cakes",
         "price": "250",
         "th": "ต็อกบกกี",
-        "image": "assets/menu-070-v2.jpg"
+        "image": "assets/menu-070-v2.jpg",
+        "my": "တော့ပိုကီဆန်မုန့်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "76",
@@ -726,7 +1471,16 @@
         "en": "Rice cake dumpling soup",
         "price": "300",
         "th": "ซุปต็อกและเกี๊ยว",
-        "image": "assets/menu-071-v2.jpg"
+        "image": "assets/menu-071-v2.jpg",
+        "my": "ဆန်မုန့်ဖက်ထုပ်ဟင်းရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "77",
@@ -734,7 +1488,16 @@
         "en": "Ramyeon with rice cake",
         "price": "200",
         "th": "รามยอนต็อก",
-        "image": "assets/menu-072-v2.jpg"
+        "image": "assets/menu-072-v2.jpg",
+        "my": "ဆန်မုန့်ရာမျွန်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "78",
@@ -742,7 +1505,16 @@
         "en": "Black bean noodles",
         "price": "280",
         "th": "จาจังมยอน",
-        "image": "assets/menu-073-v2.jpg"
+        "image": "assets/menu-073-v2.jpg",
+        "my": "ပဲမည်းခေါက်ဆွဲ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "79",
@@ -750,7 +1522,16 @@
         "en": "Seaweed rice rolls",
         "price": "200",
         "th": "คิมบับ",
-        "image": "assets/gimbap-v2.jpg"
+        "image": "assets/gimbap-v2.jpg",
+        "my": "ကင်မ်ဘပ်ထမင်းလိပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "73-1",
@@ -758,7 +1539,16 @@
         "en": "Cheese tteokbokki",
         "price": "350",
         "th": "ต็อกบกกีชีส",
-        "image": "assets/menu-075-v2.jpg"
+        "image": "assets/menu-075-v2.jpg",
+        "my": "ချိစ်တော့ပိုကီ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "79-1",
@@ -775,10 +1565,25 @@
           "en": "Gimbap filled with marinated beef",
           "th": "คิมบับไส้เนื้อหมักซอสคัลบี",
           "my": "အရသာနှပ်ထားသော အမဲသားပါ ကင်မ်ဘပ်"
-        }
+        },
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "snacks"
+    "slug": "snacks",
+    "names": {
+      "ko": "분식",
+      "th": "อาหารทานเล่น",
+      "en": "Korean snacks",
+      "my": "အဆာပြေ"
+    },
+    "my": "အဆာပြေ"
   },
   {
     "label": "회 · 별미",
@@ -789,7 +1594,16 @@
         "en": "Sliced raw fish, large",
         "price": "2,500",
         "th": "ปลาดิบรวม จานใหญ่",
-        "image": "assets/menu-076-v2.jpg"
+        "image": "assets/menu-076-v2.jpg",
+        "my": "ငါးစိမ်းလွှာ အကြီး",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "81",
@@ -797,7 +1611,16 @@
         "en": "Sliced raw fish, medium",
         "price": "1,800",
         "th": "ปลาดิบรวม จานกลาง",
-        "image": "assets/menu-077-v2.jpg"
+        "image": "assets/menu-077-v2.jpg",
+        "my": "ငါးစိမ်းလွှာ အလတ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "82",
@@ -805,7 +1628,16 @@
         "en": "Raw fish rice bowl",
         "price": "380",
         "th": "ข้าวหน้าปลาดิบ",
-        "image": "assets/menu-078-v2.jpg"
+        "image": "assets/menu-078-v2.jpg",
+        "my": "ငါးစိမ်းထမင်းသုပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "74",
@@ -813,7 +1645,16 @@
         "en": "Raw fish salad",
         "price": "490",
         "th": "ยำปลาดิบ",
-        "image": "assets/menu-079-v2.jpg"
+        "image": "assets/menu-079-v2.jpg",
+        "my": "ငါးစိမ်းသုပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "83",
@@ -821,7 +1662,16 @@
         "en": "Barley bibimbap",
         "price": "300",
         "th": "ข้าวยำข้าวบาร์เลย์",
-        "image": "assets/menu-080-v2.jpg"
+        "image": "assets/menu-080-v2.jpg",
+        "my": "မုယောဘီဘင်ဘပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "86",
@@ -829,7 +1679,16 @@
         "en": "Spicy marinated crab",
         "price": "700",
         "th": "ปูดองซอสเผ็ด",
-        "image": "assets/yangnyeom-gejang-v2.jpg"
+        "image": "assets/yangnyeom-gejang-v2.jpg",
+        "my": "ငရုတ်နှစ်ဂဏန်းနှပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "86",
@@ -837,7 +1696,16 @@
         "en": "Soy marinated crab",
         "price": "700",
         "th": "ปูดองซีอิ๊ว",
-        "image": "assets/ganjang-gejang-plated-v2.jpg"
+        "image": "assets/ganjang-gejang-plated-v2.jpg",
+        "my": "ပဲငံပြာရည်ဂဏန်းနှပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "87",
@@ -845,7 +1713,16 @@
         "en": "Soy marinated shrimp",
         "price": "390",
         "th": "กุ้งดองซีอิ๊ว",
-        "image": "assets/menu-083-v2.jpg"
+        "image": "assets/menu-083-v2.jpg",
+        "my": "ပဲငံပြာရည်ပုစွန်နှပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "84",
@@ -862,10 +1739,25 @@
           "en": "Fresh salmon marinated in soy sauce",
           "th": "แซลมอนหมักซีอิ๊วสไตล์เกาหลี",
           "my": "ကိုရီးယားပဲငံပြာရည်ဖြင့် အရသာနှပ်ထားသော ဆော်လမွန်"
-        }
+        },
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "sashimi"
+    "slug": "sashimi",
+    "names": {
+      "ko": "회 · 별미",
+      "th": "อาหารทะเลและเมนูพิเศษ",
+      "en": "Seafood & delicacies",
+      "my": "ငါးအစိမ်းနှင့် အထူးဟင်းလျာ"
+    },
+    "my": "ငါးအစိမ်းနှင့် အထူးဟင်းလျာ"
   },
   {
     "label": "음료 · 주류",
@@ -876,7 +1768,16 @@
         "en": "Soju",
         "price": "300",
         "th": "โซจู",
-        "image": "assets/soju-brand-v2.jpg"
+        "image": "assets/soju-brand-v2.jpg",
+        "my": "ဆိုဂျူး",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -884,7 +1785,22 @@
         "en": "Beer",
         "price": "150 / 170",
         "th": "เบียร์",
-        "image": "assets/menu-085-v2.jpg"
+        "image": "assets/menu-085-v2.jpg",
+        "my": "ဘီယာ",
+        "variantLabels": [
+          {
+            "ko": "옵션 1",
+            "th": "ตัวเลือก 1",
+            "en": "Option 1",
+            "my": "ရွေးချယ်မှု 1"
+          },
+          {
+            "ko": "옵션 2",
+            "th": "ตัวเลือก 2",
+            "en": "Option 2",
+            "my": "ရွေးချယ်မှု 2"
+          }
+        ]
       },
       {
         "no": "—",
@@ -892,7 +1808,16 @@
         "en": "Sapporo",
         "price": "200",
         "th": "เบียร์ซัปโปโร",
-        "image": "assets/menu-086-v2.jpg"
+        "image": "assets/menu-086-v2.jpg",
+        "my": "ဆပ်ပိုရိုဘီယာ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -900,7 +1825,16 @@
         "en": "Cass",
         "price": "250",
         "th": "เบียร์คาส",
-        "image": "assets/menu-087-v2.jpg"
+        "image": "assets/menu-087-v2.jpg",
+        "my": "ကက်စ်ဘီယာ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -915,7 +1849,15 @@
           "en": "Korean rice wine",
           "th": "เหล้าข้าวเกาหลี",
           "my": "ကိုရီးယား ဆန်အရက်"
-        }
+        },
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -923,7 +1865,16 @@
         "en": "Baekseju",
         "price": "450",
         "th": "แพคเซจู",
-        "image": "assets/menu-089-v2.jpg"
+        "image": "assets/menu-089-v2.jpg",
+        "my": "ဘက်ဆယ်ဂျူး",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -931,7 +1882,16 @@
         "en": "Bokbunja",
         "price": "800",
         "th": "ไวน์ราสป์เบอร์รีเกาหลี",
-        "image": "assets/menu-090-v2.jpg"
+        "image": "assets/menu-090-v2.jpg",
+        "my": "ဘုတ်ဘွန်ဂျာ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -939,7 +1899,16 @@
         "en": "Seoljungmae",
         "price": "600",
         "th": "เหล้าบ๊วยซอลจุงแม",
-        "image": "assets/menu-091-v2.jpg"
+        "image": "assets/menu-091-v2.jpg",
+        "my": "ဆောလ်ဂျုံမယ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -947,7 +1916,16 @@
         "en": "Chungha",
         "price": "490",
         "th": "ชองฮา",
-        "image": "assets/menu-092-v2.jpg"
+        "image": "assets/menu-092-v2.jpg",
+        "my": "ချောင်ဟာ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -963,7 +1941,15 @@
           "en": "Premium Korean distilled soju · 17% ABV",
           "th": "โซจูกลั่นพรีเมียมจากเกาหลี · แอลกอฮอล์ 17%",
           "my": "ကိုရီးယား ပရီမီယံ ပေါင်းခံဆိုဂျူ · 17%"
-        }
+        },
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -979,7 +1965,15 @@
           "en": "Premium Korean distilled soju · 25% ABV",
           "th": "โซจูกลั่นพรีเมียมจากเกาหลี · แอลกอฮอล์ 25%",
           "my": "ကိုရီးယား ပရီမီယံ ပေါင်းခံဆိုဂျူ · 25%"
-        }
+        },
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -995,7 +1989,15 @@
           "en": "Premium Korean distilled soju · 41% ABV",
           "th": "โซจูกลั่นพรีเมียมจากเกาหลี · แอลกอฮอล์ 41%",
           "my": "ကိုရီးယား ပရီမီယံ ပေါင်းခံဆိုဂျူ · 41%"
-        }
+        },
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -1003,7 +2005,16 @@
         "en": "Orange juice",
         "price": "50",
         "th": "น้ำส้ม",
-        "image": "assets/menu-094-v2.jpg"
+        "image": "assets/menu-094-v2.jpg",
+        "my": "လိမ္မော်ဖျော်ရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -1011,7 +2022,16 @@
         "en": "Ginseng tea",
         "price": "60",
         "th": "ชาโสม",
-        "image": "assets/menu-095-v2.jpg"
+        "image": "assets/menu-095-v2.jpg",
+        "my": "ဂျင်ဆင်းလက်ဖက်ရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -1019,7 +2039,16 @@
         "en": "Solomon's seal tea",
         "price": "40",
         "th": "ชารากตังกุยญี่ปุ่น",
-        "image": "assets/menu-096-v2.jpg"
+        "image": "assets/menu-096-v2.jpg",
+        "my": "ဒုန်ဂူလယ်လက်ဖက်ရည်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -1027,7 +2056,16 @@
         "en": "Sparkling water",
         "price": "50",
         "th": "โซดา",
-        "image": "assets/menu-097-v2.jpg"
+        "image": "assets/menu-097-v2.jpg",
+        "my": "ဆိုဒါ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -1035,7 +2073,16 @@
         "en": "Coke / Sprite",
         "price": "40",
         "th": "โค้ก / สไปรท์",
-        "image": "assets/coca-cola-v2.jpg"
+        "image": "assets/coca-cola-v2.jpg",
+        "my": "ကိုလာ / စပရိုက်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -1043,7 +2090,16 @@
         "en": "Rice",
         "price": "30",
         "th": "ข้าวสวย",
-        "image": "assets/menu-099-v2.jpg"
+        "image": "assets/menu-099-v2.jpg",
+        "my": "ထမင်းဖြူ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -1051,7 +2107,16 @@
         "en": "Water",
         "price": "20",
         "th": "น้ำเปล่า",
-        "image": "assets/menu-100-v2.jpg"
+        "image": "assets/menu-100-v2.jpg",
+        "my": "ရေ",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       },
       {
         "no": "—",
@@ -1059,9 +2124,25 @@
         "en": "Ice cream",
         "price": "60",
         "th": "ไอศกรีม",
-        "image": "assets/menu-101-v2.jpg"
+        "image": "assets/menu-101-v2.jpg",
+        "my": "ရေခဲမုန့်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
       }
     ],
-    "slug": "drinks"
+    "slug": "drinks",
+    "names": {
+      "ko": "음료 · 주류",
+      "th": "เครื่องดื่มและสุรา",
+      "en": "Drinks & spirits",
+      "my": "အချိုရည်နှင့်အရက်"
+    },
+    "my": "အချိုရည်နှင့်အရက်"
   }
 ]

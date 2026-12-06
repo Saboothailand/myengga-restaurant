@@ -197,11 +197,14 @@ function quantity(item,entry=null,entryIndex=-1){
   }
   form.append(requests);
  }
+ const noteLabel=el('label');
+ noteLabel.append(document.createTextNode(({ko:'주방 메모 (번역하지 않음)',th:'หมายเหตุถึงครัว (ไม่แปล)',en:'Kitchen note (not translated)',my:'မီးဖိုချောင်သို့ မှတ်ချက် (ဘာသာမပြန်ပါ)'})[lang]||'Kitchen note'));
+ const note=el('textarea');note.maxLength=200;note.value=entry?.note||'';note.rows=2;noteLabel.append(note);form.append(noteLabel);
  form.append(actions);
  form.onsubmit=event=>{
   event.preventDefault();
   // Keep the order API shape and preserve details on older cart entries.
-  const value={menuId:options.value,quantity:qty.input.valueAsNumber,unit:entry?.unit||'portion',note:entry?.note||'',requestOptionIds:requestInputs.filter(input=>input.checked).map(input=>input.value)};
+  const value={menuId:options.value,quantity:qty.input.valueAsNumber,unit:entry?.unit||'portion',note:note.value,requestOptionIds:requestInputs.filter(input=>input.checked).map(input=>input.value)};
   if(entryIndex>=0)cart[entryIndex]=value;
   else cart.push(value);
   requestId=crypto.randomUUID();

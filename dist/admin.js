@@ -29,11 +29,28 @@ async function menu(){
  const host=node('div');
  host.id='menu-rows';
  edit.append(filters,host);
+ edit.append(button('검토 CSV 번역 가져오기 · 미리보기',()=>importMenuTranslations()));
  renderMenuRows();
  edit.append(button('＋ 분류 추가',()=>{
   const name=prompt(adminText('새 분류 이름'));
   if(name?.trim()){data('menu').push({label:name.trim(),slug:'category-'+crypto.randomUUID().slice(0,8),items:[]});change();render()}
  }));
+}
+async function importMenuTranslations(){
+ try{
+  if(dirtyKeys.has('menu'))throw Error('기존 메뉴 변경을 먼저 저장한 뒤 번역 미리보기를 여세요.');
+  const seed=await fetch('/menu-translations.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('번역 자료를 읽을 수 없습니다.');return r.json()});
+  const {previewTranslationImport}=await import('./menu-translation-import.mjs');
+  const preview=previewTranslationImport(data('menu'),seed);
+  const dialog=node('dialog','pos-dialog'),title=node('h2',null,'번역 가져오기 미리보기'),list=node('pre',null,JSON.stringify(preview.changes,null,2));
+  list.style.cssText='max-height:55vh;overflow:auto;white-space:pre-wrap';
+  const close=button('닫기',()=>dialog.close()),save=button('현재 revision에 번역 반영',async()=>{
+   if(!await window.MGAdmin.confirm('미리본 번역만 저장할까요? 메뉴 번호·가격·사진·ID는 유지합니다.',{title:'번역 가져오기',accept:'반영'}))return;
+   save.disabled=true;try{const current=state.documents.menu;if(current.revision!==previewRevision)throw Error('메뉴가 바뀌었습니다. 미리보기를 다시 여세요.');const result=await api('/api/admin/document',{method:'PUT',body:JSON.stringify({key:'menu',revision:previewRevision,body:preview.menu})});state.documents.menu={revision:result.revision,body:preview.menu};dirtyKeys.delete('menu');dirty=dirtyKeys.size>0;dialog.close();renderMenuRows();status.textContent='번역을 revision 이력과 함께 저장했습니다.'}catch(e){status.textContent=e.message;save.disabled=false}
+  },'primary');
+  const previewRevision=state.documents.menu.revision;
+  dialog.append(title,node('p',null,'변경 '+preview.changes.length+'건 · 미일치 '+preview.unmatched.length+'건'),list,node('pre',null,JSON.stringify(preview.unmatched)),close,save);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+ }catch(e){status.textContent=e.message}
 }
 function menuCopyNode(tag,copy){
  const item=node(tag,null,copy.ko||copy.en||copy.th||'');
@@ -87,8 +104,7 @@ function renderMenuRows(){
   categoryFields.append(node('summary',null,'Edit category'));
   const fields=node('div','menu-meta-fields');
   fields.append(
-   input('분류 이름',category.label,v=>{category.my??=menuDefaults.categories[category.label];category.label=v}),
-   input('Burmese category name',category.my||menuDefaults.categories[category.label],v=>category.my=v),
+   ...menuLanguages.map(([lang,label])=>input(label+' category',category.names?.[lang]||(lang==='ko'?category.label:lang==='my'?category.my||menuDefaults.categories[category.label]:''),v=>{category.names??={ko:category.label};category.names[lang]=v;if(lang==='ko'){category.my??=menuDefaults.categories[category.label];category.label=v}if(lang==='my')category.my=v})),
   );
   categoryFields.append(fields);
   const add=button('Add product',()=>editMenuProduct(category,category.items.length));
@@ -143,7 +159,7 @@ function editMenuProduct(category,index,source){
  },'danger'):null;
  if(remove)actions.prepend(remove);
  dialog.addEventListener('cancel',event=>{if(save.disabled)event.preventDefault()});
- form.append(overview,descriptions,requestOptionsEditor(draft,()=>{}),error,actions);
+ form.append(overview,descriptions,variantLabelsEditor(draft),requestOptionsEditor(draft,()=>{}),error,actions);
  form.onsubmit=async event=>{
   event.preventDefault();
   if(save.disabled)return;
@@ -177,11 +193,17 @@ function editMenuProduct(category,index,source){
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
  dialog.showModal();
 }
+function variantLabelsEditor(item){
+ const section=node('details','menu-copy-editor');section.append(node('summary',null,'옵션명 · Variant labels (가격 순서)'));
+ const amounts=[...item.price.matchAll(/\d[\d,]*(?:\.\d{1,2})?/g)];
+ amounts.forEach((amount,index)=>{const fields=node('div','menu-fields');fields.append(node('strong',null,(index+1)+'. '+amount[0]+' THB'));for(const [lang,label]of menuLanguages)fields.append(input(label,item.variantLabels?.[index]?.[lang]||'',v=>{item.variantLabels??=[];item.variantLabels[index]??={};item.variantLabels[index][lang]=v},'text',()=>{}));section.append(fields)});
+ section.append(node('p',null,'가격의 옵션 수·순서를 바꾸면 저장 후 옵션 번역도 다시 확인하세요.'));return section;
+}
 function requestOptionsEditor(item,onEdit=change){
  const section=node('details','menu-request-editor');
  const summary=node('summary');
  const editor=node('div');
- const languageLabels={ko:'한국어',th:'ไทย',my:'မြန်မာ'};
+ const languageLabels={ko:'한국어',th:'ไทย',en:'English',my:'မြန်မာ'};
  const options=()=>menuRequests.menuRequestOptions(item);
  const updateSummary=()=>{summary.textContent='Special requests · '+options().length};
  const replace=value=>{item.requestOptions=value;onEdit();draw()};
@@ -213,7 +235,7 @@ function requestOptionsEditor(item,onEdit=change){
    );
   }
   actions.append(button('Add custom request',()=>{
-   replace([...current,{id:crypto.randomUUID(),ko:'',th:'',my:''}]);
+   replace([...current,{id:crypto.randomUUID(),ko:'',th:'',en:'',my:''}]);
    editor.querySelectorAll('.menu-request-row')[current.length]?.querySelector('input').focus();
   }));
   editor.append(actions);
@@ -328,7 +350,7 @@ async function orders(){
 async function tableService(section){
  const {mountGuestTables,mountKitchen}=await import('./table-service.mjs?v=4');
  if(tab!==section)return;
- return (section==='service'?mountGuestTables:mountKitchen)({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab===section});
+ await (section==='service'?mountGuestTables:mountKitchen)({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab===section});if(section==='kitchen'&&tab===section){const {mountKitchenSettings}=await import('./kitchen-admin.mjs');await mountKitchenSettings({host:edit,api,status,isCurrent:()=>tab===section})}
 }
 async function employees(){const {mountEmployees}=await import('./hr-admin.mjs?v=20261130-employee-cards');if(tab==='employees')return mountEmployees({host:edit,api,status,isCurrent:()=>tab==='employees'})}
 async function tables(){const {mountTables}=await import('./pos-admin.mjs?v=20261204-layout');if(tab==='tables')return mountTables({host:edit,api,status,mode:'tables',isCurrent:()=>tab==='tables'})}

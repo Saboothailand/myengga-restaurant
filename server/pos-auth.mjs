@@ -111,3 +111,29 @@ export async function loginCookie(req,env,e,role,device,direct=false){
  }
  return issue(req,env,data);
 }
+
+// Dedicated kitchen cookie: cannot authenticate staff/cashier/order/admin APIs.
+const kitchenCookieName='__Host-myengga_kitchen';
+const kitchenAge=30*86400;
+const kitchenCredential=e=>digest(e.id+'|'+e.body.pin_hash+'|'+(e.body.sessionVersion||0));
+export const clearKitchen=()=>cookie(kitchenCookieName,'',0);
+export async function issueKitchen(req,env,e){
+ return cookie(kitchenCookieName,await seal({id:e.id,role:'kitchen',credential:await kitchenCredential(e),expires:Date.now()+kitchenAge*1000},key(req,env)),kitchenAge);
+}
+export async function kitchenLogin(req,env,code,password){
+ need(typeof code==='string'&&/^[A-Za-z0-9_-]{1,30}$/.test(code)&&typeof password==='string'&&password.length<=100,401,'주방 아이디·비밀번호를 확인하세요.');
+ const limit='kitchen-login:'+await digest(store.company(env)+'|'+code+'|'+(req.headers.get('CF-Connecting-IP')||'local'));
+ await rate(env,limit,5,900);
+ const e=(await store.list(env,'kitchen_account')).find(e=>e.body.code===code);
+ need(e?.body.active&&await passwordVerify('m31-signature:'+store.company(env)+':'+password,e.body.pin_hash),401,'주방 아이디·비밀번호를 확인하세요.');
+ await env.DB.prepare('DELETE FROM rate_limits WHERE key=?').bind(limit).run();
+ return {who:{id:e.id,code:e.body.code,name:e.body.name,role:'kitchen'},cookie:await issueKitchen(req,env,e)};
+}
+export async function kitchenSession(req,env){
+ const session=await read(req,env,kitchenCookieName);
+ need(session?.role==='kitchen'&&session.id,401,'주방 로그인이 만료되었습니다. 자동 인쇄를 멈춥니다.');
+ const account=await store.get(env,session.id,'kitchen_account');
+ need(account?.body.active&&session.credential===await kitchenCredential(account),401,'주방 세션이 폐기되었습니다. 다시 로그인하세요.');
+ // Renew at most daily while in use. Every request still checks account revocation.
+ return {who:{id:account.id,code:account.body.code,name:account.body.name,role:'kitchen'},cookie:session.expires-Date.now()<29*86400000?await issueKitchen(req,env,account):null};
+}

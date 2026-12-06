@@ -1,4 +1,4 @@
-export const requestLanguages = ['ko', 'th', 'my'];
+export const requestLanguages = ['ko', 'th', 'en', 'my'];
 export const maxRequestOptions = 12;
 
 const presets = {
@@ -16,7 +16,8 @@ const presets = {
   'without-cucumber': ['오이 고명 빼기', 'ไม่ใส่แตงกวาโรยหน้า', 'အပေါ်က သခွားသီး မထည့်ပါနှင့်'],
 };
 
-export const requestPresets = Object.entries(presets).map(([id, [ko, th, my]]) => ({id, ko, th, my}));
+const englishRequests=["Less spicy", "Sauce on the side", "Dipping sauce on the side", "No spring onions", "No onions", "No sesame seeds", "No black pepper", "Broth on the side", "No ice", "Ice on the side", "No egg topping", "No cucumber topping"];
+export const requestPresets = Object.entries(presets).map(([id,[ko,th,my]],i)=>({id,ko,th,en:englishRequests[i],my}));
 const presetById = new Map(requestPresets.map(option => [option.id, option]));
 
 const assignments = new Map();
@@ -47,5 +48,5 @@ for (const [items, options] of [
 }
 
 export function menuRequestOptions(item) {
-  return item.requestOptions ?? (assignments.get(item.ko) ?? []).map(id => ({...presetById.get(id)}));
+  return (item.requestOptions ?? (assignments.get(item.ko) ?? []).map(id => ({...presetById.get(id)}))).map(option=>({...presetById.get(option.id),...option}));
 }

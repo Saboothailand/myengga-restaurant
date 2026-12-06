@@ -1,3 +1,4 @@
+import {kitchenAPI} from './kitchen-api.mjs';
 import {pageAudio} from './page-audio.mjs';
 import {menuBookView} from './menu-book.mjs';
 import {OrderSessionChanged,clear as clearOrderSession} from './pos-auth.mjs';
@@ -24,6 +25,8 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  if(req.method==='GET'&&p==='/myeongga/menu-book')return Response.redirect(u.origin+'/th/menu-book',302);
  if(['GET','HEAD'].includes(req.method)&&(p==='/downloads/Myeongga_Menu_15Pages.pdf'||p.startsWith('/assets/menu-book-20'))){const view=await menuBookView(env);if(!view||(p.endsWith('.pdf')&&!view.download_pdf_url))return new Response('Not found',{status:404});}
  if(p==='/menu-book-config.json')return new Response('Not found',{status:404});
+ const kitchen=await kitchenAPI(req,env);if(kitchen)return kitchen;
+ if(p==='/kitchen'){const r=await env.ASSETS.fetch(new Request(new URL('/kitchen.html',req.url),req));const h=new Headers(r.headers);h.set('Cache-Control','no-store');h.set('X-Robots-Tag','noindex,nofollow');return new Response(r.body,{status:r.status,headers:h})}
  const printing=await kitchenPrintAPI(req,env);if(printing)return printing;
  const pos=await posAPI(req,env);if(pos)return pos;
  if(req.method==='GET'&&/^\/(ko|th|en)(?:\/.*)?\/$/.test(p))return Response.redirect(u.origin+p.replace(/\/+$/,'')+u.search,301);

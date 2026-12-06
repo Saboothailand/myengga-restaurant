@@ -1,10 +1,12 @@
+import {buildKitchenTicketHtml} from './kitchen-ticket.mjs';
+import {printHtml80mm} from './print-80mm.mjs';
 import {btn,context,el,modal,table} from './pos-admin.mjs?v=table-service-3';
 import {formatBangkokTime} from './pos-time.mjs';
 
-function printView(title,content,receipt=false){
+function printView(title,content){
  const doc=document.implementation.createHTMLDocument(title);
  const css=doc.createElement('style');
- css.textContent=(receipt?'@page{size:80mm auto;margin:4mm}body{max-width:72mm}':'@page{margin:12mm}body{text-align:center}')
+ css.textContent='@page{margin:12mm}body{text-align:center}'
   +'body{font:15px/1.5 system-ui;margin:0 auto;color:#111}img{max-width:100%;width:70mm}h1{font-size:20px;margin:0}ul{padding-left:18px}li{margin-bottom:6px}';
  doc.head.append(css);
  doc.body.append(content);
@@ -126,7 +128,8 @@ export async function mountKitchen(options){
        await c.post('/api/pos/kitchen',{orderId:ticket.orderId,ticketId:ticket.id,action:'receive'});
        await draw();
       }
-      printView(ticket.number,ticketContent(ticket),true);
+      if(ticket.status==='printed'){const result=await c.post('/api/pos/kitchen',{orderId:ticket.orderId,ticketId:ticket.id,action:'reprint'});ticket.reprintCount=result.reprintCount}
+      const result=await printHtml80mm(buildKitchenTicketHtml(ticket,{printedAt:new Date().toISOString()}),{onWarning:message=>c.status.textContent=message});if(!result.fontVerified)c.status.textContent='폰트 미확인: 실제 출력 내용을 확인하세요.';
      }),'primary'));
      if(ticket.status==='received')actions.append(btn('Mark as printed',update('print')));
      else if(ticket.printedAt)card.append(el('p','Printed '+formatBangkokTime(ticket.printedAt)+' · '+ticket.printedBy));

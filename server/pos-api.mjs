@@ -1,5 +1,5 @@
 import {tableLayout,tableSnapshot} from './table-layout.mjs';
-import {guestTable,guestSessions,setGuestSession,preserveKitchenBaseline,queueKitchen,listKitchen,advanceKitchen,printBridgeEnabled} from './pos-service.mjs';
+import {guestTable,guestSessions,setGuestSession,preserveKitchenBaseline,queueKitchen,listKitchen,advanceKitchen,printBridgeEnabled,kitchenSettings} from './pos-service.mjs';
 import {floors,requireFloor,saveFloor} from './pos-floors.mjs';
 import {attendanceAPI} from './attendance.mjs';
 import {statisticsAPI} from './order-statistics.mjs';
@@ -144,17 +144,18 @@ export async function posAPI(req,env){
   if(old){need(old.body.employee.id===who.id&&old.body.requestHash===requestHash,409,'중복 요청의 내용이 다릅니다.');return json({order:viewOrder(old)})}
   const table=await dal.get(env,b.tableId,'table');need(table&&table.body.active,400,'테이블을 확인해 주세요.');need(!await dal.tableOrder(env,table.id),409,'이미 열린 주문이 있습니다. 추가 주문으로 진행해 주세요.');
   const c=await catalog(env);need(c.version===b.catalogVersion,409,'메뉴가 변경됐습니다. 메뉴를 다시 불러와 주세요.');const lines=linesFromCatalog(c,b.items,who),stamp=new Date(),receivedBy=await trace(req,env,who),data={status:'pending',source:guest?'table-qr':'staff',number:'MG-'+bangkokToday().replaceAll('-','')+'-'+b.requestId.slice(0,8).toUpperCase(),tableId:table.id,table:tableSnapshot(table.body),employee:{id:who.id,code:who.code||'admin',name:who.name,...(who.orderAccount?{employeeId:who.employeeId,orderAccountId:who.id}: {})},date:bangkokToday(),time:new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(stamp),lines,totalMinor:total(lines),confirmedRevision:0,requestHash,requests:{},receivedBy,events:[{action:'create',at:stamp.toISOString(),requestedBy:receivedBy,changes:changes([],lines)}]};
+  if((await kitchenSettings(env)).kitchen_ticket_trigger==='submit')queueKitchen(data,{},'confirm',stamp.toISOString());
   await dal.save(env,who.id,'order',id,data,null,'주문 접수');return json({order:viewOrder(await dal.get(env,id,'order'))},201)
  }
  if(p==='/api/pos/order'){
   const who=await orderOperator();if(req.method==='GET'){need(['cashier','manager'].includes(who.role),403);const r=await dal.get(env,u.searchParams.get('id'),'order');need(r,404);const history=await dal.history(env,who.id,'order',r.id);return json({order:orderView(r),history})}
   const b=await body(req,65536),r=await dal.get(env,b.id,'order');need(r,404);if(guest)need(b.action==='append'&&r.body.tableId===guest.table.id,403,'Only orders for this table can be added.');need(['append','confirm','correct','cancel','close','settle'].includes(b.action),400,'주문 작업을 확인해 주세요.');
-  let data=structuredClone(r.body),signer=who;
+  let data=structuredClone(r.body),signer=who,kitchenPrevious=r.body;
   if(b.action==='append'){
    need(!adminOrder,403,'Sign in as an employee to add items.');
    need(uuid(b.requestId),400);const hash=await digest(JSON.stringify({items:b.items,catalogVersion:b.catalogVersion}));
    if(data.requests?.[b.requestId]){need(data.requests[b.requestId]===hash,409);return json({order:viewOrder(r)})}
-   matchRevision(r,b.revision);need(['pending','confirmed'].includes(data.status),409,'종료된 주문에는 추가할 수 없습니다.');preserveKitchenBaseline(data);const c=await catalog(env);need(c.version===b.catalogVersion,409,'메뉴가 변경됐습니다. 메뉴를 다시 불러와 주세요.');data.lines.push(...linesFromCatalog(c,b.items,who));need(data.lines.length<=500,400);data.totalMinor=total(data.lines);data.status='pending';data.requests??={};need(Object.keys(data.requests).length<500,400);data.requests[b.requestId]=hash;
+   matchRevision(r,b.revision);need(['pending','confirmed'].includes(data.status),409,'종료된 주문에는 추가할 수 없습니다.');preserveKitchenBaseline(data);kitchenPrevious={...r.body,kitchenSent:data.kitchenSent};const c=await catalog(env);need(c.version===b.catalogVersion,409,'메뉴가 변경됐습니다. 메뉴를 다시 불러와 주세요.');data.lines.push(...linesFromCatalog(c,b.items,who));need(data.lines.length<=500,400);data.totalMinor=total(data.lines);data.status='pending';data.requests??={};need(Object.keys(data.requests).length<500,400);data.requests[b.requestId]=hash;
   }else{
    matchRevision(r,b.revision);
    if(['correct','cancel'].includes(b.action)){need(typeof b.reason==='string'&&b.reason.trim().length>=2&&b.reason.length<=300,400,'수정 사유를 입력해 주세요.');signer=await supervisor(req,env,b,who);need(['pending','confirmed'].includes(data.status),409,'종료된 주문은 변경할 수 없습니다.');
@@ -163,7 +164,7 @@ export async function posAPI(req,env){
   }
   const at=new Date().toISOString();
   if(data.status==='closed'&&r.body.status!=='closed')data.serviceClosedAt=at;
-  queueKitchen(data,r.body,b.action,at);
+  queueKitchen(data,kitchenPrevious,b.action==='append'&&(await kitchenSettings(env)).kitchen_ticket_trigger==='submit'?'confirm':b.action,at,who);
   const event={action:b.action,at,requestedBy:await trace(req,env,who),approvedBy:{id:signer.id,code:signer.code||'admin',name:signer.name,role:signer.role},reason:b.reason||'',changes:changes(r.body.lines,b.action==='cancel'?[]:data.lines)};data.lastAction={...event,by:signer.id};data.events=[...(data.events||[]),event];
   await dal.save(env,signer.id,'order',r.id,data,r,(b.reason||b.action)+(signer.id!==who.id?' · 요청 직원 '+who.id:''));return json({order:viewOrder(await dal.get(env,r.id,'order'))})
  }

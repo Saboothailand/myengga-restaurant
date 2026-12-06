@@ -1,3 +1,4 @@
+import {kitchenDelta,applyBrowserPrintAction} from '../dist/kitchen-print-state.mjs';
 import qrCode from 'qrcode-generator';
 import * as dal from './pos-dal.mjs';
 import {hex,need} from './security.mjs';
@@ -74,35 +75,28 @@ export async function setGuestSession(env,origin,actor,{tableId,action}){
  return {open:true,expires,url:url.href,svg:qr.createSvgTag(4,16)};
 }
 
-const kitchenLine=({id,name,variant,quantity,note,requestOptions})=>({id,name,variant,quantity,note,requestOptions});
+const kitchenLine=({id,name,variant,variantNames,quantity,note,requestOptions})=>({id,name,variant,variantNames,quantity,note,requestOptions});
 export function preserveKitchenBaseline(order){
  if(order.status==='confirmed'&&!order.kitchenSent)order.kitchenSent=order.lines.map(kitchenLine);
 }
 const kitchenAction=action=>({confirm:'Order',correct:'Correction',cancel:'Cancellation'})[action];
 
-export function queueKitchen(order,previous,action,at){
+export function queueKitchen(order,previous,action,at,employee=order.employee){
  if(!kitchenAction(action))return;
- if(action==='correct'&&order.status!=='confirmed')return;
+ if(action==='correct'&&order.status!=='confirmed'&&!previous.kitchenSent?.length)return;
  const sent=previous.kitchenSent||[];
  if(action!=='confirm'&&!sent.length)return;
  const next=action==='cancel'?[]:order.lines.map(kitchenLine);
- const oldById=new Map(sent.map(line=>[line.id,line]));
- const nextById=new Map(next.map(line=>[line.id,line]));
- const lines=[];
- for(const id of new Set([...oldById.keys(),...nextById.keys()])){
-  const old=oldById.get(id), current=nextById.get(id);
-  const difference=(current?.quantity||0)-(old?.quantity||0);
-  if(difference)lines.push({...current||old,quantity:difference});
- }
+ const lines=kitchenDelta(sent,next);
  if(!lines.length)return;
  order.kitchenSent=next;
  const tickets=order.kitchenTickets??=[];
- tickets.push({id:crypto.randomUUID(),kind:action==='confirm'&&sent.length?'Additional order':kitchenAction(action),status:'queued',at,lines});
+ tickets.push({id:crypto.randomUUID(),kind:action==='confirm'&&sent.length?'Additional order':kitchenAction(action),status:'queued',at,lines,...(employee?{employee:{id:employee.id,code:employee.code||'',name:employee.name||''}}:{})});
 }
 
 export function kitchenOrder(order){
- const {number,table,date,time,kitchenTickets}=order;
- return kitchenTickets?.map(ticket=>({...ticket,number,table,orderedAt:[date,time].filter(Boolean).join(' ')}))||[];
+ const {number,table,date,time,kitchenTickets,employee}=order;
+ return kitchenTickets?.map(ticket=>({...ticket,number,table,employee:ticket.employee||employee,orderedAt:[date,time].filter(Boolean).join(' ')}))||[];
 }
 
 export async function listKitchen(env){
@@ -110,7 +104,7 @@ export async function listKitchen(env){
   SELECT id, body FROM pos_records WHERE company_id=? AND site_id=? AND kind='order'
     AND deleted_at IS NULL AND json_type(body,'$.kitchenTickets')='array'
     AND (updated_at>=? OR EXISTS (
-      SELECT 1 FROM json_each(body,'$.kitchenTickets') WHERE json_extract(value,'$.status')!='printed'
+      SELECT 1 FROM json_each(body,'$.kitchenTickets') WHERE json_extract(value,'$.status')!='printed' OR json_extract(value,'$.printState') IN ('queued','printing','failed','unknown')
     )) ORDER BY updated_at DESC
  `).bind(dal.company(env),dal.site,new Date(Date.now()-2*86400000).toISOString()).all();
  return results.flatMap(({id,body})=>kitchenOrder(JSON.parse(body)).map(ticket=>({...ticket,orderId:id}))).sort((a,b)=>a.at.localeCompare(b.at));
@@ -119,12 +113,18 @@ export async function listKitchen(env){
 export const printBridgeEnabled=env=>typeof env.KITCHEN_PRINT_DEVICE_KEY==='string'&&env.KITCHEN_PRINT_DEVICE_KEY.length>=32;
 
 export async function advanceKitchen(env,who,{orderId,ticketId,action,result,jobId},bridge=false){
- const actions=bridge?['claim-print','print-result']:['receive','print','queue-print','release-print'];
+ const actions=bridge?['claim-print','print-result']:['receive','print','queue-print','release-print','reprint'];
  need(typeof orderId==='string'&&orderId.length<=80&&uuid(ticketId)&&actions.includes(action),400,'Choose an order ticket and an action.');
  const old=await dal.get(env,orderId,'order');
  const order=old&&structuredClone(old.body);
  const ticket=order?.kitchenTickets?.find(item=>item.id===ticketId);
  need(ticket,404,'Kitchen ticket not found.');
+ if(action==='reprint'){
+  need(ticket.status==='printed'&&!['queued','printing'].includes(ticket.printState),409,'인쇄 중인 작업을 먼저 확인하세요.');
+  ticket.reprintCount=(ticket.reprintCount||0)+1;
+  const event={action:'kitchen_reprint',ticketId,at:new Date().toISOString(),by:who.id,changes:[]};order.lastAction=event;order.events=[...(order.events||[]),event];
+  await dal.save(env,who.id,'order',orderId,order,old,'Kitchen manual reprint request');return {status:ticket.status,reprintCount:ticket.reprintCount};
+ }
  if(action!=='claim-print'&&(ticket.status==='printed'||(action==='receive'&&ticket.status==='received')))return {status:ticket.status};
  const at=new Date().toISOString(),actor={id:who.id,code:who.code,name:who.name,role:who.role};
  if(action==='receive'){
@@ -166,4 +166,24 @@ export async function advanceKitchen(env,who,{orderId,ticketId,action,result,job
  order.events=[...(order.events||[]),event];
  await dal.save(env,actor.id,'order',orderId,order,old,'Kitchen ticket '+action);
  return {status:ticket.status};
+}
+
+export async function browserKitchenAction(env,who,input){
+ const {orderId,ticketId}=input;
+ need(typeof orderId==='string'&&orderId.length<=80&&uuid(ticketId),400,'주문서 번호를 확인하세요.');
+ const old=await dal.get(env,orderId,'order');need(old,404,'주문을 찾을 수 없습니다.');
+ const order=structuredClone(old.body),index=order.kitchenTickets?.findIndex(t=>t.id===ticketId);need(index>=0,404,'티켓을 찾을 수 없습니다.');
+ const at=new Date().toISOString();
+ let ticket;try{ticket=applyBrowserPrintAction(order.kitchenTickets[index],{...input,owner:who.id,at})}catch(error){if(error.status===409)need(false,409,error.message);throw error}
+ if(input.action==='browser-claim'){ticket.receivedAt??=at;ticket.receivedBy??=who.name}
+ if(input.action==='browser-result'&&input.result==='printed')ticket.printedBy=who.name;
+ order.kitchenTickets[index]=ticket;
+ const event={action:'kitchen_'+input.action,ticketId,at,by:who.id,result:input.result||null,jobId:input.jobId,clientId:input.clientId,fontVerified:input.fontVerified===true,changes:[]};
+ order.lastAction=event;order.events=[...(order.events||[]),event];
+ await dal.save(env,who.id,'order',orderId,order,old,'Kitchen browser '+input.action);
+ return {...kitchenOrder(order).find(t=>t.id===ticketId),orderId};
+}
+export async function kitchenSettings(env){
+ const record=await dal.get(env,'kitchen-settings','policy');
+ return {revision:record?.revision||0,kitchen_ticket_trigger:record?.body.kitchen_ticket_trigger==='submit'?'submit':'confirm'};
 }

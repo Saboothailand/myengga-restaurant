@@ -1,3 +1,4 @@
+import {buildKitchenTicketHtml} from '../dist/kitchen-ticket.mjs';
 import {body,json,need,hex,digest} from './security.mjs';
 import {equal} from './vendor/gmp/accounts-security.mjs';
 import {get,company,site} from './pos-dal.mjs';
@@ -5,7 +6,7 @@ import {advanceKitchen,kitchenOrder,listKitchen,printBridgeEnabled} from './pos-
 
 const encoder=new TextEncoder();
 const printer={id:'m31-kitchen-printer',code:'printer',name:'M31 Print',role:'printer'};
-const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+
 
 async function receiptSignature(env,orderId,ticketId,jobId,expiry){
  const key=await crypto.subtle.importKey('raw',encoder.encode(env.KITCHEN_PRINT_DEVICE_KEY),{name:'HMAC',hash:'SHA-256'},false,['sign']);
@@ -19,17 +20,6 @@ async function verifyDevice(req,env){
  need(equal(await digest(auth.slice(7)),await digest(env.KITCHEN_PRINT_DEVICE_KEY)),401,'Connect the kitchen printer.');
 }
 
-function ticketHTML(ticket){
- const title=escapeHTML(ticket.kind+' · '+ticket.number);
- const table='Floor '+escapeHTML(ticket.table.floor)+' · Table '+escapeHTML(ticket.table.number);
- const lines=ticket.lines.map(line=>{
-  const description=[line.name?.th||line.name?.ko||line.name?.en,line.variant].filter(Boolean).join(' · ');
-  const notes=[...(line.requestOptions||[]).map(option=>option.th||option.ko),line.note].filter(Boolean).join(' · ');
-  return '<li><strong>'+escapeHTML((line.quantity<0?'−':'+')+Math.abs(line.quantity)+' × '+description)+'</strong>'+(notes?'<br>'+escapeHTML(notes):'')+'</li>';
- }).join('');
- const ordered=ticket.orderedAt?'<p>Order time (Bangkok): '+escapeHTML(ticket.orderedAt)+'</p>':'';
- return '<!doctype html><html lang="th"><meta charset="utf-8"><title>'+title+'</title><style>body{margin:12mm;font:17px/1.55 system-ui;color:#111}h1{font-size:24px}li{margin-bottom:8px}</style><main><h1>'+title+'</h1><p>'+table+'</p>'+ordered+'<ul>'+lines+'</ul></main></html>';
-}
 
 export async function kitchenPrintAPI(req,env){
  const u=new URL(req.url),path=u.pathname;
@@ -46,7 +36,7 @@ export async function kitchenPrintAPI(req,env){
   const ticket=order&&kitchenOrder(order.body).find(item=>item.id===ticketId&&item.status==='received'&&item.printState==='queued');
   need(ticket,409,'This print job has already been taken.');
   await advanceKitchen(env,printer,{orderId,ticketId,jobId,action:'claim-print'},true);
-  return new Response(ticketHTML(ticket),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private,no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'}});
+  return new Response(buildKitchenTicketHtml(ticket,{printedAt:new Date().toISOString()}),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private,no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'}});
  }
  await verifyDevice(req,env);
  if(path==='/api/device/ping'){
@@ -63,7 +53,7 @@ export async function kitchenPrintAPI(req,env){
    url.searchParams.set('exp',expiry);
    url.searchParams.set('job',jobId);
    url.searchParams.set('sig',await receiptSignature(env,ticket.orderId,ticket.id,jobId,expiry));
-   return {id:jobId,title:ticket.number+' · '+ticket.kind,print_url:url.href,paper:'A5',copies:1};
+   return {id:jobId,title:ticket.number+' · '+ticket.kind,print_url:url.href,paper:'80mm',copies:1};
   }));
   return json({jobs});
  }
