@@ -25,6 +25,7 @@
 | `server/web-commerce.mjs` | 변경. 상품/옵션 및 주문 품목에도 4개 언어 이름·옵션을 보존. 기존 commerce 저장 트랜잭션 재사용 |
 | `dist/menu-translation-import.mjs` | 신규 순수 함수. 운영 메뉴의 ID·번호·가격·사진을 건드리지 않는 번역 전용 미리보기 merge |
 | `dist/menu-translations.json` | 신규. 번역 가져오기용 seed 자료. request 프리셋을 항목별로 펼쳐 포함 |
+| `dist/admin.html`, `dist/admin-manuals.mjs`, `dist/admin-manuals.css` | 후속 추가. 관리자 하단·도움말의 주방 PC 매뉴얼, 7단계 목차·명령 복사·오류 대응·직접 확인표·인쇄/텍스트 저장. 새 API/DB 변경 없음 |
 | `dist/admin.js` | 변경. 분류·옵션·요청사항 4개 언어 편집, 번역 미리보기/승인 후 기존 인증 PUT document 저장, 주방 설정 mount |
 | `dist/order.mjs` | 변경. 선택형 주방 메모 textarea(200자). 기존 note 필드/API shape를 쓰며 입력 글자를 번역·trim하지 않음. 기존 로그인/테이블/바구니 흐름 유지 |
 | `dist/kitchen-ticket.mjs` | 신규 순수 렌더러. 브라우저와 Worker가 같은 dist 파일을 직접 import. DB·fetch 없음. 모든 언어 줄 lang/폰트, 80mm 박스·검정·큰 수량·옵션·요청·메모·재인쇄 표시 |
@@ -174,3 +175,7 @@ npm run dev
 5. 폰트는 같은 사이트 정적 파일로 제공한다. 첫 다운로드 전에 오프라인이면 로드할 수 없다. 완전한 offline-first 사이트/폰트 service worker는 이번에 넣지 않았다. 최대5초 후 미확인 표시로 인쇄할 수 있으므로 글자 확인이 필요하다.
 6. 미얀마어 원어민·실물 검수, API/브라우저 통합·기존 전체 회귀는 미실행이다. 허용된 새 순수 함수 테스트만 실행했다.
 7. Epson Server Direct Print 전송/ePOS/bitmap은 아직 구현하지 않았다. 새 transport가 공통 렌더러 결과와 같은 claim/result 계약을 사용하도록 확장할 수 있다. 기존 장치 큐는 유지했다.
+
+## 관리자 화면 매뉴얼 후속 추가
+
+2026-12-06 사용자 요청으로 관리자 화면 하단과 왼쪽 도움말에 설치 매뉴얼을 연결했다. `/admin?section=manuals`에서 로그인 후 열리며, 일반 콘텐츠 저장 버튼은 숨긴다. 문서 내용·크롬 실행 명령은 화면 안에서 확인하고 복사할 수 있다. 인쇄는 매뉴얼 본문만 A4로 출력하고 관리자 메뉴·툴바는 제외한다. 확인표는 운영 상태가 아니라 사용자의 직접 체크 기록이며 localStorage에만 저장한다. 새 테스트·빌드·운영 호출 없이 JS 문법·정적 연결만 확인했다. 배포/push 미실행.
