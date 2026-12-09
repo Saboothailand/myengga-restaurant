@@ -10,7 +10,7 @@
     "published_at": "2026-12-05T00:00:00Z",
     "starts_at": null,
     "expires_at": null,
-    "page_count": 15,
+    "page_count": 16,
     "category_slug": "myeongga",
     "document_slug": "menu-book"
   },
@@ -111,6 +111,19 @@
       "image_url": "/assets/menu-book-20261205-fonts/page-15.jpg",
       "overlays": [],
       "contact": null
+    },
+    {
+      "sort_order": 16,
+      "image_url": "/assets/menu-book-reservations-20261209.jpg",
+      "label": {
+        "ko": "예약하기",
+        "th": "จองโต๊ะ",
+        "en": "Reservations"
+      },
+      "reservation": true,
+      "overlays": [],
+      "contact": null,
+      "booking_form": true
     }
   ],
   "download_pdf_url": "/downloads/Myeongga_Menu_15Pages.pdf"

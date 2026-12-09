@@ -14,5 +14,7 @@
   "previewPrefix": "/assets/menu-book-20261205-fonts/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
   "pdfSha256": "efd910ae4d87296c295601a1b6ae14347f47a16d96e60af2d8ae5f853b7b425c",
-  "bytes": 23483983
+  "bytes": 23483983,
+  "onlinePages": 16,
+  "onlineReservationPage": "20261209: interactive booking form appended; approved 15-page print PDF unchanged"
 }

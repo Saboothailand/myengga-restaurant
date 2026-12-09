@@ -1,4 +1,4 @@
-import {mountMenuFlipbook} from './flipbook-runtime.mjs?v=20261205-sound5';
+import {mountMenuFlipbook} from './flipbook-runtime.mjs?v=20261209-inline';
 const language=window.__MG_PAGE?.language||document.documentElement.lang||'ko';
 const labels={ko:['표지','프리미엄 소고기','소고기','숯불구이','돼지고기','구이','탕류 1','탕류 2','찌개 · 구이','면류','밥 · 국','요리','별미','회 · 별미','음료 · 주류'],en:['Cover','Premium Beef','Beef','Korean BBQ','Pork','Grill','Soups 1','Soups 2','Stews & Grill','Noodles','Rice & Soup','Specialties','More Specialties','Sashimi & Specialties','Beverages & Spirits'],th:['ปก','เนื้อพรีเมียม','เนื้อวัว','ปิ้งย่างเกาหลี','เนื้อหมู','ปิ้งย่าง','ซุป 1','ซุป 2','สตูว์และปิ้งย่าง','เส้น','ข้าวและซุป','อาหารจานพิเศษ','อาหารจานพิเศษเพิ่มเติม','ซาชิมิและอาหารพิเศษ','เครื่องดื่มและสุรา']};
 const query=new URLSearchParams(location.search);

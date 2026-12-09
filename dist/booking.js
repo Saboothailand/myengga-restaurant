@@ -37,3 +37,18 @@
 
  document.addEventListener('languagechange',()=>{draw();connectionText()});draw();submit.disabled=true;
 })();
+
+// Deep link from the menu-book reservation page; reuse the existing booking dialog.
+if(new URLSearchParams(location.search).get("reserve")==="1")document.querySelector("[data-reserve]")?.click();
+
+if(new URLSearchParams(location.search).get('reservation_embed')==='1'){
+ const dialog=document.querySelector('#reserve-dialog');
+ const logo=document.createElement('img');logo.src='/assets/myeongga-calligraphy-gold.svg';logo.alt='명가 · Myeong Ga';logo.className='reservation-book-logo';dialog.prepend(logo);
+ const language=window.__MG_PAGE?.language||document.documentElement.lang;
+ dialog.querySelector('h2').textContent=({ko:'방문 예약하기',en:'Reserve a Table',th:'จองโต๊ะ'})[language]||'Reserve a Table';
+ const preview=dialog.querySelector('.seat-preview'),details=document.createElement('details'),summary=document.createElement('summary');
+ details.className='reservation-seat-details';summary.textContent=({ko:'좌석 사진 보기',en:'View seating photos',th:'ดูภาพที่นั่ง'})[language]||'View seating photos';
+ preview.before(details);details.append(summary,preview);
+ dialog.addEventListener('cancel',event=>event.preventDefault());
+ if(!dialog.open)document.querySelector('[data-reserve]')?.click();
+}
