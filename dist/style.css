@@ -203,3 +203,19 @@ body .site-header{z-index:50;}
 .site-footer .footer-bottom a{display:inline-flex;align-items:center;min-height:44px;font-size:12px;line-height:1.8;text-align:center}
 .site-footer .credits-button:hover,.site-footer .footer-bottom a:hover{color:var(--pale)}
 @media(max-width:760px){.site-footer{padding:30px 6% 22px}.site-footer .footer-main{flex-direction:column;gap:12px}.site-footer .footer-identity{flex-direction:column;gap:14px;text-align:center}.site-footer .brand .brand-logo{width:136px}.site-footer .footer-tagline{font-size:14px}.site-footer .footer-tools{column-gap:28px;row-gap:0}.site-footer .footer-bottom{flex-direction:column;gap:2px;margin-top:18px;padding-top:14px}.site-footer .footer-bottom a{min-height:40px}}
+
+/* Keep every hero slide full-bleed when an in-app browser resizes its viewport. */
+.hero{width:100%;max-width:none;min-width:0}
+.hero-slides,.hero-slide{width:100%;height:100%;min-width:0}
+.hero .hero-img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.hero-content{min-width:0;overflow-wrap:break-word}
+@media(max-width:760px){
+ .hero{margin-top:var(--header-height,80px);height:calc(100svh - var(--header-height,80px));min-height:540px;max-height:900px}
+ .hero .hero-img{inset:0;left:0!important;right:0;width:100%;height:100%}
+ .hero-content{left:6%;right:6%;max-width:none;top:48%;transform:translateY(-50%)}
+ .hero h1,.hero h2,html[lang=en] .hero h1,html[lang=en] .hero h2,html[lang=th] .hero h1,html[lang=th] .hero h2{font-size:clamp(26px,6.7vw,40px);line-height:1.5;letter-spacing:0;max-width:100%}
+ .hero-desc{font-size:clamp(12px,3.3vw,14px);line-height:1.8;max-width:100%}
+ .hero-content .eyebrow{font-size:clamp(9px,2.6vw,11px);letter-spacing:1px}
+ .hero-actions{flex-wrap:wrap;gap:16px;margin-top:24px}
+ .hero-bottom{left:6%;right:6%;bottom:20px;min-width:0}
+}
