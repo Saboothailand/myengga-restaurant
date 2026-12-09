@@ -210,7 +210,7 @@ body .site-header{z-index:50;}
 .hero .hero-img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
 .hero-content{min-width:0;overflow-wrap:break-word}
 @media(max-width:760px){
- .hero{margin-top:var(--header-height,80px);height:calc(100svh - var(--header-height,80px));min-height:540px;max-height:900px}
+ .hero{width:100vw;margin-top:var(--header-height,80px);height:clamp(420px,125vw,680px);min-height:0;max-height:none}
  .hero .hero-img{inset:0;left:0!important;right:0;width:100%;height:100%}
  .hero-content{left:6%;right:6%;max-width:none;top:48%;transform:translateY(-50%)}
  .hero h1,.hero h2,html[lang=en] .hero h1,html[lang=en] .hero h2,html[lang=th] .hero h1,html[lang=th] .hero h2{font-size:clamp(26px,6.7vw,40px);line-height:1.5;letter-spacing:0;max-width:100%}
@@ -218,4 +218,14 @@ body .site-header{z-index:50;}
  .hero-content .eyebrow{font-size:clamp(9px,2.6vw,11px);letter-spacing:1px}
  .hero-actions{flex-wrap:wrap;gap:16px;margin-top:24px}
  .hero-bottom{left:6%;right:6%;bottom:20px;min-width:0}
+}
+
+/* Mobile controls stay clear of the headline and menu action. */
+@media(max-width:760px){
+ .hero>.vertical,.hero .scroll-cue{display:none}
+ .hero .hero-arrow{top:auto;bottom:18px;transform:none;width:36px;height:36px}
+ .hero .hero-arrow.prev{left:auto;right:calc(6% + 44px)}
+ .hero .hero-arrow.next{right:6%}
+ .hero-bottom{right:calc(6% + 94px);bottom:20px;display:flex}
+ .hero .slide-controls{flex-wrap:wrap;gap:10px}
 }
