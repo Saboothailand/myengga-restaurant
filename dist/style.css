@@ -229,3 +229,18 @@ body .site-header{z-index:50;}
  .hero-bottom{right:calc(6% + 94px);bottom:20px;display:flex}
  .hero .slide-controls{flex-wrap:wrap;gap:10px}
 }
+
+/* Public pages must use the device layout width, including iOS in-app browsers. */
+html{width:100%;max-width:100%;min-width:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+body>main,body>section,body>footer{min-width:0;max-width:100%}
+.site-header{left:0;right:0;width:100%;max-width:100%}
+.section-pad,.intro,.history-layout,.visit,.visit-map-layout,.greeting,.event-layout{min-width:0}
+.section-pad>*,.intro>*,.history-layout>*,.visit>*,.visit-map-layout>*,.greeting>*,.event-layout>*{min-width:0}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+@media(max-width:760px){
+ .hero{width:100%;max-width:100%}
+ .site-footer .footer-tools{flex-wrap:wrap;max-width:100%}
+ .visit-info,.visit-details,.greeting-copy,.news-card-body{overflow-wrap:anywhere}
+ .restaurant-guide-table{table-layout:fixed;max-width:100%}
+}
