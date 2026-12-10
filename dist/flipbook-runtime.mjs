@@ -52,6 +52,13 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
  function navigate(direction){if(!book||busy())return;const range=visiblePages(state.index,pages.length,state.orientation==='landscape');if(direction<0?state.index<=0:range.at(-1)>=pages.length-1)return;activate();state.soundCued=true;audio.pageTurn();direction>0?book.flipNext('bottom'):book.flipPrev('bottom');}
  function makePage(p,index){
   const node=document.createElement('div');node.className='book-flip-page';node.dataset.density='soft';
+  if(p.booking_form===true){
+   const frame=document.createElement('iframe');frame.className='book-reservation-frame pb-page-overlay-hit';
+   frame.title=({ko:'방문 예약하기',th:'จองโต๊ะ',en:'Reserve a Table'})[language]||'Reserve a Table';
+   frame.src='/'+(['ko','th','en'].includes(language)?language:'th')+'?reserve=1&reservation_embed=1';
+   frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#292824;pointer-events:auto';
+   node.append(frame);return node;
+  }
   const img=new Image();img.src=p.image_url;img.alt=`${labels[index]||'Page'} — ${index+1} / ${pages.length}`;img.draggable=false;img.decoding='async';
   img.onerror=()=>{if(node.querySelector('.book-page-error'))return;const error=document.createElement('div');error.className='book-page-error pb-page-overlay-hit';const label=document.createElement('p');label.textContent=t.failed;const retry=document.createElement('button');retry.textContent=t.retry;retry.type='button';retry.onclick=()=>{error.remove();img.src=p.image_url;};error.append(label,retry);node.append(error);};
   node.append(img,renderOverlays(p));return node;

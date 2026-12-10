@@ -11,7 +11,16 @@
  for(const [id,step] of [['month-prev',-1],['month-next',1]])document.querySelector('#'+id).onclick=()=>{month.setMonth(month.getMonth()+step);draw()};
  date.addEventListener('change',()=>{if(date.value){month=new Date(date.value+'T12:00:00');month.setDate(1)}draw()});
  form.addEventListener('input',()=>requestId=crypto.randomUUID());
- function connectionText(){if(!ready)status.textContent=tr('예약 이메일 연결 준비 중입니다. 현재 온라인 접수는 아직 시작되지 않았습니다.');}
+ function connectionText(){
+  if(!ready)status.textContent=tr('예약 이메일 연결 준비 중입니다. 현재 온라인 접수는 아직 시작되지 않았습니다.');
+  if(new URLSearchParams(location.search).get('reservation_embed')!=='1')return;
+  document.querySelector('.reservation-connection')?.remove();
+  if(ready)return;
+  const notice=document.createElement('div');notice.className='reservation-connection';
+  const message=document.createElement('p');message.textContent=status.textContent;
+  const call=document.createElement('a');call.href='tel:+6622294658';call.className='button gold';call.textContent=({ko:'전화로 예약하기',en:'Call to reserve',th:'โทรจองโต๊ะ'})[window.i18n.language]||'Call to reserve';
+  notice.append(message,call);form.before(notice);
+ }
  fetch('/api/booking-config').then(r=>r.json()).then(c=>{ready=c.ready;submit.disabled=!ready;connectionText()}).catch(()=>{submit.disabled=true;connectionText()});
  form.addEventListener('submit',async e=>{e.preventDefault();if(!ready||!form.reportValidity())return;submit.disabled=true;status.textContent=tr('예약 요청을 보내고 있습니다.');const payload=Object.fromEntries(new FormData(form));payload.requestId=requestId;payload.consent=form.elements.consent.checked;try{const response=await fetch('/api/reservations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok)throw Error(result.error||'send_failed');status.textContent=tr('예약 요청이 전달되었습니다. 매장의 확인 연락을 기다려 주세요.');const link=document.querySelector('#booking-calendar');link.hidden=false;link.href=URL.createObjectURL(new Blob([result.calendar],{type:'text/calendar;charset=utf-8'}));link.download='myeongga-reservation.ics';link.textContent=tr('캘린더에 추가');form.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);}catch{status.textContent=tr('전송되지 않았습니다. 잠시 후 다시 시도해 주세요.');submit.disabled=false;}});
  const roomPhotos=[5,1,3,4].map(n=>({id:n===5?'image-5e5d28f9efb2':`image-room-floor-3-${n}`,src:`/assets/room-floor-3-${n}.jpg`,title:'3층 다목적 룸',category:'공간 안내'}));
@@ -37,3 +46,18 @@
 
  document.addEventListener('languagechange',()=>{draw();connectionText()});draw();submit.disabled=true;
 })();
+
+// Deep link from the menu-book reservation page; reuse the existing booking dialog.
+if(new URLSearchParams(location.search).get("reserve")==="1")document.querySelector("[data-reserve]")?.click();
+
+if(new URLSearchParams(location.search).get('reservation_embed')==='1'){
+ const dialog=document.querySelector('#reserve-dialog');
+ const logo=document.createElement('img');logo.src='/assets/myeongga-calligraphy-gold.svg';logo.alt='명가 · Myeong Ga';logo.className='reservation-book-logo';dialog.prepend(logo);
+ const language=window.__MG_PAGE?.language||document.documentElement.lang;
+ dialog.querySelector('h2').textContent=({ko:'방문 예약하기',en:'Reserve a Table',th:'จองโต๊ะ'})[language]||'Reserve a Table';
+ const preview=dialog.querySelector('.seat-preview'),details=document.createElement('details'),summary=document.createElement('summary');
+ details.className='reservation-seat-details';summary.textContent=({ko:'좌석 사진 보기',en:'View seating photos',th:'ดูภาพที่นั่ง'})[language]||'View seating photos';
+ preview.before(details);details.append(summary,preview);
+ dialog.addEventListener('cancel',event=>event.preventDefault());
+ if(!dialog.open)document.querySelector('[data-reserve]')?.click();
+}
