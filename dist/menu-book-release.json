@@ -1,5 +1,5 @@
 {
-  "version": "20261205-fonts",
+  "version": "20261211-vessels",
   "pages": 15,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -11,10 +11,11 @@
     "ThaiAndBaht": "Noto Serif Thai"
   },
   "salmon": "Natural pink correction retained",
-  "previewPrefix": "/assets/menu-book-20261205-fonts/page-",
+  "previewPrefix": "/assets/menu-book-20261211-vessels/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "efd910ae4d87296c295601a1b6ae14347f47a16d96e60af2d8ae5f853b7b425c",
-  "bytes": 23483983,
+  "pdfSha256": "2fa4a64be57e789ff5bd64a01932fc83682563021cdbb34d747fd6ef73e07695",
+  "bytes": 11162152,
   "onlinePages": 16,
-  "onlineReservationPage": "20261209: interactive booking form appended; approved 15-page print PDF unchanged"
+  "onlineReservationPage": "Interactive booking form retained as page 16",
+  "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe"
 }

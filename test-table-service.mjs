@@ -79,7 +79,7 @@ test('table QR stays scoped, follows cashier approval, and records kitchen recei
   await assert.rejects(()=>cashier('kitchen',{orderId:order.id,ticketId:added.id,action:'print'}),{status:409});
   const {jobs}=await (await print('/api/print-queue')).json();
   assert.equal(jobs.length,1);
-  assert.equal(jobs[0].paper,'A5');
+  assert.equal(jobs[0].paper,'80mm');
   const secondPoll=(await (await print('/api/print-queue')).json()).jobs[0];
   assert.notEqual(jobs[0].id,secondPoll.id);
   await assert.rejects(()=>print(jobs[0].print_url+'x',null,false),{status:401});
@@ -89,7 +89,8 @@ test('table QR stays scoped, follows cashier approval, and records kitchen recei
   const [accepted,rejected]=winner===0?[jobs[0],secondPoll]:[secondPoll,jobs[0]];
   const receiptHTML=await attempts[winner].value.text();
   assert.match(receiptHTML,/Table 1/);
-  assert.match(receiptHTML,/Order time \(Bangkok\):/);
+  assert.match(receiptHTML,/주문 \/ Order/);
+  assert.match(receiptHTML,/@page \{ margin: 0; size: 80mm auto;/);
   assert.equal(attempts[1-winner].reason.status,409);
   assert.equal((await cashier('kitchen')).find(t=>t.id===added.id).status,'received');
   assert.deepEqual(await (await print('/api/print-queue/'+rejected.id+'/done',{status:'failed'})).json(),{status:'ignored'});

@@ -92,12 +92,12 @@ test('administrator copy supports live locales, dynamic labels and personal text
  assert.equal(translateAdminText('직원 · $& QA','th'),'พนักงาน · $& QA');
  assert.equal(translateAdminText('김윤일','en'),'김윤일');
 });
-test('menu request choices belong to the selected product and preserve all three labels at checkout', async () => {
+test('menu request choices belong to the selected product and preserve all four labels at checkout', async () => {
  const f=await fixture({engine:'web-v1'});
  try {
   const menu=await catalog(f.env);
   const product=menu.categories[0].items[0],option=product.requestOptions[0];
-  assert.deepEqual(Object.keys(option).sort(),['id','ko','my','th']);
+  assert.deepEqual(Object.keys(option).sort(),['en','id','ko','my','th']);
   const tableId=f.table.id,catalogVersion=menu.version;
   const item={menuId:product.variants[0].id,quantity:2,unit:'portion',note:''};
   const draft=items=>f.call('/api/pos/cart',{tableId,catalogVersion,revision:0,items});
