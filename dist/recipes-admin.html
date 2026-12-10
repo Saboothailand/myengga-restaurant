@@ -1,19 +1,34 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>명가 · 레시피 관리</title><link rel="stylesheet" href="/admin.css?v=table-service-1"><link rel="icon" href="/favicon.svg"><script src="/device.js"></script><script src="/theme.js"></script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/admin-nav.css?v=20261130-brand"><script src="/admin-nav.js?v=20261130b" defer></script><script src="/admin-feedback.js?v=20261130b" defer></script>
 <style>
-.rc-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 1rem}.rc-tabs button[aria-pressed=true]{background:var(--ink,#1f1b16);color:#fff}
-.rc-tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}.rc-tools input[type=search]{flex:1;min-width:220px}
-.rc-table{width:100%;border-collapse:collapse}.rc-table th,.rc-table td{padding:.45rem .4rem;border-bottom:1px solid rgba(0,0,0,.1);text-align:left;vertical-align:top}.rc-table td.num{text-align:right;white-space:nowrap}
-.rc-cat{margin:1.2rem 0 .3rem;font-size:1.05rem}
-.rc-badge{display:inline-block;font-size:.78rem;padding:.05rem .5rem;border-radius:999px;border:1px solid currentColor}.rc-badge.selling{color:#2f6b3a}.rc-badge.seasonal{color:#8a5a00}.rc-badge.stopped{color:#777}.rc-badge.none{color:#a33}
-.rc-warn{color:#a33}.rc-high{color:#a33;font-weight:700}
-.rc-editor{border:1px solid rgba(0,0,0,.15);border-radius:12px;padding:1rem;margin:.6rem 0 1.4rem;background:rgba(255,255,255,.6)}
-.rc-editor fieldset{border:1px solid rgba(0,0,0,.1);border-radius:8px;margin:.8rem 0;padding:.6rem .8rem}.rc-editor legend{font-weight:700;padding:0 .3rem}
-.rc-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.35rem 0}.rc-row label{display:grid;gap:.2rem;font-size:.9rem}
+/* Recipe screen only. Colours follow the admin Black (default) / White theme. */
+:root{--rc-panel:#11100d;--rc-panel-2:#17140f;--rc-border:#403523;--rc-text:#eee4d0;--rc-muted:#c2b498;--rc-accent:#c5a365;--rc-on-accent:#17120a;--rc-warn:#ff9999;--rc-ok:#8fd19e;--rc-season:#e1c58f;--rc-off:#a8a8a8}
+html[data-theme=white]{--rc-panel:#fffdf8;--rc-panel-2:#f6f1e6;--rc-border:#c9b99b;--rc-text:#25231f;--rc-muted:#5f584c;--rc-accent:#b38b47;--rc-on-accent:#15110a;--rc-warn:#a32a2a;--rc-ok:#2f6b3a;--rc-season:#8a5a00;--rc-off:#6b6b6b}
+#rc-root,#rc-root *{box-sizing:border-box}#rc-root{color:var(--rc-text);min-width:0;max-width:100%}
+#rc-root input,#rc-root select,#rc-root textarea{max-width:100%;min-width:0}
+.rc-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 1rem}.rc-tabs button[aria-pressed=true],.rc-langs button[aria-pressed=true]{background:var(--rc-accent);color:var(--rc-on-accent);border-color:var(--rc-accent)}
+.rc-tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}.rc-tools input[type=search]{flex:1 1 220px}
+.rc-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rc-table{width:100%;border-collapse:collapse;color:var(--rc-text)}.rc-table th,.rc-table td{padding:.45rem .4rem;border-bottom:1px solid var(--rc-border);text-align:left;vertical-align:top}.rc-table th{color:var(--rc-muted);font-weight:600}.rc-table td.num{text-align:right;white-space:nowrap}
+.rc-cat{margin:1.2rem 0 .3rem;font-size:1.05rem;color:var(--rc-text)}
+.rc-badge{display:inline-block;font-size:.78rem;padding:.05rem .5rem;border-radius:999px;border:1px solid currentColor;white-space:nowrap}.rc-badge.selling{color:var(--rc-ok)}.rc-badge.seasonal{color:var(--rc-season)}.rc-badge.stopped{color:var(--rc-off)}.rc-badge.none{color:var(--rc-warn)}
+.rc-warn,.rc-cost .rc-warn{color:var(--rc-warn)}.rc-high{color:var(--rc-warn);font-weight:700}
+.rc-editor{border:1px solid var(--rc-border);border-radius:12px;padding:1rem;margin:.6rem 0 1.4rem;background:var(--rc-panel);color:var(--rc-text)}
+.rc-editor h2,.rc-editor legend,.rc-editor strong{color:var(--rc-text)}
+.rc-editor fieldset{border:1px solid var(--rc-border);border-radius:8px;margin:.8rem 0;padding:.6rem .8rem;background:var(--rc-panel-2);min-width:0}.rc-editor legend{font-weight:700;padding:0 .3rem}
+.rc-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.35rem 0}.rc-row label,.rc-editor label{display:grid;gap:.2rem;font-size:.9rem;color:var(--rc-text);min-width:0}
 .rc-row input,.rc-row select,.rc-editor textarea{font:inherit;padding:.4rem .5rem}.rc-editor textarea{width:100%;min-height:3.2em}
-.rc-line{display:grid;grid-template-columns:minmax(220px,2fr) 110px 50px minmax(120px,1fr) auto;gap:.4rem;align-items:center;margin:.25rem 0}
-.rc-step{display:grid;grid-template-columns:2rem 1fr auto;gap:.4rem;align-items:start;margin:.4rem 0}
-.rc-thumbs{display:flex;flex-wrap:wrap;gap:.5rem}.rc-thumbs figure{margin:0;position:relative}.rc-thumbs img{height:90px;border-radius:6px}.rc-thumbs button{position:absolute;top:2px;right:2px}
-.rc-langs{display:inline-flex;gap:.25rem}.rc-langs button[aria-pressed=true]{background:var(--ink,#1f1b16);color:#fff}
-.rc-cost{font-size:.92rem;color:#555}.rc-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-dialog.rc-history{max-width:640px;width:92vw}
-</style></head><body><header class="admin-header"><div class="admin-header-left"><a class="admin-brand" href="/th" target="_blank" rel="noopener" aria-label="명가 사이트"><img class="brand-logo" src="/assets/myeongga-calligraphy-gold.svg?v=2" alt="명가" width="180" height="56"></a><nav class="admin-header-actions" aria-label="Main navigation"><span>레시피 관리</span><a href="/recipes" target="_blank" rel="noopener">주방 레시피 화면 ↗</a><a href="/admin">관리자 ↗</a></nav></div><div class="admin-header-preferences"></div></header><div class="layout"><aside><nav class="admin-navigation"><section class="admin-nav-group"><h2><span>주문 관리</span><small>Orders</small></h2><a href="/admin?section=bookings"><span>예약</span><small>Reservations</small></a><a href="/admin?section=orders"><span>주문</span><small>Orders</small></a><a href="/admin?section=menu"><span>차림표 · 가격</span><small>Menu</small></a><a href="/admin/recipes" class="active"><span>레시피</span><small>Recipes</small></a><a href="/admin?section=tables"><span>테이블관리</span><small>Tables</small></a></section><section class="admin-nav-group"><h2><span>직원 관리</span><small>Staff</small></h2><a href="/admin?section=attendance"><span>출퇴근</span><small>Attendance</small></a><a href="/admin?section=employees"><span>직원</span><small>Employees</small></a><a href="/admin?section=payroll"><span>급여</span><small>Payroll</small></a></section></nav></aside><main><h1>레시피 관리 · Recipes</h1><p id="rc-status" role="status"></p><div id="rc-root"></div></main></div><script type="module" src="/recipes-admin.mjs?v=1"></script></body></html>
+.rc-line{display:grid;grid-template-columns:minmax(0,2fr) 6.5rem 2.5rem minmax(0,1fr) auto;grid-template-areas:"ref qty unit note del";gap:.4rem;align-items:center;margin:.25rem 0;padding:.3rem 0;border-bottom:1px dashed var(--rc-border)}
+.rc-line .rc-ref{grid-area:ref;width:100%}.rc-line .rc-qty{grid-area:qty;width:100%}.rc-line .rc-unit{grid-area:unit;color:var(--rc-muted)}.rc-line .rc-note{grid-area:note;width:100%}.rc-line .rc-del{grid-area:del}
+.rc-step{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.4rem;align-items:start;margin:.4rem 0}.rc-step-side{display:flex;flex-direction:column;gap:.3rem}
+.rc-thumbs{display:flex;flex-wrap:wrap;gap:.5rem}.rc-thumbs figure{margin:0;position:relative}.rc-thumbs img{height:90px;max-width:100%;border-radius:6px}.rc-thumbs button{position:absolute;top:2px;right:2px}
+.rc-editor img{max-width:100%}
+.rc-langs{display:inline-flex;flex-wrap:wrap;gap:.25rem;align-items:center}
+.rc-cost,.rc-help,.rc-editor small{font-size:.92rem;color:var(--rc-muted)}.rc-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+dialog.rc-history{max-width:640px;width:92vw;background:var(--rc-panel);color:var(--rc-text);border:1px solid var(--rc-border)}
+@media(max-width:700px){
+ .rc-editor{padding:.7rem}.rc-editor fieldset{padding:.5rem}
+ .rc-line{grid-template-columns:minmax(0,1fr) 2.5rem auto;grid-template-areas:"ref ref ref" "qty unit del" "note note note"}
+ .rc-step{grid-template-columns:1.6rem minmax(0,1fr)}.rc-step-side{grid-column:2;flex-direction:row;flex-wrap:wrap}
+ .rc-row>label{flex:1 1 100%}.rc-row>label input,.rc-row>label select{width:100%}
+}
+</style></head><body><header class="admin-header"><div class="admin-header-left"><a class="admin-brand" href="/th" target="_blank" rel="noopener" aria-label="명가 사이트"><img class="brand-logo" src="/assets/myeongga-calligraphy-gold.svg?v=2" alt="명가" width="180" height="56"></a><nav class="admin-header-actions" aria-label="Main navigation"><span>레시피 관리</span><a href="/recipes" target="_blank" rel="noopener">주방 레시피 화면 ↗</a><a href="/admin">관리자 ↗</a></nav></div><div class="admin-header-preferences"></div></header><div class="layout"><aside><nav class="admin-navigation"><section class="admin-nav-group"><h2><span>주문 관리</span><small>Orders</small></h2><a href="/admin?section=bookings"><span>예약</span><small>Reservations</small></a><a href="/admin?section=orders"><span>주문</span><small>Orders</small></a><a href="/admin?section=menu"><span>차림표 · 가격</span><small>Menu</small></a><a href="/admin/recipes" class="active"><span>레시피</span><small>Recipes</small></a><a href="/admin?section=tables"><span>테이블관리</span><small>Tables</small></a></section><section class="admin-nav-group"><h2><span>직원 관리</span><small>Staff</small></h2><a href="/admin?section=attendance"><span>출퇴근</span><small>Attendance</small></a><a href="/admin?section=employees"><span>직원</span><small>Employees</small></a><a href="/admin?section=payroll"><span>급여</span><small>Payroll</small></a></section></nav></aside><main><h1>레시피 관리 · Recipes</h1><p id="rc-status" role="status"></p><div id="rc-root"></div></main></div><script type="module" src="/recipes-admin.mjs?v=2"></script></body></html>
