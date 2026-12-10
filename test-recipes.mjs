@@ -1,0 +1,79 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import {fixture} from './test-support/pos-fixture.mjs';
+import {recipesAPI,costs} from './server/recipes.mjs';
+import worker from './server/worker.mjs';
+const run=async(req,env)=>{try{return await recipesAPI(req,env)}catch(e){return new Response(JSON.stringify({error:e.message}),{status:e.status||500})}};
+
+async function setup(){
+ const f=await fixture();f.sqlite.exec(await readFile('migrations/0006_recipes.sql','utf8'));
+ const local={...f.env,LOCAL_ADMIN:'true'};
+ const api=async(path,data)=>{const r=await run(new Request('http://localhost'+path,{method:data?'POST':'GET',headers:{Origin:'http://localhost','Content-Type':'application/json'},body:data?JSON.stringify(data):undefined}),local);return {status:r.status,data:await r.json()}};
+ const kitchen=async cookie=>{const r=await run(new Request('https://fixture.example/api/recipes',{headers:cookie?{Cookie:cookie}:{}}),f.env);return {status:r.status,data:await r.json()}};
+ return {f,api,kitchen};
+}
+const ok=r=>{assert.equal(r.status,200,JSON.stringify(r.data));return r.data};
+const name=ko=>({ko,th:'',en:ko+' en',my:''});
+
+test('recipe admin builds costs through shared preps and per-size variants',async()=>{const {f,api}=await setup();try{
+ const state=ok(await api('/api/admin/recipes'));
+ const sized=state.menu.flatMap(c=>c.items).find(i=>i.variants.length===2&&i.variants[0].label==='S');assert.ok(sized,'a menu item with S/L sizes');
+ const beef=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('소갈비'),unit:'g',packQuantity:1000,packPriceMinor:50000}}));
+ const soy=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('간장'),unit:'ml',packQuantity:1000,packPriceMinor:10000}}));
+ const sauce=ok(await api('/api/admin/recipes/prep',{data:{name:name('갈비 양념'),yieldQuantity:500,yieldUnit:'ml',lines:[{type:'ingredient',refId:soy.id,quantity:500}],steps:[{text:name('섞는다')}]}}));
+ const recipe=ok(await api('/api/admin/recipes/recipe',{data:{menuId:sized.id,status:'selling',variants:[{variantId:sized.variants[0].id,lines:[{type:'ingredient',refId:beef.id,quantity:300},{type:'prep',refId:sauce.id,quantity:100}]},{variantId:sized.variants[1].id,lines:[{type:'ingredient',refId:beef.id,quantity:600},{type:'prep',refId:sauce.id,quantity:200}]}],steps:[{text:name('굽는다')}],prepTimeMinutes:20}}));
+ const after=ok(await api('/api/admin/recipes'));const cost=after.recipes.find(r=>r.id===recipe.id).cost;
+ // S: 300g x 50 satang + 100ml sauce x 10 satang = 15,000 + 1,000
+ assert.equal(cost[0].totalMinor,16000);assert.equal(cost[1].totalMinor,32000);assert.equal(cost[0].priceMinor,sized.variants[0].priceMinor);assert.ok(cost[0].ratio>0);
+ assert.equal(after.preps.find(p=>p.id===sauce.id).cost.unitMinor,10);
+ // second live recipe for the same menu is refused
+ assert.equal((await api('/api/admin/recipes/recipe',{data:{menuId:sized.id,status:'selling',variants:[]}})).status,409);
+ // a variant from another menu item is refused
+ const other=after.menu.flatMap(c=>c.items).find(i=>i.id!==sized.id);
+ assert.equal((await api('/api/admin/recipes/recipe',{data:{menuId:other.id,status:'selling',variants:[{variantId:sized.variants[0].id,lines:[]}]}})).status,400);
+}finally{f.close()}});
+
+test('shared preps cannot loop and used ingredients cannot be archived',async()=>{const {f,api}=await setup();try{
+ const salt=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('소금'),unit:'g',packQuantity:1000,packPriceMinor:2000}}));
+ const a=ok(await api('/api/admin/recipes/prep',{data:{name:name('육수 A'),yieldQuantity:1000,yieldUnit:'ml',lines:[{type:'ingredient',refId:salt.id,quantity:10}]}}));
+ const b=ok(await api('/api/admin/recipes/prep',{data:{name:name('육수 B'),yieldQuantity:1000,yieldUnit:'ml',lines:[{type:'prep',refId:a.id,quantity:100}]}}));
+ const loop=await api('/api/admin/recipes/prep',{id:a.id,revision:a.revision,data:{name:name('육수 A'),yieldQuantity:1000,yieldUnit:'ml',lines:[{type:'prep',refId:b.id,quantity:100}]}});
+ assert.equal(loop.status,400);assert.match(loop.data.error,/서로/);
+ const blocked=await api('/api/admin/recipes/archive',{kind:'ingredient',id:salt.id,revision:salt.revision,reason:'테스트'});assert.equal(blocked.status,409);
+ // stale revision is refused
+ assert.equal((await api('/api/admin/recipes/ingredient',{id:salt.id,revision:salt.revision+5,data:{name:name('소금'),unit:'g',packQuantity:1000,packPriceMinor:2500}})).status,409);
+}finally{f.close()}});
+
+test('archive keeps the record and restore brings it back with history',async()=>{const {f,api}=await setup();try{
+ const state=ok(await api('/api/admin/recipes'));const item=state.menu[0].items[0];
+ const recipe=ok(await api('/api/admin/recipes/recipe',{data:{menuId:item.id,status:'seasonal',variants:[]}}));
+ ok(await api('/api/admin/recipes/archive',{kind:'recipe',id:recipe.id,revision:recipe.revision,reason:'메뉴 정리'}));
+ const row=f.sqlite.prepare('SELECT * FROM pos_records WHERE id=?').get(recipe.id);assert.ok(row.deleted_at,'soft deleted, not removed');
+ const archived=ok(await api('/api/admin/recipes')).archived.recipes;assert.equal(archived[0].id,recipe.id);
+ ok(await api('/api/admin/recipes/restore',{kind:'recipe',id:recipe.id,revision:archived[0].revision,reason:'다시 판매'}));
+ const back=ok(await api('/api/admin/recipes')).recipes.find(r=>r.id===recipe.id);assert.equal(back.status,'seasonal');assert.equal(back.revision,3);
+ const history=ok(await api('/api/admin/recipes/history?kind=recipe&id='+recipe.id)).history;assert.ok(history.length>=3);
+}finally{f.close()}});
+
+test('kitchen view needs a staff session and never carries prices',async()=>{const {f,api,kitchen}=await setup();try{
+ const state=ok(await api('/api/admin/recipes'));const item=state.menu[0].items[0];
+ const pork=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('삼겹살'),unit:'g',packQuantity:1000,packPriceMinor:31700,supplier:'비밀 거래처'}}));
+ ok(await api('/api/admin/recipes/recipe',{data:{menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[{type:'ingredient',refId:pork.id,quantity:200}]}],steps:[{text:name('굽기')}]}}));
+ assert.equal((await kitchen()).status,401);
+ for(const cookie of [f.dc+'; '+f.sc,f.cc]){
+  const view=ok(await kitchen(cookie));const text=JSON.stringify(view);
+  assert.equal(view.categories[0].items[0].variants[0].lines[0].quantity,200);
+  assert.doesNotMatch(text,/31700|packPrice|priceMinor|Minor|비밀 거래처|supplier|ratio/);
+ }
+}finally{f.close()}});
+
+test('staff cannot reach recipe admin and pages are not indexed',async()=>{const {f}=await setup();try{
+ const r=await run(new Request('https://fixture.example/api/admin/recipes',{headers:{Cookie:f.dc+'; '+f.sc}}),f.env);assert.equal(r.status,401);
+ const write=await run(new Request('https://fixture.example/api/admin/recipes/ingredient',{method:'POST',headers:{Origin:'https://fixture.example',Cookie:f.dc+'; '+f.sc,'Content-Type':'application/json'},body:'{}'}),f.env);assert.equal(write.status,401);
+ const robots=await (await worker.fetch(new Request('https://myengga.m31.app/robots.txt'),{APP_ORIGIN:'https://myengga.m31.app'})).text();assert.match(robots,/Disallow: \/recipes/);
+}finally{f.close()}});
+
+test('cost math leaves totals incomplete when a price is missing',()=>{
+ const menu=[{items:[{id:'m',variants:[{id:'m-0',priceMinor:10000}]}]}];
+ const c=costs({menu,ingredients:[{id:'i',body:{packQuantity:0,packPriceMinor:0}}],preps:[],recipes:[{id:'r',body:{menuId:'m',variants:[{variantId:'m-0',lines:[{type:'ingredient',refId:'i',quantity:1}]}]}}]});
+ assert.equal(c.recipe.r[0].complete,false);assert.equal(c.recipe.r[0].ratio,null);
+});

@@ -7,6 +7,7 @@ import {menuCopy,myCategories} from './menu-copy.mjs';
 import {createSnapshot} from './backups.mjs';
 import {kitchenPrintAPI} from './kitchen-print.mjs';
 import {posAPI} from './pos-api.mjs';
+import {recipesAPI} from './recipes.mjs';
 import {reservationCalendar} from './reservation-calendar.mjs';
 import {recordPageRequest} from './traffic.mjs';
 import {json,body,need,sameOrigin,digest,HttpError} from './security.mjs';
@@ -30,9 +31,10 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  if(p==='/kitchen'){const r=await env.ASSETS.fetch(new Request(new URL('/kitchen.html',req.url),req));const h=new Headers(r.headers);h.set('Cache-Control','no-store');h.set('X-Robots-Tag','noindex,nofollow');return new Response(r.body,{status:r.status,headers:h})}
  const printing=await kitchenPrintAPI(req,env);if(printing)return printing;
  const pos=await posAPI(req,env);if(pos)return pos;
+ const recipes=await recipesAPI(req,env);if(recipes)return recipes;
  if(req.method==='GET'&&/^\/(ko|th|en)(?:\/.*)?\/$/.test(p))return Response.redirect(u.origin+p.replace(/\/+$/,'')+u.search,301);
  if(req.method==='GET'&&p==='/sitemap.xml')return sitemap(env);
- if(req.method==='GET'&&p==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /table-order\nDisallow: /kitchen-print/\nDisallow: /search\nDisallow: /*?q=\nSitemap: '+env.APP_ORIGIN+'/sitemap.xml\n',{headers:{'Content-Type':'text/plain'}});
+ if(req.method==='GET'&&p==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /table-order\nDisallow: /kitchen-print/\nDisallow: /recipes\nDisallow: /search\nDisallow: /*?q=\nSitemap: '+env.APP_ORIGIN+'/sitemap.xml\n',{headers:{'Content-Type':'text/plain'}});
  if(req.method==='GET'&&p==='/llms.txt')return new Response('# Myeongga · Korean restaurant in Bangkok\n\nร้านอาหารเกาหลี โคเรียนทาวน์ สุขุมวิท 12 กรุงเทพฯ. Public restaurant information, Korean menu and prices in THB, seating and cultural activities.\n\n- Home: '+env.APP_ORIGIN+'/th\n- Menu: '+env.APP_ORIGIN+'/th/menu\n- Magazine: '+env.APP_ORIGIN+'/th/magazine\n- Contact: '+env.APP_ORIGIN+'/th/contact\n- Sitemap: '+env.APP_ORIGIN+'/sitemap.xml\n\nReservations require restaurant confirmation. Do not infer opening hours or live availability.\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}});
  if(req.method==='GET'&&/^\/(ko|th|en)(?:\/.*)?\/$/.test(p))return Response.redirect(u.origin+p.replace(/\/+$/,'')+u.search,301);
  if(req.method==='GET'&&p==='/downloads/Myeongga_Menu_15Pages_CoverA.pdf')return Response.redirect(u.origin+'/downloads/Myeongga_Menu_15Pages.pdf',302);
@@ -62,6 +64,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  }
  if(p.startsWith('/media/')){need(req.method==='GET',405);const key=p.slice(7);need(/^uploads\/[a-f0-9-]+\.(jpg|png|webp)$/.test(key),404);const object=await env.MEDIA.get(key);need(object,404);const headers=new Headers({'X-Content-Type-Options':'nosniff'});object.writeHttpMetadata(headers);return new Response(object.body,{headers})}
  if(['/order','/order.html','/table-order','/cashier','/cashier.html'].includes(p)){const response=await env.ASSETS.fetch(new Request(new URL(p.startsWith('/cashier')?'/cashier':'/order',req.url),req));const headers=new Headers(response.headers);headers.set('Cache-Control','no-store');headers.set('X-Robots-Tag','noindex,nofollow');return new Response(response.body,{status:response.status,headers})}
+ if(['/recipes','/recipes.html','/admin/recipes','/recipes-admin','/recipes-admin.html'].includes(p)){const response=await env.ASSETS.fetch(new Request(new URL(p==='/recipes'||p==='/recipes.html'?'/recipes':'/recipes-admin',req.url),req));const headers=new Headers(response.headers);headers.set('Cache-Control','no-store');headers.set('X-Robots-Tag','noindex,nofollow');return new Response(response.body,{status:response.status,headers})}
  if(p==='/admin'||p==='/admin.html'){const response=await env.ASSETS.fetch(new Request(new URL('/admin',req.url),req));const headers=new Headers(response.headers);headers.set('Cache-Control','no-store');headers.set('X-Robots-Tag','noindex, nofollow');return new Response(response.body,{status:response.status,headers})}
  if(p.startsWith('/api/'))throw new HttpError(404,'요청을 찾을 수 없습니다.');
  // site.json contains notification addresses. Serve only the public projection.
