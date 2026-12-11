@@ -4,10 +4,10 @@ import {recipePrintButton} from './recipe-print.mjs?v=20261211-m-codes';
 // Admin recipe editor. Admin session only; every save and archive asks first and reports the result.
 const root=document.querySelector('#rc-root'),status=document.querySelector('#rc-status');
 const logoutButton=document.querySelector('#rc-logout');
-logoutButton.onclick=async()=>{logoutButton.disabled=true;const signInURL=recipeSignInURL();try{await api('/api/auth/logout',{});state=null;editing=null;root.replaceChildren();logoutButton.hidden=true;location.replace(signInURL)}catch(e){notify('로그아웃하지 못했습니다. '+e.message,true);logoutButton.disabled=false}};
+logoutButton.onclick=async()=>{if(!await leaveEditor())return;logoutButton.disabled=true;const signInURL=recipeSignInURL();try{await api('/api/auth/logout',{});state=null;editing=null;root.replaceChildren();logoutButton.hidden=true;location.replace(signInURL)}catch(e){notify('로그아웃하지 못했습니다. '+e.message,true);logoutButton.disabled=false}};
 const LANGS=[['ko','한국어'],['en','English']];
 const ING_CATEGORIES=[['vegetable','야채'],['meat','고기'],['herb','허브'],['sauce','소스'],['other','기타']];
-let ingredientCategory='',pendingUploads=0;
+let ingredientCategory='',pendingUploads=0,saving=false,observedEditor=null,draftBaseline='';
 const unitCostText=n=>n==null?'단가 미등록':'฿'+(n/100).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:4});
 const UNITS=[['g','g'],['ml','ml'],['ea','개']];
 const STATUS=[['selling','판매 중'],['seasonal','시즌'],['stopped','판매 중단']];
@@ -26,6 +26,12 @@ function input(value,{type='text',step,min,width}={},onInput){const i=node('inpu
 function select(options,value,onChange){const s=node('select');for(const [v,l] of options){const o=node('option',null,l);o.value=v;s.append(o)}s.value=value??'';s.onchange=()=>onChange(s.value);return s}
 const notify=(m,e)=>window.MGAdmin?window.MGAdmin.notify(m,e):(status.textContent=m);
 const confirmAction=(m,o)=>window.MGAdmin?window.MGAdmin.confirm(m,o):Promise.resolve(confirm(m));
+const hasUnsavedChanges=()=>!!editing&&JSON.stringify(editing.draft)!==draftBaseline;
+window.addEventListener('beforeunload',event=>{if(hasUnsavedChanges()||pendingUploads||saving){event.preventDefault();event.returnValue=''}});
+async function leaveEditor(){
+ if(saving||pendingUploads){notify('저장 또는 사진 업로드가 끝날 때까지 기다려 주세요.',true);return false}
+ return !hasUnsavedChanges()||await confirmAction('아직 저장하지 않은 내용이 있습니다. 저장하지 않고 나갈까요?',{title:'미저장 내용 확인',accept:'저장하지 않고 나가기',danger:true});
+}
 async function api(path,data){
  const r=await fetch(path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json','X-Myengga-Device':window.__MG_DEVICE?.id||''},body:data?JSON.stringify(data):undefined});
  const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||'요청을 처리하지 못했습니다.');e.status=r.status;throw e}return d;
@@ -37,22 +43,23 @@ function recipeSignInURL(){
 async function load(){
  status.textContent='불러오는 중…';
  try{state=await api('/api/admin/recipes');logoutButton.hidden=false;status.textContent='';const menuId=new URLSearchParams(location.search).get('menu');if(!editing&&menuId){const item=items().find(i=>i.id===menuId);if(item){const record=recipeFor(menuId);editing={kind:'recipe',menuId,record:record?structuredClone(record):null,draft:record?draftFromRecipe(record,item):newRecipe(item)}}}render()}
- catch(e){state=null;logoutButton.hidden=true;root.replaceChildren();if(e.status===401){status.textContent='관리자 로그인이 필요합니다. ';const a=node('a',null,'관리자 화면에서 로그인');a.href=recipeSignInURL();status.append(a)}else status.textContent=e.message}
+ catch(e){state=null;logoutButton.hidden=true;root.replaceChildren();if(e.status===401){status.textContent='관리자 로그인이 필요합니다. ';const a=node('a',null,'관리자 화면에서 로그인');a.href=recipeSignInURL();status.append(a)}else status.textContent=e.message;status.append(button('다시 시도',()=>load()))}
 }
 const items=()=>state.menu.flatMap(c=>c.items);
 const recipeFor=menuId=>state.recipes.find(r=>r.menuId===menuId);
 const ingredient=id=>state.ingredients.find(i=>i.id===id),prep=id=>state.preps.find(p=>p.id===id);
 const refName=l=>(l.type==='ingredient'?ingredient(l.refId):prep(l.refId))?.name?.ko||'(보관됨)';
 const refUnit=l=>l.type==='ingredient'?ingredient(l.refId)?.unit:prep(l.refId)?.yieldUnit;
-function linesCost(lines){let total=0,complete=true;for(const l of lines){const u=l.type==='ingredient'?ingredient(l.refId)?.unitCostMinor:prep(l.refId)?.cost?.unitMinor;if(u===null||u===undefined||!(Number(l.quantity)>0)){complete=false;continue}total+=u*Number(l.quantity)}return {total,complete}}
+function linesCost(lines){let total=0,complete=lines.length>0;for(const l of lines){const u=l.type==='ingredient'?ingredient(l.refId)?.unitCostMinor:prep(l.refId)?.cost?.unitMinor;if(u===null||u===undefined||!(Number(l.quantity)>0)){complete=false;continue}total+=u*Number(l.quantity)}return {total,complete}}
 const resolveCostLine=line=>{const ref=line.type==='ingredient'?ingredient(line.refId):prep(line.refId);return ref?{name:ref.name,unit:ref.unit||ref.yieldUnit,unitCostMinor:line.type==='ingredient'?ref.unitCostMinor:ref.cost?.unitMinor}:null};
 const ratioClass=r=>r!==null&&r>=40?'rc-high':'';
 
 // ---------- lists ----------
 function render(){
  if(!state)return;
+ if(editing!==observedEditor){observedEditor=editing;draftBaseline=editing?JSON.stringify(editing.draft):''}
  const tabs=node('nav','rc-tabs');tabs.setAttribute('aria-label','레시피 관리 메뉴');tabs.onscroll=()=>{tabScroll=tabs.scrollLeft};
- for(const [k,l] of [['recipes','레시피'],['costs','레시피 집계'],['ingredients','재료 관리'],['preps','소스·육수'],['archive','보관함']]){const b=button(l,()=>{if(!(editing?.kind==='recipe'&&['recipes','costs'].includes(k)&&['recipes','costs'].includes(tab)))editing=null;tab=k;query='';render()});b.setAttribute('aria-pressed',String(tab===k));tabs.append(b)}
+ for(const [k,l] of [['recipes','레시피'],['costs','레시피 집계'],['ingredients','재료 관리'],['preps','소스·육수'],['archive','보관함']]){const b=button(l,async()=>{if(k===tab)return;const keep=editing?.kind==='recipe'&&['recipes','costs'].includes(k)&&['recipes','costs'].includes(tab);if(!keep){if(!await leaveEditor())return;editing=null}tab=k;query='';render()});b.setAttribute('aria-pressed',String(tab===k));tabs.append(b)}
  const body=node('div');
  if(editing)body.append(editing.kind==='recipe'?recipeEditor():editing.kind==='prep'?prepEditor():ingredientEditor());
  else if(tab==='recipes'||tab==='costs')body.append(recipeList());
@@ -222,19 +229,26 @@ function uploadButton(label,onUrl,{camera=false}={}){
 }
 function editorShell(title,parts,onSave,record,kind){
  const box=node('div','rc-editor'),heading=node('h2',null,title);if(kind==='recipe')heading.append(node('span','rc-heading-version',record?'V'+record.revision:'미작성'));box.append(heading,...parts);
- const actions=node('div','rc-actions');actions.append(button('저장',onSave,'primary'),button('취소',()=>{editing=null;render()}));
+ const actions=node('div','rc-actions');actions.append(button('저장',onSave,'primary'),button('취소',async()=>{if(!await leaveEditor())return;editing=null;render()}));
  if(record){if(kind==='recipe')actions.append(button('저장된 내용 보기',()=>showRecipe(record)));actions.append(button('버전 관리',()=>history(kind,record)),button('보관(삭제)',()=>archive(kind,record),'danger'))}
  box.append(actions);return box;
 }
-const cleanLines=lines=>lines.filter(l=>l.refId);
 async function save(path,payload,label){
+ if(saving)return;
  if(pendingUploads){notify('사진 업로드가 끝난 뒤 저장해 주세요.',true);return}
- if(payload.data.lines)payload.data={...payload.data,lines:cleanLines(payload.data.lines)};
- if(payload.data.variants)payload.data={...payload.data,variants:payload.data.variants.map(v=>({...v,lines:cleanLines(v.lines)}))};
- if(!await confirmAction(label+'을(를) 저장할까요?'))return;
- try{await api(path,payload);notify(label+'을(를) 저장했습니다.');editing=null;await load()}catch(e){notify(e.message,true)}
+ const rows=payload.data.variants?payload.data.variants.flatMap(v=>v.lines):payload.data.lines||[];
+ if(rows.some(l=>!l.refId)){notify('재료를 선택하지 않은 줄이 있습니다. 재료를 선택하거나 해당 줄을 빼 주세요.',true);return}
+ const snapshot=structuredClone(payload),locks=[];
+ saving=true;
+ for(const selector of ['button','input','select','textarea'])for(const control of root.querySelectorAll(selector)){locks.push([control,control.disabled]);control.disabled=true}
+ try{
+  if(!await confirmAction(label+'을(를) 저장할까요?'))return;
+  await api(path,snapshot);notify(label+'을(를) 저장했습니다.');editing=null;await load();
+ }catch(e){notify(e.message,true)}finally{saving=false;for(const [control,disabled] of locks)control.disabled=disabled}
 }
+
 async function archive(kind,record){
+ if(editing&&!await leaveEditor())return;
  if(!await confirmAction(KIND_LABEL[kind]+'을(를) 보관함으로 옮길까요? 지워지지 않고 보관함에서 다시 복원할 수 있습니다.',{danger:true,title:'보관 전 확인',accept:'보관'}))return;
  try{await api('/api/admin/recipes/archive',{kind,id:record.id,revision:record.revision,reason:'관리자 화면에서 보관'});notify('보관함으로 옮겼습니다.');editing=null;await load()}catch(e){notify(e.message,true)}
 }
@@ -252,6 +266,7 @@ function dialog(title){const d=node('dialog','rc-history');d.append(node('h2',nu
 function showRecipe(record){const d=dialog('레시피 보기');d.append(reader(record,{revision:record.revision,date:record.updatedAt}),printButton(record,{revision:record.revision,date:record.updatedAt}),button('버전 관리',()=>history('recipe',record)),button('닫기',()=>d.close()));d.showModal()}
 function showConfirmed(record){const d=dialog('확정 레시피');d.append(node('p','rc-help','확정일 '+recipeDate(record.confirmed.date)),reader(record.confirmed.snapshot,{revision:record.confirmed.version,date:record.confirmed.sourceDate}),printButton(record.confirmed.snapshot,{revision:record.confirmed.version,date:record.confirmed.sourceDate}),button('닫기',()=>d.close()));d.showModal()}
 async function confirmVersion(record,h,current,dialogNode){
+ if(!await leaveEditor())return;
  if(!await confirmAction('v'+h.revision+'을 확정 레시피로 지정할까요? 주방 보기에는 이 버전이 표시되며, 이후 초안 수정은 확정본에 영향을 주지 않습니다.',{title:'확정 레시피 지정',accept:'확정'}))return;
  try{await api('/api/admin/recipes/confirm',{id:record.id,revision:record.revision,version:h.revision,releaseRevision:current?.releaseRevision||0});dialogNode.close();editing=null;await load();notify('v'+h.revision+'을 확정 레시피로 지정했습니다.')}catch(e){notify(e.message,true)}
 }

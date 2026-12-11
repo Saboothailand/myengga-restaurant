@@ -331,3 +331,17 @@ test('basic ingredient initialization preserves matching user ingredients, price
   const {ensureIngredientStarters}=await import('./server/recipe-ingredients.mjs');await ensureIngredientStarters({...f.env,COMPANY_ID:'another-company'},'fixture');const rows=f.sqlite.prepare("SELECT COUNT(*) n FROM pos_records WHERE company_id='another-company' AND kind='recipe_ingredient'").get();assert.equal(rows.n,136);assert.equal(ok(await api('/api/admin/recipes')).ingredients.length,136);
  }finally{f.close()}
 });
+
+test('changing the unit of an ingredient or shared prep in use is rejected without altering stored quantities or prices',async()=>{
+ const {f,api}=await setup();try{
+  const state=ok(await api('/api/admin/recipes')),item=state.menu[0].items[0],salt=state.ingredients.find(i=>i.name.ko==='소금');
+  const prep=ok(await api('/api/admin/recipes/prep',{data:{name:name('단위 보존 양념'),yieldQuantity:1000,yieldUnit:'ml',lines:[{type:'ingredient',refId:salt.id,quantity:10}]}}));
+  const changed=await api('/api/admin/recipes/ingredient',{id:salt.id,revision:salt.revision,data:{...salt,unit:'ea'}});assert.equal(changed.status,409);assert.match(changed.data.error,/단위/);
+  ok(await api('/api/admin/recipes/recipe',{data:{menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[{type:'prep',refId:prep.id,quantity:20}]}]}}));
+  const p=ok(await api('/api/admin/recipes')).preps.find(p=>p.id===prep.id);assert.equal((await api('/api/admin/recipes/prep',{id:p.id,revision:p.revision,data:{...p,yieldUnit:'g'}})).status,409);
+  const after=ok(await api('/api/admin/recipes'));assert.equal(after.ingredients.find(i=>i.id===salt.id).unit,'g');assert.equal(after.preps.find(i=>i.id===prep.id).yieldUnit,'ml');assert.equal(after.recipes[0].variants[0].lines[0].quantity,20);
+ }finally{f.close()}
+});
+test('an empty recipe or sauce has an incomplete cost instead of a complete zero total',()=>{
+ const c=costs({menu:[],ingredients:[],preps:[{id:'p',body:{lines:[],yieldQuantity:1000}}],recipes:[{id:'r',body:{menuId:'m',variants:[{variantId:'v',lines:[]}]}}]});assert.equal(c.prep.p.complete,false);assert.equal(c.prep.p.unitMinor,null);assert.equal(c.recipe.r[0].complete,false);
+});

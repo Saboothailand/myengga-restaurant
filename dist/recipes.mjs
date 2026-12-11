@@ -113,5 +113,5 @@ async function load(){
  status.textContent='';
  try{data=await api('/api/recipes');render()}catch(e){data=null;render();if(e.status===401||e.status===403){login();if(e.status===403)status.textContent=e.message}else status.textContent=e.message||t('loadFail')}
 }
-logout.onclick=async()=>{try{await api('/api/auth/logout',{})}catch{}data=null;render();login()};
+logout.onclick=async()=>{if(logout.disabled)return;logout.disabled=true;try{await api('/api/auth/logout',{});data=null;status.textContent='';render();login()}catch(e){status.textContent=e.message||t('loadFail')}finally{logout.disabled=false}};
 render();load();

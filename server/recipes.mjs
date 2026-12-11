@@ -115,7 +115,7 @@ function checkRefs(data,{ingredients,preps},selfId){
 export function costs({ingredients,preps,recipes,menu}){
  const unitCost=new Map(ingredients.map(r=>[r.id,r.body.packQuantity>0&&Number.isFinite(r.body.packPriceMinor)?r.body.packPriceMinor/r.body.packQuantity:null]));
  const prepById=new Map(preps.map(r=>[r.id,r])),prepCost=new Map();
- const sum=ls=>{let total=0,complete=true;for(const l of ls){const u=l.type==='ingredient'?unitCost.get(l.refId):prepUnit(l.refId);if(u===null||u===undefined){complete=false;continue}total+=u*l.quantity}return {totalMinor:Math.round(total*100)/100,complete}};
+ const sum=ls=>{let total=0,complete=ls.length>0;for(const l of ls){const u=l.type==='ingredient'?unitCost.get(l.refId):prepUnit(l.refId);if(u===null||u===undefined){complete=false;continue}total+=u*l.quantity}return {totalMinor:Math.round(total*100)/100,complete}};
  const prepUnit=pid=>{if(prepCost.has(pid))return prepCost.get(pid).unitMinor;const p=prepById.get(pid);if(!p)return null;prepCost.set(pid,{unitMinor:null});const s=sum(p.body.lines),unitMinor=s.complete&&p.body.yieldQuantity>0?s.totalMinor/p.body.yieldQuantity:null;prepCost.set(pid,{...s,unitMinor});return unitMinor};
  for(const p of preps)prepUnit(p.id);
  const items=new Map(menu.flatMap(c=>c.items).map(i=>[i.id,i]));
@@ -230,11 +230,13 @@ export async function recipesAPI(req,env){
  }
  if(p==='/api/admin/recipes/ingredient'){
   const previous=await current(env,KINDS.ingredient,b),data=ingredientData(b.data||{},previous),rid=previous?.id||crypto.randomUUID();
+  if(previous&&previous.body.unit!==data.unit)need(!(await references(env,KINDS.ingredient,rid)).length,409,'다른 레시피에서 사용하는 재료는 단위를 바꿀 수 없습니다. 새 단위의 재료를 별도로 등록해 주세요.');
   const saved=await dal.saveLocal(env,who.user_id,KINDS.ingredient,rid,data,previous,previous?'레시피 재료 수정':'레시피 재료 추가');
   return json({ok:true,id:saved.id,revision:saved.revision});
  }
  if(p==='/api/admin/recipes/prep'){
   const previous=await current(env,KINDS.prep,b),data=prepData(b.data||{}),rid=previous?.id||crypto.randomUUID();
+  if(previous&&previous.body.yieldUnit!==data.yieldUnit)need(!(await references(env,KINDS.prep,rid)).length,409,'다른 레시피에서 사용하는 소스·육수는 단위를 바꿀 수 없습니다. 새 단위로 별도 등록해 주세요.');
   checkRefs(data,await load(env),rid);
   const saved=await dal.saveLocal(env,who.user_id,KINDS.prep,rid,data,previous,previous?'공통 소스·육수 수정':'공통 소스·육수 추가');
   return json({ok:true,id:saved.id,revision:saved.revision});
