@@ -51,6 +51,14 @@ export function prepData(b){
  need(UNITS.includes(data.yieldUnit),400,'완성량 단위를 확인해 주세요.');
  return data;
 }
+export function tastingData(value){
+ need(value===undefined||value===null||typeof value==='object'&&!Array.isArray(value),400,'맛 평가를 확인해 주세요.');
+ const out={note:text(value?.note,3000)};
+ for(const key of ['overall','salty','sweet','spicy','umami','bland','greasy']){
+  const n=value?.[key];need(n===undefined||n===null||Number.isInteger(n)&&n>=1&&n<=10,400,'맛 평가는 1–10점 정수로 입력해 주세요.');out[key]=n??null;
+ }
+ return out;
+}
 export function recipeData(b,item){
  need(item,400,'차림표에서 메뉴를 찾을 수 없습니다. 차림표를 새로 불러와 주세요.');
  need(STATUSES.includes(b.status),400,'판매 상태를 확인해 주세요.');
@@ -58,7 +66,7 @@ export function recipeData(b,item){
  const allowed=new Set(item.variants.map(v=>v.id)),seen=new Set();
  const variants=b.variants.map(v=>{const variantId=id(v?.variantId);need(allowed.has(variantId)&&!seen.has(variantId),400,'메뉴 사이즈를 확인해 주세요.');seen.add(variantId);return {variantId,lines:lines(v.lines||[])}});
  need(Array.isArray(b.images||[])&&(b.images||[]).length<=MAX_IMAGES,400,`사진은 ${MAX_IMAGES}장까지 넣을 수 있습니다.`);
- return {menuId:item.id,status:b.status,variants,steps:steps(b.steps),images:(b.images||[]).map(image).filter(Boolean),prepTimeMinutes:number(b.prepTimeMinutes||0,{min:0,max:600,label:'조리 시간',integer:true}),note:words(b.note,1000,{label:'메모'})};
+ return {menuId:item.id,title:item.name,content:words(b.content,20000,{label:'레시피 본문'}),tasting:tastingData(b.tasting),status:b.status,variants,steps:steps(b.steps),images:(b.images||[]).map(image).filter(Boolean),prepTimeMinutes:number(b.prepTimeMinutes||0,{min:0,max:600,label:'조리 시간',integer:true}),note:words(b.note,1000,{label:'메모'})};
 }
 
 // Every line must point at a live ingredient or shared prep; preps may not loop.
@@ -96,7 +104,7 @@ async function load(env){
  const [ingredients,preps,recipes]=await Promise.all([dal.list(env,KINDS.ingredient),dal.list(env,KINDS.prep),dal.list(env,KINDS.recipe)]);
  return {ingredients,preps,recipes};
 }
-const view=r=>({id:r.id,revision:r.revision,updatedAt:r.updated_at,...r.body});
+const view=r=>({id:r.id,revision:r.revision,createdAt:r.created_at,updatedAt:r.updated_at,...r.body});
 const archivedView=r=>({id:r.id,revision:r.revision,deletedAt:r.deleted_at,name:r.body.name||null,menuId:r.body.menuId||null});
 
 async function adminState(env){
@@ -118,7 +126,7 @@ async function kitchenState(env){
  const line=l=>{const ref=(l.type==='ingredient'?ing:pre).get(l.refId);return {type:l.type,refId:l.refId,name:ref?.name||null,unit:ref?.unit||'',quantity:l.quantity,note:l.note||''}};
  const byMenu=new Map(records.recipes.map(r=>[r.body.menuId,r]));
  return {
-  categories:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.filter(i=>byMenu.has(i.id)).map(i=>{const r=byMenu.get(i.id).body;return {id:i.id,number:i.number,name:i.name,image:i.image,status:r.status,prepTimeMinutes:r.prepTimeMinutes,images:r.images,steps:r.steps,note:r.note,variants:r.variants.map(v=>({id:v.variantId,label:i.variants.find(x=>x.id===v.variantId)?.label||'',lines:v.lines.map(line)}))}})})).filter(cat=>cat.items.length),
+  categories:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.filter(i=>byMenu.has(i.id)).map(i=>{const r=byMenu.get(i.id).body;return {id:i.id,number:i.number,name:i.name,image:i.image,status:r.status,prepTimeMinutes:r.prepTimeMinutes,images:r.images,steps:r.steps,note:r.note,content:r.content||{},tasting:r.tasting||null,revision:byMenu.get(i.id).revision,updatedAt:byMenu.get(i.id).updated_at,variants:r.variants.map(v=>({id:v.variantId,label:i.variants.find(x=>x.id===v.variantId)?.label||'',lines:v.lines.map(line)}))}})})).filter(cat=>cat.items.length),
   preps:records.preps.map(r=>({id:r.id,name:r.body.name,yieldQuantity:r.body.yieldQuantity,yieldUnit:r.body.yieldUnit,image:r.body.image,steps:r.body.steps,note:r.body.note,lines:r.body.lines.map(line)}))
  };
 }
@@ -167,8 +175,10 @@ export async function recipesAPI(req,env){
  if(p==='/api/admin/recipes/recipe'){
   const previous=await current(env,KINDS.recipe,b),d=b.data||{};
   const menuId=previous?previous.body.menuId:id(d.menuId);need(!previous||!d.menuId||d.menuId===menuId,400,'저장된 레시피의 메뉴는 바꿀 수 없습니다.');
-  const data=recipeData(d,await menuItem(env,menuId)),records=await load(env);checkRefs(data,records);
+  const item=await menuItem(env,menuId),data=recipeData(d,item),records=await load(env);checkRefs(data,records);
   if(!previous)need(!records.recipes.some(r=>r.body.menuId===menuId),409,'이 메뉴에는 이미 레시피가 있습니다. 새로고침해 주세요.');
+  const refs=new Map([...records.ingredients,...records.preps].map(r=>[r.id,r.body]));
+  for(const v of data.variants){v.label=item.variants.find(x=>x.id===v.variantId)?.label||'';for(const l of v.lines){const ref=refs.get(l.refId);l.name=ref.name;l.unit=ref.unit||ref.yieldUnit}}
   const saved=await dal.saveLocal(env,who.user_id,KINDS.recipe,previous?.id||crypto.randomUUID(),data,previous,previous?'메뉴 레시피 수정':'메뉴 레시피 추가');
   return json({ok:true,id:saved.id,revision:saved.revision});
  }

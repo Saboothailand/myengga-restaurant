@@ -1,3 +1,4 @@
+import {tastingView,recipeDate} from './recipe-reading.mjs';
 // Kitchen recipe viewer: read-only, 4 languages, no prices.
 const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
 const T={
@@ -57,7 +58,9 @@ function stepList(steps){const ol=el('ol','steps');for(const s of steps||[]){con
 function detailMenu(item){
  const box=el('div','detail'),back=el('button','back',t('back'));back.onclick=()=>{view.open=null;render()};
  const h=el('h2',null,(item.number?item.number+'. ':'')+pick(item.name));h.append(badge(item.status));
- box.append(back,h);
+ box.append(back,h,el('p','muted','v'+(item.revision||'')+' · '+recipeDate(item.updatedAt)));
+ const manage=el('a',null,'글쓰기 · 버전 관리');manage.href='/admin/recipes?menu='+encodeURIComponent(item.id);box.append(manage);
+ if(pick(item.content)){const content=el('div','note',pick(item.content));box.append(el('h3',null,'레시피 본문'),content)}
  if(item.prepTimeMinutes)box.append(el('p','muted','⏱ '+item.prepTimeMinutes+' '+t('minutes')));
  const pics=[item.image,...(item.images||[])].filter(Boolean);if(pics.length){const p=el('div','photos');for(const s of pics){const i=el('img');i.src=s.startsWith('assets/')?'/'+s:s;i.alt='';i.loading='lazy';p.append(i)}box.append(p)}
  if(item.variants.length){
@@ -66,6 +69,7 @@ function detailMenu(item){
  }
  if(item.steps?.length)box.append(el('h3',null,t('steps')),stepList(item.steps));
  if(pick(item.note))box.append(el('h3',null,t('note')),el('div','note',pick(item.note)));
+ box.append(tastingView(item.tasting));
  const pr=el('button',null,t('print'));pr.onclick=()=>print();box.append(el('p'),pr);
  return box;
 }

@@ -85,3 +85,22 @@ test('cost math leaves totals incomplete when a price is missing',()=>{
  const c=costs({menu,ingredients:[{id:'i',body:{packQuantity:0,packPriceMinor:0}}],preps:[],recipes:[{id:'r',body:{menuId:'m',variants:[{variantId:'m-0',lines:[{type:'ingredient',refId:'i',quantity:1}]}]}}]});
  assert.equal(c.recipe.r[0].complete,false);assert.equal(c.recipe.r[0].ratio,null);
 });
+
+test('recipe writing, tasting and dated immutable versions preserve earlier content',async()=>{
+ const {f,api}=await setup();try{
+  const state=ok(await api('/api/admin/recipes')),item=state.menu[0].items[0];
+  const ing=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('원래 소금'),unit:'g',packQuantity:1000,packPriceMinor:2000}}));
+  const data={menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[{type:'ingredient',refId:ing.id,quantity:5}]}],content:{ko:'첫 번째 조리법\n천천히 볶는다'},note:{ko:'첫 메모'},tasting:{overall:8,salty:6,sweet:3,spicy:2,umami:9,bland:1,greasy:4,note:'첫 시식 평가'}};
+  const created=ok(await api('/api/admin/recipes/recipe',{data}));
+  ok(await api('/api/admin/recipes/ingredient',{id:ing.id,revision:ing.revision,data:{name:name('새 소금 이름'),unit:'g',packQuantity:1000,packPriceMinor:2000}}));
+  const edited=ok(await api('/api/admin/recipes/recipe',{id:created.id,revision:created.revision,data:{...data,content:{ko:'두 번째 조리법'},tasting:{...data.tasting,salty:4,note:'짠맛을 줄임'}}}));
+  assert.equal(edited.revision,2);
+  const history=ok(await api('/api/admin/recipes/history?kind=recipe&id='+created.id)).history;
+  assert.equal(history.length,2);assert.ok(history.every(x=>!Number.isNaN(Date.parse(x.recordedAt))));
+  assert.equal(history[0].after.content.ko,data.content.ko);assert.equal(history[0].after.note.ko,'첫 메모');assert.equal(history[0].after.tasting.salty,6);assert.equal(history[1].after.tasting.salty,4);
+  assert.equal(history[0].after.variants[0].lines[0].name.ko,'원래 소금');assert.equal(history[1].after.variants[0].lines[0].name.ko,'새 소금 이름');
+  for(const value of [0,11,1.5,'7'])assert.equal((await api('/api/admin/recipes/recipe',{id:created.id,revision:2,data:{...data,tasting:{salty:value}}})).status,400);
+  assert.equal(ok(await api('/api/admin/recipes')).recipes.find(x=>x.id===created.id).revision,2,'reading history and invalid scores do not change current version');
+  const denied=await run(new Request('https://fixture.example/api/admin/recipes/history?kind=recipe&id='+created.id,{headers:{Cookie:f.sc}}),f.env);assert.equal(denied.status,401);
+ }finally{f.close()}
+});
