@@ -223,3 +223,16 @@ test('named recipe parts are registered before use and retained in saved and con
   const {parts,...legacy}=data;ok(await api('/api/admin/recipes/recipe',{id:created.id,revision:2,data:legacy}));assert.equal(ok(await api('/api/admin/recipes')).recipes.find(r=>r.id===created.id).parts[1].name,'수정 숙성');
  }finally{f.close()}
 });
+
+test('categorized ingredient registry supplies recipe names and costs instead of free typed material data',async()=>{
+ const {f,api}=await setup();try{
+  const item=ok(await api('/api/admin/recipes')).menu[0].items[0];
+  const ing=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('대파'),category:'vegetable',unit:'g',packQuantity:1000,packPriceMinor:8000}}));
+  let state=ok(await api('/api/admin/recipes'));const master=state.ingredients.find(i=>i.id===ing.id);assert.equal(master.category,'vegetable');assert.equal(master.unitCostMinor,8);
+  assert.equal((await api('/api/admin/recipes/ingredient',{id:ing.id,revision:1,data:{...master,category:'invalid'}})).status,400);
+  const {category,...legacy}=master;ok(await api('/api/admin/recipes/ingredient',{id:ing.id,revision:1,data:legacy}));assert.equal(ok(await api('/api/admin/recipes')).ingredients.find(i=>i.id===ing.id).category,'vegetable');
+  const data={menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[{type:'ingredient',refId:ing.id,quantity:25,name:{ko:'임의 재료'},unit:'ea',unitCostMinor:1}]}]};
+  const recipe=ok(await api('/api/admin/recipes/recipe',{data}));const saved=ok(await api('/api/admin/recipes')).recipes.find(r=>r.id===recipe.id);assert.equal(saved.variants[0].lines[0].name.ko,'대파');assert.equal(saved.variants[0].lines[0].unit,'g');assert.equal(saved.cost[0].totalMinor,200);
+  assert.equal((await api('/api/admin/recipes/recipe',{id:recipe.id,revision:1,data:{...data,variants:[{variantId:item.variants[0].id,lines:[{type:'ingredient',refId:'not-registered',quantity:25}]}]}})).status,400);
+ }finally{f.close()}
+});

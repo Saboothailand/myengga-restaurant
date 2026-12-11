@@ -54,7 +54,8 @@ function steps(v){
 }
 
 export function ingredientData(b,previous){
- const data={name:words(b.name,120,{required:true,label:'재료 이름'}),unit:b.unit,packQuantity:positive(b.packQuantity,'구매 단위 양'),packPriceMinor:number(b.packPriceMinor,{min:0,max:1e11,label:'구매 가격',integer:true}),supplier:text(b.supplier,120),note:text(b.note,500)};
+ const category=b.category??previous?.body.category??'other';need(['vegetable','meat','herb','sauce','other'].includes(category),400,'재료 분류를 선택해 주세요.');
+ const data={category,name:words(b.name,120,{required:true,label:'재료 이름'}),unit:b.unit,packQuantity:positive(b.packQuantity,'구매 단위 양'),packPriceMinor:number(b.packPriceMinor,{min:0,max:1e11,label:'구매 가격',integer:true}),supplier:text(b.supplier,120),note:text(b.note,500)};
  need(UNITS.includes(data.unit),400,'재료 단위를 확인해 주세요.');
  const priceChanged=!previous||previous.body.packPriceMinor!==data.packPriceMinor||previous.body.packQuantity!==data.packQuantity||previous.body.unit!==data.unit;
  data.priceUpdatedAt=priceChanged?new Date().toISOString():previous.body.priceUpdatedAt||'';

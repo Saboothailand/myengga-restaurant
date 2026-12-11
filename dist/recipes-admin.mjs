@@ -3,6 +3,9 @@ import {recipePrintButton} from './recipe-print.mjs?v=20261211-named-parts';
 // Admin recipe editor. Admin session only; every save and archive asks first and reports the result.
 const root=document.querySelector('#rc-root'),status=document.querySelector('#rc-status');
 const LANGS=[['ko','한국어'],['en','English']];
+const ING_CATEGORIES=[['vegetable','야채'],['meat','고기'],['herb','허브'],['sauce','소스'],['other','기타']];
+let ingredientCategory='';
+const unitCostText=n=>n==null?'단가 미등록':'฿'+(n/100).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:4});
 const UNITS=[['g','g'],['ml','ml'],['ea','개']];
 const STATUS=[['selling','판매 중'],['seasonal','시즌'],['stopped','판매 중단']];
 const SIDE_STATUS=[['selling','사용 중'],['seasonal','계절 반찬'],['stopped','사용 중단']];
@@ -41,10 +44,10 @@ const ratioClass=r=>r!==null&&r>=40?'rc-high':'';
 function render(){
  if(!state)return;
  const tabs=node('nav','rc-tabs');tabs.setAttribute('aria-label','레시피 관리 메뉴');
- for(const [k,l] of [['recipes','메뉴 레시피'],['preps','공통 소스·육수'],['ingredients','재료 · 단가'],['archive','보관함']]){const b=button(l,()=>{tab=k;editing=null;render()});b.setAttribute('aria-pressed',String(tab===k));tabs.append(b)}
+ for(const [k,l] of [['recipes','레시피'],['costs','원가 보기'],['ingredients','재료 관리'],['preps','소스·육수'],['archive','보관함']]){const b=button(l,()=>{if(!(editing?.kind==='recipe'&&['recipes','costs'].includes(k)&&['recipes','costs'].includes(tab)))editing=null;tab=k;query='';render()});b.setAttribute('aria-pressed',String(tab===k));tabs.append(b)}
  const body=node('div');
  if(editing)body.append(editing.kind==='recipe'?recipeEditor():editing.kind==='prep'?prepEditor():ingredientEditor());
- else if(tab==='recipes')body.append(recipeList());
+ else if(tab==='recipes'||tab==='costs')body.append(recipeList());
  else if(tab==='preps')body.append(prepList());
  else if(tab==='ingredients')body.append(ingredientList());
  else body.append(archiveList());
@@ -73,13 +76,13 @@ function recipeList(){
    if(r)badges.append(node('span','rc-release '+(r.confirmed?'confirmed':''),r.confirmed?'확정 V'+r.confirmed.version:'미확정'));card.append(badges);
    const content=node('div','rc-card-content');
    if(r){const date=node('p','rc-card-date','최근 저장 · '+recipeDate(r.updatedAt));content.append(date);
-    for(const v of i.variants){const cost=r.cost.find(x=>x.variantId===v.id),line=node('p','rc-card-cost');
+    if(tab==='costs')for(const v of i.variants){const cost=r.cost.find(x=>x.variantId===v.id),line=node('p','rc-card-cost');
      if(!cost)line.textContent='재료 미입력';else{line.append((v.label?v.label+' · ':'')+'원가 '+baht(cost.totalMinor));if(!i.recipeOnly){line.append(' / 판매가 '+baht(v.priceMinor)+' · ');line.append(node('span',ratioClass(cost.ratio),cost.complete?pct(cost.ratio):'단가 확인 필요'))}else if(!cost.complete)line.append(' · 단가 확인 필요')}content.append(line);
     }
     if(r.confirmed)content.append(node('p','rc-card-hint','주방에는 확정 V'+r.confirmed.version+'이 표시됩니다.'));else content.append(node('p','rc-card-hint','버전을 확정하면 주방에서 볼 수 있습니다.'));
    }else content.append(node('p','rc-card-hint','재료와 조리법을 작성해 주세요.'));
    card.append(content);
-   const actions=node('div','rc-card-actions');actions.append(button(r?'수정':'레시피 작성',()=>{editing={kind:'recipe',menuId:i.id,record:r?structuredClone(r):null,draft:r?draftFromRecipe(r,i):newRecipe(i)};render();scrollTo(0,0)},'primary'));
+   const actions=node('div','rc-card-actions');actions.append(button(tab==='costs'?'원가 상세':r?'수정':'레시피 작성',()=>{editing={kind:'recipe',menuId:i.id,record:r?structuredClone(r):null,draft:r?draftFromRecipe(r,i):newRecipe(i)};render();scrollTo(0,0)},'primary'));
    if(r)actions.append(button('보기',()=>showRecipe(r)));
    const more=node('details','rc-card-more'),summary=node('summary',null,'더보기'),menu=node('div','rc-card-menu');
    if(r){if(r.confirmed)menu.append(button('확정본 보기',()=>{more.open=false;showConfirmed(r)}));menu.append(button('버전 관리',()=>{more.open=false;history('recipe',r)}))}
@@ -117,11 +120,14 @@ function prepList(){
  box.append(scroll(table));return box;
 }
 function ingredientList(){
- const box=node('div');box.append(node('p',null,'사 오는 재료와 구매 단위·가격을 넣어 두면 메뉴 원가가 자동으로 계산됩니다. 가격·공급처는 주방 화면에 보이지 않습니다.'),tools([button('+ 새 재료',()=>{editing={kind:'ingredient',record:null,draft:{name:blankWords(),unit:'g',packQuantity:1000,packPriceMinor:0,supplier:'',note:''}};render()},'primary')]));
- const table=node('table','rc-table');table.append(headRow(['이름','구매 단위','구매 가격','단위당 원가','가격 수정일','공급처','']));
- for(const i of state.ingredients.filter(i=>matches(i.name))){const tr=node('tr');tr.append(node('td',null,i.name.ko),node('td','num',i.packQuantity+' '+unitLabel(i.unit)),node('td','num',baht(i.packPriceMinor)),node('td','num',baht(i.unitCostMinor)+' / '+unitLabel(i.unit)),node('td',null,(i.priceUpdatedAt||'').slice(0,10)),node('td',null,i.supplier||''));const a=node('td');a.append(button('편집',()=>{editing={kind:'ingredient',record:structuredClone(i),draft:structuredClone({name:i.name,unit:i.unit,packQuantity:i.packQuantity,packPriceMinor:i.packPriceMinor,supplier:i.supplier,note:i.note})};render();scrollTo(0,0)}),' ',button('가격 기록',()=>history('ingredient',i)));tr.append(a);table.append(tr)}
- box.append(scroll(table));return box;
+ const box=node('div'),filter=select([['','전체 재료'],...ING_CATEGORIES],ingredientCategory,v=>{ingredientCategory=v;render()});filter.setAttribute('aria-label','재료 분류');
+ box.append(node('p','rc-help','재료를 등록하면 레시피에서 선택해 사용할 수 있습니다.'),tools([filter,button('+ 재료 등록',()=>{editing={kind:'ingredient',record:null,draft:{name:blankWords(),category:ingredientCategory||'vegetable',unit:'g',packQuantity:1000,packPriceMinor:0,supplier:'',note:''}};render()},'primary')]));
+ const list=node('div','rc-recipe-grid');
+ for(const i of state.ingredients.filter(i=>matches(i.name)&&(!ingredientCategory||(i.category||'other')===ingredientCategory))){const card=node('article','rc-recipe-card'),top=node('div','rc-card-top');top.append(node('strong',null,i.name.ko),node('span','rc-badge',ING_CATEGORIES.find(([k])=>k===(i.category||'other'))?.[1]||'기타'));card.append(top,node('p','rc-card-cost',unitCostText(i.unitCostMinor)+' / '+unitLabel(i.unit)),node('p','rc-help',i.packQuantity+' '+unitLabel(i.unit)+' · 구매가 '+baht(i.packPriceMinor)));
+ const actions=node('div','rc-card-actions');actions.append(button('편집',()=>{editing={kind:'ingredient',record:structuredClone(i),draft:structuredClone({name:i.name,category:i.category||'other',unit:i.unit,packQuantity:i.packQuantity,packPriceMinor:i.packPriceMinor,supplier:i.supplier,note:i.note})};render();scrollTo(0,0)},'primary'),button('가격 기록',()=>history('ingredient',i)));card.append(actions);list.append(card)}
+ if(!list.children.length)list.append(node('p','rc-empty','등록된 재료가 없습니다. 재료를 먼저 등록해 주세요.'));box.append(list);return box;
 }
+
 function archiveList(){
  const box=node('div');box.append(node('p',null,'보관한 항목은 지워지지 않고 여기 남습니다. 복원하면 새 버전으로 다시 쓰입니다.'));
  const deletedMenus=state.archived.menuItems||[];box.append(node('h3','rc-cat','삭제한 메뉴 ('+deletedMenus.length+')'));const menuTable=node('table','rc-table');
@@ -145,21 +151,24 @@ function partsEditor(draft){
   row.append(node('strong',null,p.id+'파트'),name,button('삭제',()=>{if([...draft.variants.flatMap(v=>v.lines),...draft.steps].some(l=>l.part===p.id)){notify('이 파트의 재료·단계를 공통이나 다른 파트로 옮긴 후 삭제해 주세요.',true);return}draft.parts.splice(draft.parts.indexOf(p),1);render()}));box.append(row)}
  if(draft.parts.length<26)box.append(button('+ 파트 추가',()=>{const id='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find(id=>!draft.parts.some(p=>p.id===id));draft.parts.push({id,name:''});render();root.querySelector('[aria-label="'+id+'파트 이름"]')?.focus()}));return box;
 }
-function linesEditor(lines,onChange){
- const box=node('div');
- const options=[['','재료나 소스·육수를 고르세요'],...state.ingredients.map(i=>['ingredient:'+i.id,'재료 · '+i.name.ko]),...state.preps.filter(p=>!(editing.kind==='prep'&&editing.record?.id===p.id)).map(p=>['prep:'+p.id,'소스·육수 · '+p.name.ko])];
- lines.forEach((l,idx)=>{
-  const row=node('div','rc-line');
-  const s=select(options,l.refId?l.type+':'+l.refId:'',v=>{const [type,refId]=v.split(':');l.type=type;l.refId=refId;render()});
-  const q=input(l.quantity,{type:'number',step:'any',min:0},v=>{l.quantity=Number(v);onChange()});q.setAttribute('aria-label','양');
-  const n=input(l.note,{},v=>{l.note=v});n.placeholder='메모 (예: 다진 것)';
-  s.classList.add('rc-ref');q.classList.add('rc-qty');n.classList.add('rc-note');const del=button('빼기',()=>{lines.splice(idx,1);render()});del.classList.add('rc-del');
-  const part=select(partOptions(),l.part||'',v=>{l.part=v});part.className='rc-part rc-part-select';part.setAttribute('aria-label','재료 파트');
-  row.append(part,s,q,node('span','rc-unit',unitLabel(refUnit(l)||'')),n,del);box.append(row);
- });
- box.append(button('+ 재료 줄 추가',()=>{lines.push({type:'ingredient',refId:'',quantity:0,note:''});render()}));
- return box;
+function ingredientPicker(line,onPick){
+ const dropdown=node('details','rc-ingredient-picker'),summary=node('summary',null,line.refId?refName(line):'재료 선택'),panel=node('div','rc-picker-panel'),search=node('input'),results=node('div','rc-picker-results');
+ search.type='search';search.placeholder='재료 이름 검색';search.setAttribute('aria-label','재료 이름 검색');
+ const category=select([['','전체'],...ING_CATEGORIES],'',draw);category.setAttribute('aria-label','선택 재료 분류');
+ const choices=[...state.ingredients.map(i=>({type:'ingredient',id:i.id,name:i.name,category:i.category||'other',unit:i.unit,cost:i.unitCostMinor})),...state.preps.filter(p=>!(editing.kind==='prep'&&editing.record?.id===p.id)).map(p=>({type:'prep',id:p.id,name:p.name,category:'sauce',unit:p.yieldUnit,cost:p.cost?.unitMinor}))];
+ function draw(){const term=search.value.trim().toLowerCase();results.replaceChildren();for(const i of choices.filter(i=>(!category.value||i.category===category.value)&&(!term||Object.values(i.name).some(n=>String(n).toLowerCase().includes(term))))){const choose=button('',()=>{line.type=i.type;line.refId=i.id;dropdown.open=false;onPick()}),title=node('strong',null,i.name.ko),cost=node('small',null,unitCostText(i.cost)+' / '+unitLabel(i.unit));choose.append(title,cost);results.append(choose)}if(!results.children.length)results.append(node('p','rc-help','재료가 없습니다. 재료 관리에서 먼저 등록해 주세요.'))}
+ search.oninput=draw;panel.append(search,category,results);dropdown.append(summary,panel);dropdown.ontoggle=()=>{if(dropdown.open){for(const other of root.querySelectorAll('.rc-ingredient-picker[open]'))if(other!==dropdown)other.open=false;draw();search.focus()}};return dropdown;
 }
+function linesEditor(lines,onChange){
+ const box=node('div','rc-selected-ingredients');
+ lines.forEach((l,idx)=>{const row=node('div','rc-selected-line');row.append(ingredientPicker(l,()=>{onChange();render()}));
+ const controls=node('div','rc-ingredient-controls'),quantity=input(l.quantity||'',{type:'number',step:'any',min:0},v=>{l.quantity=Number(v);onChange()});quantity.setAttribute('aria-label','사용량 '+(idx+1));controls.append(field('사용량'+(refUnit(l)?' ('+unitLabel(refUnit(l))+')':''),quantity));
+ if(partOptions().length>1){const part=select(partOptions(),l.part||'',v=>{l.part=v});part.className='rc-part-select';controls.append(field('파트',part))}
+ const remove=button('빼기',()=>{lines.splice(idx,1);render()});remove.setAttribute('aria-label','재료 '+(idx+1)+' 빼기');controls.append(remove);row.append(controls);
+ const memo=node('details','rc-ingredient-memo'),title=node('summary',null,'메모'),note=input(l.note||'',{},v=>{l.note=v});note.setAttribute('aria-label','재료 '+(idx+1)+' 메모');memo.open=!!l.note;memo.append(title,note);row.append(memo);box.append(row)});
+ box.append(button('+ 재료 불러오기',()=>{lines.push({type:'ingredient',refId:'',quantity:0,note:'',part:''});render()},'rc-add-menu'));return box;
+}
+
 function timingEditor(step){
  const box=node('div','rc-row');
  box.append(field('넣는 시간',select([['','미지정'],['immediate','바로 넣기'],['duration','대기·숙성 후 넣기']],step.timing?.mode||'',v=>{step.timing=v==='duration'?{mode:v,amount:1,unit:'hour'}:v?{mode:v}:null;render()})));
@@ -254,7 +263,7 @@ async function history(kind,record){
 // ---------- ingredient ----------
 function ingredientEditor(){
  const {draft,record}=editing;const price=input(draft.packPriceMinor/100,{type:'number',step:'0.01',min:0},v=>{draft.packPriceMinor=Math.round(Number(v)*100)});
- const row=node('div','rc-row');row.append(field('단위',select(UNITS,draft.unit,v=>{draft.unit=v;render()})),field('구매 단위 양 ('+unitLabel(draft.unit)+')',input(draft.packQuantity,{type:'number',step:'any',min:0},v=>{draft.packQuantity=Number(v)})),field('구매 가격 (바트)',price),field('공급처 (관리자만 봄)',input(draft.supplier,{},v=>{draft.supplier=v})));
+ const row=node('div','rc-row');row.append(field('재료 분류',select(ING_CATEGORIES,draft.category||'other',v=>{draft.category=v})),field('단위',select(UNITS,draft.unit,v=>{draft.unit=v;render()})),field('구매 단위 양 ('+unitLabel(draft.unit)+')',input(draft.packQuantity,{type:'number',step:'any',min:0},v=>{draft.packQuantity=Number(v)})),field('구매 가격 (바트)',price),field('공급처 (관리자만 봄)',input(draft.supplier,{},v=>{draft.supplier=v})));
  const note=node('textarea');note.value=draft.note||'';note.oninput=()=>{draft.note=note.value};
  return editorShell(record?'재료 편집':'새 재료',[wordsEditor('이름',draft.name),row,node('p','rc-cost','예: 삼겹살 1kg에 317바트 → 단위 g, 구매 단위 양 1000, 구매 가격 317'),field('메모',note)],()=>save('/api/admin/recipes/ingredient',{id:record?.id,revision:record?.revision,data:draft},'재료'),record,'ingredient');
 }
@@ -272,18 +281,23 @@ function prepEditor(){
 // ---------- menu recipe ----------
 function newRecipe(item){return {menuId:item.id,status:'selling',prepTimeMinutes:0,variants:item.variants.map(v=>({variantId:v.id,lines:[]})),steps:[],parts:[],images:[],note:blankWords(),kitchenNotes:[],content:blankWords(),tasting:{}}}
 function draftFromRecipe(r,item){const d=structuredClone({menuId:r.menuId,status:r.status,prepTimeMinutes:r.prepTimeMinutes,variants:r.variants,steps:r.steps,parts:r.parts??[...new Set([...r.variants.flatMap(v=>v.lines),...r.steps].map(l=>l.part).filter(Boolean))].map(id=>({id,name:''})),images:r.images,note:r.note,kitchenNotes:r.kitchenNotes??[r.note?.ko||r.note?.en||r.note?.th||r.note?.my||''].filter(Boolean),content:r.content||blankWords(),tasting:r.tasting||{}});for(const v of item.variants)if(!d.variants.some(x=>x.variantId===v.id))d.variants.push({variantId:v.id,lines:[]});d.variants=d.variants.filter(x=>item.variants.some(v=>v.id===x.variantId));return d}
+function recipeCostView(draft,item){
+ const box=node('section','rc-editor');box.append(node('h2',null,item.name.ko+' · 원가 보기'),node('p','rc-help','등록한 재료 단가와 레시피 사용량으로 계산합니다.'));
+ for(const variant of draft.variants){const meta=item.variants.find(v=>v.id===variant.variantId);if(draft.variants.length>1)box.append(node('h3',null,meta?.label||'기본'));for(const line of variant.lines){const ref=line.type==='ingredient'?ingredient(line.refId):prep(line.refId),unitCost=line.type==='ingredient'?ref?.unitCostMinor:ref?.cost?.unitMinor,row=node('div','rc-cost-breakdown');row.append(node('strong',null,ref?.name.ko||'재료 선택 필요'),node('span',null,line.quantity+' '+unitLabel(refUnit(line)||'')+' × '+unitCostText(unitCost)),node('strong',null,unitCost==null?'단가 확인 필요':baht(unitCost*line.quantity)));box.append(row)}const total=linesCost(variant.lines);box.append(node('p','rc-cost-total','예상 원가 '+baht(total.total)+(total.complete?'':' · 단가·사용량 확인 필요')));if(meta?.priceMinor>0)box.append(node('p','rc-help','판매가 '+baht(meta.priceMinor)+' · 원가율 '+(total.complete?pct(total.total/meta.priceMinor*100):'-')))}
+ box.append(button('레시피로 돌아가기',()=>{tab='recipes';render()},'primary'));return box;
+}
 function recipeEditor(){
  const {draft,record}=editing,item=items().find(i=>i.id===editing.menuId);
  if(!item)return node('p','rc-warn','차림표에서 이 메뉴를 찾을 수 없습니다.');
+ if(tab==='costs')return recipeCostView(draft,item);
  const fs=(legend,...kids)=>{const f=node('fieldset');f.append(node('legend',null,legend),...kids);return f};
  const head=node('div','rc-row');head.append(field(item.recipeOnly?'사용 상태':'판매 상태',select(item.recipeOnly?SIDE_STATUS:STATUS,draft.status,v=>{draft.status=v})),field('조리 시간 (분)',input(draft.prepTimeMinutes,{type:'number',min:0,width:'7rem'},v=>{draft.prepTimeMinutes=Math.max(0,Math.round(Number(v)||0))})));
  draft.content??=blankWords();draft.tasting??={};
  const parts=[fs('파트',partsEditor(draft)),node('p','rc-help','한국어·영어로 작성합니다. 인쇄할 때 출력 언어를 선택합니다.'),fs('레시피 글쓰기',wordsEditor('본문',draft.content,{area:true})),node('p','rc-cost',item.recipeOnly?'레시피 관리용 메뉴입니다. 재료·조리법·평가를 작성한 뒤 버전 관리에서 확정해 사용합니다.':'차림표 이름·가격·사진은 차림표 · 가격 메뉴에서 바꿉니다. 판매 상태는 레시피 관리용이며 손님 메뉴와 주문 화면에는 영향을 주지 않습니다.'),head];
  draft.variants.forEach(v=>{
-  const meta=item.variants.find(x=>x.id===v.variantId),costLine=node('p','rc-cost');
-  const refresh=()=>{const c=linesCost(v.lines);costLine.textContent='예상 원가 '+baht(c.total)+(item.recipeOnly?' · 레시피 관리용':' / 판매가 '+baht(meta.priceMinor)+' · 원가율 '+(c.complete&&meta.priceMinor>0?pct(c.total/meta.priceMinor*100):'-'))+(c.complete?'':' (단가 없는 재료나 양이 빈 줄 있음)')};refresh();
+  const meta=item.variants.find(x=>x.id===v.variantId);
   const extra=[];if(draft.variants.length>1){const others=draft.variants.filter(o=>o!==v);for(const o of others){const ol=item.variants.find(x=>x.id===o.variantId)?.label||'';extra.push(button(ol+' 재료 복사해 오기',()=>{v.lines=structuredClone(o.lines);render()}))}}
-  parts.push(fs((meta.label?meta.label+' 사이즈 ':'')+'재료 (1인분·1접시 기준)',linesEditor(v.lines,refresh),costLine,...extra));
+  parts.push(fs('사용 재료'+(draft.variants.length>1?' · '+(meta.label||'기본'):''),node('p','rc-help','등록한 재료를 선택하고 1접시 기준 사용량을 넣으세요.'),linesEditor(v.lines,()=>{}),...extra));
  });
  const imgs=node('div','rc-thumbs');draft.images.forEach((src,i)=>{const f=node('figure'),im=node('img');im.src=src;f.append(im,button('×',()=>{draft.images.splice(i,1);render()}));imgs.append(f)});
  const imgBox=node('div');imgBox.append(node('p','rc-cost',item.recipeOnly?'메뉴의 담음새·완성 사진을 추가합니다 (최대 6장).':'차림표 사진은 자동으로 보이고, 여기에는 담음새·완성 사진을 추가로 넣습니다 (최대 6장).'),imgs);if(draft.images.length<6)imgBox.append(uploadButton('사진 추가',url=>{draft.images.push(url);render()}));
