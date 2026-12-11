@@ -36,5 +36,7 @@
 ## 운영 반영 기록
 
 - 관련 테스트 38개 통과. 구문 검사, `git diff --check`, Worker dry-run 통과.
-- 최종 전체 회귀 테스트 155개 통과 (`npm test`). 운영 반영은 기존 Worker/도메인에 배포한 후 공개 페이지와 모듈 해시, 미인증 API 차단을 확인합니다.
+- 최종 전체 회귀 테스트 155개 통과 (`npm test`). 기존 Worker/도메인에 배포하고 관리·주방 페이지 200/새 모듈 버전/noindex, 두 JS 모듈의 SHA-256 일치, 미인증 API 두 경로의 401 차단을 확인했습니다.
 - 운영 인증 로그인/실제 레시피 저장, iPhone 실제 촬영/사진첩 선택, OS 인쇄 출력의 완료는 주장하지 않습니다.
+
+- 배포 소스 커밋: `b5920fb`; Worker 버전: `99a6eb26-e26f-4ee3-81ac-501717f98036`. 운영 주소: https://myengga.m31.app/admin/recipes 및 https://myengga.m31.app/recipes. 읽기 전용 확인 외 운영 자료 변경 없음.
