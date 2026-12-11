@@ -236,3 +236,13 @@ test('categorized ingredient registry supplies recipe names and costs instead of
   assert.equal((await api('/api/admin/recipes/recipe',{id:recipe.id,revision:1,data:{...data,variants:[{variantId:item.variants[0].id,lines:[{type:'ingredient',refId:'not-registered',quantity:25}]}]}})).status,400);
  }finally{f.close()}
 });
+
+test('recipe cost summary combines repeated references without merging distinct ingredients or sizes',async()=>{
+ const {recipeCostSummary}=await import('./dist/recipe-costing.mjs');
+ const registry={a:{name:{ko:'대파'},unit:'g',unitCostMinor:8},b:{name:{ko:'대파'},unit:'g',unitCostMinor:10},s:{name:{ko:'양념장'},unit:'ml',unitCostMinor:20}};
+ const resolve=l=>registry[l.refId];
+ const result=recipeCostSummary([{type:'ingredient',refId:'a',quantity:10,part:'A'},{type:'ingredient',refId:'a',quantity:15,part:'B'},{type:'ingredient',refId:'b',quantity:5},{type:'prep',refId:'s',quantity:10}],resolve);
+ assert.equal(result.rows.length,3);assert.equal(result.rows[0].quantity,25);assert.deepEqual(result.rows[0].parts,['A','B']);assert.equal(result.totalMinor,450);assert.ok(result.complete);
+ for(const lines of [[],[{type:'ingredient',refId:'missing',quantity:10}],[{type:'ingredient',refId:'a',quantity:0}],[{type:'ingredient',refId:'a',quantity:NaN}]]){const incomplete=recipeCostSummary(lines,resolve);assert.equal(incomplete.complete,false);assert.equal(incomplete.totalMinor,null)}
+ assert.equal(recipeCostSummary([{type:'ingredient',refId:'a',quantity:50}],resolve).totalMinor,400);
+});

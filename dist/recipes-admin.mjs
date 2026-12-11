@@ -1,3 +1,4 @@
+import {recipeCostSummary} from './recipe-costing.mjs?v=20261211-cost-summary';
 import {TASTE,recipeDate,recipeReading} from './recipe-reading.mjs?v=20261211-named-parts';
 import {recipePrintButton} from './recipe-print.mjs?v=20261211-named-parts';
 // Admin recipe editor. Admin session only; every save and archive asks first and reports the result.
@@ -38,13 +39,14 @@ const ingredient=id=>state.ingredients.find(i=>i.id===id),prep=id=>state.preps.f
 const refName=l=>(l.type==='ingredient'?ingredient(l.refId):prep(l.refId))?.name?.ko||'(보관됨)';
 const refUnit=l=>l.type==='ingredient'?ingredient(l.refId)?.unit:prep(l.refId)?.yieldUnit;
 function linesCost(lines){let total=0,complete=true;for(const l of lines){const u=l.type==='ingredient'?ingredient(l.refId)?.unitCostMinor:prep(l.refId)?.cost?.unitMinor;if(u===null||u===undefined||!(Number(l.quantity)>0)){complete=false;continue}total+=u*Number(l.quantity)}return {total,complete}}
+const resolveCostLine=line=>{const ref=line.type==='ingredient'?ingredient(line.refId):prep(line.refId);return ref?{name:ref.name,unit:ref.unit||ref.yieldUnit,unitCostMinor:line.type==='ingredient'?ref.unitCostMinor:ref.cost?.unitMinor}:null};
 const ratioClass=r=>r!==null&&r>=40?'rc-high':'';
 
 // ---------- lists ----------
 function render(){
  if(!state)return;
  const tabs=node('nav','rc-tabs');tabs.setAttribute('aria-label','레시피 관리 메뉴');
- for(const [k,l] of [['recipes','레시피'],['costs','원가 보기'],['ingredients','재료 관리'],['preps','소스·육수'],['archive','보관함']]){const b=button(l,()=>{if(!(editing?.kind==='recipe'&&['recipes','costs'].includes(k)&&['recipes','costs'].includes(tab)))editing=null;tab=k;query='';render()});b.setAttribute('aria-pressed',String(tab===k));tabs.append(b)}
+ for(const [k,l] of [['recipes','레시피'],['costs','레시피 집계'],['ingredients','재료 관리'],['preps','소스·육수'],['archive','보관함']]){const b=button(l,()=>{if(!(editing?.kind==='recipe'&&['recipes','costs'].includes(k)&&['recipes','costs'].includes(tab)))editing=null;tab=k;query='';render()});b.setAttribute('aria-pressed',String(tab===k));tabs.append(b)}
  const body=node('div');
  if(editing)body.append(editing.kind==='recipe'?recipeEditor():editing.kind==='prep'?prepEditor():ingredientEditor());
  else if(tab==='recipes'||tab==='costs')body.append(recipeList());
@@ -76,13 +78,11 @@ function recipeList(){
    if(r)badges.append(node('span','rc-release '+(r.confirmed?'confirmed':''),r.confirmed?'확정 V'+r.confirmed.version:'미확정'));card.append(badges);
    const content=node('div','rc-card-content');
    if(r){const date=node('p','rc-card-date','최근 저장 · '+recipeDate(r.updatedAt));content.append(date);
-    if(tab==='costs')for(const v of i.variants){const cost=r.cost.find(x=>x.variantId===v.id),line=node('p','rc-card-cost');
-     if(!cost)line.textContent='재료 미입력';else{line.append((v.label?v.label+' · ':'')+'원가 '+baht(cost.totalMinor));if(!i.recipeOnly){line.append(' / 판매가 '+baht(v.priceMinor)+' · ');line.append(node('span',ratioClass(cost.ratio),cost.complete?pct(cost.ratio):'단가 확인 필요'))}else if(!cost.complete)line.append(' · 단가 확인 필요')}content.append(line);
-    }
+    if(tab==='costs')for(const v of i.variants){const summary=recipeCostSummary(r.variants.find(x=>x.variantId===v.id)?.lines||[],resolveCostLine);content.append(node('p','rc-card-cost',(v.label?v.label+' · ':'')+(summary.complete?'원가 '+baht(summary.totalMinor):'계산 미완료')))}
     if(r.confirmed)content.append(node('p','rc-card-hint','주방에는 확정 V'+r.confirmed.version+'이 표시됩니다.'));else content.append(node('p','rc-card-hint','버전을 확정하면 주방에서 볼 수 있습니다.'));
    }else content.append(node('p','rc-card-hint','재료와 조리법을 작성해 주세요.'));
    card.append(content);
-   const actions=node('div','rc-card-actions');actions.append(button(tab==='costs'?'원가 상세':r?'수정':'레시피 작성',()=>{editing={kind:'recipe',menuId:i.id,record:r?structuredClone(r):null,draft:r?draftFromRecipe(r,i):newRecipe(i)};render();scrollTo(0,0)},'primary'));
+   const actions=node('div','rc-card-actions');actions.append(button(tab==='costs'?'집계 보기':r?'수정':'레시피 작성',()=>{editing={kind:'recipe',menuId:i.id,record:r?structuredClone(r):null,draft:r?draftFromRecipe(r,i):newRecipe(i)};render();scrollTo(0,0)},'primary'));
    if(r)actions.append(button('보기',()=>showRecipe(r)));
    const more=node('details','rc-card-more'),summary=node('summary',null,'더보기'),menu=node('div','rc-card-menu');
    if(r){if(r.confirmed)menu.append(button('확정본 보기',()=>{more.open=false;showConfirmed(r)}));menu.append(button('버전 관리',()=>{more.open=false;history('recipe',r)}))}
@@ -282,10 +282,20 @@ function prepEditor(){
 function newRecipe(item){return {menuId:item.id,status:'selling',prepTimeMinutes:0,variants:item.variants.map(v=>({variantId:v.id,lines:[]})),steps:[],parts:[],images:[],note:blankWords(),kitchenNotes:[],content:blankWords(),tasting:{}}}
 function draftFromRecipe(r,item){const d=structuredClone({menuId:r.menuId,status:r.status,prepTimeMinutes:r.prepTimeMinutes,variants:r.variants,steps:r.steps,parts:r.parts??[...new Set([...r.variants.flatMap(v=>v.lines),...r.steps].map(l=>l.part).filter(Boolean))].map(id=>({id,name:''})),images:r.images,note:r.note,kitchenNotes:r.kitchenNotes??[r.note?.ko||r.note?.en||r.note?.th||r.note?.my||''].filter(Boolean),content:r.content||blankWords(),tasting:r.tasting||{}});for(const v of item.variants)if(!d.variants.some(x=>x.variantId===v.id))d.variants.push({variantId:v.id,lines:[]});d.variants=d.variants.filter(x=>item.variants.some(v=>v.id===x.variantId));return d}
 function recipeCostView(draft,item){
- const box=node('section','rc-editor');box.append(node('h2',null,item.name.ko+' · 원가 보기'),node('p','rc-help','등록한 재료 단가와 레시피 사용량으로 계산합니다.'));
- for(const variant of draft.variants){const meta=item.variants.find(v=>v.id===variant.variantId);if(draft.variants.length>1)box.append(node('h3',null,meta?.label||'기본'));for(const line of variant.lines){const ref=line.type==='ingredient'?ingredient(line.refId):prep(line.refId),unitCost=line.type==='ingredient'?ref?.unitCostMinor:ref?.cost?.unitMinor,row=node('div','rc-cost-breakdown');row.append(node('strong',null,ref?.name.ko||'재료 선택 필요'),node('span',null,line.quantity+' '+unitLabel(refUnit(line)||'')+' × '+unitCostText(unitCost)),node('strong',null,unitCost==null?'단가 확인 필요':baht(unitCost*line.quantity)));box.append(row)}const total=linesCost(variant.lines);box.append(node('p','rc-cost-total','예상 원가 '+baht(total.total)+(total.complete?'':' · 단가·사용량 확인 필요')));if(meta?.priceMinor>0)box.append(node('p','rc-help','판매가 '+baht(meta.priceMinor)+' · 원가율 '+(total.complete?pct(total.total/meta.priceMinor*100):'-')))}
- box.append(button('레시피로 돌아가기',()=>{tab='recipes';render()},'primary'));return box;
+ const box=node('section','rc-editor');box.append(node('h2',null,item.name.ko+' · 레시피 집계'),node('p','rc-help','1접시 기준 · 현재 등록 단가 × 레시피 사용량'),button('레시피로 돌아가기',()=>{tab='recipes';render()}));
+
+ for(const variant of draft.variants){
+  const meta=item.variants.find(v=>v.id===variant.variantId),summary=recipeCostSummary(variant.lines,resolveCostLine),section=node('section','rc-cost-summary');
+  if(draft.variants.length>1)section.append(node('h3',null,meta?.label||'기본'));
+  for(const line of summary.rows){const row=node('div','rc-cost-breakdown'),title=node('strong',null,line.name?.ko||'재료 선택 필요');row.append(title,node('span',null,line.quantity+' '+unitLabel(line.unit)+' × '+unitCostText(line.unitCostMinor)),node('strong',null,line.totalMinor===null?'확인 필요':baht(line.totalMinor)));if(line.parts.length)row.append(node('small',null,line.parts.map(id=>{const part=draft.parts?.find(p=>p.id===id);return id+'파트'+(part?.name?' · '+part.name:'')}).join(' / ')));section.append(row)}
+  if(!summary.rows.length)section.append(node('p','rc-help','레시피에서 재료를 먼저 선택해 주세요.'));
+  const final=node('div','rc-final-cost');final.append(node('span',null,'최종 원가 · 1접시'),node('strong',null,summary.complete?baht(summary.totalMinor):'계산 미완료'));
+  if(!summary.complete)final.append(node('p',null,'재료 선택·사용량·등록 단가를 확인해 주세요.'));else if(meta?.priceMinor>0)final.append(node('p',null,'판매가 '+baht(meta.priceMinor)+' · 원가율 '+pct(summary.totalMinor/meta.priceMinor*100)));
+  section.append(final);box.append(section);
+ }
+ return box;
 }
+
 function recipeEditor(){
  const {draft,record}=editing,item=items().find(i=>i.id===editing.menuId);
  if(!item)return node('p','rc-warn','차림표에서 이 메뉴를 찾을 수 없습니다.');
