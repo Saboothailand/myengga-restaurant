@@ -1,5 +1,5 @@
 {
-  "tool": "built-in image_gen",
+  "tool": "built-in image_gen plus user original",
   "images": [
     {
       "number": "11",
@@ -15,13 +15,21 @@
     {
       "number": "14",
       "name": "육회",
-      "vessel": "deep white ceramic bowl",
-      "image": "assets/menu-vessels-20261211/menu-14.jpg",
-      "width": 1536,
-      "height": 1024,
-      "sha256": "08147b30d631dd1cf3a21e30ca42d2c18ba767a8fdf067d6f48282518d2ae8e0",
-      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-14.png",
-      "sourcePNGsha256": "ba57411db647694d03f91cbe4d384c19bb863f3f569d7489a8641ff79956beba"
+      "vessel": "original deep white ceramic bowl",
+      "tool": "user original (lossless crop)",
+      "source": "User-supplied reference sheet, lower photograph labelled 14 육회",
+      "sourceSHA256": "b2f4ca5a8525f7c12479abe6c79a8bb80440f7dfa5560b9b4464f2ab3d095ab3",
+      "cropBox": [
+        80,
+        758,
+        662,
+        1147
+      ],
+      "width": 582,
+      "height": 389,
+      "image": "assets/yukhoe-original-20261211.png",
+      "sha256": "0c9891688410ce9217523d9e0ca6fdb261c101120536b47b36f554b1bc39f55b",
+      "processing": "Lossless rectangular extraction only; original decoded RGB pixels retained; no AI generation, recoloring, retouching or background replacement"
     },
     {
       "number": "19",

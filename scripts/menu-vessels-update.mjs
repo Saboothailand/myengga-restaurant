@@ -7,9 +7,9 @@ export const VESSEL_UPDATES=[
  ['50','물냉면','wide silver stainless noodle bowl'],['51','비빔냉면','wide silver stainless noodle bowl'],
  ['52','회냉면','wide silver stainless noodle bowl'],['53','칡냉면','wide silver stainless noodle bowl'],
  ['63','오징어비빔밥','black stone bowl / heat-resistant tray'],['66','두부김치','oval cast iron / wood']
-].map(([number,name,vessel])=>({number,name,vessel,image:'assets/menu-vessels-20261211/menu-'+number+'.jpg'}));
-export function patchMenuVessels(menu){
+].map(([number,name,vessel])=>({number,name,vessel,image:number==='14'?'assets/yukhoe-original-20261211.png':'assets/menu-vessels-20261211/menu-'+number+'.jpg'}));
+export function patchMenuVessels(menu,numbers=null){
  const next=structuredClone(menu),items=next.flatMap(c=>c.items);
- for(const update of VESSEL_UPDATES){const matches=items.filter(m=>String(m.no??m.number)===update.number&&m.ko===update.name);if(matches.length!==1)throw Error('Menu number/name mismatch: '+update.number+' '+update.name);matches[0].image=update.image}
+ for(const update of VESSEL_UPDATES.filter(u=>!numbers||numbers.includes(u.number))){const matches=items.filter(m=>String(m.no??m.number)===update.number&&m.ko===update.name);if(matches.length!==1)throw Error('Menu number/name mismatch: '+update.number+' '+update.name);matches[0].image=update.image}
  return next;
 }

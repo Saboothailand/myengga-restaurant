@@ -1,5 +1,5 @@
 {
-  "version": "20261211-hwayo",
+  "version": "20261211-yukhoe-original",
   "pages": 15,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -11,10 +11,10 @@
     "ThaiAndBaht": "Noto Serif Thai"
   },
   "salmon": "Natural pink correction retained",
-  "previewPrefix": "/assets/menu-book-20261211-hwayo/page-",
+  "previewPrefix": "/assets/menu-book-20261211-yukhoe-original/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "32b114acabc70746ab7becd974a747b0bf54b9dcc4e60fb3a5dd02f875bd8a9d",
-  "bytes": 18724542,
+  "pdfSha256": "8ccf6b1a5491989d7c0a346155a9afe65019ae960f5956dc45863d0092ce466d",
+  "bytes": 18658825,
   "onlinePages": 16,
   "onlineReservationPage": "Interactive booking form retained as page 16",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -37,12 +37,17 @@
     "menuNameNumberArtworkPx": 54,
     "compactMenuNameNumberArtworkPx": 46,
     "compactRows": "44 / 32 / 29 / 52px",
-    "photoPreservation": "13 user-specified vessels replaced without cropping; other approved photo rectangles retained"
+    "photoPreservation": "12 vessel edits and user original yukhoe photo; other approved photo rectangles retained"
   },
   "beverageArtwork": {
     "image": "/assets/hwayo-promo-20261211.jpg",
     "source": "User supplied, unchanged JPEG",
     "page": 15,
     "placement": "Top image strip; existing soju, beer and makgeolli photos retained"
+  },
+  "originalYukhoe": {
+    "image": "/assets/yukhoe-original-20261211.png",
+    "page": 4,
+    "processing": "Lossless crop of user-supplied original; no AI edits"
   }
 }
