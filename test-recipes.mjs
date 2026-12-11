@@ -314,7 +314,8 @@ test('legacy R recipe codes become M codes without renumbering or changing the n
 
 test('basic ingredient registry is selectable immediately without inventing prices or restoring archived entries',async()=>{
  const {f,api}=await setup();try{
-  const state=ok(await api('/api/admin/recipes'));assert.equal(state.ingredients.length,37);assert.ok(state.ingredients.some(i=>i.category==='vegetable'&&i.name.ko==='양파'));assert.ok(state.ingredients.some(i=>i.category==='meat'));assert.ok(state.ingredients.some(i=>i.category==='herb'));assert.ok(state.ingredients.some(i=>i.category==='sauce'));
+  const state=ok(await api('/api/admin/recipes'));assert.equal(state.ingredients.length,136);assert.ok(state.ingredients.some(i=>i.category==='vegetable'&&i.name.ko==='양파'));assert.ok(state.ingredients.some(i=>i.category==='meat'));assert.ok(state.ingredients.some(i=>i.category==='herb'));assert.ok(state.ingredients.some(i=>i.category==='sauce'));
+  for(const ko of ['고추장','된장','진간장','국간장','양조간장','맛소금','소금','굵은소금','꽃소금','미원','후추','소고기다시다','새우젓','연근','마늘쫑','당면','낙지'])assert.ok(state.ingredients.some(i=>i.name.ko===ko),ko);
   assert.ok(state.ingredients.every(i=>i.packPriceMinor===null&&i.unitCostMinor===null));
   const count=f.sqlite.prepare("SELECT COUNT(*) n FROM gmp_record_revisions WHERE record_type='recipe_ingredient'").get().n;ok(await api('/api/admin/recipes'));assert.equal(f.sqlite.prepare("SELECT COUNT(*) n FROM gmp_record_revisions WHERE record_type='recipe_ingredient'").get().n,count);
   const item=state.menu[0].items[0],garlic=state.ingredients.find(i=>i.name.ko==='마늘');const recipe=ok(await api('/api/admin/recipes/recipe',{data:{menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[{type:'ingredient',refId:garlic.id,quantity:20}]}]}}));
@@ -327,6 +328,6 @@ test('basic ingredient registry is selectable immediately without inventing pric
 test('basic ingredient initialization preserves matching user ingredients, prices and company scope',async()=>{
  const {f,api}=await setup();try{
   const added=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('배추'),category:'vegetable',unit:'g',packQuantity:1000,packPriceMinor:12300}}));const state=ok(await api('/api/admin/recipes'));const cabbage=state.ingredients.filter(i=>i.name.ko==='배추');assert.equal(cabbage.length,1);assert.equal(cabbage[0].id,added.id);assert.equal(cabbage[0].revision,1);assert.equal(cabbage[0].packPriceMinor,12300);
-  const {ensureIngredientStarters}=await import('./server/recipe-ingredients.mjs');await ensureIngredientStarters({...f.env,COMPANY_ID:'another-company'},'fixture');const rows=f.sqlite.prepare("SELECT COUNT(*) n FROM pos_records WHERE company_id='another-company' AND kind='recipe_ingredient'").get();assert.equal(rows.n,37);assert.equal(ok(await api('/api/admin/recipes')).ingredients.length,37);
+  const {ensureIngredientStarters}=await import('./server/recipe-ingredients.mjs');await ensureIngredientStarters({...f.env,COMPANY_ID:'another-company'},'fixture');const rows=f.sqlite.prepare("SELECT COUNT(*) n FROM pos_records WHERE company_id='another-company' AND kind='recipe_ingredient'").get();assert.equal(rows.n,136);assert.equal(ok(await api('/api/admin/recipes')).ingredients.length,136);
  }finally{f.close()}
 });
