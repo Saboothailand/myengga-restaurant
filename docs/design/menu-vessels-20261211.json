@@ -1,0 +1,148 @@
+{
+  "tool": "built-in image_gen",
+  "images": [
+    {
+      "number": "11",
+      "name": "떡갈비",
+      "vessel": "oval cast iron / wood",
+      "image": "assets/menu-vessels-20261211/menu-11.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "431d095cfd3669490adb1d475ff97e761467e9011af64cfd618669492fcbb8ff",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-11.png",
+      "sourcePNGsha256": "5f5cd1a897353706d764f72326e4d60ef06a6dc8cc0cf7a2b8371b8cfb823634"
+    },
+    {
+      "number": "14",
+      "name": "육회",
+      "vessel": "deep white ceramic bowl",
+      "image": "assets/menu-vessels-20261211/menu-14.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "08147b30d631dd1cf3a21e30ca42d2c18ba767a8fdf067d6f48282518d2ae8e0",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-14.png",
+      "sourcePNGsha256": "ba57411db647694d03f91cbe4d384c19bb863f3f569d7489a8641ff79956beba"
+    },
+    {
+      "number": "19",
+      "name": "보쌈",
+      "vessel": "white three-compartment platter",
+      "image": "assets/menu-vessels-20261211/menu-19.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "6d96654a73b98faf71a1700f758ef5c5af455d1ca1cd04d1038560b86d82e8f7",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-19.png",
+      "sourcePNGsha256": "6cd83d53764eab03261998063636fd436fb162e88b4c0de2d42f041d152425fd"
+    },
+    {
+      "number": "22",
+      "name": "아롱사태 수육",
+      "vessel": "oval cast iron / wood",
+      "image": "assets/menu-vessels-20261211/menu-22.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c16f3da9fcffb2cfa661a8970483ab9393bd88f276161a5c4ec72d50ddcffdf5",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-22.png",
+      "sourcePNGsha256": "431999939b94ee514b81501e600142856350dd792b4f872f9364a026f1cdd978"
+    },
+    {
+      "number": "26",
+      "name": "새우구이",
+      "vessel": "oval cast iron / wood",
+      "image": "assets/menu-vessels-20261211/menu-26.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "5b718295ddf24ce38991278edaa1165cb5f48be86bbd3f390dad0e7a30546dbe",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-26.png",
+      "sourcePNGsha256": "bb916320c28487464c93c7f8c0ad805af6ab58609e30eb7e561080b60c1b37c4"
+    },
+    {
+      "number": "27",
+      "name": "시사모구이",
+      "vessel": "oval cast iron / wood",
+      "image": "assets/menu-vessels-20261211/menu-27.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c2bc2a2343bdaa4da51dc00a1fb626cb02d03c70999de803bbba5d08f0632202",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-27.png",
+      "sourcePNGsha256": "efd25ea3ceaa2b34b9585ed4b005f5880bbd97d7f89d0be40589edf372947ea9"
+    },
+    {
+      "number": "40",
+      "name": "해물탕",
+      "vessel": "stainless two-handle shallow hot pot",
+      "image": "assets/menu-vessels-20261211/menu-40.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "bf4e229d694cbc23b319ea2f17f8d25730cd436b4f115a5dd599ec007fd80ebb",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-40.png",
+      "sourcePNGsha256": "8fc32acbe973da7978ed1ccfa1878c5b692e65daf6f02f75be63890d01ea0175"
+    },
+    {
+      "number": "50",
+      "name": "물냉면",
+      "vessel": "wide silver stainless noodle bowl",
+      "image": "assets/menu-vessels-20261211/menu-50.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8f37ada98e9337ac23747ceda032377aab181b36a7b8e0b7ef88272c5aeffbc3",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-50.png",
+      "sourcePNGsha256": "db966e8ca632b105af7314359980163c2dccdd896ddc353177a4bafd50e713fe"
+    },
+    {
+      "number": "51",
+      "name": "비빔냉면",
+      "vessel": "wide silver stainless noodle bowl",
+      "image": "assets/menu-vessels-20261211/menu-51.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "557bf6b827d21431249b18e8b03b23962826b5b5e73457a9fa5b330e651c1eeb",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-51.png",
+      "sourcePNGsha256": "20345837ea93bcef01c74f26b0b07d3052bbd3002ce85aee7f6476c9514b1666"
+    },
+    {
+      "number": "52",
+      "name": "회냉면",
+      "vessel": "wide silver stainless noodle bowl",
+      "image": "assets/menu-vessels-20261211/menu-52.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "dc4e329c69f8971bf981e0c8b081c4f91b1c42da2abbf57a713e78a1a497c262",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-52.png",
+      "sourcePNGsha256": "5aa6811cd9f3d85307a35f6d7f3f14438c603bc993db9208bdda03bdd94fe58a"
+    },
+    {
+      "number": "53",
+      "name": "칡냉면",
+      "vessel": "wide silver stainless noodle bowl",
+      "image": "assets/menu-vessels-20261211/menu-53.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b892b080acc4a8ef796339c23796310811118c385d3228d00e1273ce589a539c",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-53.png",
+      "sourcePNGsha256": "dfbecba6c15ee64c33d1bc80f0cc0def467012e6242677397b6e40eb349304ac"
+    },
+    {
+      "number": "63",
+      "name": "오징어비빔밥",
+      "vessel": "black stone bowl / heat-resistant tray",
+      "image": "assets/menu-vessels-20261211/menu-63.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e6c7c4df83c275b4c1287a48d42746dd40c95a87f9080b3f9fd24f0e7f116ef5",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-63.png",
+      "sourcePNGsha256": "24357e0d899390c383829b5be5ee6650741041b273d7f32bbe7e671ccd145c44"
+    },
+    {
+      "number": "66",
+      "name": "두부김치",
+      "vessel": "oval cast iron / wood",
+      "image": "assets/menu-vessels-20261211/menu-66.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b86b5df443331d2ad2efe71f3799fc417a20d393543a130d5435958047a2eb7e",
+      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-66.png",
+      "sourcePNGsha256": "7f623f13679d23153d56449dd37cee2532a4184cafa3ab83f487d8b54ca85c61"
+    }
+  ]
+}

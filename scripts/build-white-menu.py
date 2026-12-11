@@ -10,10 +10,10 @@ from pypdf import PdfReader,PdfWriter
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
 ROOT=Path(__file__).resolve().parent.parent
-SOURCE_SHA='bcb188545d5b8c3f67ec06867c7c0311b74355d426b2a0c521a491f2d5c31b72'
-VERSION='20261211-white-type'
-source=Path(sys.argv[1]).read_bytes();assert hashlib.sha256(source).hexdigest()==SOURCE_SHA,'Use the approved clear-photo-number PDF.'
-out=ROOT/'output/menu-design/white-type';(out/'photos').mkdir(parents=True,exist_ok=True)
+SOURCE_SHA='2fa4a64be57e789ff5bd64a01932fc83682563021cdbb34d747fd6ef73e07695'
+VERSION='20261211-vessel-update'
+source=Path(sys.argv[1]).read_bytes();assert hashlib.sha256(source).hexdigest()==SOURCE_SHA,'Use the approved original serving-vessel PDF, before enlarged number overlays.'
+out=ROOT/'output/menu-design/vessel-update';(out/'photos').mkdir(parents=True,exist_ok=True)
 node="import fs from 'node:fs';import {menuBoardPlans} from './dist/menu-board-pages.mjs';console.log(JSON.stringify(menuBoardPlans(JSON.parse(fs.readFileSync('dist/menu.json')))))"
 plans=json.loads(subprocess.check_output(['node','--input-type=module','-e',node],cwd=ROOT))
 original=PdfReader(io.BytesIO(source));document=pdfium.PdfDocument(source)
@@ -36,7 +36,7 @@ for render in renders:
     plan=next(p for p in plans if p['key']==render['key']);expected=[]
     for photo in plan['photos']:
         item=next(m for m in plan['items'] if m['ko']==photo['name']);number=str(item.get('no',item.get('number','')))
-        if number and number!='—':expected.append((number,photo['x']+photo['w']-48,photo['y']+photo['h']-48))
+        if number and number!='—':expected.append((number,photo['x']+photo['w']-40,photo['y']+photo['h']-40))
     badges=[b for b in bounds if b['font'].startswith('bold ')]
     assert len(badges)==len(expected),(render['key'],'photo number count')
     for actual,(number,x,y) in zip(badges,expected):
@@ -60,8 +60,8 @@ for i in [1,2]:
     if origin.resolve()!=target.resolve():shutil.copyfile(origin,target)
 subprocess.run(['pdftoppm','-f','3','-l','15','-r','160','-jpeg','-jpegopt','quality=92',str(pdf),str(dest/'page')],check=True)
 release.update(version=VERSION,previewPrefix='/assets/menu-book-'+VERSION+'/page-',pdfSha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),bytes=pdf.stat().st_size,
-    typography={'color':'#ffffff','sourcePdfSha256':SOURCE_SHA,'nameArtworkPx':50,'englishArtworkPx':36,'thaiArtworkPx':31,'priceArtworkPx':58,'compactRows':'44 / 32 / 29 / 52px','photoPreservation':'Approved PDF photo rectangles, same position and framing'},
-    photoNumberBadges={'count':74,'diameterArtworkPx':88,'font':'Bold sans serif','maxFontArtworkPx':56,'background':'#151515','text':'#ffffff','alignment':'Actual glyph bounding-box center'})
+    typography={'color':'#ffffff','sourcePdfSha256':SOURCE_SHA,'nameArtworkPx':50,'englishArtworkPx':36,'thaiArtworkPx':31,'priceArtworkPx':58,'menuNameNumberArtworkPx':54,'compactMenuNameNumberArtworkPx':46,'compactRows':'44 / 32 / 29 / 52px','photoPreservation':'13 user-specified vessels replaced without cropping; other approved photo rectangles retained'},
+    photoNumberBadges={'count':74,'diameterArtworkPx':72,'font':'Bold sans serif','maxFontArtworkPx':46,'background':'#151515','text':'#ffffff','alignment':'Actual glyph bounding-box center'})
 release_path.write_text(json.dumps(release,ensure_ascii=False,indent=2)+'\n')
 config_path=ROOT/'dist/menu-book-config.json';config=json.loads(config_path.read_text())
 for page in config['pages']:

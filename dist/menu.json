@@ -191,7 +191,7 @@
         "en": "Grilled minced beef patties",
         "price": "380",
         "th": "ต็อกคัลบี",
-        "image": "assets/menu-011-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-11.jpg",
         "my": "အမဲသားကြိတ်ကင်",
         "variantLabels": [
           {
@@ -259,7 +259,7 @@
         "en": "Korean beef tartare",
         "price": "420",
         "th": "ยุกฮเว",
-        "image": "assets/yukhoe-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-14.jpg",
         "my": "ကိုရီးယားအမဲသားစိမ်းသုပ်",
         "variantLabels": [
           {
@@ -357,7 +357,7 @@
         "en": "Steamed pork with fresh kimchi",
         "price": "520",
         "th": "โพซัม",
-        "image": "assets/menu-020-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-19.jpg",
         "my": "ဝက်သားပေါင်းနှင့်ကင်ချီ",
         "variantLabels": [
           {
@@ -421,7 +421,7 @@
         "en": "Boiled beef shank",
         "price": "430",
         "th": "เนื้อน่องลายต้ม",
-        "image": "assets/menu-023-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-22.jpg",
         "my": "အမဲခြေသလုံးသားပြုတ်",
         "variantLabels": [
           {
@@ -489,7 +489,7 @@
         "en": "Grilled shrimp",
         "price": "350",
         "th": "กุ้งย่าง",
-        "image": "assets/menu-027-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-26.jpg",
         "my": "ပုစွန်ကင်",
         "variantLabels": [
           {
@@ -506,7 +506,7 @@
         "en": "Roasted capelin",
         "price": "280",
         "th": "ปลาไข่ย่าง",
-        "image": "assets/menu-028-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-27.jpg",
         "my": "ရှီရှာမိုငါးကင်",
         "variantLabels": [
           {
@@ -811,7 +811,7 @@
         "en": "Seafood soup (2–3 people)",
         "price": "1,300",
         "th": "ซุปทะเล",
-        "image": "assets/menu-036-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-40.jpg",
         "my": "ပင်လယ်စာဟင်းရည်",
         "variantLabels": [
           {
@@ -990,7 +990,7 @@
         "en": "Cold noodles in broth",
         "price": "300",
         "th": "บะหมี่เย็นน้ำ",
-        "image": "assets/mul-naengmyeon-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-50.jpg",
         "my": "ဟင်းရည်ခေါက်ဆွဲအေး",
         "variantLabels": [
           {
@@ -1007,7 +1007,7 @@
         "en": "Spicy mixed cold noodles",
         "price": "300",
         "th": "บะหมี่เย็นยำเผ็ด",
-        "image": "assets/bibim-naengmyeon-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-51.jpg",
         "my": "ခေါက်ဆွဲအေးစပ်သုပ်",
         "variantLabels": [
           {
@@ -1024,7 +1024,7 @@
         "en": "Cold noodles with raw fish",
         "price": "380",
         "th": "บะหมี่เย็นปลาดิบ",
-        "image": "assets/menu-047-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-52.jpg",
         "my": "ငါးစိမ်းခေါက်ဆွဲအေး",
         "variantLabels": [
           {
@@ -1041,7 +1041,7 @@
         "en": "Arrowroot cold noodles",
         "price": "380",
         "th": "บะหมี่เย็นเส้นแป้งคุดสุ",
-        "image": "assets/menu-048-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-53.jpg",
         "my": "ဥမြစ်ခေါက်ဆွဲအေး",
         "variantLabels": [
           {
@@ -1224,7 +1224,7 @@
         "en": "Squid bibimbap",
         "price": "350",
         "th": "ข้าวยำปลาหมึก",
-        "image": "assets/menu-058-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-63.jpg",
         "my": "ကင်းမွန်ဘီဘင်ဘပ်",
         "variantLabels": [
           {
@@ -1305,7 +1305,7 @@
         "en": "Stir-fried kimchi with tofu",
         "price": "420",
         "th": "เต้าหู้กับกิมจิผัด",
-        "image": "assets/menu-062-v2.jpg",
+        "image": "assets/menu-vessels-20261211/menu-66.jpg",
         "my": "တို့ဟူးနှင့်ကင်ချီကြော်",
         "variantLabels": [
           {

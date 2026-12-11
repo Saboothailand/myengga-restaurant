@@ -1,5 +1,5 @@
 {
-  "version": "20261211-white-type",
+  "version": "20261211-vessel-update",
   "pages": 15,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -11,30 +11,32 @@
     "ThaiAndBaht": "Noto Serif Thai"
   },
   "salmon": "Natural pink correction retained",
-  "previewPrefix": "/assets/menu-book-20261211-white-type/page-",
+  "previewPrefix": "/assets/menu-book-20261211-vessel-update/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "a963b706895fed68b58351e793392ddf9a7d354754da12538caecfd13b21137e",
-  "bytes": 18289124,
+  "pdfSha256": "ca9b7e50566e34cba7d4af61942bca68f0262984f814cf9a545ce26e477fb1a2",
+  "bytes": 18729251,
   "onlinePages": 16,
   "onlineReservationPage": "Interactive booking form retained as page 16",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
   "photoNumberBadges": {
     "count": 74,
-    "diameterArtworkPx": 88,
+    "diameterArtworkPx": 72,
     "font": "Bold sans serif",
-    "maxFontArtworkPx": 56,
+    "maxFontArtworkPx": 46,
     "background": "#151515",
     "text": "#ffffff",
     "alignment": "Actual glyph bounding-box center"
   },
   "typography": {
     "color": "#ffffff",
-    "sourcePdfSha256": "bcb188545d5b8c3f67ec06867c7c0311b74355d426b2a0c521a491f2d5c31b72",
+    "sourcePdfSha256": "2fa4a64be57e789ff5bd64a01932fc83682563021cdbb34d747fd6ef73e07695",
     "nameArtworkPx": 50,
     "englishArtworkPx": 36,
     "thaiArtworkPx": 31,
     "priceArtworkPx": 58,
+    "menuNameNumberArtworkPx": 54,
+    "compactMenuNameNumberArtworkPx": 46,
     "compactRows": "44 / 32 / 29 / 52px",
-    "photoPreservation": "Approved PDF photo rectangles, same position and framing"
+    "photoPreservation": "13 user-specified vessels replaced without cropping; other approved photo rectangles retained"
   }
 }

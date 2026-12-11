@@ -1,0 +1,86 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-11",
+  "purpose": "User-specified serving vessels; preserve food identity, centered full vessel, no labels",
+  "items": [
+    {
+      "number": "11",
+      "prompt": "Precise restaurant menu photo edit, one single landscape image. Image 1 is the edit target: Korean ddeokgalbi, three glossy grilled minced beef patties. Image 2 is ONLY the serving-vessel reference: use the BLACK OVAL CAST-IRON SIZZLING PLATE set into an OVAL WARM WOODEN TRIVET shown in the UPPER food photo labeled 11; ignore the lower yukhoe photo and all page text. Transfer the three beef patties from image 1 onto that exact type of oval cast-iron and wooden holder, arranging the same food naturally centered; preserve the food identity, quantity, browning, glaze and garnish. Keep warm photorealistic restaurant lighting, dark brown wooden tabletop, three-quarter overhead camera. Show the complete plate and wooden base, centered with about 10% clear tabletop margin on all sides; nothing cropped. No other plates, people, banchan, text, labels, numbers, border or watermark. Preserve a clean premium realistic menu photography style. Do not change beef patties into fish, tofu, shrimp or rice cakes. Deliver only the finished standalone dish photograph.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-11.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-11.png"
+    },
+    {
+      "number": "14",
+      "prompt": "Precise-object-edit restaurant menu photograph, single landscape standalone dish. Image 1 is the edit target and food identity; image 2 is serving-vessel reference. Korean YUKHOE beef tartare. Image 2 LOWER photo labeled 14 is vessel reference ONLY: a deep wide bright WHITE ROUND CERAMIC BOWL with gently flared rim. Preserve the raw red beef, egg yolk and vegetables from image 1, naturally arranged in that deep white bowl. Ignore the upper sizzling dish in reference. Match the referenced vessel shape faithfully. Preserve appetizing photorealism, warm restaurant lighting and dark brown wooden tabletop. Complete vessel and any wooden trivet fully visible and centered with clear tabletop margin on all sides, food centered, no cut-off edges. Three-quarter overhead camera, coherent clean premium food photography matching image 1. No surrounding banchan, people, letters, menu numbers, page layout, borders or watermarks. Only change the serving vessel and natural arrangement necessary to fit it; do not invent a different dish.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-14.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-14.png"
+    },
+    {
+      "number": "19",
+      "prompt": "Precise-object-edit restaurant menu photograph, single landscape standalone dish. Image 1 is the edit target and food identity; image 2 is serving-vessel reference. Korean BOSSAM sliced steamed pork. Image 2 UPPER photo labeled 19 is vessel reference ONLY: a WHITE ROUND CERAMIC COMPARTMENT PLATTER with three large curved sections around a small round center sauce well. Put sliced pork in one section, fresh napa cabbage in another, kimchi in third, dipping sauce in center. Preserve original food identity and realistic quantities; do not use the lower oval beef-shank pan. Match the referenced vessel shape faithfully. Preserve appetizing photorealism, warm restaurant lighting and dark brown wooden tabletop. Complete vessel and any wooden trivet fully visible and centered with clear tabletop margin on all sides, food centered, no cut-off edges. Three-quarter overhead camera, coherent clean premium food photography matching image 1. No surrounding banchan, people, letters, menu numbers, page layout, borders or watermarks. Only change the serving vessel and natural arrangement necessary to fit it; do not invent a different dish.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-19.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-19.png"
+    },
+    {
+      "number": "22",
+      "prompt": "Precise-object-edit restaurant menu photograph, single landscape standalone dish. Image 1 is the edit target and food identity; image 2 is serving-vessel reference. Korean ARONGSATAE SUYUK sliced boiled beef shank. Image 2 LOWER photo labeled 22 is vessel reference ONLY: BLACK OVAL CAST-IRON SHALLOW SIZZLING PAN with short side grips in an OVAL WARM WOODEN TRIVET. Arrange sliced beef shank from image 1 in overlapping layers inside pan with a little clear broth and green garnish. Do not use the upper compartment bossam plate. Match the referenced vessel shape faithfully. Preserve appetizing photorealism, warm restaurant lighting and dark brown wooden tabletop. Complete vessel and any wooden trivet fully visible and centered with clear tabletop margin on all sides, food centered, no cut-off edges. Three-quarter overhead camera, coherent clean premium food photography matching image 1. No surrounding banchan, people, letters, menu numbers, page layout, borders or watermarks. Only change the serving vessel and natural arrangement necessary to fit it; do not invent a different dish.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-22.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-22.png"
+    },
+    {
+      "number": "26",
+      "prompt": "Precise restaurant menu photo edit. Image 1 is the edit target and food identity. Image 2 is supporting vessel reference only. Dish 26 SAEWOO GUI grilled whole shrimp. Use the UPPER photo in image 2 ONLY as the serving-vessel reference: a BLACK OVAL SIZZLING CAST-IRON PLATE in a WARM OVAL WOODEN TRIVET. Keep the five whole grilled shrimp, heads, tails, antennae, char marks and appetizing orange color from image 1. Do NOT turn shrimp into the dumpling-shaped food in the reference. Arrange the five shrimp neatly in the oval pan. Deliver a single landscape premium photorealistic standalone dish photograph, not a document or collage. Preserve the original food portions and cooking appearance. Warm studio restaurant light, coherent dark brown wooden tabletop like image 1, three-quarter overhead camera. Entire vessel including all handles and wooden base fully visible, centered with generous tabletop margin; no cropped edges. No other dishes or banchan, people, text, labels, numbers, watermark or decorative border.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-26.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-26.png"
+    },
+    {
+      "number": "27",
+      "prompt": "Precise restaurant menu photo edit. Image 1 is the edit target and food identity. Image 2 is supporting vessel reference only. Dish 27 SHISHAMO GUI grilled whole capelin. Use image 2 LOWER photo labeled 27 as serving-vessel reference: a LONG BLACK OVAL CAST-IRON PLATE sitting in a WARM OVAL WOODEN TRIVET. Keep the five whole small grilled capelin fish from image 1, with heads and tails intact, realistic silver-gold skin and browning, neatly arranged side by side. Do not add shrimp or dumplings. Deliver a single landscape premium photorealistic standalone dish photograph, not a document or collage. Preserve the original food portions and cooking appearance. Warm studio restaurant light, coherent dark brown wooden tabletop like image 1, three-quarter overhead camera. Entire vessel including all handles and wooden base fully visible, centered with generous tabletop margin; no cropped edges. No other dishes or banchan, people, text, labels, numbers, watermark or decorative border.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-27.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-27.png"
+    },
+    {
+      "number": "40",
+      "prompt": "Precise restaurant menu photo edit. Image 1 is the edit target and food identity. Image 2 is supporting vessel reference only. Dish 40 HAEMULTANG Korean seafood soup. Use image 2 UPPER photo labeled 40 ONLY as vessel reference: a SHALLOW ROUND STAINLESS STEEL HOT-POT PAN with TWO LOOP HANDLES at left and right and a broad rolled rim, not a deep ceramic bowl. Keep the red seafood broth, shrimp, crab pieces, squid, clams, napa cabbage and greens from image 1, realistic seafood soup. Ignore the lower empty noodle bowl in reference. Deliver a single landscape premium photorealistic standalone dish photograph, not a document or collage. Preserve the original food portions and cooking appearance. Warm studio restaurant light, coherent dark brown wooden tabletop like image 1, three-quarter overhead camera. Entire vessel including all handles and wooden base fully visible, centered with generous tabletop margin; no cropped edges. No other dishes or banchan, people, text, labels, numbers, watermark or decorative border.",
+      "refinement": "Precise single-change food photo edit. Remove ONLY the round wooden trivet/wooden serving board visible underneath the stainless seafood hot-pot pan. The stainless pan should sit directly on the same dark brown wooden tabletop. Preserve the pan shape, both loop handles, complete rim, every seafood and vegetable ingredient, broth, lighting, camera view, position and composition exactly. Restore believable tabletop where the wooden board was. Do not add any object, garnish, text, label, number or watermark. Keep complete pan and both handles visible and centered.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-40.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-40.png"
+    },
+    {
+      "number": "50",
+      "prompt": "Precise restaurant menu photograph edit, one single landscape image. Image 1 is the edit target, MUL NAENGMYEON: preserve the light cold clear broth with small ice pieces, mound of fine buckwheat noodles, half boiled egg, sliced beef, white radish and julienned cucumber. Change ONLY the original bronze/brass bowl into the exact style of the EMPTY SILVER STAINLESS STEEL NOODLE BOWL in the LOWER HALF of image 2: wide round bowl, broad open mouth and gently flaring side walls, brushed silver interior, small round base, no handles or trivet. The upper seafood hot-pot photo is NOT the vessel reference. The steel must be silver rather than copper/gold; warm reflections may be subtle. Match the original food identity, portions, colors and garnish. Clean realistic restaurant photography, dark brown wooden tabletop, soft warm light, three-quarter overhead view. Entire steel bowl visible and centered, about 10% clear margin around it, do not crop rim or base. No other bowls or side dishes, people, labels, text, menu numbers, page background or watermark. Keep all food centered naturally inside the bowl.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-50.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-50.png"
+    },
+    {
+      "number": "51",
+      "prompt": "Precise restaurant menu photograph edit, one single landscape image. Image 1 is the edit target, BIBIM NAENGMYEON: preserve the spicy red dressed buckwheat noodles without a large soup volume, half boiled egg, sliced beef, radish, cucumber and yellow egg garnish. Change ONLY the original bronze/brass bowl into the exact style of the EMPTY SILVER STAINLESS STEEL NOODLE BOWL in the LOWER HALF of image 2: wide round bowl, broad open mouth and gently flaring side walls, brushed silver interior, small round base, no handles or trivet. The upper seafood hot-pot photo is NOT the vessel reference. The steel must be silver rather than copper/gold; warm reflections may be subtle. Match the original food identity, portions, colors and garnish. Clean realistic restaurant photography, dark brown wooden tabletop, soft warm light, three-quarter overhead view. Entire steel bowl visible and centered, about 10% clear margin around it, do not crop rim or base. No other bowls or side dishes, people, labels, text, menu numbers, page background or watermark. Keep all food centered naturally inside the bowl.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-51.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-51.png"
+    },
+    {
+      "number": "52",
+      "prompt": "Precise restaurant menu photograph edit, one single landscape image. Image 1 is the edit target, HWE NAENGMYEON: preserve spicy red dressed cold noodles topped with the WHITE RAW FISH SLICES, half boiled egg, cucumber and radish. Keep raw fish rather than replacing it with beef. Change ONLY the original bronze/brass bowl into the exact style of the EMPTY SILVER STAINLESS STEEL NOODLE BOWL in the LOWER HALF of image 2: wide round bowl, broad open mouth and gently flaring side walls, brushed silver interior, small round base, no handles or trivet. The upper seafood hot-pot photo is NOT the vessel reference. The steel must be silver rather than copper/gold; warm reflections may be subtle. Match the original food identity, portions, colors and garnish. Clean realistic restaurant photography, dark brown wooden tabletop, soft warm light, three-quarter overhead view. Entire steel bowl visible and centered, about 10% clear margin around it, do not crop rim or base. No other bowls or side dishes, people, labels, text, menu numbers, page background or watermark. Keep all food centered naturally inside the bowl.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-52.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-52.png"
+    },
+    {
+      "number": "53",
+      "prompt": "Precise serving-vessel replacement edit for a restaurant menu. Image 1 is the target food photograph; image 2 is reference for serving vessel only. Dish 53 CHIK NAENGMYEON: preserve the dark arrowroot cold noodles, chilled brown broth with ice, half boiled egg, cucumber and white radish from image 1. Replace the bronze bowl with the EMPTY SILVER STAINLESS STEEL BOWL in the LOWER HALF of image 2: wide open mouth, gently flaring sides, brushed silver interior, small round base, no handles or trivet. Ignore the upper seafood pot. The bowl should be silver not brass or copper. Single finished landscape photorealistic premium menu photograph. Dark brown wooden tabletop, warm soft restaurant light, three-quarter overhead camera. Show the complete vessel and tray/trivet, centered with tabletop margin on every edge; no cropping. Keep original dish identity, portions, appetizing colors and natural food textures. No unrelated dishes or banchan, people, text, numbers, labels, page borders or watermarks. Food stays centered inside the requested vessel.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-53.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-53.png"
+    },
+    {
+      "number": "63",
+      "prompt": "Precise serving-vessel replacement edit for a restaurant menu. Image 1 is the target food photograph; image 2 is reference for serving vessel only. Dish 63 OJINGEO BIBIMBAP squid rice bowl. Use image 2 UPPER photo labeled 63 ONLY as vessel reference: a thick-walled BLACK ROUND STONE BOWL with gently flared lip, sitting on a BLACK HEAT-RESISTANT OVAL TRAY with ridged grip extensions. Transfer the spicy squid, rice and colorful vegetables from image 1 into the bowl, naturally arranged with spicy squid centered. Preserve squid rings/tentacles and rice identity. Do NOT use a white ceramic bowl, an oval flat skillet or the lower tofu-kimchi plate. Single finished landscape photorealistic premium menu photograph. Dark brown wooden tabletop, warm soft restaurant light, three-quarter overhead camera. Show the complete vessel and tray/trivet, centered with tabletop margin on every edge; no cropping. Keep original dish identity, portions, appetizing colors and natural food textures. No unrelated dishes or banchan, people, text, numbers, labels, page borders or watermarks. Food stays centered inside the requested vessel.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-63.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-63.png"
+    },
+    {
+      "number": "66",
+      "prompt": "Precise serving-vessel replacement edit for a restaurant menu. Image 1 is the target food photograph; image 2 is reference for serving vessel only. Dish 66 DUBU KIMCHI tofu with stir-fried kimchi and pork. Use image 2 LOWER photo labeled 66 ONLY as vessel reference: a BLACK OVAL SHALLOW CAST-IRON SIZZLING PAN with small side grips seated on a WARM OVAL WOODEN TRIVET. Keep the white tofu slices, red kimchi, pork and green garnish from image 1. Tofu should be fanned neatly along one side, kimchi and pork on the other, matching original food. Do NOT use the upper round stone bibimbap bowl. Single finished landscape photorealistic premium menu photograph. Dark brown wooden tabletop, warm soft restaurant light, three-quarter overhead camera. Show the complete vessel and tray/trivet, centered with tabletop margin on every edge; no cropping. Keep original dish identity, portions, appetizing colors and natural food textures. No unrelated dishes or banchan, people, text, numbers, labels, page borders or watermarks. Food stays centered inside the requested vessel.",
+      "asset": "dist/assets/menu-vessels-20261211/menu-66.jpg",
+      "original": "output/imagegen/menu-vessels-20261211/menu-66.png"
+    }
+  ]
+}
