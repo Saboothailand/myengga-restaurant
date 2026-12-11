@@ -22,7 +22,7 @@ const T={
  stopped:{ko:'판매 중단',th:'หยุดขาย',en:'Stopped',my:'ရပ်ထားသည်'},
  showStopped:{ko:'중단 메뉴도 보기',th:'แสดงเมนูที่หยุดขายด้วย',en:'Show stopped items',my:'ရပ်ထားသော မီနူးများကိုလည်း ပြရန်'},
  back:{ko:'← 목록',th:'← กลับ',en:'← Back',my:'← နောက်သို့'},
- empty:{ko:'아직 등록된 레시피가 없습니다.',th:'ยังไม่มีสูตรอาหาร',en:'No recipes yet.',my:'ချက်နည်း မရှိသေးပါ။'},
+ empty:{ko:'아직 확정된 레시피가 없습니다.',th:'ยังไม่มีสูตรอาหาร',en:'No confirmed recipes yet.',my:'ချက်နည်း မရှိသေးပါ။'},
  removed:{ko:'(보관된 재료)',th:'(วัตถุดิบที่ถูกเก็บ)',en:'(archived item)',my:'(သိမ်းထားသော ပစ္စည်း)'},
  loadFail:{ko:'불러오지 못했습니다. 다시 시도해 주세요.',th:'โหลดไม่สำเร็จ กรุณาลองใหม่',en:'Could not load. Please try again.',my:'ဖွင့်၍ မရပါ။ ထပ်ကြိုးစားပါ။'},
  print:{ko:'인쇄',th:'พิมพ์',en:'Print',my:'ပုံနှိပ်'}
@@ -58,7 +58,8 @@ function stepList(steps){const ol=el('ol','steps');for(const s of steps||[]){con
 function detailMenu(item){
  const box=el('div','detail'),back=el('button','back',t('back'));back.onclick=()=>{view.open=null;render()};
  const h=el('h2',null,(item.number?item.number+'. ':'')+pick(item.name));h.append(badge(item.status));
- box.append(back,h,el('p','muted','v'+(item.revision||'')+' · '+recipeDate(item.updatedAt)));
+ box.append(back,h,el('p','muted','확정 레시피 v'+(item.revision||'')+' · '+recipeDate(item.updatedAt)));
+ if(item.confirmedAt)box.append(el('p','muted','확정일 '+recipeDate(item.confirmedAt)));
  const manage=el('a',null,'글쓰기 · 버전 관리');manage.href='/admin/recipes?menu='+encodeURIComponent(item.id);box.append(manage);
  if(pick(item.content)){const content=el('div','note',pick(item.content));box.append(el('h3',null,'레시피 본문'),content)}
  if(item.prepTimeMinutes)box.append(el('p','muted','⏱ '+item.prepTimeMinutes+' '+t('minutes')));

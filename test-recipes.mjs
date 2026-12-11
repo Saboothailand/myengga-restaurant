@@ -60,6 +60,7 @@ test('kitchen view requires administrator login, rejects staff and cashier, and 
  const state=ok(await api('/api/admin/recipes'));const item=state.menu[0].items[0];
  const pork=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('삼겹살'),unit:'g',packQuantity:1000,packPriceMinor:31700,supplier:'비밀 거래처'}}));
  ok(await api('/api/admin/recipes/recipe',{data:{menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[{type:'ingredient',refId:pork.id,quantity:200}]}],steps:[{text:name('굽기')}]}}));
+ const recipe=ok(await api('/api/admin/recipes')).recipes[0];ok(await api('/api/admin/recipes/confirm',{id:recipe.id,revision:recipe.revision,version:recipe.revision,releaseRevision:0}));
  assert.equal((await kitchen()).status,401);
  for(const cookie of [f.dc+'; '+f.sc,f.cc])assert.equal((await kitchen(cookie)).status,401);
  const password='synthetic-recipe-admin',salt=Buffer.alloc(16,3);
@@ -102,5 +103,30 @@ test('recipe writing, tasting and dated immutable versions preserve earlier cont
   for(const value of [0,11,1.5,'7'])assert.equal((await api('/api/admin/recipes/recipe',{id:created.id,revision:2,data:{...data,tasting:{salty:value}}})).status,400);
   assert.equal(ok(await api('/api/admin/recipes')).recipes.find(x=>x.id===created.id).revision,2,'reading history and invalid scores do not change current version');
   const denied=await run(new Request('https://fixture.example/api/admin/recipes/history?kind=recipe&id='+created.id,{headers:{Cookie:f.sc}}),f.env);assert.equal(denied.status,401);
+ }finally{f.close()}
+});
+
+test('confirming a stored version freezes kitchen recipe independently of later drafts',async()=>{
+ const {f,api}=await setup();try{
+  const item=ok(await api('/api/admin/recipes')).menu[0].items[0];
+  const data={menuId:item.id,status:'selling',variants:[],content:{ko:'확정 전 첫 조리법'},tasting:{salty:7}};
+  const created=ok(await api('/api/admin/recipes/recipe',{data}));
+  assert.deepEqual(ok(await api('/api/recipes')).categories,[],'unconfirmed draft is not used in kitchen');
+  const base={id:created.id,revision:1,version:1,releaseRevision:0};
+  const confirmed=ok(await api('/api/admin/recipes/confirm',base)).confirmed;assert.equal(confirmed.version,1);assert.ok(Date.parse(confirmed.date));
+  const second=ok(await api('/api/admin/recipes/recipe',{id:created.id,revision:1,data:{...data,content:{ko:'수정 초안 둘째 조리법'},tasting:{salty:4}}}));assert.equal(second.revision,2);
+  let kitchen=ok(await api('/api/recipes')).categories[0].items[0];assert.equal(kitchen.content.ko,'확정 전 첫 조리법');assert.equal(kitchen.tasting.salty,7);assert.equal(kitchen.revision,1);
+  const current=ok(await api('/api/admin/recipes')).recipes[0];assert.equal(current.revision,2);assert.equal(current.confirmed.version,1);
+  assert.equal((await api('/api/admin/recipes/confirm',{...base,version:2,releaseRevision:1})).status,409,'stale recipe is rejected');
+  assert.equal((await api('/api/admin/recipes/confirm',{...base,revision:2,version:2})).status,409,'stale confirmation is rejected');
+  assert.equal((await api('/api/admin/recipes/confirm',{...base,revision:2,version:999,releaseRevision:1})).status,404);
+  const next=ok(await api('/api/admin/recipes/confirm',{...base,revision:2,version:2,releaseRevision:1})).confirmed;assert.equal(next.version,2);
+  kitchen=ok(await api('/api/recipes')).categories[0].items[0];assert.equal(kitchen.content.ko,'수정 초안 둘째 조리법');assert.equal(kitchen.tasting.salty,4);
+  ok(await api('/api/admin/recipes/confirm',{...base,revision:2,version:1,releaseRevision:2,snapshot:{content:{ko:'偽'}}}));
+  kitchen=ok(await api('/api/recipes')).categories[0].items[0];assert.equal(kitchen.content.ko,'확정 전 첫 조리법','server reads immutable source, not client snapshot');
+  assert.equal(ok(await api('/api/admin/recipes')).recipes[0].content.ko,'수정 초안 둘째 조리법','confirming an old version does not overwrite draft');
+  const history=ok(await api('/api/admin/recipes/history?kind=recipe&id='+created.id));assert.equal(history.confirmed.version,1);assert.equal(history.history.length,2,'confirmation does not create fake content version');
+  const releaseHistory=f.sqlite.prepare("SELECT count(*) AS n FROM gmp_record_revisions WHERE record_type='recipe_release'").get();assert.equal(releaseHistory.n,3);
+  const denied=await run(new Request('https://fixture.example/api/admin/recipes/confirm',{method:'POST',headers:{Origin:'https://fixture.example',Cookie:f.sc,'Content-Type':'application/json'},body:JSON.stringify(base)}),f.env);assert.equal(denied.status,401);
  }finally{f.close()}
 });

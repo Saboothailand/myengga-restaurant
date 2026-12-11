@@ -65,7 +65,7 @@ function recipeList(){
    const cost=node('td','rc-cost');
    if(r)for(const v of i.variants){const c2=r.cost.find(x=>x.variantId===v.id);const line=node('div');if(!c2){line.textContent=(v.label?v.label+' ':'')+'재료 미입력';line.className='rc-warn'}else{line.append((v.label?v.label+' ':'')+'원가 '+baht(c2.totalMinor)+' / 판매가 '+baht(v.priceMinor)+' · ');const p=node('span',ratioClass(c2.ratio),c2.complete?pct(c2.ratio):'단가 없는 재료 있음');if(!c2.complete)p.className='rc-warn';line.append(p)}cost.append(line)}
    tr.append(cost);
-   const act=node('td');if(r)act.append(node('p','rc-cost','버전 '+r.revision+' · '+recipeDate(r.updatedAt)),button('보기',()=>showRecipe(r)),button('버전 관리',()=>history('recipe',r)));act.append(button(r?'글쓰기 · 수정':'레시피 글쓰기',()=>{editing={kind:'recipe',menuId:i.id,record:r?structuredClone(r):null,draft:r?draftFromRecipe(r,i):newRecipe(i)};render();scrollTo(0,0)}));tr.append(act);
+   const act=node('td');if(r)act.append(node('p','rc-cost','버전 '+r.revision+' · '+recipeDate(r.updatedAt)),node('p','rc-cost',r.confirmed?'확정 레시피 v'+r.confirmed.version+' · '+recipeDate(r.confirmed.date):'미확정 · 주방 보기에는 표시되지 않음'),...(r.confirmed?[button('확정본 보기',()=>showConfirmed(r))]:[]),button('보기',()=>showRecipe(r)),button('버전 관리',()=>history('recipe',r)));act.append(button(r?'글쓰기 · 수정':'레시피 글쓰기',()=>{editing={kind:'recipe',menuId:i.id,record:r?structuredClone(r):null,draft:r?draftFromRecipe(r,i):newRecipe(i)};render();scrollTo(0,0)}));tr.append(act);
    table.append(tr);
   }
   box.append(scroll(table));
@@ -155,21 +155,28 @@ function reader(data,meta={}){
 }
 function dialog(title){const d=node('dialog','rc-history');d.append(node('h2',null,title));d.addEventListener('close',()=>d.remove());document.body.append(d);return d}
 function showRecipe(record){const d=dialog('레시피 보기');d.append(reader(record,{revision:record.revision,date:record.updatedAt}),button('버전 관리',()=>history('recipe',record)),button('닫기',()=>d.close()));d.showModal()}
+function showConfirmed(record){const d=dialog('확정 레시피');d.append(node('p','rc-help','확정일 '+recipeDate(record.confirmed.date)),reader(record.confirmed.snapshot,{revision:record.confirmed.version,date:record.confirmed.sourceDate}),button('닫기',()=>d.close()));d.showModal()}
+async function confirmVersion(record,h,current,dialogNode){
+ if(!await confirmAction('v'+h.revision+'을 확정 레시피로 지정할까요? 주방 보기에는 이 버전이 표시되며, 이후 초안 수정은 확정본에 영향을 주지 않습니다.',{title:'확정 레시피 지정',accept:'확정'}))return;
+ try{await api('/api/admin/recipes/confirm',{id:record.id,revision:record.revision,version:h.revision,releaseRevision:current?.releaseRevision||0});dialogNode.close();editing=null;await load();notify('v'+h.revision+'을 확정 레시피로 지정했습니다.')}catch(e){notify(e.message,true)}
+}
 async function history(kind,record){
  try{
-  const {history:list}=await api('/api/admin/recipes/history?kind='+kind+'&id='+encodeURIComponent(record.id));
+  const {history:list,confirmed}=await api('/api/admin/recipes/history?kind='+kind+'&id='+encodeURIComponent(record.id));
   const d=dialog('버전 관리 · 날짜별 기록'),detail=node('div'),table=node('table','rc-table');
   table.append(headRow(['버전','저장 날짜 (태국 시간)','변경 내용',kind==='ingredient'?'구매 단위·가격':'보기']));
   for(const h of list.slice().sort((a,b)=>b.revision-a.revision)){
-   const tr=node('tr');tr.append(node('td',null,'v'+h.revision),node('td',null,recipeDate(h.recordedAt)),node('td',null,h.reason));
+   const tr=node('tr');tr.append(node('td',null,'v'+h.revision+(confirmed?.version===h.revision?' · 확정 레시피':'')),node('td',null,recipeDate(h.recordedAt)),node('td',null,h.reason));
    const cell=node('td');
    if(kind==='ingredient')cell.textContent=h.after.packQuantity+' '+unitLabel(h.after.unit)+' · '+baht(h.after.packPriceMinor);
    else cell.append(button('이 버전 보기',()=>{
     if(kind==='recipe')detail.replaceChildren(node('p','rc-help','이전 버전 보기 · 읽기 전용'),reader(h.after,{revision:h.revision,date:h.recordedAt}));
     else{const pre=node('pre',null,JSON.stringify(h.after,null,2));pre.style.whiteSpace='pre-wrap';detail.replaceChildren(pre)}
    }));
+   if(kind==='recipe'&&confirmed?.version!==h.revision)cell.append(button('이 버전을 확정',()=>confirmVersion(record,h,confirmed,d)));
    tr.append(cell);table.append(tr);
   }
+  if(kind==='recipe')d.append(node('p','rc-help',confirmed?'현재 확정: v'+confirmed.version+' · 확정일 '+recipeDate(confirmed.date):'아직 확정 레시피가 없습니다. 버전을 선택해 확정해 주세요.'));
   d.append(node('p','rc-help','저장할 때마다 새 버전으로 기록됩니다. 예전 버전은 그대로 보존되며 열어봐도 현재 레시피는 바뀌지 않습니다.'),scroll(table),detail,button('닫기',()=>d.close()));d.showModal();
  }catch(e){notify(e.message,true)}
 }
