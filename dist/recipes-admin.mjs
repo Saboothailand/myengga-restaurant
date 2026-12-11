@@ -151,9 +151,13 @@ function headRow(names){const tr=node('tr');for(const n of names)tr.append(node(
 function langSwitch(){const box=node('div','rc-langs');box.setAttribute('role','group');box.setAttribute('aria-label','입력 언어');box.append(node('span','rc-lang-label','입력 언어'));for(const [k,l] of LANGS){const b=button(l,()=>{editLang=k;render()});b.setAttribute('aria-pressed',String(k===editLang));box.append(b)}return box}
 function wordsEditor(label,words,{area=false}={}){const box=node('div','rc-row');for(const [k,l] of LANGS){const el=area?node('textarea'):node('input');el.value=words[k]||'';el.oninput=()=>{words[k]=el.value};if(area)el.rows=2;box.append(field(label+' · '+l+(k==='ko'&&!area?' *':''),el))}return box}
 function partOptions(){return [['','공통'],...(editing.kind==='recipe'?editing.draft.parts:[{id:'A',name:''},{id:'B',name:''}]).map(p=>[p.id,p.id+'파트'+(p.name?' · '+p.name:'')])]}
+function partControl(value,onChange){
+ const wrap=node('div','rc-part-control'),display=node('span','rc-part-fulltext'),picker=select(partOptions(),value,v=>{onChange(v);picker._syncPartLabel()});
+ picker.className='rc-part-select';display.setAttribute('aria-hidden','true');picker._syncPartLabel=()=>{display.textContent=[...picker.options].find(o=>o.value===picker.value)?.textContent||'공통'};picker._syncPartLabel();wrap.append(display,picker);return wrap;
+}
 function partsEditor(draft){
  const box=node('div','rc-parts-editor');
- for(const p of draft.parts){const row=node('div','rc-part-row'),name=input(p.name,{},v=>{p.name=v;for(const select of root.querySelectorAll('.rc-part-select'))for(const option of select.options)if(option.value===p.id)option.textContent=p.id+'파트'+(v?' · '+v:'')});name.placeholder='이름 (예: 양념 준비)';name.maxLength=80;name.setAttribute('aria-label',p.id+'파트 이름');
+ for(const p of draft.parts){const row=node('div','rc-part-row'),name=input(p.name,{},v=>{p.name=v;for(const select of root.querySelectorAll('.rc-part-select')){for(const option of select.options)if(option.value===p.id)option.textContent=p.id+'파트'+(v?' · '+v:'');select._syncPartLabel?.()}});name.placeholder='이름 (예: 양념 준비)';name.maxLength=80;name.setAttribute('aria-label',p.id+'파트 이름');
   row.append(node('strong',null,p.id+'파트'),name,button('삭제',()=>{if([...draft.variants.flatMap(v=>v.lines),...draft.steps].some(l=>l.part===p.id)){notify('이 파트의 재료·단계를 공통이나 다른 파트로 옮긴 후 삭제해 주세요.',true);return}draft.parts.splice(draft.parts.indexOf(p),1);render()}));box.append(row,partContents(draft,p.id))}
  if(draft.parts.length<26)box.append(button('+ 파트 추가',()=>{const id='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find(id=>!draft.parts.some(p=>p.id===id));draft.parts.push({id,name:''});render();root.querySelector('[aria-label="'+id+'파트 이름"]')?.focus()}));return box;
 }
@@ -173,9 +177,9 @@ function ingredientPicker(line,onPick){
 function linesEditor(lines,onChange,{part:scopedPart}={}){
  const box=node('div','rc-selected-ingredients');
  lines.forEach((l,idx)=>{if(scopedPart!==undefined&&(l.part||'')!==scopedPart)return;const row=node('div','rc-selected-line');row.append(ingredientPicker(l,()=>{onChange();render()}));
- const controls=node('div','rc-ingredient-controls'),quantity=input(l.quantity||'',{type:'number',step:'any',min:0},v=>{l.quantity=Number(v);onChange()});quantity.setAttribute('aria-label','사용량 '+(idx+1));controls.append(field('사용량'+(refUnit(l)?' ('+unitLabel(refUnit(l))+')':''),quantity));
- if(partOptions().length>1){const part=select(partOptions(),l.part||'',v=>{l.part=v;render()});part.className='rc-part-select';controls.append(field('파트',part))}
- const remove=button('빼기',()=>{lines.splice(idx,1);render()});remove.setAttribute('aria-label','재료 '+(idx+1)+' 빼기');controls.append(remove);row.append(controls);
+ const controls=node('div','rc-ingredient-controls'),quantity=input(l.quantity||'',{type:'number',step:'any',min:0},v=>{l.quantity=Number(v);onChange()});quantity.setAttribute('aria-label','사용량 '+(idx+1));const quantityField=field('사용량'+(refUnit(l)?' ('+unitLabel(refUnit(l))+')':''),quantity);quantityField.className='rc-line-quantity';controls.append(quantityField);
+ if(partOptions().length>1){const partField=field('파트',partControl(l.part||'',v=>{l.part=v;render()}));partField.className='rc-line-part';controls.append(partField)}
+ const remove=button('빼기',()=>{lines.splice(idx,1);render()});remove.setAttribute('aria-label','재료 '+(idx+1)+' 빼기');remove.className='rc-line-remove';controls.append(remove);row.append(controls);
  const memo=node('details','rc-ingredient-memo'),title=node('summary',null,'메모'),note=input(l.note||'',{},v=>{l.note=v});note.setAttribute('aria-label','재료 '+(idx+1)+' 메모');memo.open=!!l.note;memo.append(title,note);row.append(memo);box.append(row)});
  box.append(button('+ 재료 불러오기',()=>{lines.push({type:'ingredient',refId:'',quantity:0,note:'',part:scopedPart||''});render()},'rc-add-menu'));return box;
 }
@@ -192,7 +196,7 @@ function timingEditor(step){
 function stepsEditor(steps,{part:scopedPart}={}){
  const box=node('div');box.append(langSwitch());
  let localIndex=0;steps.forEach((s,idx)=>{if(scopedPart!==undefined&&(s.part||'')!==scopedPart)return;localIndex++;const row=node('div','rc-step'),ta=node('textarea');ta.value=s.text[editLang]||'';ta.placeholder=(LANGS.find(x=>x[0]===editLang)[1])+'로 조리 순서를 적어 주세요';ta.oninput=()=>{s.text[editLang]=ta.value};
-  const filled=node('small',null,LANGS.filter(([k])=>s.text[k]).map(([,l])=>l).join(' · ')||'아직 비어 있음');const mid=node('div');mid.append(field('파트',(()=>{const selectPart=select(partOptions(),s.part||'',v=>{s.part=v;render()});selectPart.className='rc-part-select';return selectPart})()),timingEditor(s),ta,filled);
+  const filled=node('small',null,LANGS.filter(([k])=>s.text[k]).map(([,l])=>l).join(' · ')||'아직 비어 있음');const mid=node('div');mid.append(field('파트',partControl(s.part||'',v=>{s.part=v;render()})),timingEditor(s),ta,filled);
   if(s.image){const img=node('img');img.src=s.image;img.style.height='70px';img.style.display='block';mid.append(img)}
   const side=node('div','rc-step-side');side.append(uploadButton('카메라 촬영',url=>{s.image=url;render()},{camera:true}),uploadButton('사진첩에서 선택',url=>{s.image=url;render()}));if(s.image)side.append(button('사진 빼기',()=>{s.image='';render()}));
   side.append(button('↑',()=>{const previous=steps.findLastIndex((step,i)=>i<idx&&(scopedPart===undefined||(step.part||'')===scopedPart));if(previous>=0){[steps[previous],steps[idx]]=[steps[idx],steps[previous]];render()}}),button('삭제',()=>{steps.splice(idx,1);render()}));
