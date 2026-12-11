@@ -1,5 +1,5 @@
-import {tastingView,recipeDate,timingText} from './recipe-reading.mjs?v=20261211-menu-management';
-import {recipePrintButton} from './recipe-print.mjs?v=20261211-menu-management';
+import {tastingView,recipeDate,timingText,partLabel} from './recipe-reading.mjs?v=20261211-named-parts';
+import {recipePrintButton} from './recipe-print.mjs?v=20261211-named-parts';
 // Kitchen recipe viewer: read-only, 4 languages, no prices.
 const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
 const T={
@@ -50,12 +50,12 @@ function login(){
  root.replaceChildren(f);
 }
 function badge(s,recipeOnly=false){const labels={selling:{ko:'사용 중',th:'ใช้งานอยู่',en:'In use',my:'အသုံးပြုနေသည်'},seasonal:{ko:'계절 반찬',th:'เครื่องเคียงตามฤดูกาล',en:'Seasonal side dish',my:'ရာသီအလိုက်'},stopped:{ko:'사용 중단',th:'หยุดใช้งาน',en:'Not in use',my:'ရပ်ထားသည်'}};return el('span','badge '+s,recipeOnly?(labels[s]?.[lang]||labels[s]?.ko||t(s)):t(s))}
-function lineRows(lines){
+function lineRows(lines,parts=[]){
  const table=el('table');
- for(const l of lines){const tr=el('tr'),name=el('td');name.textContent=(l.part?l.part+'파트 · ':'')+(l.name?pick(l.name):t('removed'));if(l.type==='prep')name.append(' ',el('small',null,'· '+t('preps')));if(l.note)name.append(el('br'),el('small',null,l.note));tr.append(name,el('td','q',qty(l.quantity)+' '+(UNIT[l.unit]?.[lang]||l.unit)));table.append(tr)}
+ for(const l of lines){const tr=el('tr'),name=el('td');name.textContent=(l.part?partLabel(l.part,parts)+' · ':'')+(l.name?pick(l.name):t('removed'));if(l.type==='prep')name.append(' ',el('small',null,'· '+t('preps')));if(l.note)name.append(el('br'),el('small',null,l.note));tr.append(name,el('td','q',qty(l.quantity)+' '+(UNIT[l.unit]?.[lang]||l.unit)));table.append(tr)}
  return table;
 }
-function stepList(steps){const ol=el('ol','steps');for(const s of steps||[]){const li=el('li');if(s.part)li.append(el('strong',null,s.part+'파트 · '));if(s.timing)li.append(el('strong',null,timingText(s.timing)));li.append(el('div',null,pick(s.text)));if(s.image){const img=el('img');img.src=s.image;img.alt='';img.loading='lazy';li.append(img)}ol.append(li)}return ol}
+function stepList(steps,parts=[]){const ol=el('ol','steps');for(const s of steps||[]){const li=el('li');if(s.part)li.append(el('strong',null,partLabel(s.part,parts)+' · '));if(s.timing)li.append(el('strong',null,timingText(s.timing)));li.append(el('div',null,pick(s.text)));if(s.image){const img=el('img');img.src=s.image;img.alt='';img.loading='lazy';li.append(img)}ol.append(li)}return ol}
 function detailMenu(item){
  const box=el('div','detail'),back=el('button','back',t('back'));back.onclick=()=>{view.open=null;render()};
  const h=el('h2',null,(item.number?item.number+'. ':'')+pick(item.name));h.append(el('span','recipe-version','V'+item.revision),badge(item.status,item.recipeOnly));
@@ -67,9 +67,9 @@ function detailMenu(item){
  const pics=[item.image,...(item.images||[])].filter(Boolean);if(pics.length){const p=el('div','photos');for(const s of pics){const i=el('img');i.src=s.startsWith('assets/')?'/'+s:s;i.alt='';i.loading='lazy';p.append(i)}box.append(p)}
  if(item.variants.length){
   if(item.variants.length>1){const v=el('div','variants');item.variants.forEach((x,i)=>{const b=el('button',null,x.label||String(i+1));b.setAttribute('aria-pressed',String(i===view.variant));b.onclick=()=>{view.variant=i;render()};v.append(b)});box.append(v)}
-  const variant=item.variants[Math.min(view.variant,item.variants.length-1)];box.append(el('h3',null,t('ingredients')),lineRows(variant.lines));
+  const variant=item.variants[Math.min(view.variant,item.variants.length-1)];box.append(el('h3',null,t('ingredients')),lineRows(variant.lines,item.parts));
  }
- if(item.steps?.length)box.append(el('h3',null,t('steps')),stepList(item.steps));
+ if(item.steps?.length)box.append(el('h3',null,t('steps')),stepList(item.steps,item.parts));
  if(Array.isArray(item.kitchenNotes)){if(item.kitchenNotes.length){const notes=el('ol','note');for(const memo of item.kitchenNotes)notes.append(el('li',null,memo));box.append(el('h3',null,t('note')),notes)}}else if(pick(item.note))box.append(el('h3',null,t('note')),el('div','note',pick(item.note)));
  box.append(tastingView(item.tasting));
  box.append(el('p'),recipePrintButton(item,{title:item.name,revision:item.revision,date:item.updatedAt,language:lang}));

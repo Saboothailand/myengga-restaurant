@@ -33,7 +33,7 @@ const positive=(v,label)=>{const n=number(v,{min:0,max:1e7,label});need(n>0,400,
 const image=v=>{const s=text(v,2000);need(!s||safeUrl(s),400,'사진 주소를 확인해 주세요.');return s};
 const id=v=>{need(typeof v==='string'&&/^[A-Za-z0-9-]{1,80}$/.test(v),400,'항목을 확인해 주세요.');return v};
 
-const recipePart=value=>{need(value===undefined||value===null||['','A','B'].includes(value),400,'A파트 또는 B파트를 선택해 주세요.');return value||''};
+const recipePart=value=>{need(value===undefined||value===null||(value===''||typeof value==='string'&&/^[A-Z]$/.test(value)),400,'등록한 파트를 선택해 주세요.');return value||''};
 function lines(v){
  need(Array.isArray(v)&&v.length<=MAX_LINES,400,`재료는 ${MAX_LINES}줄까지 넣을 수 있습니다.`);
  return v.map(l=>{need(l&&['ingredient','prep'].includes(l.type),400,'재료 종류를 확인해 주세요.');return {type:l.type,refId:id(l.refId),quantity:positive(l.quantity,'재료 양'),note:text(l.note,120),part:recipePart(l.part)}});
@@ -83,8 +83,13 @@ export function recipeData(b,item,previous){
  need(Array.isArray(b.variants),400,'사이즈별 재료를 확인해 주세요.');
  const allowed=new Set(item.variants.map(v=>v.id)),seen=new Set();
  const variants=b.variants.map(v=>{const variantId=id(v?.variantId);need(allowed.has(variantId)&&!seen.has(variantId),400,'메뉴 사이즈를 확인해 주세요.');seen.add(variantId);return {variantId,lines:lines(v.lines||[])}});
+ const normalizedSteps=steps(b.steps),used=[...variants.flatMap(v=>v.lines),...normalizedSteps].map(l=>l.part).filter(Boolean);
+ const rawParts=b.parts!==undefined?b.parts:previous?.body.parts||[...new Set(used.filter(p=>['A','B'].includes(p)))].map(id=>({id,name:''}));
+ need(Array.isArray(rawParts)&&rawParts.length<=26,400,'파트는 26개까지 추가할 수 있습니다.');
+ const partIds=new Set(),parts=rawParts.map(p=>{need(p&&typeof p.id==='string'&&/^[A-Z]$/.test(p.id)&&!partIds.has(p.id),400,'파트 번호를 확인해 주세요.');partIds.add(p.id);return {id:p.id,name:text(p.name,80)}});
+ need(used.every(p=>partIds.has(p)),400,'재료와 조리 순서에는 먼저 추가한 파트를 선택해 주세요.');
  need(Array.isArray(b.images||[])&&(b.images||[]).length<=MAX_IMAGES,400,`사진은 ${MAX_IMAGES}장까지 넣을 수 있습니다.`);
- return {...(b.kitchenNotes!==undefined?{kitchenNotes:kitchenNotes(b.kitchenNotes)}:previous?.body.kitchenNotes?{kitchenNotes:previous.body.kitchenNotes}:{}),menuId:item.id,title:item.name,content:words(b.content,20000,{label:'레시피 본문'}),tasting:tastingData(b.tasting),status:b.status,variants,steps:steps(b.steps),images:(b.images||[]).map(image).filter(Boolean),prepTimeMinutes:number(b.prepTimeMinutes||0,{min:0,max:600,label:'조리 시간',integer:true}),note:words(b.note,1000,{label:'메모'})};
+ return {...(b.kitchenNotes!==undefined?{kitchenNotes:kitchenNotes(b.kitchenNotes)}:previous?.body.kitchenNotes?{kitchenNotes:previous.body.kitchenNotes}:{}),menuId:item.id,title:item.name,content:words(b.content,20000,{label:'레시피 본문'}),tasting:tastingData(b.tasting),status:b.status,variants,parts,steps:normalizedSteps,images:(b.images||[]).map(image).filter(Boolean),prepTimeMinutes:number(b.prepTimeMinutes||0,{min:0,max:600,label:'조리 시간',integer:true}),note:words(b.note,1000,{label:'메모'})};
 }
 
 // Every line must point at a live ingredient or shared prep; preps may not loop.
@@ -145,7 +150,7 @@ async function kitchenState(env){
  const released=new Map(records.releases.map(r=>[r.body.recipeId,r]));
  const byMenu=new Map(records.recipes.filter(r=>released.has(r.id)).map(r=>{const approved=released.get(r.id);return [r.body.menuId,{body:approved.body.snapshot,revision:approved.body.sourceRevision,updated_at:approved.body.sourceRecordedAt,confirmedAt:approved.body.confirmedAt}]}));
  return {
-  categories:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.filter(i=>byMenu.has(i.id)).map(i=>{const r=byMenu.get(i.id).body;return {id:i.id,number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,status:r.status,prepTimeMinutes:r.prepTimeMinutes,images:r.images,steps:r.steps,note:r.note,kitchenNotes:r.kitchenNotes,content:r.content||{},tasting:r.tasting||null,revision:byMenu.get(i.id).revision,updatedAt:byMenu.get(i.id).updated_at,confirmedAt:byMenu.get(i.id).confirmedAt,variants:r.variants.map(v=>({id:v.variantId,label:v.label||i.variants.find(x=>x.id===v.variantId)?.label||'',lines:v.lines.map(line)}))}})})).filter(cat=>cat.items.length),
+  categories:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.filter(i=>byMenu.has(i.id)).map(i=>{const r=byMenu.get(i.id).body;return {id:i.id,number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,status:r.status,prepTimeMinutes:r.prepTimeMinutes,images:r.images,parts:r.parts||[],steps:r.steps,note:r.note,kitchenNotes:r.kitchenNotes,content:r.content||{},tasting:r.tasting||null,revision:byMenu.get(i.id).revision,updatedAt:byMenu.get(i.id).updated_at,confirmedAt:byMenu.get(i.id).confirmedAt,variants:r.variants.map(v=>({id:v.variantId,label:v.label||i.variants.find(x=>x.id===v.variantId)?.label||'',lines:v.lines.map(line)}))}})})).filter(cat=>cat.items.length),
   preps:records.preps.map(r=>({id:r.id,name:r.body.name,yieldQuantity:r.body.yieldQuantity,yieldUnit:r.body.yieldUnit,image:r.body.image,steps:r.body.steps,note:r.body.note,lines:r.body.lines.map(line)}))
  };
 }

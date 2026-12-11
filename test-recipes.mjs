@@ -210,3 +210,16 @@ test('category menu add, soft delete and restore preserve recipes, releases and 
   const denied=await run(new Request('https://fixture.example/api/admin/recipes/menu-item',{method:'POST',headers:{Origin:'https://fixture.example','Content-Type':'application/json'},body:JSON.stringify({categoryId:category.id,name:name('권한 없음')})}),f.env);assert.equal(denied.status,401);
  }finally{f.close()}
 });
+
+test('named recipe parts are registered before use and retained in saved and confirmed versions',async()=>{
+ const {f,api}=await setup();try{
+  const item=ok(await api('/api/admin/recipes')).menu[0].items[0];
+  const data={menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[]}],parts:[{id:'A',name:'양념 준비'},{id:'B',name:'숙성'},{id:'C',name:'마무리'}],steps:[{part:'B',text:{ko:'숙성한다'}},{part:'C',text:{ko:'완성한다'}}]};
+  const created=ok(await api('/api/admin/recipes/recipe',{data}));ok(await api('/api/admin/recipes/confirm',{id:created.id,revision:1,version:1,releaseRevision:0}));
+  ok(await api('/api/admin/recipes/recipe',{id:created.id,revision:1,data:{...data,parts:data.parts.map(p=>({...p,name:'수정 '+p.name}))}}));
+  assert.deepEqual(ok(await api('/api/recipes')).categories[0].items[0].parts,data.parts);
+  const history=ok(await api('/api/admin/recipes/history?kind=recipe&id='+created.id)).history;assert.equal(history.find(h=>h.revision===1).after.parts[1].name,'숙성');
+  for(const parts of [[{id:'A',name:'양념'}],[{id:'A',name:'중복'},{id:'A',name:'중복'}],[{id:'AA',name:'오류'}],[{id:'B',name:'x'.repeat(81)}]])assert.equal((await api('/api/admin/recipes/recipe',{id:created.id,revision:2,data:{...data,parts}})).status,400);
+  const {parts,...legacy}=data;ok(await api('/api/admin/recipes/recipe',{id:created.id,revision:2,data:legacy}));assert.equal(ok(await api('/api/admin/recipes')).recipes.find(r=>r.id===created.id).parts[1].name,'수정 숙성');
+ }finally{f.close()}
+});
