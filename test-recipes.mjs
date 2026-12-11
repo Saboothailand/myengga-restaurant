@@ -260,3 +260,23 @@ test('part ingredients and process photos remain linked through versions and con
   assert.equal((await api('/api/admin/recipes/recipe',{id:saved.id,revision:2,data:{...data,steps:[{part:'A',image:'javascript:alert(1)'}]}})).status,400);
  }finally{f.close()}
 });
+
+test('administrator device login persists, renews on use, upgrades legacy cookies and respects logout/password changes',async t=>{
+ const {f}=await setup();try{
+  const {admin,ADMIN_SESSION_SECONDS}=await import('./server/auth.mjs');const {hex,digest}=await import('./server/security.mjs');
+  f.env.APP_ORIGIN='https://fixture.example';const start=Date.now();let now=start;t.mock.method(Date,'now',()=>now);
+  const password='synthetic-persistent-device',salt=crypto.getRandomValues(new Uint8Array(16));f.env.ADMIN_PASSWORD_HASH='100000:'+hex(salt)+':'+pbkdf2Sync(password,salt,100000,32,'sha256').toString('hex');f.env.ACCOUNTS_SESSION_WRAP_KEY=hex(crypto.getRandomValues(new Uint8Array(32)));
+  const login=await passwordSignIn(new Request(f.env.APP_ORIGIN+'/api/auth/password'),f.env,{username:'admin',password});const original=login.headers.get('Set-Cookie').split(';')[0];assert.match(login.headers.get('Set-Cookie'),new RegExp('Max-Age='+ADMIN_SESSION_SECONDS));
+  const request=c=>new Request(f.env.APP_ORIGIN+'/api/admin/recipes',{headers:{Cookie:c}});
+  now=start+3*60*60*1000;assert.equal((await admin(request(original),f.env)).site_id,'myengga');
+  const unchanged=await worker.fetch(request(original),f.env);assert.equal(unchanged.status,200);assert.equal(unchanged.headers.get('Set-Cookie'),null);
+  now=start+8*24*60*60*1000;const renewed=await worker.fetch(request(original),f.env);assert.equal(renewed.status,200);assert.match(renewed.headers.get('Set-Cookie'),/Secure; HttpOnly; SameSite=Lax/);assert.equal(renewed.headers.get('Cache-Control'),'no-store');const fresh=renewed.headers.get('Set-Cookie').split(';')[0];
+  now=start+366*24*60*60*1000;assert.equal((await worker.fetch(request(original),f.env)).status,401);assert.equal((await admin(request(fresh),f.env)).site_id,'myengga');
+  const logout=await worker.fetch(new Request(f.env.APP_ORIGIN+'/api/auth/logout',{method:'POST',headers:{Origin:f.env.APP_ORIGIN,Cookie:fresh}}),f.env);assert.equal(logout.status,204);assert.match(logout.headers.get('Set-Cookie'),/Max-Age=0/);assert.equal((await worker.fetch(request(''),f.env)).status,401);
+  // A still-valid session from the old two-hour deployment is upgraded.
+  now=start;const name='__Host-myengga_session',iv=crypto.getRandomValues(new Uint8Array(12)),key=await crypto.subtle.importKey('raw',Buffer.from(f.env.ACCOUNTS_SESSION_WRAP_KEY,'hex'),'AES-GCM',false,['encrypt']);
+  const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(f.env.APP_ORIGIN+'|'+name)},key,new TextEncoder().encode(JSON.stringify({kind:'site-admin',credential:await digest(f.env.ADMIN_PASSWORD_HASH),expires:now+7200000})));
+  const legacy=name+'='+hex(iv)+hex(new Uint8Array(encrypted)),upgrade=await worker.fetch(request(legacy),f.env);assert.equal(upgrade.status,200);assert.match(upgrade.headers.get('Set-Cookie'),new RegExp('Max-Age='+ADMIN_SESSION_SECONDS));
+  f.env.ADMIN_PASSWORD_HASH+='revoked';const revoked=await worker.fetch(request(fresh),f.env);assert.equal(revoked.status,401);assert.equal(revoked.headers.get('Set-Cookie'),null);
+ }finally{f.close()}
+});

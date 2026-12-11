@@ -11,7 +11,7 @@ import {recipesAPI} from './recipes.mjs';
 import {reservationCalendar} from './reservation-calendar.mjs';
 import {recordPageRequest} from './traffic.mjs';
 import {json,body,need,sameOrigin,digest,HttpError} from './security.mjs';
-import {admin,auth,passwordSignIn} from './auth.mjs';
+import {admin,auth,passwordSignIn,renewAdminSession} from './auth.mjs';
 import * as db from './dal.mjs';
 import {validate,booking} from './validation.mjs';
 import {mailKey,saveMailKey} from './mail-secret.mjs';
@@ -71,4 +71,4 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  if(p==='/site.json'){const s=await seedSite(env);return json({fields:s.fields,hero:s.hero,settings:{kakaoId:s.settings.kakaoId||'',lineId:s.settings.lineId||'',faviconURL:s.settings.faviconURL||'/favicon.svg?v=3',gaId:s.settings.gaId,mapURL:s.settings.mapURL,privacyEmail:s.settings.privacyEmail,reservationRetentionDays:s.settings.reservationRetentionDays}})}
  return env.ASSETS.fetch(req)
 }
-export default {async fetch(req,env,ctx){try{const r=await route(req,env,ctx);recordPageRequest(req,r,env,ctx);const h=new Headers(r.headers);h.set('X-Content-Type-Options','nosniff');h.set('Referrer-Policy','strict-origin-when-cross-origin');const url=new URL(req.url);const adminPage=['/admin','/admin.html'].includes(url.pathname);h.set('Permissions-Policy',`camera=${adminPage?'(self)':'()'}, microphone=(), geolocation=()`);if(url.protocol==='https:')h.set('Strict-Transport-Security','max-age=31536000');return new Response(r.body,{status:r.status,headers:h})}catch(e){const response=json({error:e instanceof HttpError?e.message:'일시적인 서버 오류입니다.'},e.status||500);if(e instanceof OrderSessionChanged)response.headers.append('Set-Cookie',clearOrderSession());return response}},async scheduled(event,env,ctx){ctx.waitUntil((async()=>{if(env.MYEONGGA_COMMERCE_ENGINE==='web-v1')await createSnapshot(env);await db.cleanup(env)})())}};
+export default {async fetch(req,env,ctx){try{const r=await route(req,env,ctx);recordPageRequest(req,r,env,ctx);const h=new Headers(r.headers);if(r.status<400)await renewAdminSession(req,env,h);h.set('X-Content-Type-Options','nosniff');h.set('Referrer-Policy','strict-origin-when-cross-origin');const url=new URL(req.url);const adminPage=['/admin','/admin.html'].includes(url.pathname);h.set('Permissions-Policy',`camera=${adminPage?'(self)':'()'}, microphone=(), geolocation=()`);if(url.protocol==='https:')h.set('Strict-Transport-Security','max-age=31536000');return new Response(r.body,{status:r.status,headers:h})}catch(e){const response=json({error:e instanceof HttpError?e.message:'일시적인 서버 오류입니다.'},e.status||500);if(e instanceof OrderSessionChanged)response.headers.append('Set-Cookie',clearOrderSession());return response}},async scheduled(event,env,ctx){ctx.waitUntil((async()=>{if(env.MYEONGGA_COMMERCE_ENGINE==='web-v1')await createSnapshot(env);await db.cleanup(env)})())}};
