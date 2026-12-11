@@ -1,6 +1,6 @@
 import {recipeCostSummary} from './recipe-costing.mjs?v=20261211-cost-summary';
-import {TASTE,recipeDate,recipeReading} from './recipe-reading.mjs?v=20261211-recipe-codes';
-import {recipePrintButton} from './recipe-print.mjs?v=20261211-recipe-codes';
+import {TASTE,recipeDate,recipeReading} from './recipe-reading.mjs?v=20261211-m-codes';
+import {recipePrintButton} from './recipe-print.mjs?v=20261211-m-codes';
 // Admin recipe editor. Admin session only; every save and archive asks first and reports the result.
 const root=document.querySelector('#rc-root'),status=document.querySelector('#rc-status');
 const logoutButton=document.querySelector('#rc-logout');
@@ -61,7 +61,7 @@ function render(){
  else body.append(archiveList());
  root.replaceChildren(tabs,body);const categoryNav=root.querySelector('.rc-category-nav');if(categoryNav)categoryNav.scrollLeft=categoryScroll;
 }
-function tools(extra=[]){const t=node('div','rc-tools'),q=input(query,{type:'search'},v=>{query=v;const at=q.selectionStart;render();const again=root.querySelector('input[type=search]');again?.focus();again?.setSelectionRange(at,at)});q.placeholder=tab==='ingredients'?'재료 이름으로 찾기':tab==='preps'?'소스·육수 이름으로 찾기':'이름·코드로 찾기 (R0001)';t.append(q,...extra);return t}
+function tools(extra=[]){const t=node('div','rc-tools'),q=input(query,{type:'search'},v=>{query=v;const at=q.selectionStart;render();const again=root.querySelector('input[type=search]');again?.focus();again?.setSelectionRange(at,at)});q.placeholder=tab==='ingredients'?'재료 이름으로 찾기':tab==='preps'?'소스·육수 이름으로 찾기':'이름·코드로 찾기 (M-0001)';t.append(q,...extra);return t}
 const matches=(name,number,code)=>{const q=query.trim().toLowerCase();return !q||Object.values(name||{}).some(v=>String(v).toLowerCase().includes(q))||String(number||'')===q||String(code||'').toLowerCase().includes(q)};
 function recipeList(){
  const box=node('div','rc-menu-list');

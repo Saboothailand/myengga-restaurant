@@ -24,7 +24,7 @@ export function partLabel(id,parts=[],language='ko'){const name=parts.find(p=>p.
 export function recipeReading(data,{title,revision,date,resolve=()=>null,language,code=data.code}={}){
  const english=language==='en',text=(ko,en)=>english?en:ko;
  const box=el('article');box.className='recipe-reading';if(language)box.lang=language;
- if(code)box.append(el('p',code));const titleWords=title||data.title;box.append(el('h2',typeof titleWords==='string'?titleWords:(language?recipeText(titleWords,language):titleWords?.ko)||text('레시피','Recipe')),el('p','V'+revision+' · '+recipeDate(date,language)));
+ if(code)box.append(el('p',String(code).replace(/^R(?=\d+$)/,'M-')));const titleWords=title||data.title;box.append(el('h2',typeof titleWords==='string'?titleWords:(language?recipeText(titleWords,language):titleWords?.ko)||text('레시피','Recipe')),el('p','V'+revision+' · '+recipeDate(date,language)));
  if(data.prepTimeMinutes)box.append(el('p',text('조리 시간: ','Preparation time: ')+data.prepTimeMinutes+text('분',' min')));
  const appendWords=(parent,words)=>{if(language){const content=recipeText(words,language);if(content){const p=el('p',content);p.lang=words?.[language]?language:(words?.ko?'ko':'en');p.style.whiteSpace='pre-wrap';parent.append(p)}}else for(const [lang,content] of Object.entries(words||{})){if(content){const p=el('p',content);p.lang=lang;p.style.whiteSpace='pre-wrap';parent.append(p)}}};
  if(data.content&&Object.values(data.content).some(Boolean)){box.append(el('h3',text('레시피 본문','Recipe')));appendWords(box,data.content)}

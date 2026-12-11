@@ -1,5 +1,5 @@
-import {tastingView,recipeDate,timingText,partLabel} from './recipe-reading.mjs?v=20261211-recipe-codes';
-import {recipePrintButton} from './recipe-print.mjs?v=20261211-recipe-codes';
+import {tastingView,recipeDate,timingText,partLabel} from './recipe-reading.mjs?v=20261211-m-codes';
+import {recipePrintButton} from './recipe-print.mjs?v=20261211-m-codes';
 // Kitchen recipe viewer: read-only, 4 languages, no prices.
 const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
 const T={

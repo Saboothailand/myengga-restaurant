@@ -290,7 +290,7 @@ test('recipe login returns to the same local page and preserves menu/category wi
 
 test('automatic recipe codes are unique and stable after deletion, restoration and repeat reads',async()=>{
  const {f,api}=await setup();try{
-  let state=ok(await api('/api/admin/recipes'));const items=state.menu.flatMap(c=>c.items),first=items[0];assert.equal(first.code,'R0001');assert.equal(new Set(items.map(i=>i.code)).size,items.length);assert.ok(items.every(i=>/^R\d{4,}$/.test(i.code)));
+  let state=ok(await api('/api/admin/recipes'));const items=state.menu.flatMap(c=>c.items),first=items[0];assert.equal(first.code,'M-0001');assert.equal(new Set(items.map(i=>i.code)).size,items.length);assert.ok(items.every(i=>/^M-\d{4,}$/.test(i.code)));
   const registry=f.sqlite.prepare("SELECT * FROM pos_records WHERE kind='recipe_code_registry'").get();assert.ok(registry);ok(await api('/api/admin/recipes'));assert.equal(f.sqlite.prepare("SELECT revision FROM pos_records WHERE kind='recipe_code_registry'").get().revision,registry.revision,'read-only repeat must not rewrite existing assignments');
   ok(await api('/api/admin/recipes/menu-item/archive',{menuId:first.id,revision:first.menuRevision}));state=ok(await api('/api/admin/recipes'));const archived=state.archived.menuItems.find(i=>i.menuId===first.id);assert.equal(archived.code,first.code);
   const created=ok(await api('/api/admin/recipes/menu-item',{categoryId:state.menu[0].id,name:name('신규 관리 코드')}));assert.ok(created.code);assert.ok(!items.some(i=>i.code===created.code),'deleted code is never reused');
@@ -299,6 +299,15 @@ test('automatic recipe codes are unique and stable after deletion, restoration a
   ok(await api('/api/admin/recipes/confirm',{id:recipe.id,revision:1,version:1,releaseRevision:0}));assert.equal(ok(await api('/api/recipes')).categories[0].items[0].code,first.code);
   const history=ok(await api('/api/admin/recipes/history?kind=recipe&id='+recipe.id)).history;assert.equal(history[0].after.code,first.code);
   const {ensureRecipeCodes}=await import('./server/recipe-codes.mjs');const results=await Promise.all([ensureRecipeCodes(f.env,'fixture',['concurrent-a']),ensureRecipeCodes(f.env,'fixture',['concurrent-b'])]);const together=await ensureRecipeCodes(f.env,'fixture',['concurrent-a','concurrent-b']);assert.notEqual(together['concurrent-a'],together['concurrent-b']);assert.equal(results[0]['concurrent-a'],together['concurrent-a']);
-  const other=await ensureRecipeCodes({...f.env,COMPANY_ID:'separate-company'},'fixture',['another-menu']);assert.equal(other['another-menu'],'R0001');
+  const other=await ensureRecipeCodes({...f.env,COMPANY_ID:'separate-company'},'fixture',['another-menu']);assert.equal(other['another-menu'],'M-0001');
+ }finally{f.close()}
+});
+
+test('legacy R recipe codes become M codes without renumbering or changing the next reserved number',async()=>{
+ const {f,api}=await setup();try{
+  const first=ok(await api('/api/admin/recipes')).menu[0].items[0];const dal=await import('./server/pos-dal.mjs');const row=await dal.get(f.env,'recipe-code-registry','recipe_code_registry');
+  const legacy={...row.body,codes:{...row.body.codes,[first.id]:'R0001'}};await dal.saveLocal(f.env,'fixture','recipe_code_registry',row.id,legacy,row,'legacy fixture');
+  const migrated=ok(await api('/api/admin/recipes')).menu[0].items[0];assert.equal(migrated.id,first.id);assert.equal(migrated.code,'M-0001');const after=await dal.get(f.env,row.id,'recipe_code_registry');assert.equal(after.body.nextNumber,row.body.nextNumber);
+  ok(await api('/api/admin/recipes'));assert.equal((await dal.get(f.env,row.id,'recipe_code_registry')).revision,after.revision);
  }finally{f.close()}
 });
