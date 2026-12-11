@@ -2,6 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+test('the original black menu viewer ignores the shared White preference without changing other screens',async()=>{
+ const html=await readFile('dist/book.html','utf8'),root=html.match(/<html\b[^>]*>/)[0],data={};for(const [,key,value] of root.matchAll(/data-([\w-]+)="([^"]*)"/g))data[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=value;
+ const storage=new Map([['myengga-color-theme','white'],['myengga-recipes-color-theme','white']]),listeners={};
+ vm.runInNewContext(await readFile('dist/theme.js','utf8'),{document:{documentElement:{dataset:data},querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},addEventListener:(name,fn)=>{listeners[name]=fn}});
+ assert.equal(data.theme,'black');assert.equal(storage.get('myengga-color-theme'),'white');assert.equal(storage.get('myengga-recipes-color-theme'),'white');assert.equal(storage.get('myengga-menu-book-color-theme'),'black');
+ listeners.storage({key:'myengga-color-theme',newValue:'white'});assert.equal(data.theme,'black');
+ for(const id of ['book-category','zoom-in','zoom-out','fit-page','fit-width','expand-view','download','previous','next'])assert.ok(html.includes('id="'+id+'"'));
+});
 test('the white-type publication has all online previews, matching PDF, centered photo numbers, preserved cover/promotion and reservation page',async()=>{
  const release=JSON.parse(await readFile('dist/menu-book-release.json')),config=JSON.parse(await readFile('dist/menu-book-config.json')),pdf=await readFile('dist'+release.pdf);
  assert.equal(createHash('sha256').update(pdf).digest('hex'),release.pdfSha256);assert.equal(pdf.length,release.bytes);assert.ok(pdf.length<25*1024*1024);assert.equal(config.pages.length,16);assert.equal(release.photoNumberBadges.count,74);

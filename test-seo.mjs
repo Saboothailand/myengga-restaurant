@@ -9,6 +9,9 @@ const env={APP_ORIGIN:'https://myengga.m31.app',DB:{prepare:()=>({bind:()=>({fir
  try{return new Response(await readFile(new URL(path,root)))}catch{return new Response('Not found',{status:404})}
 }}};
 const page=async path=>(await localizedPage(new Request(env.APP_ORIGIN+path),env)).text();
+test('localized menu books keep the independent black viewer default',async()=>{
+ for(const lang of ['ko','en','th']){const html=await page('/'+lang+'/menu-book');assert.match(html,new RegExp('<html lang="'+lang+'"[^>]*data-theme="black"'));assert.match(html,/data-theme-key="myengga-menu-book-color-theme"/)}
+});
 test('Thai is the stable default while explicit language routes remain available',async()=>{
  for(const [from,to] of [['/','/th'],['/menu.html','/th/menu'],['/th/','/th'],['/terms.html','/th/terms']]){
  const r=await worker.fetch(new Request(env.APP_ORIGIN+from),env);assert.equal(r.status,301);assert.equal(r.headers.get('Location'),env.APP_ORIGIN+to)}
