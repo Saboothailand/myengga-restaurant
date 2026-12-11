@@ -1,0 +1,10 @@
+{
+  "source": "User-supplied standalone bossam photograph",
+  "sourceSHA256": "5ea6129f2239e58d0d65c9fa4f580380c1b6a0d4c1d57107cedbd49020921ffd",
+  "width": 1280,
+  "height": 853,
+  "image": "assets/bossam-original-20261211.jpg",
+  "sha256": "5ea6129f2239e58d0d65c9fa4f580380c1b6a0d4c1d57107cedbd49020921ffd",
+  "tool": "user supplied (unchanged JPEG)",
+  "processing": "Source JPEG copied byte-exact; no generation, crop, color or food changes. Separate display thumbnail only."
+}

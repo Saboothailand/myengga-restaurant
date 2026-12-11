@@ -17,7 +17,7 @@ export async function drawMenuBoard(plan,loadImage,{paper=paintMenuPaper,approve
  const photo=async box=>{
   const m=byName(box.name),img=approvedPhoto?await approvedPhoto(box):m&&await loadImage(m.image);if(!img){warnings.push('missing photo: '+box.name);return}
   const {x,y,w,h}=box,recenter=m.image==='assets/saenggalbi-v2.jpg',scale=Math.max(w/img.width,h/img.height)*(recenter?1.3:1),sw=w/scale,sh=h/scale;
-  if(approvedPhoto)c.drawImage(img,x,y,w,h);else if(box.fit==='contain'||m.image==='assets/yukhoe-original-20261211.png'||m.image?.includes('assets/menu-vessels-20261211/')){const fit=Math.min((w-4)/img.width,(h-4)/img.height),dw=img.width*fit,dh=img.height*fit;c.fillStyle='#1f1e1b';c.fillRect(x,y,w,h);c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}else c.drawImage(img,(img.width-sw)*(recenter?1:.5),(img.height-sh)/2,sw,sh,x,y,w,h);c.strokeStyle='#89734b55';c.strokeRect(x,y,w,h);
+  if(approvedPhoto)c.drawImage(img,x,y,w,h);else if(box.fit==='contain'||m.image==='assets/yukhoe-original-20261211.png'||m.image==='assets/bossam-original-20261211.jpg'||m.image?.includes('assets/menu-vessels-20261211/')){const fit=Math.min((w-4)/img.width,(h-4)/img.height),dw=img.width*fit,dh=img.height*fit;c.fillStyle='#1f1e1b';c.fillRect(x,y,w,h);c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}else c.drawImage(img,(img.width-sw)*(recenter?1:.5),(img.height-sh)/2,sw,sh,x,y,w,h);c.strokeStyle='#89734b55';c.strokeRect(x,y,w,h);
   const badge=menuNumber(m);
   if(badge&&badge!=='—'){
    c.save();const cx=x+w-40,cy=y+h-40;c.fillStyle='#151515';c.strokeStyle='#ffffff';c.lineWidth=3;c.beginPath();c.arc(cx,cy,36,0,Math.PI*2);c.fill();c.stroke();

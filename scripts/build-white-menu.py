@@ -11,9 +11,9 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
 ROOT=Path(__file__).resolve().parent.parent
 SOURCE_SHA='2fa4a64be57e789ff5bd64a01932fc83682563021cdbb34d747fd6ef73e07695'
-VERSION='20261211-yukhoe-original'
+VERSION='20261211-bossam-original'
 source=Path(sys.argv[1]).read_bytes();assert hashlib.sha256(source).hexdigest()==SOURCE_SHA,'Use the approved original serving-vessel PDF, before enlarged number overlays.'
-out=ROOT/'output/menu-design/yukhoe-original';(out/'photos').mkdir(parents=True,exist_ok=True)
+out=ROOT/'output/menu-design/bossam-original';(out/'photos').mkdir(parents=True,exist_ok=True)
 node="import fs from 'node:fs';import {menuBoardPlans} from './dist/menu-board-pages.mjs';console.log(JSON.stringify(menuBoardPlans(JSON.parse(fs.readFileSync('dist/menu.json')))))"
 plans=json.loads(subprocess.check_output(['node','--input-type=module','-e',node],cwd=ROOT))
 original=PdfReader(io.BytesIO(source));document=pdfium.PdfDocument(source)
@@ -61,10 +61,11 @@ for i in [1,2]:
     if origin.resolve()!=target.resolve():shutil.copyfile(origin,target)
 subprocess.run(['pdftoppm','-f','3','-l','15','-r','160','-jpeg','-jpegopt','quality=92',str(pdf),str(dest/'page')],check=True)
 release.update(version=VERSION,previewPrefix='/assets/menu-book-'+VERSION+'/page-',pdfSha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),bytes=pdf.stat().st_size,
-    typography={'color':'#ffffff','sourcePdfSha256':SOURCE_SHA,'nameArtworkPx':50,'englishArtworkPx':36,'thaiArtworkPx':31,'priceArtworkPx':58,'menuNameNumberArtworkPx':54,'compactMenuNameNumberArtworkPx':46,'compactRows':'44 / 32 / 29 / 52px','photoPreservation':'12 vessel edits and user original yukhoe photo; other approved photo rectangles retained'},
+    typography={'color':'#ffffff','sourcePdfSha256':SOURCE_SHA,'nameArtworkPx':50,'englishArtworkPx':36,'thaiArtworkPx':31,'priceArtworkPx':58,'menuNameNumberArtworkPx':54,'compactMenuNameNumberArtworkPx':46,'compactRows':'44 / 32 / 29 / 52px','photoPreservation':'11 vessel edits and user supplied yukhoe and bossam photos; other approved photo rectangles retained'},
     photoNumberBadges={'count':74,'diameterArtworkPx':72,'font':'Bold sans serif','maxFontArtworkPx':46,'background':'#151515','text':'#ffffff','alignment':'Actual glyph bounding-box center'})
 release['beverageArtwork']={'image':'/assets/hwayo-promo-20261211.jpg','source':'User supplied, unchanged JPEG','page':15,'placement':'Top image strip; existing soju, beer and makgeolli photos retained'}
 release['originalYukhoe']={'image':'/assets/yukhoe-original-20261211.png','page':4,'processing':'Lossless crop of user-supplied original; no AI edits'}
+release['originalBossam']={'image':'/assets/bossam-original-20261211.jpg','page':5,'processing':'User-supplied original JPEG, byte-exact'}
 release_path.write_text(json.dumps(release,ensure_ascii=False,indent=2)+'\n')
 config_path=ROOT/'dist/menu-book-config.json';config=json.loads(config_path.read_text())
 for page in config['pages']:

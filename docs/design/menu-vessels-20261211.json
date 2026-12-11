@@ -1,5 +1,5 @@
 {
-  "tool": "built-in image_gen plus user original",
+  "tool": "built-in image_gen plus user originals",
   "images": [
     {
       "number": "11",
@@ -34,13 +34,15 @@
     {
       "number": "19",
       "name": "보쌈",
-      "vessel": "white three-compartment platter",
-      "image": "assets/menu-vessels-20261211/menu-19.jpg",
-      "width": 1536,
-      "height": 1024,
-      "sha256": "6d96654a73b98faf71a1700f758ef5c5af455d1ca1cd04d1038560b86d82e8f7",
-      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-19.png",
-      "sourcePNGsha256": "6cd83d53764eab03261998063636fd436fb162e88b4c0de2d42f041d152425fd"
+      "vessel": "user-supplied white three-compartment platter",
+      "source": "User-supplied standalone bossam photograph",
+      "sourceSHA256": "5ea6129f2239e58d0d65c9fa4f580380c1b6a0d4c1d57107cedbd49020921ffd",
+      "width": 1280,
+      "height": 853,
+      "image": "assets/bossam-original-20261211.jpg",
+      "sha256": "5ea6129f2239e58d0d65c9fa4f580380c1b6a0d4c1d57107cedbd49020921ffd",
+      "tool": "user supplied (unchanged JPEG)",
+      "processing": "Source JPEG copied byte-exact; no generation, crop, color or food changes. Separate display thumbnail only."
     },
     {
       "number": "22",
