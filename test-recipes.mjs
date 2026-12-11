@@ -147,3 +147,19 @@ test('A/B recipe parts and immediate and duration timing survive history and con
   assert.equal((await api('/api/admin/recipes/recipe',{id:created.id,revision:2,data:{...data,steps:[{text:{ko:'오류'},part:'C'}]}})).status,400);
  }finally{f.close()}
 });
+
+test('basic banchan category supports recipes and confirmations without creating orderable products',async()=>{
+ const {f,api}=await setup();try{
+  const {catalog,linesFromCatalog}=await import('./server/pos-catalog.mjs');
+  const original=await catalog(f.env,{english:true}),state=ok(await api('/api/admin/recipes'));
+  const sides=state.menu.find(c=>c.name.ko==='반찬');assert.ok(sides);assert.equal(sides.items.length,12);assert.equal(state.recipes.length,0,'starter entries do not invent saved recipes');
+  assert.ok(sides.items.some(i=>i.name.ko==='배추김치'));assert.ok(sides.items.some(i=>i.name.ko==='콩나물무침'));assert.ok(sides.items.every(i=>i.recipeOnly&&i.variants[0].priceMinor===null));
+  const side=sides.items[0];assert.ok(!original.categories.flatMap(c=>c.items).some(i=>i.id===side.id));
+  assert.throws(()=>linesFromCatalog(original,[{menuId:side.variants[0].id,quantity:1,unit:'portion'}],{id:'fixture'}),e=>e.status===400,'side recipe entries cannot be ordered');
+  const created=ok(await api('/api/admin/recipes/recipe',{data:{menuId:side.id,status:'selling',variants:[{variantId:side.variants[0].id,lines:[]}],steps:[{part:'A',timing:{mode:'duration',amount:2,unit:'day'},text:{ko:'관리자가 작성한 숙성 기준'}}]}}));
+  const r=ok(await api('/api/admin/recipes')).recipes[0];assert.equal(r.cost[0].priceMinor,null);assert.equal(r.cost[0].ratio,null);
+  ok(await api('/api/admin/recipes/confirm',{id:created.id,revision:1,version:1,releaseRevision:0}));
+  const kitchen=ok(await api('/api/recipes')),cat=kitchen.categories.find(c=>c.name.ko==='반찬');assert.equal(cat.items[0].id,side.id);assert.equal(cat.items[0].steps[0].timing.amount,2);
+  const after=await catalog(f.env,{english:true});assert.equal(after.version,original.version);assert.deepEqual(after.categories,original.categories,'recipes do not change customer catalog');
+ }finally{f.close()}
+});

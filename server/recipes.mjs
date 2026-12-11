@@ -10,7 +10,7 @@ import {saveRecordChange} from './vendor/gmp/record-history.mjs';
 import {json,need,sameOrigin,safeUrl,body,HttpError} from './security.mjs';
 import {admin} from './auth.mjs';
 import * as dal from './pos-dal.mjs';
-import {catalog} from './pos-catalog.mjs';
+import {recipeMenu} from './recipe-menu.mjs';
 
 export const KINDS={ingredient:'recipe_ingredient',prep:'recipe_prep',recipe:'recipe'};
 export const UNITS=['g','ml','ea'];
@@ -122,10 +122,10 @@ const view=r=>({id:r.id,revision:r.revision,createdAt:r.created_at,updatedAt:r.u
 const archivedView=r=>({id:r.id,revision:r.revision,deletedAt:r.deleted_at,name:r.body.name||null,menuId:r.body.menuId||null});
 
 async function adminState(env){
- const [{categories:menu},records,archived]=await Promise.all([catalog(env,{english:true}),load(env),Promise.all(Object.values(KINDS).map(k=>deleted(env,k)))]);
+ const [menu,records,archived]=await Promise.all([recipeMenu(env),load(env),Promise.all(Object.values(KINDS).map(k=>deleted(env,k)))]);
  const c=costs({...records,menu});
  return {
-  menu:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.map(i=>({id:i.id,number:i.number,name:i.name,image:i.image,variants:i.variants}))})),
+  menu:menu.map(cat=>({id:cat.id,name:cat.name,recipeOnly:!!cat.recipeOnly,items:cat.items.map(i=>({id:i.id,number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,variants:i.variants}))})),
   ingredients:records.ingredients.map(r=>({...view(r),unitCostMinor:r.body.packQuantity>0?r.body.packPriceMinor/r.body.packQuantity:null})),
   preps:records.preps.map(r=>({...view(r),cost:c.prep[r.id]||null})),
   recipes:records.recipes.map(r=>({...view(r),cost:c.recipe[r.id]||[],confirmed:confirmation(records.releases.find(x=>x.body.recipeId===r.id))})),
@@ -135,13 +135,13 @@ async function adminState(env){
 
 // Kitchen projection: names, amounts, steps and photos. No price, cost or supplier.
 async function kitchenState(env){
- const [{categories:menu},records]=await Promise.all([catalog(env,{english:true}),load(env)]);
+ const [menu,records]=await Promise.all([recipeMenu(env),load(env)]);
  const ing=new Map(records.ingredients.map(r=>[r.id,{name:r.body.name,unit:r.body.unit}])),pre=new Map(records.preps.map(r=>[r.id,{name:r.body.name,unit:r.body.yieldUnit}]));
  const line=l=>{const ref=(l.type==='ingredient'?ing:pre).get(l.refId);return {type:l.type,refId:l.refId,name:l.name||ref?.name||null,unit:l.unit||ref?.unit||'',quantity:l.quantity,note:l.note||'',part:l.part||''}};
  const released=new Map(records.releases.map(r=>[r.body.recipeId,r]));
  const byMenu=new Map(records.recipes.filter(r=>released.has(r.id)).map(r=>{const approved=released.get(r.id);return [r.body.menuId,{body:approved.body.snapshot,revision:approved.body.sourceRevision,updated_at:approved.body.sourceRecordedAt,confirmedAt:approved.body.confirmedAt}]}));
  return {
-  categories:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.filter(i=>byMenu.has(i.id)).map(i=>{const r=byMenu.get(i.id).body;return {id:i.id,number:i.number,name:i.name,image:i.image,status:r.status,prepTimeMinutes:r.prepTimeMinutes,images:r.images,steps:r.steps,note:r.note,content:r.content||{},tasting:r.tasting||null,revision:byMenu.get(i.id).revision,updatedAt:byMenu.get(i.id).updated_at,confirmedAt:byMenu.get(i.id).confirmedAt,variants:r.variants.map(v=>({id:v.variantId,label:v.label||i.variants.find(x=>x.id===v.variantId)?.label||'',lines:v.lines.map(line)}))}})})).filter(cat=>cat.items.length),
+  categories:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.filter(i=>byMenu.has(i.id)).map(i=>{const r=byMenu.get(i.id).body;return {id:i.id,number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,status:r.status,prepTimeMinutes:r.prepTimeMinutes,images:r.images,steps:r.steps,note:r.note,content:r.content||{},tasting:r.tasting||null,revision:byMenu.get(i.id).revision,updatedAt:byMenu.get(i.id).updated_at,confirmedAt:byMenu.get(i.id).confirmedAt,variants:r.variants.map(v=>({id:v.variantId,label:v.label||i.variants.find(x=>x.id===v.variantId)?.label||'',lines:v.lines.map(line)}))}})})).filter(cat=>cat.items.length),
   preps:records.preps.map(r=>({id:r.id,name:r.body.name,yieldQuantity:r.body.yieldQuantity,yieldUnit:r.body.yieldUnit,image:r.body.image,steps:r.body.steps,note:r.body.note,lines:r.body.lines.map(line)}))
  };
 }
@@ -150,7 +150,7 @@ async function references(env,kind,targetId){
  const {preps,recipes}=await load(env);const uses=l=>l.refId===targetId&&l.type===(kind===KINDS.ingredient?'ingredient':'prep');
  return [...preps.filter(p=>p.id!==targetId&&p.body.lines.some(uses)).map(p=>p.body.name.ko),...recipes.filter(r=>r.body.variants.some(v=>v.lines.some(uses))).map(r=>r.body.menuId)];
 }
-async function menuItem(env,menuId){return (await catalog(env)).categories.flatMap(c=>c.items).find(i=>i.id===menuId)}
+async function menuItem(env,menuId){return (await recipeMenu(env)).flatMap(c=>c.items).find(i=>i.id===menuId)}
 const revisionOf=b=>{need(b.revision===undefined||Number.isInteger(b.revision)&&b.revision>0,400);return b.revision};
 async function current(env,kind,b){
  if(!b.id)return null;
