@@ -2,10 +2,28 @@
 .menu-page .card-heading h4,.menu-page .menu-item h4,.menu-page #lightbox-title{font-family:MenuMyeongjo,'Noto Serif Thai',serif;line-height:1.45}
 .menu-page .price,.menu-page #lightbox-price,.dish-price{font-family:'Times New Roman',Times,'Noto Serif Thai',serif!important;font-weight:400!important;font-variant-numeric:lining-nums tabular-nums;letter-spacing:0}
 .menu-page .price small{font-family:'Noto Serif Thai',serif;font-size:.82em;font-weight:400;margin-left:.16em}
-.menu-page .card-bilingual{display:block;color:var(--pale);font:18px/1.5 'Times New Roman',MenuMyeongjo,serif;margin:4px 0 8px}
-.menu-page .card-en{line-height:1.7}.menu-page .card-heading{flex-wrap:wrap;gap:8px}.menu-page .card-heading .price{margin-left:auto}
+/* Keep each card readable at two-column phone widths, including variant prices. */
+.menu-page .menu-card .card-heading{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+.menu-page .menu-card .card-heading h4{font-size:20px;line-height:1.4;max-width:100%;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.menu-page .menu-card .card-heading .price{display:block;align-self:flex-start;max-width:100%;margin-left:0;font-size:19px;line-height:1.4;white-space:normal;word-break:normal;overflow-wrap:break-word}
+.menu-page .menu-card .card-category{font-size:11px;line-height:1.4;letter-spacing:.5px;margin:12px 0 5px}
+.menu-page .menu-card .card-bilingual{display:block;min-width:0;max-width:100%;color:var(--pale);font:15px/1.45 'Times New Roman',MenuMyeongjo,'Noto Serif Thai',serif;margin:5px 0 0;overflow-wrap:break-word}
+.menu-page .menu-card .card-en,.menu-page .menu-card>p{display:block;-webkit-line-clamp:unset;max-width:100%;color:var(--muted);font-size:13px;line-height:1.6;margin:6px 0 0;overflow-wrap:break-word}
+.menu-page .menu-item h4{font-size:19px;line-height:1.45}
+.menu-page .menu-item .price{font-size:18px;line-height:1.45;max-width:45%;white-space:normal;text-align:right}
 .menu-page .menu-board-preview{border:1px solid var(--border);padding:18px;margin:20px 0 30px;background:var(--bg)}
 .menu-board-preview summary{cursor:pointer;color:var(--pale);font:18px/1.5 MenuMyeongjo,'Noto Serif Thai',serif}
 .menu-board-preview canvas{display:block;width:min(100%,900px);height:auto;margin:20px auto 0}
 .menu-board-preview a{display:block;width:max-content;max-width:100%;margin:20px auto 0;color:var(--pale);text-decoration:underline}
-@media(max-width:760px){.menu-page .card-bilingual{font-size:15px}.menu-page .card-heading h4{font-size:21px}.menu-page .card-heading .price{font-size:23px}.menu-page .menu-board-preview{padding:12px}.menu-board-preview summary{font-size:16px}}
+@media(max-width:760px){
+ .menu-page .menu-card .card-heading h4{font-size:16px;line-height:1.45}
+ .menu-page .menu-card .card-heading .price{font-size:17px;line-height:1.4}
+ .menu-page .menu-card .card-category{font-size:10px;margin:10px 0 4px}
+ .menu-page .menu-card .card-bilingual{font-size:13px;line-height:1.45;margin-top:4px}
+ .menu-page .menu-card .card-en,.menu-page .menu-card>p{font-size:12px;line-height:1.6;margin-top:5px}
+ .menu-page .tabs button{font-size:12px;line-height:1.4;min-height:44px;padding:9px 11px}
+ .menu-page .search input{font-size:16px;line-height:1.4}
+ .menu-page .menu-item h4{font-size:16px}
+ .menu-page .menu-item .price{font-size:16px}
+ .menu-page .menu-board-preview{padding:12px}.menu-board-preview summary{font-size:16px}
+}
