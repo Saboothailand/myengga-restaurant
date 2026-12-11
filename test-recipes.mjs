@@ -246,3 +246,17 @@ test('recipe cost summary combines repeated references without merging distinct 
  for(const lines of [[],[{type:'ingredient',refId:'missing',quantity:10}],[{type:'ingredient',refId:'a',quantity:0}],[{type:'ingredient',refId:'a',quantity:NaN}]]){const incomplete=recipeCostSummary(lines,resolve);assert.equal(incomplete.complete,false);assert.equal(incomplete.totalMinor,null)}
  assert.equal(recipeCostSummary([{type:'ingredient',refId:'a',quantity:50}],resolve).totalMinor,400);
 });
+
+test('part ingredients and process photos remain linked through versions and confirmation',async()=>{
+ const {f,api}=await setup();try{
+  const item=ok(await api('/api/admin/recipes')).menu[0].items[0];
+  const ing=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('양파'),category:'vegetable',unit:'g',packQuantity:1000,packPriceMinor:5000}}));
+  const photo='/media/uploads/12345678-1234-1234-1234-123456789abc.jpg';
+  const data={menuId:item.id,status:'selling',parts:[{id:'A',name:'양념 준비'},{id:'B',name:'조리'}],variants:[{variantId:item.variants[0].id,lines:[{type:'ingredient',refId:ing.id,quantity:50,part:'A'}]}],steps:[{part:'A',text:{ko:'양파를 썬다'},image:photo},{part:'B',text:{ko:'조리한다'},image:photo}]};
+  const saved=ok(await api('/api/admin/recipes/recipe',{data}));ok(await api('/api/admin/recipes/confirm',{id:saved.id,revision:1,version:1,releaseRevision:0}));
+  ok(await api('/api/admin/recipes/recipe',{id:saved.id,revision:1,data:{...data,steps:[{...data.steps[0],image:''}]}}));
+  const kitchen=ok(await api('/api/recipes')).categories[0].items[0];assert.equal(kitchen.variants[0].lines[0].part,'A');assert.equal(kitchen.steps[1].part,'B');assert.equal(kitchen.steps[0].image,photo);assert.equal(kitchen.steps[1].image,photo);
+  const history=ok(await api('/api/admin/recipes/history?kind=recipe&id='+saved.id)).history;assert.equal(history.find(r=>r.revision===1).after.steps[0].image,photo);assert.equal(history.find(r=>r.revision===2).after.steps[0].image,'');
+  assert.equal((await api('/api/admin/recipes/recipe',{id:saved.id,revision:2,data:{...data,steps:[{part:'A',image:'javascript:alert(1)'}]}})).status,400);
+ }finally{f.close()}
+});

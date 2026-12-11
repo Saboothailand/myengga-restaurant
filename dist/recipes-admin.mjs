@@ -5,7 +5,7 @@ import {recipePrintButton} from './recipe-print.mjs?v=20261211-named-parts';
 const root=document.querySelector('#rc-root'),status=document.querySelector('#rc-status');
 const LANGS=[['ko','한국어'],['en','English']];
 const ING_CATEGORIES=[['vegetable','야채'],['meat','고기'],['herb','허브'],['sauce','소스'],['other','기타']];
-let ingredientCategory='';
+let ingredientCategory='',pendingUploads=0;
 const unitCostText=n=>n==null?'단가 미등록':'฿'+(n/100).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:4});
 const UNITS=[['g','g'],['ml','ml'],['ea','개']];
 const STATUS=[['selling','판매 중'],['seasonal','시즌'],['stopped','판매 중단']];
@@ -148,8 +148,13 @@ function partOptions(){return [['','공통'],...(editing.kind==='recipe'?editing
 function partsEditor(draft){
  const box=node('div','rc-parts-editor');
  for(const p of draft.parts){const row=node('div','rc-part-row'),name=input(p.name,{},v=>{p.name=v;for(const select of root.querySelectorAll('.rc-part-select'))for(const option of select.options)if(option.value===p.id)option.textContent=p.id+'파트'+(v?' · '+v:'')});name.placeholder='이름 (예: 양념 준비)';name.maxLength=80;name.setAttribute('aria-label',p.id+'파트 이름');
-  row.append(node('strong',null,p.id+'파트'),name,button('삭제',()=>{if([...draft.variants.flatMap(v=>v.lines),...draft.steps].some(l=>l.part===p.id)){notify('이 파트의 재료·단계를 공통이나 다른 파트로 옮긴 후 삭제해 주세요.',true);return}draft.parts.splice(draft.parts.indexOf(p),1);render()}));box.append(row)}
+  row.append(node('strong',null,p.id+'파트'),name,button('삭제',()=>{if([...draft.variants.flatMap(v=>v.lines),...draft.steps].some(l=>l.part===p.id)){notify('이 파트의 재료·단계를 공통이나 다른 파트로 옮긴 후 삭제해 주세요.',true);return}draft.parts.splice(draft.parts.indexOf(p),1);render()}));box.append(row,partContents(draft,p.id))}
  if(draft.parts.length<26)box.append(button('+ 파트 추가',()=>{const id='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find(id=>!draft.parts.some(p=>p.id===id));draft.parts.push({id,name:''});render();root.querySelector('[aria-label="'+id+'파트 이름"]')?.focus()}));return box;
+}
+function partContents(draft,part){
+ const box=node('section','rc-part-content');box.setAttribute('aria-label',part?part+'파트 재료와 과정':'공통 재료와 과정');
+ for(const variant of draft.variants){const meta=items().find(i=>i.id===editing.menuId)?.variants.find(v=>v.id===variant.variantId);box.append(node('h4',null,'사용 재료'+(draft.variants.length>1?' · '+(meta?.label||'기본'):'')),linesEditor(variant.lines,()=>{},{part}))}
+ box.append(node('h4',null,'조리 과정'),stepsEditor(draft.steps,{part}));return box;
 }
 function ingredientPicker(line,onPick){
  const dropdown=node('details','rc-ingredient-picker'),summary=node('summary',null,line.refId?refName(line):'재료 선택'),panel=node('div','rc-picker-panel'),search=node('input'),results=node('div','rc-picker-results');
@@ -159,14 +164,14 @@ function ingredientPicker(line,onPick){
  function draw(){const term=search.value.trim().toLowerCase();results.replaceChildren();for(const i of choices.filter(i=>(!category.value||i.category===category.value)&&(!term||Object.values(i.name).some(n=>String(n).toLowerCase().includes(term))))){const choose=button('',()=>{line.type=i.type;line.refId=i.id;dropdown.open=false;onPick()}),title=node('strong',null,i.name.ko),cost=node('small',null,unitCostText(i.cost)+' / '+unitLabel(i.unit));choose.append(title,cost);results.append(choose)}if(!results.children.length)results.append(node('p','rc-help','재료가 없습니다. 재료 관리에서 먼저 등록해 주세요.'))}
  search.oninput=draw;panel.append(search,category,results);dropdown.append(summary,panel);dropdown.ontoggle=()=>{if(dropdown.open){for(const other of root.querySelectorAll('.rc-ingredient-picker[open]'))if(other!==dropdown)other.open=false;draw();search.focus()}};return dropdown;
 }
-function linesEditor(lines,onChange){
+function linesEditor(lines,onChange,{part:scopedPart}={}){
  const box=node('div','rc-selected-ingredients');
- lines.forEach((l,idx)=>{const row=node('div','rc-selected-line');row.append(ingredientPicker(l,()=>{onChange();render()}));
+ lines.forEach((l,idx)=>{if(scopedPart!==undefined&&(l.part||'')!==scopedPart)return;const row=node('div','rc-selected-line');row.append(ingredientPicker(l,()=>{onChange();render()}));
  const controls=node('div','rc-ingredient-controls'),quantity=input(l.quantity||'',{type:'number',step:'any',min:0},v=>{l.quantity=Number(v);onChange()});quantity.setAttribute('aria-label','사용량 '+(idx+1));controls.append(field('사용량'+(refUnit(l)?' ('+unitLabel(refUnit(l))+')':''),quantity));
- if(partOptions().length>1){const part=select(partOptions(),l.part||'',v=>{l.part=v});part.className='rc-part-select';controls.append(field('파트',part))}
+ if(partOptions().length>1){const part=select(partOptions(),l.part||'',v=>{l.part=v;render()});part.className='rc-part-select';controls.append(field('파트',part))}
  const remove=button('빼기',()=>{lines.splice(idx,1);render()});remove.setAttribute('aria-label','재료 '+(idx+1)+' 빼기');controls.append(remove);row.append(controls);
  const memo=node('details','rc-ingredient-memo'),title=node('summary',null,'메모'),note=input(l.note||'',{},v=>{l.note=v});note.setAttribute('aria-label','재료 '+(idx+1)+' 메모');memo.open=!!l.note;memo.append(title,note);row.append(memo);box.append(row)});
- box.append(button('+ 재료 불러오기',()=>{lines.push({type:'ingredient',refId:'',quantity:0,note:'',part:''});render()},'rc-add-menu'));return box;
+ box.append(button('+ 재료 불러오기',()=>{lines.push({type:'ingredient',refId:'',quantity:0,note:'',part:scopedPart||''});render()},'rc-add-menu'));return box;
 }
 
 function timingEditor(step){
@@ -178,15 +183,15 @@ function timingEditor(step){
 
  return box;
 }
-function stepsEditor(steps){
+function stepsEditor(steps,{part:scopedPart}={}){
  const box=node('div');box.append(langSwitch());
- steps.forEach((s,idx)=>{const row=node('div','rc-step'),ta=node('textarea');ta.value=s.text[editLang]||'';ta.placeholder=(LANGS.find(x=>x[0]===editLang)[1])+'로 조리 순서를 적어 주세요';ta.oninput=()=>{s.text[editLang]=ta.value};
-  const filled=node('small',null,LANGS.filter(([k])=>s.text[k]).map(([,l])=>l).join(' · ')||'아직 비어 있음');const mid=node('div');mid.append(field('파트',(()=>{const selectPart=select(partOptions(),s.part||'',v=>{s.part=v});selectPart.className='rc-part-select';return selectPart})()),timingEditor(s),ta,filled);
+ let localIndex=0;steps.forEach((s,idx)=>{if(scopedPart!==undefined&&(s.part||'')!==scopedPart)return;localIndex++;const row=node('div','rc-step'),ta=node('textarea');ta.value=s.text[editLang]||'';ta.placeholder=(LANGS.find(x=>x[0]===editLang)[1])+'로 조리 순서를 적어 주세요';ta.oninput=()=>{s.text[editLang]=ta.value};
+  const filled=node('small',null,LANGS.filter(([k])=>s.text[k]).map(([,l])=>l).join(' · ')||'아직 비어 있음');const mid=node('div');mid.append(field('파트',(()=>{const selectPart=select(partOptions(),s.part||'',v=>{s.part=v;render()});selectPart.className='rc-part-select';return selectPart})()),timingEditor(s),ta,filled);
   if(s.image){const img=node('img');img.src=s.image;img.style.height='70px';img.style.display='block';mid.append(img)}
-  const side=node('div','rc-step-side');side.append(uploadButton(s.image?'사진 바꾸기':'사진 넣기',url=>{s.image=url;render()}));if(s.image)side.append(button('사진 빼기',()=>{s.image='';render()}));
-  side.append(button('↑',()=>{if(idx){steps.splice(idx-1,0,...steps.splice(idx,1));render()}}),button('삭제',()=>{steps.splice(idx,1);render()}));
-  row.append(node('strong',null,String(idx+1)),mid,side);box.append(row)});
- box.append(button('+ 단계 추가',()=>{steps.push({part:'',text:blankWords(),image:'',timing:null});render()}));return box;
+  const side=node('div','rc-step-side');side.append(uploadButton('카메라 촬영',url=>{s.image=url;render()},{camera:true}),uploadButton('사진첩에서 선택',url=>{s.image=url;render()}));if(s.image)side.append(button('사진 빼기',()=>{s.image='';render()}));
+  side.append(button('↑',()=>{const previous=steps.findLastIndex((step,i)=>i<idx&&(scopedPart===undefined||(step.part||'')===scopedPart));if(previous>=0){[steps[previous],steps[idx]]=[steps[idx],steps[previous]];render()}}),button('삭제',()=>{steps.splice(idx,1);render()}));
+  row.append(node('strong',null,String(localIndex)),mid,side);box.append(row)});
+ box.append(button('+ 단계 추가',()=>{steps.push({part:scopedPart||'',text:blankWords(),image:'',timing:null});render()}));return box;
 }
 function kitchenNotesEditor(notes){
  const box=node('div');box.append(node('p','rc-help','번호별로 메모를 추가합니다. 언어는 인쇄할 때 선택합니다.'));
@@ -200,9 +205,9 @@ function kitchenNotesEditor(notes){
  });
  if(notes.length<40)box.append(button('+ 주방 메모 추가',()=>{notes.push('');render();const inputs=root.querySelectorAll('.rc-kitchen-note textarea');inputs[inputs.length-1]?.focus()}));return box;
 }
-function uploadButton(label,onUrl){
- const wrap=node('label','button');const file=node('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.hidden=true;wrap.append(label,file);
- file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>8*1024*1024){notify('사진은 8MB 이하로 올려 주세요.',true);return}status.textContent='사진 올리는 중…';try{const r=await fetch('/api/admin/upload',{method:'POST',body:new Uint8Array(await f.arrayBuffer()),headers:{'Content-Type':f.type,'X-Myengga-Device':window.__MG_DEVICE?.id||''}});const d=await r.json();if(!r.ok)throw new Error(d.error||'사진을 올리지 못했습니다.');status.textContent='';onUrl(d.url)}catch(e){status.textContent='';notify(e.message,true)}};
+function uploadButton(label,onUrl,{camera=false}={}){
+ const wrap=node('label','button');wrap.setAttribute('role','button');wrap.tabIndex=0;const file=node('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.hidden=true;if(camera)file.setAttribute('capture','environment');file.setAttribute('aria-label',label);wrap.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}};wrap.append(label,file);
+ file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>8*1024*1024){notify('사진은 8MB 이하로 올려 주세요.',true);return}pendingUploads++;status.textContent='사진 올리는 중…';try{const r=await fetch('/api/admin/upload',{method:'POST',body:new Uint8Array(await f.arrayBuffer()),headers:{'Content-Type':f.type,'X-Myengga-Device':window.__MG_DEVICE?.id||''}});const d=await r.json();if(!r.ok)throw new Error(d.error||'사진을 올리지 못했습니다.');status.textContent='';onUrl(d.url)}catch(e){status.textContent='';notify(e.message,true)}finally{pendingUploads--;file.value=''}};
  return wrap;
 }
 function editorShell(title,parts,onSave,record,kind){
@@ -213,6 +218,7 @@ function editorShell(title,parts,onSave,record,kind){
 }
 const cleanLines=lines=>lines.filter(l=>l.refId);
 async function save(path,payload,label){
+ if(pendingUploads){notify('사진 업로드가 끝난 뒤 저장해 주세요.',true);return}
  if(payload.data.lines)payload.data={...payload.data,lines:cleanLines(payload.data.lines)};
  if(payload.data.variants)payload.data={...payload.data,variants:payload.data.variants.map(v=>({...v,lines:cleanLines(v.lines)}))};
  if(!await confirmAction(label+'을(를) 저장할까요?'))return;
@@ -301,17 +307,14 @@ function recipeEditor(){
  if(!item)return node('p','rc-warn','차림표에서 이 메뉴를 찾을 수 없습니다.');
  if(tab==='costs')return recipeCostView(draft,item);
  const fs=(legend,...kids)=>{const f=node('fieldset');f.append(node('legend',null,legend),...kids);return f};
- const head=node('div','rc-row');head.append(field(item.recipeOnly?'사용 상태':'판매 상태',select(item.recipeOnly?SIDE_STATUS:STATUS,draft.status,v=>{draft.status=v})),field('조리 시간 (분)',input(draft.prepTimeMinutes,{type:'number',min:0,width:'7rem'},v=>{draft.prepTimeMinutes=Math.max(0,Math.round(Number(v)||0))})));
+ const head=node('div','rc-row');head.append(field('조리 시간 (분)',input(draft.prepTimeMinutes,{type:'number',min:0,width:'7rem'},v=>{draft.prepTimeMinutes=Math.max(0,Math.round(Number(v)||0))})));
  draft.content??=blankWords();draft.tasting??={};
- const parts=[fs('파트',partsEditor(draft)),node('p','rc-help','한국어·영어로 작성합니다. 인쇄할 때 출력 언어를 선택합니다.'),fs('레시피 글쓰기',wordsEditor('본문',draft.content,{area:true})),node('p','rc-cost',item.recipeOnly?'레시피 관리용 메뉴입니다. 재료·조리법·평가를 작성한 뒤 버전 관리에서 확정해 사용합니다.':'차림표 이름·가격·사진은 차림표 · 가격 메뉴에서 바꿉니다. 판매 상태는 레시피 관리용이며 손님 메뉴와 주문 화면에는 영향을 주지 않습니다.'),head];
- draft.variants.forEach(v=>{
-  const meta=item.variants.find(x=>x.id===v.variantId);
-  const extra=[];if(draft.variants.length>1){const others=draft.variants.filter(o=>o!==v);for(const o of others){const ol=item.variants.find(x=>x.id===o.variantId)?.label||'';extra.push(button(ol+' 재료 복사해 오기',()=>{v.lines=structuredClone(o.lines);render()}))}}
-  parts.push(fs('사용 재료'+(draft.variants.length>1?' · '+(meta.label||'기본'):''),node('p','rc-help','등록한 재료를 선택하고 1접시 기준 사용량을 넣으세요.'),linesEditor(v.lines,()=>{}),...extra));
- });
+ const parts=[fs('파트별 재료·과정',partsEditor(draft)),head];
+ const common=node('details','rc-common-content');common.open=!draft.parts.length||draft.variants.some(v=>v.lines.some(l=>!l.part))||draft.steps.some(s=>!s.part);common.append(node('summary',null,'공통 재료·과정'),partContents(draft,''));parts.push(common);
+ const body=node('details','rc-common-content');body.open=Object.values(draft.content).some(Boolean);body.append(node('summary',null,'전체 설명 (선택)'),wordsEditor('본문',draft.content,{area:true}));parts.push(body);
  const imgs=node('div','rc-thumbs');draft.images.forEach((src,i)=>{const f=node('figure'),im=node('img');im.src=src;f.append(im,button('×',()=>{draft.images.splice(i,1);render()}));imgs.append(f)});
- const imgBox=node('div');imgBox.append(node('p','rc-cost',item.recipeOnly?'메뉴의 담음새·완성 사진을 추가합니다 (최대 6장).':'차림표 사진은 자동으로 보이고, 여기에는 담음새·완성 사진을 추가로 넣습니다 (최대 6장).'),imgs);if(draft.images.length<6)imgBox.append(uploadButton('사진 추가',url=>{draft.images.push(url);render()}));
- parts.push(fs('조리 순서',stepsEditor(draft.steps)),fs('사진',imgBox),fs('주방 메모',kitchenNotesEditor(draft.kitchenNotes)));
+ const addFinishedPhoto=url=>{if(draft.images.length>=6){notify('완성 사진은 6장까지 추가할 수 있습니다.',true);return}draft.images.push(url);render()};const imgBox=node('div');imgBox.append(node('p','rc-cost','완성 사진을 추가합니다 (최대 6장).'),imgs);if(draft.images.length<6)imgBox.append(uploadButton('카메라 촬영',addFinishedPhoto,{camera:true}),uploadButton('사진첩에서 선택',addFinishedPhoto));
+ parts.push(fs('완성 사진',imgBox),fs('주방 메모',kitchenNotesEditor(draft.kitchenNotes)));
  const taste=node('div','rc-row');
  for(const [key,label] of TASTE){taste.append(field(label+' (1–10점)',select([['','미평가'],...Array.from({length:10},(_,i)=>[String(i+1),String(i+1)+'점'])],draft.tasting[key]==null?'':String(draft.tasting[key]),v=>{draft.tasting[key]=v?Number(v):null})))}
  const memo=node('textarea');memo.value=draft.tasting.note||'';memo.rows=4;memo.oninput=()=>{draft.tasting.note=memo.value};
