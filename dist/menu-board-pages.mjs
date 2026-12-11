@@ -43,7 +43,8 @@ export const menuBoardSpecs=[
   photos:[p('활어회 (대)',91,295,1418,430),...stack(['활어회 (중)','연어장','간장새우'],91,895,350,20),p('양념게장',91,2025,460,300),p('간장게장',570,2025,460,300),p('보리비빔밥',1049,2025,460,300)],
   rows:[r('활어회 (대)',824,895,{heading:'활어회',roman:'Hwe',priceNames:['활어회 (대)','활어회 (중)'],description:'Live sashimi · Large / Medium'}),r('회덮밥',824,1075,{}),r('보리비빔밥',824,1255,{}),r('연어장',824,1435,{}),r('간장게장',824,1615,{heading:'간장·양념게장',roman:'Gae Jang',priceNames:['간장게장','양념게장'],description:'Soy-marinated crab / Spicy marinated crab'}),r('간장새우',824,1795,{})]},
  {key:'drinks',category:'음료 · 주류',ko:'음료 및 주류',en:'BEVERAGES & SPIRITS',num:'13',titleY:295,
-  photos:[p('소주',91,435,460,310),p('맥주',570,435,460,310),p('막걸리',1049,435,460,310)],
+  photos:[...['소주','맥주','막걸리'].map((name,i)=>({...p(name,91+i*299,496,280,188),fit:'contain',sourceBox:{x:91+i*479,y:435,w:460,h:310}}))],
+  artworks:[{image:'assets/hwayo-promo-20261211.jpg',alt:'화요 17도 · 25도 · 41도',x:988,y:435,w:521,h:310}],
   sections:[{x:91,y:785,label:'KOREAN SPIRITS'},{x:837,y:785,label:'TEA & REFRESHMENTS'}],
   rows:[r('소주',91,805),r('맥주',91,975,{variants:[{name:'삿포로 맥주',label:'Sapporo / 삿포로'}]}),r('막걸리',91,1220),r('화요 17도',91,1390,{heading:'화요',roman:'Hwayo',hidePrice:true,description:'Premium Korean distilled soju',variants:[{name:'화요 17도',label:'17°'},{name:'화요 25도',label:'25°'},{name:'화요 41도',label:'41°'}]}),...rows(['백세주','복분자','설중매'],91,1760,185),...rows(['오렌지 주스','인삼차','둥굴레차','소다','콜라 / 사이다','공깃밥','청하','물'],837,805,190,{w:672})]},
 ];

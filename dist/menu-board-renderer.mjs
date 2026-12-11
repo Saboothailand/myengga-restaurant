@@ -17,7 +17,7 @@ export async function drawMenuBoard(plan,loadImage,{paper=paintMenuPaper,approve
  const photo=async box=>{
   const m=byName(box.name),img=approvedPhoto?await approvedPhoto(box):m&&await loadImage(m.image);if(!img){warnings.push('missing photo: '+box.name);return}
   const {x,y,w,h}=box,recenter=m.image==='assets/saenggalbi-v2.jpg',scale=Math.max(w/img.width,h/img.height)*(recenter?1.3:1),sw=w/scale,sh=h/scale;
-  if(approvedPhoto)c.drawImage(img,x,y,w,h);else if(m.image?.includes('assets/menu-vessels-20261211/')){const fit=Math.min((w-4)/img.width,(h-4)/img.height),dw=img.width*fit,dh=img.height*fit;c.fillStyle='#1f1e1b';c.fillRect(x,y,w,h);c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}else c.drawImage(img,(img.width-sw)*(recenter?1:.5),(img.height-sh)/2,sw,sh,x,y,w,h);c.strokeStyle='#89734b55';c.strokeRect(x,y,w,h);
+  if(approvedPhoto)c.drawImage(img,x,y,w,h);else if(box.fit==='contain'||m.image?.includes('assets/menu-vessels-20261211/')){const fit=Math.min((w-4)/img.width,(h-4)/img.height),dw=img.width*fit,dh=img.height*fit;c.fillStyle='#1f1e1b';c.fillRect(x,y,w,h);c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}else c.drawImage(img,(img.width-sw)*(recenter?1:.5),(img.height-sh)/2,sw,sh,x,y,w,h);c.strokeStyle='#89734b55';c.strokeRect(x,y,w,h);
   const badge=menuNumber(m);
   if(badge&&badge!=='—'){
    c.save();const cx=x+w-40,cy=y+h-40;c.fillStyle='#151515';c.strokeStyle='#ffffff';c.lineWidth=3;c.beginPath();c.arc(cx,cy,36,0,Math.PI*2);c.fill();c.stroke();
@@ -58,6 +58,7 @@ export async function drawMenuBoard(plan,loadImage,{paper=paintMenuPaper,approve
  const kw=width(plan.ko,'60px MenuMyeongjo,serif'),ew=width(plan.en,'38px "Times New Roman",serif'),start=(1600-kw-ew-35)/2;
  line(plan.ko,start,plan.titleY+71,'60px MenuMyeongjo,serif');line(plan.en,start+kw+35,plan.titleY+70,'38px "Times New Roman",serif',gold);
  await Promise.all(plan.photos.map(box=>photo(box)));
+ for(const box of plan.artworks||[]){const img=await loadImage(box.image);if(!img){warnings.push('missing artwork: '+box.alt);continue}const fit=Math.min(box.w/img.width,box.h/img.height),w=img.width*fit,h=img.height*fit;c.drawImage(img,box.x+(box.w-w)/2,box.y+(box.h-h)/2,w,h)}
  for(const section of plan.sections||[])line(section.label,section.x,section.y,'23px "Times New Roman",serif',gold);
  plan.rows.forEach(row);
  rule(91,2378,1418);line('MYEONG GA · BANGKOK',91,2415,'22px "Times New Roman",serif',gold);line('PRICES IN THAI BAHT',800,2415,'22px "Times New Roman",serif',gold);line(plan.num,1480,2415,'22px "Times New Roman",serif',gold);

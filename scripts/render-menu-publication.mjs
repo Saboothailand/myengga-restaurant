@@ -13,11 +13,11 @@ globalThis.document={createElement:()=>{const cv=createCanvas(1600,2500);cv.data
 const menu=JSON.parse(await fs.readFile('dist/menu.json','utf8')),plans=menuBoardPlans(menu),manifest=[];
 for(const [index,plan] of plans.entries()){
  const logo=await loadImage(out+'/logo.png'),photoMap=new Map(await Promise.all(plan.photos.map(async(box,i)=>{
-  const update=VESSEL_UPDATES.find(u=>u.name===box.name);if(!update)return [box.name,await loadImage(out+'/photos/'+plan.key+'-'+i+'.png')];
-  const image=await loadImage('dist/'+update.image),frame=createCanvas(box.w,box.h),ctx=frame.getContext('2d'),scale=Math.min((box.w-4)/image.width,(box.h-4)/image.height),width=image.width*scale,height=image.height*scale;
+  const update=VESSEL_UPDATES.find(u=>u.name===box.name);if(!update&&box.fit!=='contain')return [box.name,await loadImage(out+'/photos/'+plan.key+'-'+i+'.png')];
+  const image=await loadImage(update?'dist/'+update.image:out+'/photos/'+plan.key+'-'+i+'.png'),frame=createCanvas(box.w,box.h),ctx=frame.getContext('2d'),scale=Math.min((box.w-4)/image.width,(box.h-4)/image.height),width=image.width*scale,height=image.height*scale;
   ctx.fillStyle='#1f1e1b';ctx.fillRect(0,0,box.w,box.h);ctx.drawImage(image,(box.w-width)/2,(box.h-height)/2,width,height);return [box.name,frame];
  })));
- const cv=await drawMenuBoard(plan,async()=>null,{paper:paintMenuPaper,logoImage:logo,approvedPhoto:box=>photoMap.get(box.name)});
+ const cv=await drawMenuBoard(plan,src=>loadImage('dist/'+src),{paper:paintMenuPaper,logoImage:logo,approvedPhoto:box=>photoMap.get(box.name)});
  const file='page-'+String(index+3).padStart(2,'0')+'.jpg';await fs.writeFile(out+'/'+file,cv.toBuffer('image/jpeg',97));
  manifest.push({file,key:plan.key,warnings:JSON.parse(cv.dataset.layoutWarnings),textBounds:JSON.parse(cv.dataset.textBounds)});
 }

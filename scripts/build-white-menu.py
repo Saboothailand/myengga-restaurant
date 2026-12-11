@@ -11,9 +11,9 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
 ROOT=Path(__file__).resolve().parent.parent
 SOURCE_SHA='2fa4a64be57e789ff5bd64a01932fc83682563021cdbb34d747fd6ef73e07695'
-VERSION='20261211-vessel-update'
+VERSION='20261211-hwayo'
 source=Path(sys.argv[1]).read_bytes();assert hashlib.sha256(source).hexdigest()==SOURCE_SHA,'Use the approved original serving-vessel PDF, before enlarged number overlays.'
-out=ROOT/'output/menu-design/vessel-update';(out/'photos').mkdir(parents=True,exist_ok=True)
+out=ROOT/'output/menu-design/hwayo';(out/'photos').mkdir(parents=True,exist_ok=True)
 node="import fs from 'node:fs';import {menuBoardPlans} from './dist/menu-board-pages.mjs';console.log(JSON.stringify(menuBoardPlans(JSON.parse(fs.readFileSync('dist/menu.json')))))"
 plans=json.loads(subprocess.check_output(['node','--input-type=module','-e',node],cwd=ROOT))
 original=PdfReader(io.BytesIO(source));document=pdfium.PdfDocument(source)
@@ -21,7 +21,8 @@ for index,plan in enumerate(plans):
     page=original.pages[index+2];W,H=float(page.mediabox.width),float(page.mediabox.height);scale=min(W/1600,H/2500)
     im=document[index+2].render(scale=1/scale).to_pil().convert('RGB');ox=(W/scale-1600)/2;oy=(H/scale-2500)/2
     for i,box in enumerate(plan['photos']):
-        x,y,w,h=[box[k] for k in ['x','y','w','h']];im.crop((round(ox+x),round(oy+y),round(ox+x+w),round(oy+y+h))).resize((w,h)).save(out/'photos'/f"{plan['key']}-{i}.png")
+        source_box=box.get('sourceBox',box)
+        x,y,w,h=[source_box[k] for k in ['x','y','w','h']];im.crop((round(ox+x),round(oy+y),round(ox+x+w),round(oy+y+h))).resize((w,h)).save(out/'photos'/f"{plan['key']}-{i}.png")
     if index==0:im.crop((round(ox+630),round(oy+87),round(ox+970),round(oy+199))).save(out/'logo.png')
 subprocess.run(['node','scripts/render-menu-publication.mjs',str(out),sys.argv[2],sys.argv[3]],cwd=ROOT,check=True)
 renders=json.loads((out/'render-manifest.json').read_text());assert len(renders)==13
@@ -62,6 +63,7 @@ subprocess.run(['pdftoppm','-f','3','-l','15','-r','160','-jpeg','-jpegopt','qua
 release.update(version=VERSION,previewPrefix='/assets/menu-book-'+VERSION+'/page-',pdfSha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),bytes=pdf.stat().st_size,
     typography={'color':'#ffffff','sourcePdfSha256':SOURCE_SHA,'nameArtworkPx':50,'englishArtworkPx':36,'thaiArtworkPx':31,'priceArtworkPx':58,'menuNameNumberArtworkPx':54,'compactMenuNameNumberArtworkPx':46,'compactRows':'44 / 32 / 29 / 52px','photoPreservation':'13 user-specified vessels replaced without cropping; other approved photo rectangles retained'},
     photoNumberBadges={'count':74,'diameterArtworkPx':72,'font':'Bold sans serif','maxFontArtworkPx':46,'background':'#151515','text':'#ffffff','alignment':'Actual glyph bounding-box center'})
+release['beverageArtwork']={'image':'/assets/hwayo-promo-20261211.jpg','source':'User supplied, unchanged JPEG','page':15,'placement':'Top image strip; existing soju, beer and makgeolli photos retained'}
 release_path.write_text(json.dumps(release,ensure_ascii=False,indent=2)+'\n')
 config_path=ROOT/'dist/menu-book-config.json';config=json.loads(config_path.read_text())
 for page in config['pages']:
