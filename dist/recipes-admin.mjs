@@ -13,7 +13,7 @@ const UNITS=[['g','g'],['ml','ml'],['ea','개']];
 const STATUS=[['selling','판매 중'],['seasonal','시즌'],['stopped','판매 중단']];
 const SIDE_STATUS=[['selling','사용 중'],['seasonal','계절 반찬'],['stopped','사용 중단']];
 const KIND_LABEL={ingredient:'재료',prep:'공통 소스·육수',recipe:'메뉴 레시피'};
-let state=null,tab='recipes',query='',categoryFilter=new URLSearchParams(location.search).get('category')||'',statusFilter='',categoryScroll=0,editing=null,editLang='ko';
+let state=null,tab='recipes',query='',categoryFilter=new URLSearchParams(location.search).get('category')||'',statusFilter='',categoryScroll=0,tabScroll=0,editing=null,editLang='ko';
 const unitLabel=u=>UNITS.find(x=>x[0]===u)?.[1]||u;
 const baht=minor=>minor===null||minor===undefined?'-':'฿'+(minor/100).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=n=>n===null||n===undefined?'-':n.toFixed(1)+'%';
@@ -51,7 +51,7 @@ const ratioClass=r=>r!==null&&r>=40?'rc-high':'';
 // ---------- lists ----------
 function render(){
  if(!state)return;
- const tabs=node('nav','rc-tabs');tabs.setAttribute('aria-label','레시피 관리 메뉴');
+ const tabs=node('nav','rc-tabs');tabs.setAttribute('aria-label','레시피 관리 메뉴');tabs.onscroll=()=>{tabScroll=tabs.scrollLeft};
  for(const [k,l] of [['recipes','레시피'],['costs','레시피 집계'],['ingredients','재료 관리'],['preps','소스·육수'],['archive','보관함']]){const b=button(l,()=>{if(!(editing?.kind==='recipe'&&['recipes','costs'].includes(k)&&['recipes','costs'].includes(tab)))editing=null;tab=k;query='';render()});b.setAttribute('aria-pressed',String(tab===k));tabs.append(b)}
  const body=node('div');
  if(editing)body.append(editing.kind==='recipe'?recipeEditor():editing.kind==='prep'?prepEditor():ingredientEditor());
@@ -59,7 +59,7 @@ function render(){
  else if(tab==='preps')body.append(prepList());
  else if(tab==='ingredients')body.append(ingredientList());
  else body.append(archiveList());
- root.replaceChildren(tabs,body);const categoryNav=root.querySelector('.rc-category-nav');if(categoryNav)categoryNav.scrollLeft=categoryScroll;
+ root.replaceChildren(tabs,body);tabs.scrollLeft=tabScroll;const categoryNav=root.querySelector('.rc-category-nav');if(categoryNav)categoryNav.scrollLeft=categoryScroll;
 }
 function tools(extra=[]){const t=node('div','rc-tools'),q=input(query,{type:'search'},v=>{query=v;const at=q.selectionStart;render();const again=root.querySelector('input[type=search]');again?.focus();again?.setSelectionRange(at,at)});q.placeholder=tab==='ingredients'?'재료 이름으로 찾기':tab==='preps'?'소스·육수 이름으로 찾기':'이름·코드로 찾기 (M-0001)';t.append(q,...extra);return t}
 const matches=(name,number,code)=>{const q=query.trim().toLowerCase();return !q||Object.values(name||{}).some(v=>String(v).toLowerCase().includes(q))||String(number||'')===q||String(code||'').toLowerCase().includes(q)};
@@ -148,7 +148,7 @@ function archiveList(){
 function headRow(names){const tr=node('tr');for(const n of names)tr.append(node('th',null,n));return tr}
 
 // ---------- shared editors ----------
-function langSwitch(){const box=node('span','rc-langs');box.append('입력 언어: ');for(const [k,l] of LANGS){const b=button(l,()=>{editLang=k;render()});b.setAttribute('aria-pressed',String(k===editLang));box.append(b)}return box}
+function langSwitch(){const box=node('div','rc-langs');box.setAttribute('role','group');box.setAttribute('aria-label','입력 언어');box.append(node('span','rc-lang-label','입력 언어'));for(const [k,l] of LANGS){const b=button(l,()=>{editLang=k;render()});b.setAttribute('aria-pressed',String(k===editLang));box.append(b)}return box}
 function wordsEditor(label,words,{area=false}={}){const box=node('div','rc-row');for(const [k,l] of LANGS){const el=area?node('textarea'):node('input');el.value=words[k]||'';el.oninput=()=>{words[k]=el.value};if(area)el.rows=2;box.append(field(label+' · '+l+(k==='ko'&&!area?' *':''),el))}return box}
 function partOptions(){return [['','공통'],...(editing.kind==='recipe'?editing.draft.parts:[{id:'A',name:''},{id:'B',name:''}]).map(p=>[p.id,p.id+'파트'+(p.name?' · '+p.name:'')])]}
 function partsEditor(draft){
@@ -197,7 +197,7 @@ function stepsEditor(steps,{part:scopedPart}={}){
   const side=node('div','rc-step-side');side.append(uploadButton('카메라 촬영',url=>{s.image=url;render()},{camera:true}),uploadButton('사진첩에서 선택',url=>{s.image=url;render()}));if(s.image)side.append(button('사진 빼기',()=>{s.image='';render()}));
   side.append(button('↑',()=>{const previous=steps.findLastIndex((step,i)=>i<idx&&(scopedPart===undefined||(step.part||'')===scopedPart));if(previous>=0){[steps[previous],steps[idx]]=[steps[idx],steps[previous]];render()}}),button('삭제',()=>{steps.splice(idx,1);render()}));
   row.append(node('strong',null,String(localIndex)),mid,side);box.append(row)});
- box.append(button('+ 단계 추가',()=>{steps.push({part:scopedPart||'',text:blankWords(),image:'',timing:null});render()}));return box;
+ box.append(button('+ 단계 추가',()=>{steps.push({part:scopedPart||'',text:blankWords(),image:'',timing:null});render()},'rc-add-step'));return box;
 }
 function kitchenNotesEditor(notes){
  const box=node('div');box.append(node('p','rc-help','번호별로 메모를 추가합니다. 언어는 인쇄할 때 선택합니다.'));
