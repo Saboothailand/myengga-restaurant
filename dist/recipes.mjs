@@ -1,5 +1,5 @@
-import {tastingView,recipeDate,timingText} from './recipe-reading.mjs?v=20261211-numbered-notes';
-import {recipePrintButton} from './recipe-print.mjs?v=20261211-numbered-notes';
+import {tastingView,recipeDate,timingText} from './recipe-reading.mjs?v=20261211-menu-management';
+import {recipePrintButton} from './recipe-print.mjs?v=20261211-menu-management';
 // Kitchen recipe viewer: read-only, 4 languages, no prices.
 const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
 const T={

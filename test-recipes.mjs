@@ -179,3 +179,34 @@ test('numbered kitchen notes preserve order, historical versions, and confirmed 
   ok(await api('/api/admin/recipes/recipe',{id:saved.id,revision:3,data:{...data,kitchenNotes:[]}}));assert.deepEqual(ok(await api('/api/admin/recipes')).recipes.find(r=>r.id===saved.id).kitchenNotes,[]);
  }finally{f.close()}
 });
+
+test('category menu add, soft delete and restore preserve recipes, releases and customer catalog',async()=>{
+ const {f,api}=await setup();try{
+  const {catalog}=await import('./server/pos-catalog.mjs'),before=await catalog(f.env,{english:true});
+  const category=ok(await api('/api/admin/recipes')).menu[0];
+  const added=ok(await api('/api/admin/recipes/menu-item',{categoryId:category.id,name:name('테스트 반찬')}));
+  let state=ok(await api('/api/admin/recipes')),item=state.menu[0].items.find(i=>i.id===added.menuId);assert.ok(item.recipeOnly);assert.equal(item.menuRevision,1);assert.equal(item.variants[0].priceMinor,null);
+  assert.equal((await api('/api/admin/recipes/menu-item',{categoryId:category.id,name:name('테스트 반찬')})).status,409);
+  assert.equal((await api('/api/admin/recipes/menu-item',{categoryId:'missing',name:name('없음')})).status,400);
+  const recipe=ok(await api('/api/admin/recipes/recipe',{data:{menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[]}],content:{ko:'보존할 본문'},kitchenNotes:['보존 메모']}}));
+  ok(await api('/api/admin/recipes/confirm',{id:recipe.id,revision:1,version:1,releaseRevision:0}));
+  assert.ok(ok(await api('/api/recipes')).categories[0].items.some(i=>i.id===item.id));
+  assert.equal((await api('/api/admin/recipes/menu-item/archive',{menuId:item.id,revision:0})).status,409);
+  ok(await api('/api/admin/recipes/menu-item/archive',{menuId:item.id,revision:1}));
+  state=ok(await api('/api/admin/recipes'));assert.ok(!state.menu.flatMap(c=>c.items).some(i=>i.id===item.id));assert.ok(!ok(await api('/api/recipes')).categories.flatMap(c=>c.items).some(i=>i.id===item.id));
+  let archived=state.archived.menuItems.find(i=>i.menuId===item.id);assert.ok(archived);assert.ok(f.sqlite.prepare('SELECT deleted_at FROM pos_records WHERE id=?').get(archived.id).deleted_at);assert.equal(state.recipes.find(r=>r.id===recipe.id).revision,1);assert.equal(state.recipes.find(r=>r.id===recipe.id).confirmed.version,1);
+  assert.equal((await api('/api/admin/recipes/menu-item/restore',{id:archived.id,revision:1})).status,409);
+  const duplicate=ok(await api('/api/admin/recipes/menu-item',{categoryId:category.id,name:name('테스트 반찬')}));
+  assert.equal((await api('/api/admin/recipes/menu-item/restore',{id:archived.id,revision:archived.revision})).status,409);
+  ok(await api('/api/admin/recipes/menu-item/archive',{menuId:duplicate.menuId,revision:1}));
+  ok(await api('/api/admin/recipes/menu-item/restore',{id:archived.id,revision:archived.revision}));
+  const restored=ok(await api('/api/recipes')).categories[0].items.find(i=>i.id===item.id);assert.equal(restored.content.ko,'보존할 본문');assert.deepEqual(restored.kitchenNotes,['보존 메모']);assert.equal(restored.revision,1);
+  // Built-in starter deletion must persist across repeated catalogue reads and restore in place.
+  const starter=category.items[0];ok(await api('/api/admin/recipes/menu-item/archive',{menuId:starter.id,revision:0}));
+  for(let n=0;n<2;n++)assert.ok(!ok(await api('/api/admin/recipes')).menu[0].items.some(i=>i.id===starter.id));
+  archived=ok(await api('/api/admin/recipes')).archived.menuItems.find(i=>i.menuId===starter.id);ok(await api('/api/admin/recipes/menu-item/restore',{id:archived.id,revision:archived.revision}));assert.equal(ok(await api('/api/admin/recipes')).menu[0].items[0].id,starter.id);
+  const after=await catalog(f.env,{english:true});assert.deepEqual(after,before,'recipe menu operations must not change customer sale menus or pricing');
+  const {MENU_KIND}=await import('./server/recipe-menu.mjs');const audit=await (await import('./server/pos-dal.mjs')).history(f.env,'fixture',MENU_KIND,'rmenu-'+item.id);assert.equal(audit.revisions.length,3);
+  const denied=await run(new Request('https://fixture.example/api/admin/recipes/menu-item',{method:'POST',headers:{Origin:'https://fixture.example','Content-Type':'application/json'},body:JSON.stringify({categoryId:category.id,name:name('권한 없음')})}),f.env);assert.equal(denied.status,401);
+ }finally{f.close()}
+});

@@ -1,4 +1,4 @@
-import {recipeReading} from './recipe-reading.mjs?v=20261211-numbered-notes';
+import {recipeReading} from './recipe-reading.mjs?v=20261211-menu-management';
 // Print from the chosen saved snapshot; never translate or rewrite recipe records here.
 // Additional output languages can be enabled when the translation service is connected.
 export const PRINT_LANGUAGES=[['ko','한국어'],['en','English']];

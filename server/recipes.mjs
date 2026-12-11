@@ -10,7 +10,7 @@ import {saveRecordChange} from './vendor/gmp/record-history.mjs';
 import {json,need,sameOrigin,safeUrl,body,HttpError} from './security.mjs';
 import {admin} from './auth.mjs';
 import * as dal from './pos-dal.mjs';
-import {recipeMenu} from './recipe-menu.mjs';
+import {recipeMenu,MENU_KIND,menuRecords,menuRecordId} from './recipe-menu.mjs';
 
 export const KINDS={ingredient:'recipe_ingredient',prep:'recipe_prep',recipe:'recipe'};
 export const UNITS=['g','ml','ea'];
@@ -126,14 +126,14 @@ const view=r=>({id:r.id,revision:r.revision,createdAt:r.created_at,updatedAt:r.u
 const archivedView=r=>({id:r.id,revision:r.revision,deletedAt:r.deleted_at,name:r.body.name||null,menuId:r.body.menuId||null});
 
 async function adminState(env){
- const [menu,records,archived]=await Promise.all([recipeMenu(env),load(env),Promise.all(Object.values(KINDS).map(k=>deleted(env,k)))]);
+ const [menu,records,archived,menuRows]=await Promise.all([recipeMenu(env),load(env),Promise.all(Object.values(KINDS).map(k=>deleted(env,k))),menuRecords(env)]);
  const c=costs({...records,menu});
  return {
-  menu:menu.map(cat=>({id:cat.id,name:cat.name,recipeOnly:!!cat.recipeOnly,items:cat.items.map(i=>({id:i.id,number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,variants:i.variants}))})),
+  menu:menu.map(cat=>({id:cat.id,name:cat.name,recipeOnly:!!cat.recipeOnly,items:cat.items.map(i=>({id:i.id,number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,menuRevision:i.menuRevision,variants:i.variants}))})),
   ingredients:records.ingredients.map(r=>({...view(r),unitCostMinor:r.body.packQuantity>0?r.body.packPriceMinor/r.body.packQuantity:null})),
   preps:records.preps.map(r=>({...view(r),cost:c.prep[r.id]||null})),
   recipes:records.recipes.map(r=>({...view(r),cost:c.recipe[r.id]||[],confirmed:confirmation(records.releases.find(x=>x.body.recipeId===r.id))})),
-  archived:{ingredients:archived[0].map(archivedView),preps:archived[1].map(archivedView),recipes:archived[2].map(archivedView)}
+  archived:{menuItems:menuRows.filter(r=>r.deleted_at).map(r=>({id:r.id,revision:r.revision,deletedAt:r.deleted_at,menuId:r.body.menuId,categoryId:r.body.categoryId,categoryName:r.body.categoryName,name:r.body.item.name})),ingredients:archived[0].map(archivedView),preps:archived[1].map(archivedView),recipes:archived[2].map(archivedView)}
  };
 }
 
@@ -181,6 +181,28 @@ export async function recipesAPI(req,env){
  }
  need(req.method==='POST',405);
  const b=await body(req,200000);
+ if(p==='/api/admin/recipes/menu-item'){
+  const category=(await recipeMenu(env)).find(c=>c.id===b.categoryId);need(category,400,'메뉴 카테고리를 선택해 주세요.');
+  const name=words(b.name,120,{required:true,label:'메뉴 이름'});
+  need(!category.items.some(i=>i.name.ko.replace(/\s/g,'')===name.ko.replace(/\s/g,'')),409,'이 카테고리에 같은 이름의 메뉴가 있습니다.');
+  const menuId='recipe-custom-'+crypto.randomUUID(),item={id:menuId,number:'',name,image:'',recipeOnly:true,variants:[{id:menuId+'-0',label:'기본',priceMinor:null}]};
+  const saved=await dal.saveLocal(env,who.user_id,MENU_KIND,menuRecordId(menuId),{menuId,categoryId:category.id,categoryName:category.name,item},null,'레시피 메뉴 추가');
+  return json({ok:true,menuId,revision:saved.revision});
+ }
+ if(p==='/api/admin/recipes/menu-item/archive'){
+  const menuId=id(b.menuId),menu=await recipeMenu(env),category=menu.find(c=>c.items.some(i=>i.id===menuId)),item=category?.items.find(i=>i.id===menuId);need(item,404,'메뉴를 찾을 수 없습니다.');
+  const previous=await dal.get(env,menuRecordId(menuId),MENU_KIND);need(Number.isInteger(b.revision)&&b.revision===(previous?.revision||0),409,'메뉴가 다른 화면에서 변경되었습니다. 다시 확인해 주세요.');
+  const {menuRevision,...snapshot}=item;
+  await dal.saveLocal(env,who.user_id,MENU_KIND,menuRecordId(menuId),{menuId,categoryId:category.id,categoryName:category.name,item:snapshot},previous,'레시피 메뉴 삭제 · '+text(b.reason,200),true);
+  return json({ok:true});
+ }
+ if(p==='/api/admin/recipes/menu-item/restore'){
+  const row=(await menuRecords(env)).find(r=>r.id===id(b.id)&&r.deleted_at);need(row,404,'삭제된 메뉴를 찾을 수 없습니다.');need(row.revision===b.revision,409,'메뉴가 다른 화면에서 변경되었습니다. 다시 확인해 주세요.');
+  const menu=await recipeMenu(env),category=menu.find(c=>c.id===row.body.categoryId);need(category,409,'원래 카테고리가 없어 복원할 수 없습니다.');
+  need(!category.items.some(i=>i.id!==row.body.menuId&&i.name.ko.replace(/\s/g,'')===row.body.item.name.ko.replace(/\s/g,'')),409,'같은 이름의 메뉴가 있어 복원할 수 없습니다.');
+  try{await saveRecordChange(env.DB,dal.actor(env,who.user_id),{app:dal.site+'-pos',recordType:MENU_KIND,recordId:row.id},{previousRevision:row.revision,before:row.body,after:row.body,reason:'레시피 메뉴 복원',write:env.DB.prepare('UPDATE pos_records SET revision=revision+1,updated_at=?,deleted_at=NULL WHERE company_id=? AND site_id=? AND id=? AND kind=? AND revision=? AND deleted_at IS NOT NULL').bind(new Date().toISOString(),dal.company(env),dal.site,row.id,MENU_KIND,row.revision)})}catch(e){throw new HttpError(409,'다른 화면에서 메뉴가 변경되었습니다. 다시 확인해 주세요.');}
+  return json({ok:true});
+ }
  if(p==='/api/admin/recipes/confirm'){
   const recipe=await current(env,KINDS.recipe,b);need(recipe,404);
   need(Number.isInteger(b.version)&&b.version>0,400,'확정할 버전을 선택해 주세요.');

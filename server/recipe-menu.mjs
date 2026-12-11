@@ -1,4 +1,8 @@
 import {catalog} from './pos-catalog.mjs';
+import * as dal from './pos-dal.mjs';
+export const MENU_KIND='recipe_menu_item';
+export const menuRecordId=menuId=>'rmenu-'+menuId;
+export async function menuRecords(env){return ((await env.DB.prepare('SELECT * FROM pos_records WHERE company_id=? AND site_id=? AND kind=? ORDER BY created_at,id').bind(dal.company(env),dal.site,MENU_KIND).all()).results||[]).map(r=>({...r,body:JSON.parse(r.body)}))}
 
 // Internal recipe starters: not orderable products and no invented selling price.
 const SIDES=[
@@ -38,10 +42,15 @@ export async function recipeMenu(env){
  });
  const stewNames=new Set(['콩비지찌개','우거지탕']);
  const stews=categories.flatMap(c=>c.items).filter(i=>stewNames.has(i.name.ko)).sort((a,b)=>['콩비지찌개','우거지탕'].indexOf(a.name.ko)-['콩비지찌개','우거지탕'].indexOf(b.name.ko));
- return [
+ const menu=[
   {id:'recipe-banchan',name:{ko:'반찬',en:'Banchan',th:'เครื่องเคียง',my:'반찬'},recipeOnly:true,items:makeItems(SIDES)},
   ...(stews.length?[{id:'recipe-weekly-stew',name:{ko:'주간 찌개 메뉴',en:'Weekly stew menu',th:'เมนูซุปประจำสัปดาห์',my:'주간 찌개 메뉴'},items:stews}]:[]),
   ...categories.map(c=>({...c,items:c.items.filter(i=>!stewNames.has(i.name.ko))})).filter(c=>c.items.length),
   {id:'recipe-other-banchan',name:{ko:'기타 반찬',en:'Other side dishes',th:'เครื่องเคียงอื่น ๆ',my:'기타 반찬'},recipeOnly:true,items:makeItems(OTHER_SIDES)},
  ];
+ const records=await menuRecords(env),byMenu=new Map(records.map(r=>[r.body.menuId,r]));
+ const known=new Set(menu.flatMap(c=>c.items.map(i=>i.id)));
+ for(const c of menu)c.items=c.items.filter(i=>!byMenu.get(i.id)?.deleted_at).map(i=>({...i,menuRevision:byMenu.get(i.id)?.revision||0}));
+ for(const r of records){if(r.deleted_at||known.has(r.body.menuId))continue;const category=menu.find(c=>c.id===r.body.categoryId);if(category)category.items.push({...r.body.item,menuRevision:r.revision})}
+ return menu;
 }
