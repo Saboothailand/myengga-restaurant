@@ -130,3 +130,20 @@ test('confirming a stored version freezes kitchen recipe independently of later 
   const denied=await run(new Request('https://fixture.example/api/admin/recipes/confirm',{method:'POST',headers:{Origin:'https://fixture.example',Cookie:f.sc,'Content-Type':'application/json'},body:JSON.stringify(base)}),f.env);assert.equal(denied.status,401);
  }finally{f.close()}
 });
+
+test('A/B recipe parts and immediate and duration timing survive history and confirmation',async()=>{
+ const {f,api}=await setup();try{
+  const item=ok(await api('/api/admin/recipes')).menu[0].items[0];
+  const ing=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('양념 재료'),unit:'g',packQuantity:1000,packPriceMinor:10000}}));
+  const timings=[{mode:'immediate'},{mode:'duration',amount:30,unit:'minute'},{mode:'duration',amount:12,unit:'hour'},{mode:'duration',amount:2,unit:'day'}];
+  const data={menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[{type:'ingredient',refId:ing.id,quantity:20,part:'A'}]}],steps:timings.map((timing,i)=>({part:i%2?'B':'A',timing,text:{ko:'검증 단계 '+i}}))};
+  const created=ok(await api('/api/admin/recipes/recipe',{data}));
+  let saved=ok(await api('/api/admin/recipes')).recipes.find(x=>x.id===created.id);assert.equal(saved.variants[0].lines[0].part,'A');assert.equal(saved.steps[3].part,'B');assert.deepEqual(saved.steps[3].timing,timings[3]);
+  ok(await api('/api/admin/recipes/confirm',{id:created.id,revision:1,version:1,releaseRevision:0}));
+  ok(await api('/api/admin/recipes/recipe',{id:created.id,revision:1,data:{...data,steps:[{part:'B',timing:{mode:'immediate'},text:{ko:'새 초안'}}]}}));
+  const live=ok(await api('/api/recipes')).categories[0].items[0];assert.equal(live.steps.length,4);assert.deepEqual(live.steps[3].timing,timings[3]);assert.equal(live.variants[0].lines[0].part,'A');
+  const hist=ok(await api('/api/admin/recipes/history?kind=recipe&id='+created.id));assert.equal(hist.history[0].after.steps[1].timing.amount,30);assert.equal(hist.history[1].after.steps[0].text.ko,'새 초안');
+  for(const timing of [{mode:'bogus'},{mode:'duration',amount:0,unit:'day'},{mode:'duration',amount:1.5,unit:'hour'},{mode:'duration',amount:1,unit:'week'},{mode:'date',date:'2026-02-30',time:''},{mode:'date',date:'2026-12-31',time:'24:00'}])assert.equal((await api('/api/admin/recipes/recipe',{id:created.id,revision:2,data:{...data,steps:[{text:{ko:'오류'},timing}]}})).status,400);
+  assert.equal((await api('/api/admin/recipes/recipe',{id:created.id,revision:2,data:{...data,steps:[{text:{ko:'오류'},part:'C'}]}})).status,400);
+ }finally{f.close()}
+});

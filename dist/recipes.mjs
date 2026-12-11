@@ -1,4 +1,4 @@
-import {tastingView,recipeDate} from './recipe-reading.mjs';
+import {tastingView,recipeDate,timingText} from './recipe-reading.mjs';
 // Kitchen recipe viewer: read-only, 4 languages, no prices.
 const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
 const T={
@@ -51,10 +51,10 @@ function login(){
 function badge(s){return el('span','badge '+s,t(s))}
 function lineRows(lines){
  const table=el('table');
- for(const l of lines){const tr=el('tr'),name=el('td');name.textContent=l.name?pick(l.name):t('removed');if(l.type==='prep')name.append(' ',el('small',null,'· '+t('preps')));if(l.note)name.append(el('br'),el('small',null,l.note));tr.append(name,el('td','q',qty(l.quantity)+' '+(UNIT[l.unit]?.[lang]||l.unit)));table.append(tr)}
+ for(const l of lines){const tr=el('tr'),name=el('td');name.textContent=(l.part?l.part+'파트 · ':'')+(l.name?pick(l.name):t('removed'));if(l.type==='prep')name.append(' ',el('small',null,'· '+t('preps')));if(l.note)name.append(el('br'),el('small',null,l.note));tr.append(name,el('td','q',qty(l.quantity)+' '+(UNIT[l.unit]?.[lang]||l.unit)));table.append(tr)}
  return table;
 }
-function stepList(steps){const ol=el('ol','steps');for(const s of steps||[]){const li=el('li',null,pick(s.text));if(s.image){const img=el('img');img.src=s.image;img.alt='';img.loading='lazy';li.append(img)}ol.append(li)}return ol}
+function stepList(steps){const ol=el('ol','steps');for(const s of steps||[]){const li=el('li');if(s.part)li.append(el('strong',null,s.part+'파트 · '));if(s.timing)li.append(el('strong',null,timingText(s.timing)));li.append(el('div',null,pick(s.text)));if(s.image){const img=el('img');img.src=s.image;img.alt='';img.loading='lazy';li.append(img)}ol.append(li)}return ol}
 function detailMenu(item){
  const box=el('div','detail'),back=el('button','back',t('back'));back.onclick=()=>{view.open=null;render()};
  const h=el('h2',null,(item.number?item.number+'. ':'')+pick(item.name));h.append(badge(item.status));

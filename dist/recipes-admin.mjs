@@ -109,20 +109,30 @@ function linesEditor(lines,onChange){
   const q=input(l.quantity,{type:'number',step:'any',min:0},v=>{l.quantity=Number(v);onChange()});q.setAttribute('aria-label','양');
   const n=input(l.note,{},v=>{l.note=v});n.placeholder='메모 (예: 다진 것)';
   s.classList.add('rc-ref');q.classList.add('rc-qty');n.classList.add('rc-note');const del=button('빼기',()=>{lines.splice(idx,1);render()});del.classList.add('rc-del');
-  row.append(s,q,node('span','rc-unit',unitLabel(refUnit(l)||'')),n,del);box.append(row);
+  const part=select([['','공통'],['A','A파트'],['B','B파트']],l.part||'',v=>{l.part=v});part.className='rc-part';part.setAttribute('aria-label','재료 파트');
+  row.append(part,s,q,node('span','rc-unit',unitLabel(refUnit(l)||'')),n,del);box.append(row);
  });
  box.append(button('+ 재료 줄 추가',()=>{lines.push({type:'ingredient',refId:'',quantity:0,note:''});render()}));
+ return box;
+}
+function timingEditor(step){
+ const box=node('div','rc-row');
+ box.append(field('넣는 시간',select([['','미지정'],['immediate','바로 넣기'],['duration','대기·숙성 후 넣기']],step.timing?.mode||'',v=>{step.timing=v==='duration'?{mode:v,amount:1,unit:'hour'}:v?{mode:v}:null;render()})));
+ if(step.timing?.mode==='duration'){
+  box.append(field('대기·숙성 시간',input(step.timing.amount,{type:'number',step:'1',min:1},v=>{step.timing.amount=Number(v)})),field('시간 단위',select([['minute','분'],['hour','시간'],['day','일']],step.timing.unit,v=>{step.timing.unit=v})));
+ }
+
  return box;
 }
 function stepsEditor(steps){
  const box=node('div');box.append(langSwitch());
  steps.forEach((s,idx)=>{const row=node('div','rc-step'),ta=node('textarea');ta.value=s.text[editLang]||'';ta.placeholder=(LANGS.find(x=>x[0]===editLang)[1])+'로 조리 순서를 적어 주세요';ta.oninput=()=>{s.text[editLang]=ta.value};
-  const filled=node('small',null,LANGS.filter(([k])=>s.text[k]).map(([,l])=>l).join(' · ')||'아직 비어 있음');const mid=node('div');mid.append(ta,filled);
+  const filled=node('small',null,LANGS.filter(([k])=>s.text[k]).map(([,l])=>l).join(' · ')||'아직 비어 있음');const mid=node('div');mid.append(field('공정 파트',select([['','공통'],['A','A파트'],['B','B파트']],s.part||'',v=>{s.part=v})),timingEditor(s),ta,filled);
   if(s.image){const img=node('img');img.src=s.image;img.style.height='70px';img.style.display='block';mid.append(img)}
   const side=node('div','rc-step-side');side.append(uploadButton(s.image?'사진 바꾸기':'사진 넣기',url=>{s.image=url;render()}));if(s.image)side.append(button('사진 빼기',()=>{s.image='';render()}));
   side.append(button('↑',()=>{if(idx){steps.splice(idx-1,0,...steps.splice(idx,1));render()}}),button('삭제',()=>{steps.splice(idx,1);render()}));
   row.append(node('strong',null,String(idx+1)),mid,side);box.append(row)});
- box.append(button('+ 단계 추가',()=>{steps.push({text:blankWords(),image:''});render()}));return box;
+ for(const [part,label] of [['','+ 단계 추가'],['A','+ A파트 단계 추가'],['B','+ B파트 단계 추가']])box.append(button(label,()=>{steps.push({part,text:blankWords(),image:'',timing:null});render()}));return box;
 }
 function uploadButton(label,onUrl){
  const wrap=node('label','button');const file=node('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.hidden=true;wrap.append(label,file);

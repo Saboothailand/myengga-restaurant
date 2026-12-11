@@ -33,13 +33,24 @@ const positive=(v,label)=>{const n=number(v,{min:0,max:1e7,label});need(n>0,400,
 const image=v=>{const s=text(v,2000);need(!s||safeUrl(s),400,'사진 주소를 확인해 주세요.');return s};
 const id=v=>{need(typeof v==='string'&&/^[A-Za-z0-9-]{1,80}$/.test(v),400,'항목을 확인해 주세요.');return v};
 
+const recipePart=value=>{need(value===undefined||value===null||['','A','B'].includes(value),400,'A파트 또는 B파트를 선택해 주세요.');return value||''};
 function lines(v){
  need(Array.isArray(v)&&v.length<=MAX_LINES,400,`재료는 ${MAX_LINES}줄까지 넣을 수 있습니다.`);
- return v.map(l=>{need(l&&['ingredient','prep'].includes(l.type),400,'재료 종류를 확인해 주세요.');return {type:l.type,refId:id(l.refId),quantity:positive(l.quantity,'재료 양'),note:text(l.note,120)}});
+ return v.map(l=>{need(l&&['ingredient','prep'].includes(l.type),400,'재료 종류를 확인해 주세요.');return {type:l.type,refId:id(l.refId),quantity:positive(l.quantity,'재료 양'),note:text(l.note,120),part:recipePart(l.part)}});
+}
+export function stepTiming(value){
+ if(value===undefined||value===null)return null;
+ need(typeof value==='object'&&!Array.isArray(value),400,'시간 지정을 확인해 주세요.');
+ if(value.mode==='immediate')return {mode:'immediate'};
+ if(value.mode==='duration'){
+  need(['minute','hour','day'].includes(value.unit),400,'분·시간·일 중 선택해 주세요.');
+  return {mode:'duration',amount:number(value.amount,{min:1,max:value.unit==='minute'?5256000:value.unit==='hour'?87600:3650,integer:true,label:'대기·숙성 시간'}),unit:value.unit};
+ }
+ need(false,400,'바로 넣기 또는 대기·숙성 시간을 선택해 주세요.');
 }
 function steps(v){
  need(v===undefined||Array.isArray(v)&&v.length<=MAX_STEPS,400,`조리 순서는 ${MAX_STEPS}단계까지 넣을 수 있습니다.`);
- return (v||[]).map(s=>({text:words(s?.text,1000,{label:'조리 순서'}),image:image(s?.image)})).filter(s=>LANGS.some(l=>s.text[l])||s.image);
+ return (v||[]).map(s=>({text:words(s?.text,1000,{label:'조리 순서'}),image:image(s?.image),timing:stepTiming(s?.timing),part:recipePart(s?.part)})).filter(s=>LANGS.some(l=>s.text[l])||s.image||s.timing||s.part);
 }
 
 export function ingredientData(b,previous){
@@ -126,7 +137,7 @@ async function adminState(env){
 async function kitchenState(env){
  const [{categories:menu},records]=await Promise.all([catalog(env,{english:true}),load(env)]);
  const ing=new Map(records.ingredients.map(r=>[r.id,{name:r.body.name,unit:r.body.unit}])),pre=new Map(records.preps.map(r=>[r.id,{name:r.body.name,unit:r.body.yieldUnit}]));
- const line=l=>{const ref=(l.type==='ingredient'?ing:pre).get(l.refId);return {type:l.type,refId:l.refId,name:l.name||ref?.name||null,unit:l.unit||ref?.unit||'',quantity:l.quantity,note:l.note||''}};
+ const line=l=>{const ref=(l.type==='ingredient'?ing:pre).get(l.refId);return {type:l.type,refId:l.refId,name:l.name||ref?.name||null,unit:l.unit||ref?.unit||'',quantity:l.quantity,note:l.note||'',part:l.part||''}};
  const released=new Map(records.releases.map(r=>[r.body.recipeId,r]));
  const byMenu=new Map(records.recipes.filter(r=>released.has(r.id)).map(r=>{const approved=released.get(r.id);return [r.body.menuId,{body:approved.body.snapshot,revision:approved.body.sourceRevision,updated_at:approved.body.sourceRecordedAt,confirmedAt:approved.body.confirmedAt}]}));
  return {
