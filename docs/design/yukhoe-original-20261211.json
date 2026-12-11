@@ -1,15 +1,12 @@
 {
-  "source": "User-supplied reference sheet, lower photograph labelled 14 육회",
-  "sourceSHA256": "b2f4ca5a8525f7c12479abe6c79a8bb80440f7dfa5560b9b4464f2ab3d095ab3",
-  "cropBox": [
-    80,
-    758,
-    662,
-    1147
-  ],
-  "width": 582,
-  "height": 389,
-  "image": "assets/yukhoe-original-20261211.png",
-  "sha256": "0c9891688410ce9217523d9e0ca6fdb261c101120536b47b36f554b1bc39f55b",
-  "processing": "Lossless rectangular extraction only; original decoded RGB pixels retained; no AI generation, recoloring, retouching or background replacement"
+  "number": "14",
+  "name": "육회",
+  "source": "User-supplied batch photo 1",
+  "sourceSHA256": "7dce69a3a4939f3ab1c9e476450662643a940cb946f9d194742aac2340486910",
+  "width": 1280,
+  "height": 853,
+  "image": "assets/yukhoe-selected-v2-20261211.jpg",
+  "sha256": "7dce69a3a4939f3ab1c9e476450662643a940cb946f9d194742aac2340486910",
+  "tool": "user supplied (unchanged JPEG)",
+  "processing": "Source JPEG copied byte-exact; no generation, crop, color or food changes. Separate card thumbnail only."
 }

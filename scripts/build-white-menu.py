@@ -11,9 +11,9 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
 ROOT=Path(__file__).resolve().parent.parent
 SOURCE_SHA='2fa4a64be57e789ff5bd64a01932fc83682563021cdbb34d747fd6ef73e07695'
-VERSION='20261211-bossam-original'
+VERSION='20261211-photo-batch'
 source=Path(sys.argv[1]).read_bytes();assert hashlib.sha256(source).hexdigest()==SOURCE_SHA,'Use the approved original serving-vessel PDF, before enlarged number overlays.'
-out=ROOT/'output/menu-design/bossam-original';(out/'photos').mkdir(parents=True,exist_ok=True)
+out=ROOT/'output/menu-design/photo-batch';(out/'photos').mkdir(parents=True,exist_ok=True)
 node="import fs from 'node:fs';import {menuBoardPlans} from './dist/menu-board-pages.mjs';console.log(JSON.stringify(menuBoardPlans(JSON.parse(fs.readFileSync('dist/menu.json')))))"
 plans=json.loads(subprocess.check_output(['node','--input-type=module','-e',node],cwd=ROOT))
 original=PdfReader(io.BytesIO(source));document=pdfium.PdfDocument(source)
@@ -49,23 +49,31 @@ body=io.BytesIO();c=canvas.Canvas(body,pagesize=(float(original.pages[2].mediabo
 for render in renders:
     W,H=c._pagesize;scale=min(W/1600,H/2500);c.setFillColorRGB(.12,.11,.10);c.rect(0,0,W,H,fill=1,stroke=0);c.drawImage(ImageReader(str(out/render['file'])),(W-1600*scale)/2,(H-2500*scale)/2,1600*scale,2500*scale);c.showPage()
 c.save();writer=PdfWriter()
-for page in original.pages[:2]:writer.add_page(page)
+promo=ROOT/'dist/assets/premium-beef-selected-20261211.jpg'
+PW,PH=float(original.pages[1].mediabox.width),float(original.pages[1].mediabox.height)
+art=Image.open(promo);fit=min(PW/art.width,PH/art.height);dw,dh=art.width*fit,art.height*fit
+promotion=io.BytesIO();pc=canvas.Canvas(promotion,pagesize=(PW,PH));pc.setFillColorRGB(.12,.11,.10);pc.rect(0,0,PW,PH,fill=1,stroke=0);pc.drawImage(ImageReader(str(promo)),(PW-dw)/2,(PH-dh)/2,dw,dh);pc.showPage();pc.save()
+writer.add_page(original.pages[0]);writer.add_page(PdfReader(promotion).pages[0])
 for page in PdfReader(body).pages:writer.add_page(page)
 writer.add_metadata({'/Title':'Myeong Ga - Larger White Menu','/Author':'Myeong Ga'})
 pdf=ROOT/'dist/downloads/Myeongga_Menu_15Pages.pdf';writer.write(pdf);assert pdf.stat().st_size<25*1024*1024
 updated=PdfReader(pdf);assert len(updated.pages)==15
-for i in [0,1]:assert original.pages[i].get_contents().get_data()==updated.pages[i].get_contents().get_data()
+for i in [0]:assert original.pages[i].get_contents().get_data()==updated.pages[i].get_contents().get_data()
 release_path=ROOT/'dist/menu-book-release.json';release=json.loads(release_path.read_text());old=release['previewPrefix'];dest=ROOT/'dist/assets'/('menu-book-'+VERSION);dest.mkdir(exist_ok=True)
-for i in [1,2]:
-    origin=ROOT/('dist'+old+f'{i:02}.jpg');target=dest/f'page-{i:02}.jpg'
+for i in [1]:
+    origin=ROOT/'dist/assets/menu-book-20261211-vessels'/f'page-{i:02}.jpg';target=dest/f'page-{i:02}.jpg'
     if origin.resolve()!=target.resolve():shutil.copyfile(origin,target)
+shutil.copyfile(promo,dest/'page-02.jpg')
 subprocess.run(['pdftoppm','-f','3','-l','15','-r','160','-jpeg','-jpegopt','quality=92',str(pdf),str(dest/'page')],check=True)
 release.update(version=VERSION,previewPrefix='/assets/menu-book-'+VERSION+'/page-',pdfSha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),bytes=pdf.stat().st_size,
-    typography={'color':'#ffffff','sourcePdfSha256':SOURCE_SHA,'nameArtworkPx':50,'englishArtworkPx':36,'thaiArtworkPx':31,'priceArtworkPx':58,'menuNameNumberArtworkPx':54,'compactMenuNameNumberArtworkPx':46,'compactRows':'44 / 32 / 29 / 52px','photoPreservation':'11 vessel edits and user supplied yukhoe and bossam photos; other approved photo rectangles retained'},
+    typography={'color':'#ffffff','sourcePdfSha256':SOURCE_SHA,'nameArtworkPx':50,'englishArtworkPx':36,'thaiArtworkPx':31,'priceArtworkPx':58,'menuNameNumberArtworkPx':54,'compactMenuNameNumberArtworkPx':46,'compactRows':'44 / 32 / 29 / 52px','photoPreservation':'9 vessel edits and 4 user-supplied dish photos; user-selected premium beef promotion; other approved photo rectangles retained'},
     photoNumberBadges={'count':74,'diameterArtworkPx':72,'font':'Bold sans serif','maxFontArtworkPx':46,'background':'#151515','text':'#ffffff','alignment':'Actual glyph bounding-box center'})
 release['beverageArtwork']={'image':'/assets/hwayo-promo-20261211.jpg','source':'User supplied, unchanged JPEG','page':15,'placement':'Top image strip; existing soju, beer and makgeolli photos retained'}
-release['originalYukhoe']={'image':'/assets/yukhoe-original-20261211.png','page':4,'processing':'Lossless crop of user-supplied original; no AI edits'}
+release['originalYukhoe']={'image':'/assets/yukhoe-selected-v2-20261211.jpg','page':4,'processing':'Latest user-selected original JPEG, byte-exact'}
 release['originalBossam']={'image':'/assets/bossam-original-20261211.jpg','page':5,'processing':'User-supplied original JPEG, byte-exact'}
+release['promotion']='Latest user-supplied premium beef promotion artwork'
+release['promotionArtwork']={'image':'/assets/premium-beef-selected-20261211.jpg','page':2,'processing':'User-supplied original JPEG, byte-exact; contained on PDF page'}
+release['originalDishPhotos']=[{'number':'11','image':'/assets/ddeokgalbi-selected-20261211.jpg','page':4},{'number':'14','image':'/assets/yukhoe-selected-v2-20261211.jpg','page':4},{'number':'19','image':'/assets/bossam-original-20261211.jpg','page':5},{'number':'22','image':'/assets/arong-suyuk-selected-20261211.jpg','page':6}]
 release_path.write_text(json.dumps(release,ensure_ascii=False,indent=2)+'\n')
 config_path=ROOT/'dist/menu-book-config.json';config=json.loads(config_path.read_text())
 for page in config['pages']:

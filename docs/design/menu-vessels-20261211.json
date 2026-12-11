@@ -4,32 +4,26 @@
     {
       "number": "11",
       "name": "떡갈비",
-      "vessel": "oval cast iron / wood",
-      "image": "assets/menu-vessels-20261211/menu-11.jpg",
-      "width": 1536,
-      "height": 1024,
-      "sha256": "431d095cfd3669490adb1d475ff97e761467e9011af64cfd618669492fcbb8ff",
-      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-11.png",
-      "sourcePNGsha256": "5f5cd1a897353706d764f72326e4d60ef06a6dc8cc0cf7a2b8371b8cfb823634"
+      "source": "User-supplied batch photo 3",
+      "sourceSHA256": "749148cb653395d89dc30569d8f926a3596527c351719bb4f103e39314b13f4f",
+      "width": 1280,
+      "height": 853,
+      "image": "assets/ddeokgalbi-selected-20261211.jpg",
+      "sha256": "749148cb653395d89dc30569d8f926a3596527c351719bb4f103e39314b13f4f",
+      "tool": "user supplied (unchanged JPEG)",
+      "processing": "Source JPEG copied byte-exact; no generation, crop, color or food changes. Separate card thumbnail only."
     },
     {
       "number": "14",
       "name": "육회",
-      "vessel": "original deep white ceramic bowl",
-      "tool": "user original (lossless crop)",
-      "source": "User-supplied reference sheet, lower photograph labelled 14 육회",
-      "sourceSHA256": "b2f4ca5a8525f7c12479abe6c79a8bb80440f7dfa5560b9b4464f2ab3d095ab3",
-      "cropBox": [
-        80,
-        758,
-        662,
-        1147
-      ],
-      "width": 582,
-      "height": 389,
-      "image": "assets/yukhoe-original-20261211.png",
-      "sha256": "0c9891688410ce9217523d9e0ca6fdb261c101120536b47b36f554b1bc39f55b",
-      "processing": "Lossless rectangular extraction only; original decoded RGB pixels retained; no AI generation, recoloring, retouching or background replacement"
+      "source": "User-supplied batch photo 1",
+      "sourceSHA256": "7dce69a3a4939f3ab1c9e476450662643a940cb946f9d194742aac2340486910",
+      "width": 1280,
+      "height": 853,
+      "image": "assets/yukhoe-selected-v2-20261211.jpg",
+      "sha256": "7dce69a3a4939f3ab1c9e476450662643a940cb946f9d194742aac2340486910",
+      "tool": "user supplied (unchanged JPEG)",
+      "processing": "Source JPEG copied byte-exact; no generation, crop, color or food changes. Separate card thumbnail only."
     },
     {
       "number": "19",
@@ -47,13 +41,14 @@
     {
       "number": "22",
       "name": "아롱사태 수육",
-      "vessel": "oval cast iron / wood",
-      "image": "assets/menu-vessels-20261211/menu-22.jpg",
-      "width": 1536,
-      "height": 1024,
-      "sha256": "c16f3da9fcffb2cfa661a8970483ab9393bd88f276161a5c4ec72d50ddcffdf5",
-      "generatedPNG": "output/imagegen/menu-vessels-20261211/menu-22.png",
-      "sourcePNGsha256": "431999939b94ee514b81501e600142856350dd792b4f872f9364a026f1cdd978"
+      "source": "User-supplied batch photo 2",
+      "sourceSHA256": "b7d490e9eaee575c9ea7d4e4dd630a5727651e36c6f664217d04c3d3a4d641a7",
+      "width": 1280,
+      "height": 853,
+      "image": "assets/arong-suyuk-selected-20261211.jpg",
+      "sha256": "b7d490e9eaee575c9ea7d4e4dd630a5727651e36c6f664217d04c3d3a4d641a7",
+      "tool": "user supplied (unchanged JPEG)",
+      "processing": "Source JPEG copied byte-exact; no generation, crop, color or food changes. Separate card thumbnail only."
     },
     {
       "number": "26",

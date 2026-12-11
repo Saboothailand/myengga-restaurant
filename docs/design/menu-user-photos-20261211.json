@@ -1,0 +1,52 @@
+{
+  "images": [
+    {
+      "number": "14",
+      "name": "육회",
+      "source": "User-supplied batch photo 1",
+      "sourceSHA256": "7dce69a3a4939f3ab1c9e476450662643a940cb946f9d194742aac2340486910",
+      "width": 1280,
+      "height": 853,
+      "image": "assets/yukhoe-selected-v2-20261211.jpg",
+      "sha256": "7dce69a3a4939f3ab1c9e476450662643a940cb946f9d194742aac2340486910",
+      "tool": "user supplied (unchanged JPEG)",
+      "processing": "Source JPEG copied byte-exact; no generation, crop, color or food changes. Separate card thumbnail only."
+    },
+    {
+      "number": "22",
+      "name": "아롱사태 수육",
+      "source": "User-supplied batch photo 2",
+      "sourceSHA256": "b7d490e9eaee575c9ea7d4e4dd630a5727651e36c6f664217d04c3d3a4d641a7",
+      "width": 1280,
+      "height": 853,
+      "image": "assets/arong-suyuk-selected-20261211.jpg",
+      "sha256": "b7d490e9eaee575c9ea7d4e4dd630a5727651e36c6f664217d04c3d3a4d641a7",
+      "tool": "user supplied (unchanged JPEG)",
+      "processing": "Source JPEG copied byte-exact; no generation, crop, color or food changes. Separate card thumbnail only."
+    },
+    {
+      "number": "11",
+      "name": "떡갈비",
+      "source": "User-supplied batch photo 3",
+      "sourceSHA256": "749148cb653395d89dc30569d8f926a3596527c351719bb4f103e39314b13f4f",
+      "width": 1280,
+      "height": 853,
+      "image": "assets/ddeokgalbi-selected-20261211.jpg",
+      "sha256": "749148cb653395d89dc30569d8f926a3596527c351719bb4f103e39314b13f4f",
+      "tool": "user supplied (unchanged JPEG)",
+      "processing": "Source JPEG copied byte-exact; no generation, crop, color or food changes. Separate card thumbnail only."
+    },
+    {
+      "number": null,
+      "name": "프리미엄 소고기 홍보",
+      "source": "User-supplied batch photo 4",
+      "sourceSHA256": "148e95bbfbdd4c6bb5175b9fc10de9b267e3290a83f7b822f48afe308e204ca2",
+      "width": 927,
+      "height": 1280,
+      "image": "assets/premium-beef-selected-20261211.jpg",
+      "sha256": "148e95bbfbdd4c6bb5175b9fc10de9b267e3290a83f7b822f48afe308e204ca2",
+      "tool": "user supplied (unchanged JPEG)",
+      "processing": "Source JPEG copied byte-exact; no generation, crop, color or food changes. Separate card thumbnail only."
+    }
+  ]
+}
