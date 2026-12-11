@@ -6,7 +6,7 @@ import {menuBookView} from './server/menu-book.mjs';import worker from './server
 const original=JSON.parse(await readFile('dist/menu-book-config.json'));
 function envWith(config){return {COMPANY_ID:original.company_id,APP_ORIGIN:'https://myengga.m31.app',ASSETS:{fetch:async request=>{const path=new URL(request.url).pathname;if(path==='/menu-book-config.json')return Response.json(config);try{return new Response(await readFile('dist'+path));}catch{return new Response('Not found',{status:404});}}}};}
 test('menu publication contract uses own company artwork and optional PDF',async()=>{
- const env=envWith(original);const view=await menuBookView(env);assert.equal(view.pages.length,16);assert.equal(view.pages[0].image_url,'https://myengga.m31.app/assets/menu-book-20261211-vessels/page-01.jpg');assert.equal(view.audio.pageTurnSound,'page-turn-soft-1');assert.equal(view.audio.bgMusicEnabled,false);
+ const env=envWith(original);const view=await menuBookView(env);assert.equal(view.pages.length,16);assert.equal(view.pages[0].image_url,'https://myengga.m31.app/assets/menu-book-20261211-photo-numbers/page-01.jpg');assert.equal(view.audio.pageTurnSound,'page-turn-soft-1');assert.equal(view.audio.bgMusicEnabled,false);
  assert.equal(await menuBookView({...env,COMPANY_ID:'other-company'}),null);
  const disabled=structuredClone(original);disabled.allowPdfDownload=false;assert.equal((await menuBookView(envWith(disabled))).download_pdf_url,null);
  const api=await worker.fetch(new Request(env.APP_ORIGIN+'/api/publishing/view/myeongga/menu-book'),env);assert.equal(api.status,200);assert.equal((await api.json()).document.page_count,16);
@@ -18,7 +18,7 @@ test('private, not-started, expired and invalid-date books fail closed',async()=
   const c=structuredClone(original);Object.assign(c.document,update);assert.equal(documentAvailable(c.document,now),false);assert.equal(await menuBookView(envWith(c),now),null);
  }
  const privateConfig=structuredClone(original);privateConfig.document.visibility='private';const env=envWith(privateConfig);
- for(const path of ['/api/menu-book','/downloads/Myeongga_Menu_15Pages.pdf','/assets/menu-book-20261211-vessels/page-01.jpg'])assert.equal((await worker.fetch(new Request(env.APP_ORIGIN+path),env)).status,404);
+ for(const path of ['/api/menu-book','/downloads/Myeongga_Menu_15Pages.pdf','/assets/menu-book-20261211-photo-numbers/page-01.jpg','/assets/menu-book-20261211-vessels/page-01.jpg'])assert.equal((await worker.fetch(new Request(env.APP_ORIGIN+path),env)).status,404);
  assert.equal((await worker.fetch(new Request(env.APP_ORIGIN+'/menu-book-config.json'),env)).status,404);assert.equal((await worker.fetch(new Request(env.APP_ORIGIN+'/downloads/Myeongga_Menu_15Pages.pdf',{method:'HEAD'}),env)).status,404);
 });
 test('handoff pairs begin 1–2 and fit available height; phone stays one page',()=>{

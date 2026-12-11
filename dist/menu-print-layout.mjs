@@ -1,4 +1,4 @@
-export {drawMenuBoard,menuBoardFonts} from './menu-board-renderer.mjs';
+export {drawMenuBoard,menuBoardFonts} from './menu-board-renderer.mjs?v=20261211-photo-numbers';
 export {menuBoardPlans,menuBoardSpecs} from './menu-board-pages.mjs';
 import {menuBoardPlans} from './menu-board-pages.mjs';
 export function menuBoardPlan(category,menu=[category]){

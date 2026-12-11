@@ -19,7 +19,10 @@ export async function drawMenuBoard(plan,loadImage){
   const {x,y,w,h}=box,recenter=m.image==='assets/saenggalbi-v2.jpg',scale=Math.max(w/img.width,h/img.height)*(recenter?1.3:1),sw=w/scale,sh=h/scale;
   c.drawImage(img,(img.width-sw)*(recenter?1:.5),(img.height-sh)/2,sw,sh,x,y,w,h);c.strokeStyle='#89734b55';c.strokeRect(x,y,w,h);
   const badge=menuNumber(m);
-  if(badge&&badge!=='—'){c.fillStyle='#11110fea';c.beginPath();c.arc(x+w-37,y+h-36,24,0,Math.PI*2);c.fill();c.strokeStyle=gold;c.stroke();c.textAlign='center';line(badge,x+w-37,y+h-26,'28px "Times New Roman",serif',gold);c.textAlign='left'}
+  if(badge&&badge!=='—'){
+   c.save();const cx=x+w-48,cy=y+h-48;c.fillStyle='#fff4d9';c.strokeStyle='#2b241a';c.lineWidth=3;c.beginPath();c.arc(cx,cy,44,0,Math.PI*2);c.fill();c.stroke();
+   const size=Math.min(56,56*72/Math.max(1,width(badge,'bold 56px Arial,sans-serif')));c.textAlign='center';c.textBaseline='middle';line(badge,cx,cy+1,`bold ${size}px Arial,sans-serif`,'#17130e');c.restore();
+  }
   if(y+h>2350)warnings.push('photo below safe area: '+box.name);
  };
  const row=box=>{
