@@ -1,0 +1,69 @@
+"""Rebuild approved menu body with larger white type and centered photo numbers.
+Usage: python build-white-menu.py SOURCE_PDF FONT_ENGLISH FONT_THAI
+Requires pypdf, pypdfium2, Pillow, reportlab, Poppler and Node @napi-rs/canvas.
+"""
+from pathlib import Path
+import hashlib,io,json,subprocess,sys,shutil
+from PIL import Image
+import pypdfium2 as pdfium
+from pypdf import PdfReader,PdfWriter
+from reportlab.pdfgen import canvas
+from reportlab.lib.utils import ImageReader
+ROOT=Path(__file__).resolve().parent.parent
+SOURCE_SHA='bcb188545d5b8c3f67ec06867c7c0311b74355d426b2a0c521a491f2d5c31b72'
+VERSION='20261211-white-type'
+source=Path(sys.argv[1]).read_bytes();assert hashlib.sha256(source).hexdigest()==SOURCE_SHA,'Use the approved clear-photo-number PDF.'
+out=ROOT/'output/menu-design/white-type';(out/'photos').mkdir(parents=True,exist_ok=True)
+node="import fs from 'node:fs';import {menuBoardPlans} from './dist/menu-board-pages.mjs';console.log(JSON.stringify(menuBoardPlans(JSON.parse(fs.readFileSync('dist/menu.json')))))"
+plans=json.loads(subprocess.check_output(['node','--input-type=module','-e',node],cwd=ROOT))
+original=PdfReader(io.BytesIO(source));document=pdfium.PdfDocument(source)
+for index,plan in enumerate(plans):
+    page=original.pages[index+2];W,H=float(page.mediabox.width),float(page.mediabox.height);scale=min(W/1600,H/2500)
+    im=document[index+2].render(scale=1/scale).to_pil().convert('RGB');ox=(W/scale-1600)/2;oy=(H/scale-2500)/2
+    for i,box in enumerate(plan['photos']):
+        x,y,w,h=[box[k] for k in ['x','y','w','h']];im.crop((round(ox+x),round(oy+y),round(ox+x+w),round(oy+y+h))).resize((w,h)).save(out/'photos'/f"{plan['key']}-{i}.png")
+    if index==0:im.crop((round(ox+630),round(oy+87),round(ox+970),round(oy+199))).save(out/'logo.png')
+subprocess.run(['node','scripts/render-menu-publication.mjs',str(out),sys.argv[2],sys.argv[3]],cwd=ROOT,check=True)
+renders=json.loads((out/'render-manifest.json').read_text());assert len(renders)==13
+for render in renders:
+    assert not render['warnings'],render['warnings']
+    bounds=render['textBounds'];assert all(t['color']=='#ffffff' for t in bounds)
+    for i,a in enumerate(bounds):
+        assert a['left']>=80 and a['right']<=1525 and a['top']>=0 and a['bottom']<=2430,(render['key'],a)
+        for b in bounds[i+1:]:
+            width=min(a['right'],b['right'])-max(a['left'],b['left']);height=min(a['bottom'],b['bottom'])-max(a['top'],b['top'])
+            assert width<=4 or height<=2,(render['key'],'overlapping text',a['text'],b['text'])
+    plan=next(p for p in plans if p['key']==render['key']);expected=[]
+    for photo in plan['photos']:
+        item=next(m for m in plan['items'] if m['ko']==photo['name']);number=str(item.get('no',item.get('number','')))
+        if number and number!='—':expected.append((number,photo['x']+photo['w']-48,photo['y']+photo['h']-48))
+    badges=[b for b in bounds if b['font'].startswith('bold ')]
+    assert len(badges)==len(expected),(render['key'],'photo number count')
+    for actual,(number,x,y) in zip(badges,expected):
+        assert actual['text']==number
+        assert abs((actual['left']+actual['right'])/2-x)<.01
+        assert abs((actual['top']+actual['bottom'])/2-y)<.01
+(out/'verification.json').write_text(json.dumps({'pages':13,'allTextWhite':True,'textOverlapCount':0,'photoCount':77,'photoNumberCount':74,'allPhotoNumbersCentered':True,'sourcePdfSha256':SOURCE_SHA},indent=2))
+body=io.BytesIO();c=canvas.Canvas(body,pagesize=(float(original.pages[2].mediabox.width),float(original.pages[2].mediabox.height)))
+for render in renders:
+    W,H=c._pagesize;scale=min(W/1600,H/2500);c.setFillColorRGB(.12,.11,.10);c.rect(0,0,W,H,fill=1,stroke=0);c.drawImage(ImageReader(str(out/render['file'])),(W-1600*scale)/2,(H-2500*scale)/2,1600*scale,2500*scale);c.showPage()
+c.save();writer=PdfWriter()
+for page in original.pages[:2]:writer.add_page(page)
+for page in PdfReader(body).pages:writer.add_page(page)
+writer.add_metadata({'/Title':'Myeong Ga - Larger White Menu','/Author':'Myeong Ga'})
+pdf=ROOT/'dist/downloads/Myeongga_Menu_15Pages.pdf';writer.write(pdf);assert pdf.stat().st_size<25*1024*1024
+updated=PdfReader(pdf);assert len(updated.pages)==15
+for i in [0,1]:assert original.pages[i].get_contents().get_data()==updated.pages[i].get_contents().get_data()
+release_path=ROOT/'dist/menu-book-release.json';release=json.loads(release_path.read_text());old=release['previewPrefix'];dest=ROOT/'dist/assets'/('menu-book-'+VERSION);dest.mkdir(exist_ok=True)
+for i in [1,2]:
+    origin=ROOT/('dist'+old+f'{i:02}.jpg');target=dest/f'page-{i:02}.jpg'
+    if origin.resolve()!=target.resolve():shutil.copyfile(origin,target)
+subprocess.run(['pdftoppm','-f','3','-l','15','-r','160','-jpeg','-jpegopt','quality=92',str(pdf),str(dest/'page')],check=True)
+release.update(version=VERSION,previewPrefix='/assets/menu-book-'+VERSION+'/page-',pdfSha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),bytes=pdf.stat().st_size,
+    typography={'color':'#ffffff','sourcePdfSha256':SOURCE_SHA,'nameArtworkPx':50,'englishArtworkPx':36,'thaiArtworkPx':31,'priceArtworkPx':58,'compactRows':'44 / 32 / 29 / 52px','photoPreservation':'Approved PDF photo rectangles, same position and framing'},
+    photoNumberBadges={'count':74,'diameterArtworkPx':88,'font':'Bold sans serif','maxFontArtworkPx':56,'background':'#151515','text':'#ffffff','alignment':'Actual glyph bounding-box center'})
+release_path.write_text(json.dumps(release,ensure_ascii=False,indent=2)+'\n')
+config_path=ROOT/'dist/menu-book-config.json';config=json.loads(config_path.read_text())
+for page in config['pages']:
+    if page.get('image_url','').startswith(old):page['image_url']=page['image_url'].replace(old,release['previewPrefix'])
+config_path.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n');print(json.dumps({'pages':15,'version':VERSION,'bytes':pdf.stat().st_size,'sha256':release['pdfSha256']}))
