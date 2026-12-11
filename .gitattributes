@@ -1,1 +1,5 @@
 *.pdf binary
+# Generated dependency code contains significant whitespace inside string literals.
+dist/recipe-pdf-export.mjs -whitespace
+# Preserve the upstream font license verbatim.
+dist/fonts/recipe-archive-OFL.txt -whitespace

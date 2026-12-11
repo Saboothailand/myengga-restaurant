@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/google/fonts/tree/main/ofl/notosanskr",
+  "sourceFile": "NotoSansKR[wght].ttf",
+  "sourceSha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+  "license": "SIL Open Font License 1.1, recipe-archive-OFL.txt",
+  "transformation": "FontTools 4.69.1 instantiateVariableFont wght=400; rename modified family Recipe Archive Sans; all original character coverage retained; remove GSUB/GPOS/GDEF for consistent literal Korean/English PDF advances (no contextual glyph substitutions)",
+  "outputFile": "recipe-archive-regular.ttf",
+  "outputSha256": "7c2c25b08573eacdc027bfd4e38e781431e8197d29711cae912d0e9281b831a5"
+}

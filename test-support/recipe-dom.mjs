@@ -35,8 +35,10 @@ export async function editorDOM(env,{pathname='/admin/recipes',search='',fetchHo
  const context=vm.createContext(sandbox);
  async function module(file,vars){const source=(await readFile('dist/'+file,'utf8')).replace(/^import .*;\n/gm,'').replace(/export /g,'');return vm.runInContext('(()=>{'+source+';return {'+vars.join(',')+'}})()',context)}
  Object.assign(sandbox,await module('recipe-costing.mjs',['recipeCostSummary']));
- Object.assign(sandbox,await module('recipe-reading.mjs',['recipeReading','recipeDate','TASTE','tastingView','timingText','partLabel']));
- Object.assign(sandbox,await module('recipe-print.mjs',['recipePrintButton']));
+ Object.assign(sandbox,await module('recipe-reading.mjs',['recipeReading','recipeDate','TASTE','recipeText','tastingView','timingText','partLabel']));
+ Object.assign(sandbox,await module('recipe-book-layout.mjs',['recipeBook']));
+ Object.assign(sandbox,await module('recipe-book-assets.mjs',['loadBookAssets','bookMeasure']));
+ Object.assign(sandbox,await module('recipe-print.mjs',['recipePrintButton','renderBookPages']));
  const source=(await readFile(mode==='kitchen'?'dist/recipes.mjs':'dist/recipes-admin.mjs','utf8')).replace(/^import .*;\n/gm,'').replace(/\n(?:render\(\);)?load\(\);\s*$/,'');vm.runInContext(source,context);
  const run=code=>vm.runInContext(code,context);await run('load()');
  return {async waitFor(code){const until=Date.now()+3000;while(!run(code)){if(Date.now()>until)throw new Error('UI condition timed out: '+code);await new Promise(resolve=>setTimeout(resolve,5))}},run,document,window,location,notices,confirms,requests,listeners,get printCount(){return printCount},root:document.querySelector(mode==='kitchen'?'#root':'#rc-root'),setChoice(v){choice=v},setGate(v){gate=v},buttons(text,parent=document.body){return parent.querySelectorAll('button').filter(b=>b.textContent===text)},click(text,parent=document.body){const bs=this.buttons(text,parent);if(bs.length!==1)throw new Error(`Expected 1 '${text}', found ${bs.length}`);return bs[0].onclick()},input(el,value){el.value=String(value);return el.oninput?.()},select(el,value){el.value=String(value);return el.onchange?.()},field(label,parent=document.body){const found=parent.querySelectorAll('label').find(l=>l.children[0]===label);if(!found)throw new Error('Missing label '+label);return found.children.find(n=>typeof n!=='string')},async reload(){await run('editing=null;load()')}};
