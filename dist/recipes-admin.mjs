@@ -127,7 +127,7 @@ function prepList(){
 }
 function ingredientList(){
  const box=node('div'),filter=select([['','전체 재료'],...ING_CATEGORIES],ingredientCategory,v=>{ingredientCategory=v;render()});filter.setAttribute('aria-label','재료 분류');
- box.append(node('p','rc-help','재료를 등록하면 레시피에서 선택해 사용할 수 있습니다.'),tools([filter,button('+ 재료 등록',()=>{editing={kind:'ingredient',record:null,draft:{name:blankWords(),category:ingredientCategory||'vegetable',unit:'g',packQuantity:1000,packPriceMinor:0,supplier:'',note:''}};render()},'primary')]));
+ box.append(node('p','rc-help','재료를 등록하면 레시피에서 선택해 사용할 수 있습니다.'),tools([filter,button('+ 재료 등록',()=>{editing={kind:'ingredient',record:null,draft:{name:blankWords(),category:ingredientCategory||'vegetable',unit:'g',packQuantity:1000,packPriceMinor:null,supplier:'',note:''}};render()},'primary')]));
  const list=node('div','rc-recipe-grid');
  for(const i of state.ingredients.filter(i=>matches(i.name)&&(!ingredientCategory||(i.category||'other')===ingredientCategory))){const card=node('article','rc-recipe-card'),top=node('div','rc-card-top');top.append(node('strong',null,i.name.ko),node('span','rc-badge',ING_CATEGORIES.find(([k])=>k===(i.category||'other'))?.[1]||'기타'));card.append(top,node('p','rc-card-cost',unitCostText(i.unitCostMinor)+' / '+unitLabel(i.unit)),node('p','rc-help',i.packQuantity+' '+unitLabel(i.unit)+' · 구매가 '+baht(i.packPriceMinor)));
  const actions=node('div','rc-card-actions');actions.append(button('편집',()=>{editing={kind:'ingredient',record:structuredClone(i),draft:structuredClone({name:i.name,category:i.category||'other',unit:i.unit,packQuantity:i.packQuantity,packPriceMinor:i.packPriceMinor,supplier:i.supplier,note:i.note})};render();scrollTo(0,0)},'primary'),button('가격 기록',()=>history('ingredient',i)));card.append(actions);list.append(card)}
@@ -167,7 +167,7 @@ function ingredientPicker(line,onPick){
  search.type='search';search.placeholder='재료 이름 검색';search.setAttribute('aria-label','재료 이름 검색');
  const category=select([['','전체'],...ING_CATEGORIES],'',draw);category.setAttribute('aria-label','선택 재료 분류');
  const choices=[...state.ingredients.map(i=>({type:'ingredient',id:i.id,name:i.name,category:i.category||'other',unit:i.unit,cost:i.unitCostMinor})),...state.preps.filter(p=>!(editing.kind==='prep'&&editing.record?.id===p.id)).map(p=>({type:'prep',id:p.id,name:p.name,category:'sauce',unit:p.yieldUnit,cost:p.cost?.unitMinor}))];
- function draw(){const term=search.value.trim().toLowerCase();results.replaceChildren();for(const i of choices.filter(i=>(!category.value||i.category===category.value)&&(!term||Object.values(i.name).some(n=>String(n).toLowerCase().includes(term))))){const choose=button('',()=>{line.type=i.type;line.refId=i.id;dropdown.open=false;onPick()}),title=node('strong',null,i.name.ko),cost=node('small',null,unitCostText(i.cost)+' / '+unitLabel(i.unit));choose.append(title,cost);results.append(choose)}if(!results.children.length)results.append(node('p','rc-help','재료가 없습니다. 재료 관리에서 먼저 등록해 주세요.'))}
+ function draw(){const term=search.value.trim().toLowerCase();results.replaceChildren();for(const i of choices.filter(i=>(!category.value||i.category===category.value)&&(!term||Object.values(i.name).some(n=>String(n).toLowerCase().includes(term))))){const choose=button('',()=>{line.type=i.type;line.refId=i.id;dropdown.open=false;onPick()}),title=node('strong',null,i.name.ko),cost=node('small',null,i.cost==null?'단가 미등록':unitCostText(i.cost)+' / '+unitLabel(i.unit));choose.append(title,cost);results.append(choose)}if(!results.children.length)results.append(node('p','rc-help',choices.length?'검색 조건에 맞는 재료가 없습니다. 검색어나 분류를 바꿔 주세요.':'등록된 재료를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.'))}
  search.oninput=draw;panel.append(search,category,results);dropdown.append(summary,panel);dropdown.ontoggle=()=>{if(dropdown.open){for(const other of root.querySelectorAll('.rc-ingredient-picker[open]'))if(other!==dropdown)other.open=false;draw();search.focus()}};return dropdown;
 }
 function linesEditor(lines,onChange,{part:scopedPart}={}){
@@ -274,8 +274,8 @@ async function history(kind,record){
 
 // ---------- ingredient ----------
 function ingredientEditor(){
- const {draft,record}=editing;const price=input(draft.packPriceMinor/100,{type:'number',step:'0.01',min:0},v=>{draft.packPriceMinor=Math.round(Number(v)*100)});
- const row=node('div','rc-row');row.append(field('재료 분류',select(ING_CATEGORIES,draft.category||'other',v=>{draft.category=v})),field('단위',select(UNITS,draft.unit,v=>{draft.unit=v;render()})),field('구매 단위 양 ('+unitLabel(draft.unit)+')',input(draft.packQuantity,{type:'number',step:'any',min:0},v=>{draft.packQuantity=Number(v)})),field('구매 가격 (바트)',price),field('공급처 (관리자만 봄)',input(draft.supplier,{},v=>{draft.supplier=v})));
+ const {draft,record}=editing;const price=input(draft.packPriceMinor==null?'':draft.packPriceMinor/100,{type:'number',step:'0.01',min:0},v=>{draft.packPriceMinor=v.trim()===''?null:Math.round(Number(v)*100)});
+ const row=node('div','rc-row');row.append(field('재료 분류',select(ING_CATEGORIES,draft.category||'other',v=>{draft.category=v})),field('단위',select(UNITS,draft.unit,v=>{draft.unit=v;render()})),field('구매 단위 양 ('+unitLabel(draft.unit)+')',input(draft.packQuantity,{type:'number',step:'any',min:0},v=>{draft.packQuantity=Number(v)})),field('구매 가격 (바트 · 나중에 입력 가능)',price),field('공급처 (관리자만 봄)',input(draft.supplier,{},v=>{draft.supplier=v})));
  const note=node('textarea');note.value=draft.note||'';note.oninput=()=>{draft.note=note.value};
  return editorShell(record?'재료 편집':'새 재료',[wordsEditor('이름',draft.name),row,node('p','rc-cost','예: 삼겹살 1kg에 317바트 → 단위 g, 구매 단위 양 1000, 구매 가격 317'),field('메모',note)],()=>save('/api/admin/recipes/ingredient',{id:record?.id,revision:record?.revision,data:draft},'재료'),record,'ingredient');
 }

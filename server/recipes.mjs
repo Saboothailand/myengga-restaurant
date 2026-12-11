@@ -12,6 +12,7 @@ import {admin} from './auth.mjs';
 import * as dal from './pos-dal.mjs';
 import {recipeMenu,MENU_KIND,menuRecords,menuRecordId} from './recipe-menu.mjs';
 import {ensureRecipeCodes} from './recipe-codes.mjs';
+import {ensureIngredientStarters} from './recipe-ingredients.mjs';
 
 export const KINDS={ingredient:'recipe_ingredient',prep:'recipe_prep',recipe:'recipe'};
 export const UNITS=['g','ml','ea'];
@@ -56,7 +57,7 @@ function steps(v){
 
 export function ingredientData(b,previous){
  const category=b.category??previous?.body.category??'other';need(['vegetable','meat','herb','sauce','other'].includes(category),400,'재료 분류를 선택해 주세요.');
- const data={category,name:words(b.name,120,{required:true,label:'재료 이름'}),unit:b.unit,packQuantity:positive(b.packQuantity,'구매 단위 양'),packPriceMinor:number(b.packPriceMinor,{min:0,max:1e11,label:'구매 가격',integer:true}),supplier:text(b.supplier,120),note:text(b.note,500)};
+ const data={category,name:words(b.name,120,{required:true,label:'재료 이름'}),unit:b.unit,packQuantity:positive(b.packQuantity,'구매 단위 양'),packPriceMinor:b.packPriceMinor===undefined||b.packPriceMinor===null||b.packPriceMinor===''?null:number(b.packPriceMinor,{min:0,max:1e11,label:'구매 가격',integer:true}),supplier:text(b.supplier,120),note:text(b.note,500)};
  need(UNITS.includes(data.unit),400,'재료 단위를 확인해 주세요.');
  const priceChanged=!previous||previous.body.packPriceMinor!==data.packPriceMinor||previous.body.packQuantity!==data.packQuantity||previous.body.unit!==data.unit;
  data.priceUpdatedAt=priceChanged?new Date().toISOString():previous.body.priceUpdatedAt||'';
@@ -112,7 +113,7 @@ function checkRefs(data,{ingredients,preps},selfId){
 
 // Costs in satang (1/100 baht). A missing ingredient price makes the total incomplete.
 export function costs({ingredients,preps,recipes,menu}){
- const unitCost=new Map(ingredients.map(r=>[r.id,r.body.packQuantity>0?r.body.packPriceMinor/r.body.packQuantity:null]));
+ const unitCost=new Map(ingredients.map(r=>[r.id,r.body.packQuantity>0&&Number.isFinite(r.body.packPriceMinor)?r.body.packPriceMinor/r.body.packQuantity:null]));
  const prepById=new Map(preps.map(r=>[r.id,r])),prepCost=new Map();
  const sum=ls=>{let total=0,complete=true;for(const l of ls){const u=l.type==='ingredient'?unitCost.get(l.refId):prepUnit(l.refId);if(u===null||u===undefined){complete=false;continue}total+=u*l.quantity}return {totalMinor:Math.round(total*100)/100,complete}};
  const prepUnit=pid=>{if(prepCost.has(pid))return prepCost.get(pid).unitMinor;const p=prepById.get(pid);if(!p)return null;prepCost.set(pid,{unitMinor:null});const s=sum(p.body.lines),unitMinor=s.complete&&p.body.yieldQuantity>0?s.totalMinor/p.body.yieldQuantity:null;prepCost.set(pid,{...s,unitMinor});return unitMinor};
@@ -133,12 +134,13 @@ const view=r=>({id:r.id,revision:r.revision,createdAt:r.created_at,updatedAt:r.u
 const archivedView=r=>({id:r.id,revision:r.revision,deletedAt:r.deleted_at,name:r.body.name||null,menuId:r.body.menuId||null});
 
 async function adminState(env,who){
+ await ensureIngredientStarters(env,who.user_id);
  const [menu,records,archived,menuRows]=await Promise.all([recipeMenu(env),load(env),Promise.all(Object.values(KINDS).map(k=>deleted(env,k))),menuRecords(env)]);
  const codeMap=await ensureRecipeCodes(env,who.user_id,[...menu.flatMap(c=>c.items.map(i=>i.id)),...menuRows.map(r=>r.body.menuId),...records.recipes.map(r=>r.body.menuId),...archived[2].map(r=>r.body.menuId)]);
  const c=costs({...records,menu});
  return {
   menu:menu.map(cat=>({id:cat.id,name:cat.name,recipeOnly:!!cat.recipeOnly,items:cat.items.map(i=>({id:i.id,code:codeMap[i.id],number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,menuRevision:i.menuRevision,variants:i.variants}))})),
-  ingredients:records.ingredients.map(r=>({...view(r),unitCostMinor:r.body.packQuantity>0?r.body.packPriceMinor/r.body.packQuantity:null})),
+  ingredients:records.ingredients.map(r=>({...view(r),unitCostMinor:r.body.packQuantity>0&&Number.isFinite(r.body.packPriceMinor)?r.body.packPriceMinor/r.body.packQuantity:null})),
   preps:records.preps.map(r=>({...view(r),cost:c.prep[r.id]||null})),
   recipes:records.recipes.map(r=>({...view(r),code:codeMap[r.body.menuId],cost:c.recipe[r.id]||[],confirmed:confirmation(records.releases.find(x=>x.body.recipeId===r.id))})),
   archived:{menuItems:menuRows.filter(r=>r.deleted_at).map(r=>({id:r.id,revision:r.revision,deletedAt:r.deleted_at,menuId:r.body.menuId,code:codeMap[r.body.menuId],categoryId:r.body.categoryId,categoryName:r.body.categoryName,name:r.body.item.name})),ingredients:archived[0].map(archivedView),preps:archived[1].map(archivedView),recipes:archived[2].map(r=>({...archivedView(r),code:codeMap[r.body.menuId]}))}
