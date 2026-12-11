@@ -4,7 +4,7 @@ import {recipePrintButton} from './recipe-print.mjs?v=20261211-named-parts';
 // Admin recipe editor. Admin session only; every save and archive asks first and reports the result.
 const root=document.querySelector('#rc-root'),status=document.querySelector('#rc-status');
 const logoutButton=document.querySelector('#rc-logout');
-logoutButton.onclick=async()=>{logoutButton.disabled=true;try{await api('/api/auth/logout',{});state=null;editing=null;root.replaceChildren();logoutButton.hidden=true;location.replace('/admin')}catch(e){notify('로그아웃하지 못했습니다. '+e.message,true);logoutButton.disabled=false}};
+logoutButton.onclick=async()=>{logoutButton.disabled=true;const signInURL=recipeSignInURL();try{await api('/api/auth/logout',{});state=null;editing=null;root.replaceChildren();logoutButton.hidden=true;location.replace(signInURL)}catch(e){notify('로그아웃하지 못했습니다. '+e.message,true);logoutButton.disabled=false}};
 const LANGS=[['ko','한국어'],['en','English']];
 const ING_CATEGORIES=[['vegetable','야채'],['meat','고기'],['herb','허브'],['sauce','소스'],['other','기타']];
 let ingredientCategory='',pendingUploads=0;
@@ -30,10 +30,14 @@ async function api(path,data){
  const r=await fetch(path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json','X-Myengga-Device':window.__MG_DEVICE?.id||''},body:data?JSON.stringify(data):undefined});
  const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||'요청을 처리하지 못했습니다.');e.status=r.status;throw e}return d;
 }
+function recipeSignInURL(){
+ const params=new URLSearchParams(location.search);if(categoryFilter)params.set('category',categoryFilter);else params.delete('category');if(editing?.menuId)params.set('menu',editing.menuId);
+ const query=params.toString(),returnTo=location.pathname+(query?'?'+query:'')+(location.hash||'');return '/admin?returnTo='+encodeURIComponent(returnTo);
+}
 async function load(){
  status.textContent='불러오는 중…';
  try{state=await api('/api/admin/recipes');logoutButton.hidden=false;status.textContent='';const menuId=new URLSearchParams(location.search).get('menu');if(!editing&&menuId){const item=items().find(i=>i.id===menuId);if(item){const record=recipeFor(menuId);editing={kind:'recipe',menuId,record:record?structuredClone(record):null,draft:record?draftFromRecipe(record,item):newRecipe(item)}}}render()}
- catch(e){state=null;logoutButton.hidden=true;root.replaceChildren();if(e.status===401){status.textContent='관리자 로그인이 필요합니다. ';const a=node('a',null,'관리자 화면에서 로그인');a.href='/admin';status.append(a)}else status.textContent=e.message}
+ catch(e){state=null;logoutButton.hidden=true;root.replaceChildren();if(e.status===401){status.textContent='관리자 로그인이 필요합니다. ';const a=node('a',null,'관리자 화면에서 로그인');a.href=recipeSignInURL();status.append(a)}else status.textContent=e.message}
 }
 const items=()=>state.menu.flatMap(c=>c.items);
 const recipeFor=menuId=>state.recipes.find(r=>r.menuId===menuId);

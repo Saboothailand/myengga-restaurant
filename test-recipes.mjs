@@ -280,3 +280,10 @@ test('administrator device login persists, renews on use, upgrades legacy cookie
   f.env.ADMIN_PASSWORD_HASH+='revoked';const revoked=await worker.fetch(request(fresh),f.env);assert.equal(revoked.status,401);assert.equal(revoked.headers.get('Set-Cookie'),null);
  }finally{f.close()}
 });
+
+test('recipe login returns to the same local page and preserves menu/category without open redirects',async()=>{
+ const {recipeLoginReturn}=await import('./dist/login-return.mjs');const origin='https://myengga.m31.app';
+ assert.equal(recipeLoginReturn('/admin/recipes?menu=banchan-baechu-kimchi&category=recipe-banchan#steps',origin),'/admin/recipes?menu=banchan-baechu-kimchi&category=recipe-banchan#steps');
+ assert.equal(recipeLoginReturn('/recipes',origin),'/recipes');
+ for(const path of [null,'','https://attacker.example','//attacker.example/admin/recipes','/\\attacker.example/admin/recipes','/admin','/api/admin/recipes','/admin/recipes/../../admin',' /admin/recipes','/admin/recipes\n'])assert.equal(recipeLoginReturn(path,origin),null);
+});
