@@ -18,15 +18,15 @@ export function recipeBook(data,options={}){
  const add=(type,props)=>{const item={type,...props};if(typeof item.text==='string')item.text=item.text.normalize('NFC');page.items.push(item);return item};
  function newPage(kind='body'){
   page={kind,items:[]};pages.push(page);y=82;
-  if(kind==='body'){add('text',{x:L,y:32,text:'MYEONGGA / RECIPE ARCHIVE',size:8,color:COLORS.green});add('text',{x:L,y:48,text:bookLines([code,title].filter(Boolean).join(' · '),W,9,measure)[0],size:9,color:COLORS.muted});add('line',{x:L,y:66,w:W,color:COLORS.line})}
+  if(kind==='body'){add('text',{x:L,y:32,text:'MYEONGGA / RECIPE ARCHIVE',size:8,color:COLORS.green});add('text',{x:L,y:48,text:bookLines([code,title].filter(Boolean).join(' · '),W,11,measure)[0],size:11,color:COLORS.ink});add('line',{x:L,y:66,w:W,color:COLORS.line})}
  }
  function ensure(height){if(y+height>BOTTOM)newPage()}
  function textLine(text,x,y,size=11,color=COLORS.ink){add('text',{text,x,y,size,color})}
  function paragraph(value,{size=11,color=COLORS.ink,x=L,width=W,gap=12}={}){const ls=bookLines(value,width,size,measure),leading=size*1.65;for(const line of ls){ensure(leading);textLine(line,x,y,size,color);y+=leading}y+=gap}
- function heading(label,small=''){
+ function heading(label,small='',emphasize=false){
   const ls=bookLines(label,W-28,15,measure);ensure(ls.length*23+60);
   add('rect',{x:L,y:y+3,w:3,h:ls.length*21,color:COLORS.gold});for(const line of ls){textLine(line,L+13,y,15,COLORS.green);y+=23}
-  if(small)paragraph(small,{size:9,color:COLORS.muted,gap:5});y+=10;
+  if(small)paragraph(small,{size:emphasize?11:9,color:emphasize?COLORS.ink:COLORS.muted,gap:5});y+=10;
  }
  function subheading(label){const ls=bookLines(label,W-20,11,measure);ensure(ls.length*18+42);add('rect',{x:L,y:y-3,w:W,h:ls.length*18+10,color:COLORS.pale});for(const line of ls){textLine(line,L+9,y+2,11,COLORS.green);y+=18}y+=15}
  function photo(src,maxHeight=175){if(!src)return;ensure(maxHeight+28);add('image',{src,x:L,y,w:W,h:maxHeight});y+=maxHeight+22}
@@ -37,12 +37,12 @@ export function recipeBook(data,options={}){
   y=165;paragraph(title,{size:titleSize,width:W-10,gap:12,color:COLORS.green});paragraph(t('주방 레시피 보관본','Kitchen recipe archive'),{size:13,color:COLORS.muted,gap:30});
   const hero=data.images?.[0]||data.image;if(hero&&y<420)photo(hero,Math.min(235,550-y));
   ensure(125);add('line',{x:L,y,w:W,color:COLORS.line});y+=24;
-  paragraph([code,revision!==''?'V'+revision:'',edition].filter(Boolean).join('  /  '),{size:12,gap:8});paragraph(t('저장 날짜  ','Saved  ')+date,{size:10,color:COLORS.muted,gap:8});
+  paragraph([code,revision!==''?'V'+revision:'',edition].filter(Boolean).join('  /  '),{size:14,gap:8});paragraph(t('저장 날짜  ','Saved  ')+date,{size:10,color:COLORS.muted,gap:8});
   if(data.prepTimeMinutes)paragraph(t('조리 시간  ','Preparation  ')+data.prepTimeMinutes+t('분',' min'),{size:10,color:COLORS.muted,gap:12});
   textLine(t('선택한 버전의 내용을 보관합니다.','An archive of the selected saved version.'),L,746,9,COLORS.muted);
  }
  newPage();
- if(options.cover===false){heading(title,[code,revision!==''?'V'+revision:'',edition,date].filter(Boolean).join(' / '))}
+ if(options.cover===false){heading(title,[code,revision!==''?'V'+revision:'',edition,date].filter(Boolean).join(' / '),true)}
  if(Object.values(data.content||{}).some(Boolean)){heading(t('레시피 안내','Recipe overview'));paragraph(recipeText(data.content,language))}
  const variants=data.variants||[];
  for(const variant of variants){
@@ -77,7 +77,7 @@ export function recipeBook(data,options={}){
  if(data.tasting?.note){y+=10;paragraph(data.tasting.note,{gap:15})}
  ensure(90);y+=12;textLine(t('인쇄 후 기록','Printed copy notes'),L,y,10,COLORS.muted);y+=29;for(let i=0;i<2;i++){add('line',{x:L,y,w:W,color:COLORS.line});y+=23}
  for(const [i,p] of pages.entries()){
-  p.items.push({type:'line',x:L,y:800,w:W,color:COLORS.line},{type:'text',x:L,y:811,text:[code,revision!==''?'V'+revision:'',t('명가 · 주방 보관용','Myeongga · Kitchen archive')].filter(Boolean).join(' / '),size:8,color:COLORS.muted},{type:'text',x:R-50,y:811,text:(i+1)+' / '+pages.length,size:8,color:COLORS.muted});
+  p.items.push({type:'line',x:L,y:800,w:W,color:COLORS.line},{type:'text',x:L,y:811,text:[code,revision!==''?'V'+revision:'',t('명가 · 주방 보관용','Myeongga · Kitchen archive')].filter(Boolean).join(' / '),size:10,color:COLORS.ink},{type:'text',x:R-50,y:811,text:(i+1)+' / '+pages.length,size:10,color:COLORS.ink});
  }
  return {width:BOOK_SIZE.width,height:BOOK_SIZE.height,pages,title,code,revision,language,filename:[code,title,revision!==''?'V'+revision:'',language].filter(Boolean).join('_').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'-').slice(0,160)+'.pdf'};
 }

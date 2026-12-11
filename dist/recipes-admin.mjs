@@ -1,6 +1,6 @@
 import {recipeCostSummary} from './recipe-costing.mjs?v=20261211-cost-summary';
 import {TASTE,recipeDate,recipeReading} from './recipe-reading.mjs?v=20261211-m-codes';
-import {recipePrintButton} from './recipe-print.mjs?v=20261211-a4-book';
+import {recipePrintButton} from './recipe-print.mjs?v=20261211-clear-codes';
 // Admin recipe editor. Admin session only; every save and archive asks first and reports the result.
 const root=document.querySelector('#rc-root'),status=document.querySelector('#rc-status');
 const logoutButton=document.querySelector('#rc-logout');
