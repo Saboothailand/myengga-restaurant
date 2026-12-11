@@ -5,8 +5,8 @@ export async function mailReady(env,s){
  const key=await mailKey(env);if(!key||!email(s.restaurantEmail)||!email(s.fromEmail))return false;
  // A proven invalid/domain-restricted credential must not keep public booking enabled.
  // Key fingerprints are one-way digests, never the credential itself. A new saved key recovers automatically.
- const blocked=await env.DB.prepare("SELECT m.id FROM mail_jobs m LEFT JOIN documents k ON k.site_id='myengga' AND k.key='private-resend' WHERE m.status='failed' AND json_extract(m.payload,'$.from')=? AND (m.last_error LIKE ? OR (?=1 AND m.last_error LIKE '% · stored_key_revision:'||k.revision)) LIMIT 1").bind(s.fromEmail,'% · credential:'+await digest(key),env.RESEND_API_KEY?0:1).first();
- return !blocked;
+ try{const blocked=await env.DB.prepare("SELECT m.id FROM mail_jobs m LEFT JOIN documents k ON k.site_id='myengga' AND k.key='private-resend' WHERE m.status='failed' AND json_extract(m.payload,'$.from')=? AND (m.last_error LIKE ? OR (?=1 AND m.last_error LIKE '% · stored_key_revision:'||k.revision)) LIMIT 1").bind(s.fromEmail,'% · credential:'+await digest(key),env.RESEND_API_KEY?0:1).first();
+ return !blocked;}catch(error){console.error('mail_readiness_failed',safeMailError(error.message));return false}
 }
 export async function notify(env,settings,b,kind){need(await mailReady(env,settings),503,'발신 이메일과 Resend 연결을 확인해 주세요.');const confirmed=kind==='confirmed',subject=confirmed?'[명가] 예약이 확정되었습니다':'[명가] 예약 요청이 접수되었습니다';const details=`${b.name} 님\n${b.date} ${b.time} (태국 시간 / Bangkok UTC+7)\n${b.guests}명 · ${b.space}\n연락처: ${b.phone}\n${b.notes}\n\n${confirmed?'매장에서 뵙겠습니다.':'매장 확인 후 확정 이메일을 보내드립니다.'}`;
 for(const recipient of new Set([b.email,settings.restaurantEmail]))await queueMail(env,b.requestId,kind,recipient,{from:settings.fromEmail,to:[recipient],reply_to:settings.restaurantEmail,subject,text:subject+'\n\n'+details});return deliver(env,b.requestId)}
