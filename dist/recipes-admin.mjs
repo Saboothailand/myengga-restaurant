@@ -53,7 +53,10 @@ function tools(extra=[]){const t=node('div','rc-tools'),q=input(query,{type:'sea
 const matches=(name,number)=>{const q=query.trim().toLowerCase();return !q||Object.values(name||{}).some(v=>String(v).toLowerCase().includes(q))||String(number||'')===q};
 function recipeList(){
  const box=node('div');
- const filter=select([['','모든 상태'],['none','레시피 없음'],...(categoryFilter==='recipe-banchan'?SIDE_STATUS:STATUS)],statusFilter,v=>{statusFilter=v;render()});
+ const nav=node('nav','rc-category-nav');nav.setAttribute('aria-label','메뉴 카테고리');
+ for(const [id,label] of [['','전체'],...state.menu.map(c=>[c.id,c.name.ko])]){const b=button(label,()=>{categoryFilter=id;query='';statusFilter='';render();root.querySelector('.rc-category-nav')?.scrollIntoView({block:'start'})});b.setAttribute('aria-pressed',String(categoryFilter===id));nav.append(b)}
+ box.append(nav);
+ const filter=select([['','모든 상태'],['none','레시피 없음'],...(state.menu.find(c=>c.id===categoryFilter)?.recipeOnly?SIDE_STATUS:STATUS)],statusFilter,v=>{statusFilter=v;render()});
  box.append(node('p',null,'판매 메뉴와 반찬 레시피를 분류별로 관리합니다. 판매 메뉴는 원가율 40% 이상을 빨간색으로 표시합니다.'),tools([field('레시피 분류',select([['','전체 분류'],...state.menu.map(c=>[c.id,c.name.ko])],categoryFilter,v=>{categoryFilter=v;render()})),filter]));
  for(const c of state.menu){
   if(categoryFilter&&c.id!==categoryFilter)continue;
@@ -67,7 +70,7 @@ function recipeList(){
    const cost=node('td','rc-cost');
    if(r)for(const v of i.variants){const c2=r.cost.find(x=>x.variantId===v.id);const line=node('div');if(!c2){line.textContent=(v.label?v.label+' ':'')+'재료 미입력';line.className='rc-warn'}else if(i.recipeOnly){line.textContent=(v.label?v.label+' ':'')+'원가 '+baht(c2.totalMinor)+' · 반찬 제공용';if(!c2.complete)line.append(' · 단가 없는 재료 있음')}else{line.append((v.label?v.label+' ':'')+'원가 '+baht(c2.totalMinor)+' / 판매가 '+baht(v.priceMinor)+' · ');const p=node('span',ratioClass(c2.ratio),c2.complete?pct(c2.ratio):'단가 없는 재료 있음');if(!c2.complete)p.className='rc-warn';line.append(p)}cost.append(line)}
    tr.append(cost);
-   const act=node('td');if(r)act.append(node('p','rc-cost','버전 '+r.revision+' · '+recipeDate(r.updatedAt)),node('p','rc-cost',r.confirmed?'확정 레시피 v'+r.confirmed.version+' · '+recipeDate(r.confirmed.date):'미확정 · 주방 보기에는 표시되지 않음'),...(r.confirmed?[button('확정본 보기',()=>showConfirmed(r))]:[]),button('보기',()=>showRecipe(r)),button('버전 관리',()=>history('recipe',r)));act.append(button(r?'글쓰기 · 수정':'레시피 글쓰기',()=>{editing={kind:'recipe',menuId:i.id,record:r?structuredClone(r):null,draft:r?draftFromRecipe(r,i):newRecipe(i)};render();scrollTo(0,0)}));tr.append(act);
+   const act=node('td');if(r)act.append(node('p','rc-cost','V'+r.revision+' · '+recipeDate(r.updatedAt)),node('p','rc-cost',r.confirmed?'확정 레시피 V'+r.confirmed.version+' · '+recipeDate(r.confirmed.date):'미확정 · 주방 보기에는 표시되지 않음'),...(r.confirmed?[button('확정본 보기',()=>showConfirmed(r))]:[]),button('보기',()=>showRecipe(r)),button('버전 관리',()=>history('recipe',r)));act.append(button(r?'글쓰기 · 수정':'레시피 글쓰기',()=>{editing={kind:'recipe',menuId:i.id,record:r?structuredClone(r):null,draft:r?draftFromRecipe(r,i):newRecipe(i)};render();scrollTo(0,0)}));tr.append(act);const version=node('td','rc-version');if(r){const v=button('V'+r.revision,()=>history('recipe',r));v.setAttribute('aria-label',i.name.ko+' V'+r.revision+' 버전 관리');version.append(v)}else version.textContent='미작성';tr.append(version);
    table.append(tr);
   }
   box.append(scroll(table));
@@ -142,7 +145,7 @@ function uploadButton(label,onUrl){
  return wrap;
 }
 function editorShell(title,parts,onSave,record,kind){
- const box=node('div','rc-editor');box.append(node('h2',null,title),...parts);
+ const box=node('div','rc-editor'),heading=node('h2',null,title);if(kind==='recipe')heading.append(node('span','rc-heading-version',record?'V'+record.revision:'미작성'));box.append(heading,...parts);
  const actions=node('div','rc-actions');actions.append(button('저장',onSave,'primary'),button('취소',()=>{editing=null;render()}));
  if(record){if(kind==='recipe')actions.append(button('저장된 내용 보기',()=>showRecipe(record)));actions.append(button('버전 관리',()=>history(kind,record)),button('보관(삭제)',()=>archive(kind,record),'danger'))}
  box.append(actions);return box;
@@ -178,7 +181,7 @@ async function history(kind,record){
   const d=dialog('버전 관리 · 날짜별 기록'),detail=node('div'),table=node('table','rc-table');
   table.append(headRow(['버전','저장 날짜 (태국 시간)','변경 내용',kind==='ingredient'?'구매 단위·가격':'보기']));
   for(const h of list.slice().sort((a,b)=>b.revision-a.revision)){
-   const tr=node('tr');tr.append(node('td',null,'v'+h.revision+(confirmed?.version===h.revision?' · 확정 레시피':'')),node('td',null,recipeDate(h.recordedAt)),node('td',null,h.reason));
+   const tr=node('tr');tr.append(node('td',null,'V'+h.revision+(confirmed?.version===h.revision?' · 확정 레시피':'')),node('td',null,recipeDate(h.recordedAt)),node('td',null,h.reason));
    const cell=node('td');
    if(kind==='ingredient')cell.textContent=h.after.packQuantity+' '+unitLabel(h.after.unit)+' · '+baht(h.after.packPriceMinor);
    else cell.append(button('이 버전 보기',()=>{

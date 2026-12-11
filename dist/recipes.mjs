@@ -57,7 +57,7 @@ function lineRows(lines){
 function stepList(steps){const ol=el('ol','steps');for(const s of steps||[]){const li=el('li');if(s.part)li.append(el('strong',null,s.part+'파트 · '));if(s.timing)li.append(el('strong',null,timingText(s.timing)));li.append(el('div',null,pick(s.text)));if(s.image){const img=el('img');img.src=s.image;img.alt='';img.loading='lazy';li.append(img)}ol.append(li)}return ol}
 function detailMenu(item){
  const box=el('div','detail'),back=el('button','back',t('back'));back.onclick=()=>{view.open=null;render()};
- const h=el('h2',null,(item.number?item.number+'. ':'')+pick(item.name));h.append(badge(item.status,item.recipeOnly));
+ const h=el('h2',null,(item.number?item.number+'. ':'')+pick(item.name));h.append(el('span','recipe-version','V'+item.revision),badge(item.status,item.recipeOnly));
  box.append(back,h,el('p','muted','확정 레시피 v'+(item.revision||'')+' · '+recipeDate(item.updatedAt)));
  if(item.confirmedAt)box.append(el('p','muted','확정일 '+recipeDate(item.confirmedAt)));
  const manage=el('a',null,'글쓰기 · 버전 관리');manage.href='/admin/recipes?menu='+encodeURIComponent(item.id);box.append(manage);
@@ -94,15 +94,15 @@ function render(){
  const grid=el('div','grid');
  if(view.tab==='menus'){
   const stop=el('label');const cb=el('input');cb.type='checkbox';cb.checked=view.stopped;cb.onchange=()=>{view.stopped=cb.checked;drawGrid()};stop.append(cb,' '+t('showStopped'));tools.append(stop);
-  const chips=el('div','chips');const all=el('button',null,t('all'));all.setAttribute('aria-pressed',String(!view.category));all.onclick=()=>{view.category='';render()};chips.append(all);
-  for(const c of data.categories){const b=el('button',null,pick(c.name));b.setAttribute('aria-pressed',String(view.category===c.id));b.onclick=()=>{view.category=c.id;render()};chips.append(b)}
+  const chips=el('nav','chips categories');chips.setAttribute('aria-label','메뉴 카테고리');const all=el('button',null,t('all'));all.setAttribute('aria-pressed',String(!view.category));all.onclick=()=>{view.category='';render()};chips.append(all);
+  for(const c of data.categories){const b=el('button',null,pick(c.name));b.setAttribute('aria-pressed',String(view.category===c.id));b.onclick=()=>{view.category=c.id;view.query='';render();root.querySelector('.chips.categories')?.scrollIntoView({block:'start'})};chips.append(b)}
   nodes.push(chips);
  }
  nodes.push(grid);root.replaceChildren(...nodes);
  function drawGrid(){
   const term=view.query.trim().toLowerCase(),match=(names,number)=>!term||Object.values(names||{}).some(n=>String(n).toLowerCase().includes(term))||String(number||'')===term;
   const cards=[];
-  if(view.tab==='menus'){for(const c of data.categories){if(view.category&&c.id!==view.category)continue;for(const i of c.items){if(i.status==='stopped'&&!view.stopped)continue;if(!match(i.name,i.number))continue;const b=el('button','card'),img=el('img');img.alt='';img.loading='lazy';if(i.image)img.src=i.image.startsWith('assets/')?'/'+i.image:i.image;const d=el('div'),s=el('strong',null,(i.number?i.number+'. ':'')+pick(i.name));d.append(s,badge(i.status,i.recipeOnly));b.append(img,d);b.onclick=()=>{view.open={kind:'menu',id:i.id};view.variant=0;render();scrollTo(0,0)};cards.push(b)}}}
+  if(view.tab==='menus'){for(const c of data.categories){if(view.category&&c.id!==view.category)continue;for(const i of c.items){if(i.status==='stopped'&&!view.stopped)continue;if(!match(i.name,i.number))continue;const b=el('button','card'),img=el('img');img.alt='';img.loading='lazy';if(i.image)img.src=i.image.startsWith('assets/')?'/'+i.image:i.image;const d=el('div'),s=el('strong',null,(i.number?i.number+'. ':'')+pick(i.name));s.append(el('span','recipe-version','V'+i.revision));d.append(s,badge(i.status,i.recipeOnly));b.append(img,d);b.onclick=()=>{view.open={kind:'menu',id:i.id};view.variant=0;render();scrollTo(0,0)};cards.push(b)}}}
   else for(const p of data.preps){if(!match(p.name))continue;const b=el('button','card'),d=el('div');d.append(el('strong',null,pick(p.name)),el('small',null,t('yield')+' '+qty(p.yieldQuantity)+' '+(UNIT[p.yieldUnit]?.[lang]||p.yieldUnit)));b.append(d);b.onclick=()=>{view.open={kind:'prep',id:p.id};render();scrollTo(0,0)};cards.push(b)}
   grid.replaceChildren(...(cards.length?cards:[el('p','muted',t('empty'))]));
  }

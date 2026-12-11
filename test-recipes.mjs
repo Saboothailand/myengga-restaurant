@@ -152,8 +152,8 @@ test('basic banchan category supports recipes and confirmations without creating
  const {f,api}=await setup();try{
   const {catalog,linesFromCatalog}=await import('./server/pos-catalog.mjs');
   const original=await catalog(f.env,{english:true}),state=ok(await api('/api/admin/recipes'));
-  const sides=state.menu.find(c=>c.name.ko==='반찬');assert.ok(sides);assert.equal(sides.items.length,12);assert.equal(state.recipes.length,0,'starter entries do not invent saved recipes');
-  assert.ok(sides.items.some(i=>i.name.ko==='배추김치'));assert.ok(sides.items.some(i=>i.name.ko==='콩나물무침'));assert.ok(sides.items.every(i=>i.recipeOnly&&i.variants[0].priceMinor===null));
+  const sides=state.menu.find(c=>c.name.ko==='반찬');assert.ok(sides);assert.equal(sides.items.length,15);assert.equal(state.recipes.length,0,'starter entries do not invent saved recipes');
+  assert.equal(state.menu[0].id,'recipe-banchan');assert.deepEqual(sides.items.map(i=>i.name.ko),['김치','백김치','오이김치','무장아찌','메추리알 장조림','오징어젓갈','오뎅볶음','연근땅콩조림','달걀찜','고추지','무말랭이','서리태콩조림','멸치볶음','깻잎무침','마늘쫑 양념무침']);assert.ok(state.menu.at(-1).items.some(i=>i.id==='banchan-kongnamul'));const stews=state.menu.find(c=>c.id==='recipe-weekly-stew');assert.deepEqual(stews.items.map(i=>i.name.ko),['콩비지찌개','우거지탕']);assert.equal(new Set(state.menu.flatMap(c=>c.items.map(i=>i.id))).size,state.menu.flatMap(c=>c.items).length);assert.ok(sides.items.every(i=>i.recipeOnly&&i.variants[0].priceMinor===null));
   const side=sides.items[0];assert.ok(!original.categories.flatMap(c=>c.items).some(i=>i.id===side.id));
   assert.throws(()=>linesFromCatalog(original,[{menuId:side.variants[0].id,quantity:1,unit:'portion'}],{id:'fixture'}),e=>e.status===400,'side recipe entries cannot be ordered');
   const created=ok(await api('/api/admin/recipes/recipe',{data:{menuId:side.id,status:'selling',variants:[{variantId:side.variants[0].id,lines:[]}],steps:[{part:'A',timing:{mode:'duration',amount:2,unit:'day'},text:{ko:'관리자가 작성한 숙성 기준'}}]}}));

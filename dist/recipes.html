@@ -15,7 +15,7 @@ button.primary{background:var(--accent);color:#fff;border:0;border-radius:8px;pa
 .chips{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}.card div{padding:.6rem .7rem}.card strong{display:block}.card small{color:var(--muted)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}.card div{padding:.6rem .7rem}.card strong{display:flex;align-items:start;justify-content:space-between;gap:.5rem}.recipe-version{float:right;margin-left:.5rem;white-space:nowrap;font-weight:700;color:var(--accent)}.categories{scroll-margin-top:100px}.card small{color:var(--muted)}
 .badge{display:inline-block;font-size:.78rem;padding:.05rem .5rem;border-radius:999px;border:1px solid currentColor;margin-left:.3rem}.badge.selling{color:var(--ok)}.badge.seasonal{color:var(--warn)}.badge.stopped{color:var(--off)}
 .detail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem}
 .detail h2{margin:.2rem 0 .4rem;font-size:1.5rem}.photos{display:flex;gap:.5rem;overflow-x:auto;margin:.6rem 0}.photos img{height:180px;border-radius:8px}
@@ -29,4 +29,4 @@ ol.steps{padding-left:1.4rem}ol.steps li{margin:.5rem 0;font-size:1.1rem}ol.step
 </style></head><body>
 <header><h1><img src="/assets/myeongga-calligraphy-gold.svg?v=2" alt="명가"><span id="title">주방 레시피</span></h1><div class="langs" id="langs"></div><button id="logout" hidden class="langs-out" style="border:1px solid var(--line);background:#fff;border-radius:8px;padding:.35rem .8rem;font:inherit">로그아웃</button></header>
 <main><p id="status" role="status"></p><div id="root"></div></main>
-<script type="module" src="/recipes.mjs?v=20261211-banchan"></script></body></html>
+<script type="module" src="/recipes.mjs?v=20261211-categories"></script></body></html>
