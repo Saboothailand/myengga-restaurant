@@ -1,23 +1,35 @@
-export function timingText(value){
+export function timingText(value,language='ko'){
  if(!value)return '';
- if(value.mode==='immediate')return '바로 넣기';
- if(value.mode==='duration')return value.amount+({minute:'분',hour:'시간',day:'일'}[value.unit]||'')+' 후 넣기 · 대기/숙성';
+ if(value.mode==='immediate')return language==='en'?'Add immediately':'바로 넣기';
+ if(value.mode==='duration')return language==='en'?`Add after ${value.amount} ${value.unit}${value.amount===1?'':'s'} · rest/age`:value.amount+({minute:'분',hour:'시간',day:'일'}[value.unit]||'')+' 후 넣기 · 대기/숙성';
  return '';
 }
 export const TASTE=[['overall','맛 종합 평가'],['salty','짠맛'],['sweet','단맛'],['spicy','매운맛'],['umami','감칠맛'],['bland','싱거움'],['greasy','느끼함']];
-export const recipeDate=value=>value?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Bangkok',dateStyle:'medium',timeStyle:'medium'}).format(new Date(value))+' (태국 시간)':'날짜 미기록';
+const TASTE_EN={overall:'Overall taste',salty:'Saltiness',sweet:'Sweetness',spicy:'Spiciness',umami:'Umami',bland:'Blandness',greasy:'Greasiness'};
+export const recipeDate=(value,language='ko')=>value?new Intl.DateTimeFormat(language==='en'?'en-GB':'ko-KR',{timeZone:'Asia/Bangkok',dateStyle:'medium',timeStyle:'medium'}).format(new Date(value))+(language==='en'?' (Thailand time)':' (태국 시간)'):(language==='en'?'Date not recorded':'날짜 미기록');
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
-export function tastingView(value){
- const box=el('section');box.append(el('h3','맛의 평가 · 1–10점'));
- const dl=el('dl');dl.className='recipe-tastes';for(const [key,label] of TASTE){dl.append(el('dt',label),el('dd',value?.[key]==null?'미평가':value[key]+' / 10'))}box.append(dl);
- box.append(el('h4','평가 메모'));const memo=el('p',value?.note||'메모 없음');memo.style.whiteSpace='pre-wrap';box.append(memo);return box;
+// Fallbacks are explicitly marked, never presented as completed automatic translations.
+export function recipeText(words,language){
+ if(typeof words==='string')return words;
+ if(words?.[language]?.trim())return words[language];
+ const source=words?.ko||words?.en||words?.th||words?.my||'';
+ return source?source+(language==='en'?' [Original]':' [원문]'):'';
 }
-export function recipeReading(data,{title,revision,date,resolve=()=>null}={}){
- const box=el('article');box.className='recipe-reading';box.append(el('h2',title||data.title?.ko||'레시피'),el('p','버전 '+revision+' · '+recipeDate(date)));
- if(data.content&&Object.values(data.content).some(Boolean)){box.append(el('h3','레시피 본문'));for(const [lang,text] of Object.entries(data.content)){if(text){const p=el('p',text);p.lang=lang;p.style.whiteSpace='pre-wrap';box.append(p)}}}
- for(const v of data.variants||[]){box.append(el('h3',(v.label||v.variantId)+' 재료'));const list=el('ul');for(const l of v.lines){const ref=l.name?l:resolve(l);list.append(el('li',(l.part?l.part+'파트 · ':'')+(ref?.name?.ko||l.refId)+' · '+l.quantity+' '+(ref?.unit||'')+(l.note?' · '+l.note:'')))}box.append(list)}
- box.append(el('h3','조리 순서'));const steps=el('ol');for(const step of data.steps||[]){const li=el('li');if(step.part)li.append(el('strong',step.part+'파트'));if(step.timing)li.append(el('p',timingText(step.timing)));for(const [lang,text] of Object.entries(step.text||{})){if(text){const p=el('p',text);p.lang=lang;p.style.whiteSpace='pre-wrap';li.append(p)}}if(step.image){const i=el('img');i.src=step.image;i.alt='조리 단계 사진';li.append(i)}steps.append(li)}box.append(steps);
- for(const src of data.images||[]){const i=el('img');i.src=src;i.alt='레시피 사진';box.append(i)}
- box.append(el('h3','주방 메모'));for(const [lang,text] of Object.entries(data.note||{})){if(text){const p=el('p',text);p.lang=lang;p.style.whiteSpace='pre-wrap';box.append(p)}}
- box.append(tastingView(data.tasting));return box;
+export function tastingView(value,language='ko'){
+ const english=language==='en',box=el('section');box.append(el('h3',english?'Taste evaluation · 1–10':'맛의 평가 · 1–10점'));
+ const dl=el('dl');dl.className='recipe-tastes';for(const [key,label] of TASTE){dl.append(el('dt',english?TASTE_EN[key]:label),el('dd',value?.[key]==null?(english?'Not rated':'미평가'):value[key]+' / 10'))}box.append(dl);
+ box.append(el('h4',english?'Evaluation notes (original)':'평가 메모'));const memo=el('p',value?.note||(english?'No notes':'메모 없음'));memo.style.whiteSpace='pre-wrap';box.append(memo);return box;
+}
+export function recipeReading(data,{title,revision,date,resolve=()=>null,language}={}){
+ const english=language==='en',text=(ko,en)=>english?en:ko;
+ const box=el('article');box.className='recipe-reading';if(language)box.lang=language;
+ const titleWords=title||data.title;box.append(el('h2',typeof titleWords==='string'?titleWords:(language?recipeText(titleWords,language):titleWords?.ko)||text('레시피','Recipe')),el('p','V'+revision+' · '+recipeDate(date,language)));
+ if(data.prepTimeMinutes)box.append(el('p',text('조리 시간: ','Preparation time: ')+data.prepTimeMinutes+text('분',' min')));
+ const appendWords=(parent,words)=>{if(language){const content=recipeText(words,language);if(content){const p=el('p',content);p.lang=words?.[language]?language:(words?.ko?'ko':'en');p.style.whiteSpace='pre-wrap';parent.append(p)}}else for(const [lang,content] of Object.entries(words||{})){if(content){const p=el('p',content);p.lang=lang;p.style.whiteSpace='pre-wrap';parent.append(p)}}};
+ if(data.content&&Object.values(data.content).some(Boolean)){box.append(el('h3',text('레시피 본문','Recipe')));appendWords(box,data.content)}
+ for(const v of data.variants||[]){box.append(el('h3',(v.label==='기본'?text('기본','Standard'):(v.label||text('기본','Standard')))+' · '+text('재료','Ingredients')));const list=el('ul');for(const l of v.lines){const ref=l.name?l:resolve(l),name=language?recipeText(ref?.name,language):ref?.name?.ko;list.append(el('li',(l.part?l.part+text('파트 · ',' · '):'')+(name||text('(보관된 재료)','(archived ingredient)'))+' · '+l.quantity+' '+(ref?.unit==='ea'?text('개','pcs'):ref?.unit||'')+(l.note?' · '+l.note:'')))}box.append(list)}
+ box.append(el('h3',text('조리 순서','Steps')));const steps=el('ol');for(const step of data.steps||[]){const li=el('li');if(step.part)li.append(el('strong',step.part+text('파트',' part')));if(step.timing)li.append(el('p',timingText(step.timing,language)));appendWords(li,step.text);if(step.image){const i=el('img');i.src=step.image;i.alt=text('조리 단계 사진','Step photo');li.append(i)}steps.append(li)}box.append(steps);
+ for(const src of [...new Set([data.image,...(data.images||[])].filter(Boolean))]){const i=el('img');i.src=src;i.alt=text('레시피 사진','Recipe photo');box.append(i)}
+ box.append(el('h3',text('주방 메모','Kitchen notes')));appendWords(box,data.note);
+ box.append(tastingView(data.tasting,language));return box;
 }

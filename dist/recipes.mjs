@@ -1,4 +1,5 @@
-import {tastingView,recipeDate,timingText} from './recipe-reading.mjs';
+import {tastingView,recipeDate,timingText} from './recipe-reading.mjs?v=20261211-input-languages';
+import {recipePrintButton} from './recipe-print.mjs?v=20261211-input-languages';
 // Kitchen recipe viewer: read-only, 4 languages, no prices.
 const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
 const T={
@@ -71,7 +72,7 @@ function detailMenu(item){
  if(item.steps?.length)box.append(el('h3',null,t('steps')),stepList(item.steps));
  if(pick(item.note))box.append(el('h3',null,t('note')),el('div','note',pick(item.note)));
  box.append(tastingView(item.tasting));
- const pr=el('button',null,t('print'));pr.onclick=()=>print();box.append(el('p'),pr);
+ box.append(el('p'),recipePrintButton(item,{title:item.name,revision:item.revision,date:item.updatedAt,language:lang}));
  return box;
 }
 function detailPrep(p){

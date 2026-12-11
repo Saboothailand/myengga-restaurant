@@ -1,7 +1,8 @@
-import {TASTE,recipeDate,recipeReading} from './recipe-reading.mjs';
+import {TASTE,recipeDate,recipeReading} from './recipe-reading.mjs?v=20261211-input-languages';
+import {recipePrintButton} from './recipe-print.mjs?v=20261211-input-languages';
 // Admin recipe editor. Admin session only; every save and archive asks first and reports the result.
 const root=document.querySelector('#rc-root'),status=document.querySelector('#rc-status');
-const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
+const LANGS=[['ko','한국어'],['en','English']];
 const UNITS=[['g','g'],['ml','ml'],['ea','개']];
 const STATUS=[['selling','판매 중'],['seasonal','시즌'],['stopped','판매 중단']];
 const SIDE_STATUS=[['selling','사용 중'],['seasonal','계절 반찬'],['stopped','사용 중단']];
@@ -165,12 +166,15 @@ async function restore(kind,record){
  if(!await confirmAction(KIND_LABEL[kind]+'을(를) 복원할까요?',{title:'복원 전 확인',accept:'복원'}))return;
  try{await api('/api/admin/recipes/restore',{kind,id:record.id,revision:record.revision,reason:'관리자 화면에서 복원'});notify('복원했습니다.');await load()}catch(e){notify(e.message,true)}
 }
-function reader(data,meta={}){
- return recipeReading(data,{title:data.title?.ko||items().find(i=>i.id===data.menuId)?.name.ko,resolve:l=>{const r=l.type==='ingredient'?ingredient(l.refId):prep(l.refId);return r?{name:r.name,unit:r.unit||r.yieldUnit}:null},...meta});
+function readingOptions(data,meta={}){
+ return {title:data.title||items().find(i=>i.id===data.menuId)?.name,resolve:l=>{const r=l.type==='ingredient'?ingredient(l.refId):prep(l.refId);return r?{name:r.name,unit:r.unit||r.yieldUnit}:null},...meta};
 }
+function reader(data,meta={}){return recipeReading(data,readingOptions(data,meta))}
+function printButton(data,meta={}){return recipePrintButton(data,readingOptions(data,meta))}
+
 function dialog(title){const d=node('dialog','rc-history');d.append(node('h2',null,title));d.addEventListener('close',()=>d.remove());document.body.append(d);return d}
-function showRecipe(record){const d=dialog('레시피 보기');d.append(reader(record,{revision:record.revision,date:record.updatedAt}),button('버전 관리',()=>history('recipe',record)),button('닫기',()=>d.close()));d.showModal()}
-function showConfirmed(record){const d=dialog('확정 레시피');d.append(node('p','rc-help','확정일 '+recipeDate(record.confirmed.date)),reader(record.confirmed.snapshot,{revision:record.confirmed.version,date:record.confirmed.sourceDate}),button('닫기',()=>d.close()));d.showModal()}
+function showRecipe(record){const d=dialog('레시피 보기');d.append(reader(record,{revision:record.revision,date:record.updatedAt}),printButton(record,{revision:record.revision,date:record.updatedAt}),button('버전 관리',()=>history('recipe',record)),button('닫기',()=>d.close()));d.showModal()}
+function showConfirmed(record){const d=dialog('확정 레시피');d.append(node('p','rc-help','확정일 '+recipeDate(record.confirmed.date)),reader(record.confirmed.snapshot,{revision:record.confirmed.version,date:record.confirmed.sourceDate}),printButton(record.confirmed.snapshot,{revision:record.confirmed.version,date:record.confirmed.sourceDate}),button('닫기',()=>d.close()));d.showModal()}
 async function confirmVersion(record,h,current,dialogNode){
  if(!await confirmAction('v'+h.revision+'을 확정 레시피로 지정할까요? 주방 보기에는 이 버전이 표시되며, 이후 초안 수정은 확정본에 영향을 주지 않습니다.',{title:'확정 레시피 지정',accept:'확정'}))return;
  try{await api('/api/admin/recipes/confirm',{id:record.id,revision:record.revision,version:h.revision,releaseRevision:current?.releaseRevision||0});dialogNode.close();editing=null;await load();notify('v'+h.revision+'을 확정 레시피로 지정했습니다.')}catch(e){notify(e.message,true)}
@@ -185,7 +189,7 @@ async function history(kind,record){
    const cell=node('td');
    if(kind==='ingredient')cell.textContent=h.after.packQuantity+' '+unitLabel(h.after.unit)+' · '+baht(h.after.packPriceMinor);
    else cell.append(button('이 버전 보기',()=>{
-    if(kind==='recipe')detail.replaceChildren(node('p','rc-help','이전 버전 보기 · 읽기 전용'),reader(h.after,{revision:h.revision,date:h.recordedAt}));
+    if(kind==='recipe')detail.replaceChildren(node('p','rc-help','이전 버전 보기 · 읽기 전용'),reader(h.after,{revision:h.revision,date:h.recordedAt}),printButton(h.after,{revision:h.revision,date:h.recordedAt}));
     else{const pre=node('pre',null,JSON.stringify(h.after,null,2));pre.style.whiteSpace='pre-wrap';detail.replaceChildren(pre)}
    }));
    if(kind==='recipe'&&confirmed?.version!==h.revision)cell.append(button('이 버전을 확정',()=>confirmVersion(record,h,confirmed,d)));
@@ -223,7 +227,7 @@ function recipeEditor(){
  const fs=(legend,...kids)=>{const f=node('fieldset');f.append(node('legend',null,legend),...kids);return f};
  const head=node('div','rc-row');head.append(field(item.recipeOnly?'사용 상태':'판매 상태',select(item.recipeOnly?SIDE_STATUS:STATUS,draft.status,v=>{draft.status=v})),field('조리 시간 (분)',input(draft.prepTimeMinutes,{type:'number',min:0,width:'7rem'},v=>{draft.prepTimeMinutes=Math.max(0,Math.round(Number(v)||0))})));
  draft.content??=blankWords();draft.tasting??={};
- const parts=[fs('레시피 글쓰기',wordsEditor('본문',draft.content,{area:true})),node('p','rc-cost',item.recipeOnly?'반찬 레시피 기본 항목입니다. 재료·조리법·평가를 작성한 뒤 버전 관리에서 확정해 사용합니다.':'차림표 이름·가격·사진은 차림표 · 가격 메뉴에서 바꿉니다. 판매 상태는 레시피 관리용이며 손님 메뉴와 주문 화면에는 영향을 주지 않습니다.'),head];
+ const parts=[node('p','rc-help','한국어·영어로 작성합니다. 인쇄할 때 출력 언어를 선택합니다.'),fs('레시피 글쓰기',wordsEditor('본문',draft.content,{area:true})),node('p','rc-cost',item.recipeOnly?'반찬 레시피 기본 항목입니다. 재료·조리법·평가를 작성한 뒤 버전 관리에서 확정해 사용합니다.':'차림표 이름·가격·사진은 차림표 · 가격 메뉴에서 바꿉니다. 판매 상태는 레시피 관리용이며 손님 메뉴와 주문 화면에는 영향을 주지 않습니다.'),head];
  draft.variants.forEach(v=>{
   const meta=item.variants.find(x=>x.id===v.variantId),costLine=node('p','rc-cost');
   const refresh=()=>{const c=linesCost(v.lines);costLine.textContent='예상 원가 '+baht(c.total)+(item.recipeOnly?' · 반찬 제공용':' / 판매가 '+baht(meta.priceMinor)+' · 원가율 '+(c.complete&&meta.priceMinor>0?pct(c.total/meta.priceMinor*100):'-'))+(c.complete?'':' (단가 없는 재료나 양이 빈 줄 있음)')};refresh();
