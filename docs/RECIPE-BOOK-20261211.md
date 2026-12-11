@@ -27,3 +27,12 @@
 브라우저 도구는 webview 연결 시간 초과로 사용할 수 없었습니다. 따라서 실제 iPhone Safari 다운로드/공유 동작, 운영 로그인 후 전체 UI, OS 인쇄 대화상자와 종이 출력은 직접 확인하지 못했습니다. 테스트 개수로 해당 검증을 대체했다고 주장하지 않습니다.
 
 최종 `npm test` 171개 통과(약105초), 영향 범위 재검사20개 통과, `npm run deploy:check` 통과. 운영 배포와 정적 자산/API 접근 검사 결과는 아래에 별도로 기록합니다.
+
+## 운영 반영
+
+- 기능 소스 커밋 `8902ec6`, 기존 `main`에 푸시.
+- 기존 Worker `m31-myengga` 배포 버전 `3a55afbd-0584-4fb8-8cc6-b1e83cdb08bf`. 새 D1/R2/Worker나 운영 데이터 변경 없음.
+- `https://myengga.m31.app/admin/recipes` 및 `/recipes` HTTP200, 새 책자 CSS 버전 연결 확인.
+- 책자 CSS, 레이아웃, 자산 로더, 인쇄 UI, PDF 번들, 전체 한글 글꼴 HTTP200 및 로컬 커밋 파일과 SHA256 일치.
+- 미로그인 `/api/admin/recipes`, `/api/recipes` HTTP401 유지.
+- 이 운영 검사는 읽기 전용 응답/파일 검사입니다. 로그인 후 브라우저 화면과 실제 프린터 출력 검증을 뜻하지 않습니다.
