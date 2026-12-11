@@ -5,11 +5,10 @@
 //   recipe_prep        shared sauce / broth / base made in the kitchen
 //   recipe             one recipe per menu item, linked by the menu commerceId
 // Editing and every cost figure are admin only. The kitchen view is read-only
-// and is open to order accounts and staff sessions; it never carries prices.
+// and requires the site administrator session; it never carries prices.
 import {saveRecordChange} from './vendor/gmp/record-history.mjs';
 import {json,need,sameOrigin,safeUrl,body,HttpError} from './security.mjs';
 import {admin} from './auth.mjs';
-import * as auth from './pos-auth.mjs';
 import * as dal from './pos-dal.mjs';
 import {catalog} from './pos-catalog.mjs';
 
@@ -141,8 +140,7 @@ export async function recipesAPI(req,env){
  const p=new URL(req.url).pathname;
  if(p==='/api/recipes'){
   need(req.method==='GET',405);
-  let who=null;try{who=await admin(req,env)}catch(e){if(e.status!==401)throw e}
-  if(!who)await auth.staff(req,env);
+  await admin(req,env);
   return json(await kitchenState(env));
  }
  if(!p.startsWith('/api/admin/recipes'))return null;

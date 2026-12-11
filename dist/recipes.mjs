@@ -2,7 +2,7 @@
 const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
 const T={
  title:{ko:'주방 레시피',th:'สูตรอาหารในครัว',en:'Kitchen recipes',my:'မီးဖိုချောင် ချက်နည်းများ'},
- login:{ko:'주문 계정으로 로그인',th:'เข้าสู่ระบบด้วยบัญชีสั่งอาหาร',en:'Sign in with your order account',my:'အော်ဒါအကောင့်ဖြင့် ဝင်ပါ'},
+ login:{ko:'관리자 계정으로 로그인',th:'เข้าสู่ระบบด้วยบัญชีผู้ดูแล',en:'Sign in with your administrator account',my:'စီမံခန့်ခွဲသူအကောင့်ဖြင့် ဝင်ပါ'},
  id:{ko:'아이디',th:'รหัสบัญชี',en:'Account ID',my:'အကောင့် ID'},
  password:{ko:'비밀번호',th:'รหัสผ่าน',en:'Password',my:'စကားဝှက်'},
  signIn:{ko:'로그인',th:'เข้าสู่ระบบ',en:'Sign in',my:'ဝင်မည်'},
@@ -41,10 +41,10 @@ async function api(path,body){
 function langs(){const box=document.querySelector('#langs');box.replaceChildren(...LANGS.map(([c,n])=>{const b=el('button',null,n);b.setAttribute('aria-pressed',String(c===lang));b.onclick=()=>{lang=c;localStorage.setItem('mg-recipe-lang',c);render()};return b}))}
 function login(){
  logout.hidden=true;const f=el('form','login'),h=el('h2',null,t('login'));
- const id=el('label',null,t('id')),idIn=el('input');idIn.name='code';idIn.required=true;idIn.autocomplete='username';idIn.inputMode='numeric';id.append(idIn);
+ const id=el('label',null,t('id')),idIn=el('input');idIn.name='username';idIn.value='admin';idIn.autocapitalize='none';idIn.required=true;idIn.autocomplete='username';id.append(idIn);
  const pw=el('label',null,t('password')),pwIn=el('input');pwIn.type='password';pwIn.required=true;pwIn.autocomplete='current-password';pw.append(pwIn);
  const go=el('button','primary',t('signIn'));go.type='submit';
- f.append(h,id,pw,go);f.onsubmit=async e=>{e.preventDefault();go.disabled=true;status.textContent='';try{await api('/api/pos/login',{code:idIn.value.trim(),password:pwIn.value,direct:true,clientDeviceId:window.__MG_DEVICE?.id});await load()}catch(err){status.textContent=err.message;go.disabled=false}};
+ f.append(h,id,pw,go);f.onsubmit=async e=>{e.preventDefault();go.disabled=true;status.textContent='';try{await api('/api/auth/password',{username:idIn.value.trim(),password:pwIn.value});await load()}catch(err){status.textContent=err.message;go.disabled=false}};
  root.replaceChildren(f);
 }
 function badge(s){return el('span','badge '+s,t(s))}
@@ -107,5 +107,5 @@ async function load(){
  status.textContent='';
  try{data=await api('/api/recipes');render()}catch(e){data=null;render();if(e.status===401||e.status===403){login();if(e.status===403)status.textContent=e.message}else status.textContent=e.message||t('loadFail')}
 }
-logout.onclick=async()=>{try{await api('/api/pos/logout',{})}catch{}data=null;render();login()};
+logout.onclick=async()=>{try{await api('/api/auth/logout',{})}catch{}data=null;render();login()};
 render();load();

@@ -2,6 +2,8 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 import {fixture} from './test-support/pos-fixture.mjs';
 import {recipesAPI,costs} from './server/recipes.mjs';
 import worker from './server/worker.mjs';
+import {passwordSignIn,auth as signOut} from './server/auth.mjs';
+import {pbkdf2Sync} from 'node:crypto';
 const run=async(req,env)=>{try{return await recipesAPI(req,env)}catch(e){return new Response(JSON.stringify({error:e.message}),{status:e.status||500})}};
 
 async function setup(){
@@ -54,16 +56,22 @@ test('archive keeps the record and restore brings it back with history',async()=
  const history=ok(await api('/api/admin/recipes/history?kind=recipe&id='+recipe.id)).history;assert.ok(history.length>=3);
 }finally{f.close()}});
 
-test('kitchen view needs a staff session and never carries prices',async()=>{const {f,api,kitchen}=await setup();try{
+test('kitchen view requires administrator login, rejects staff and cashier, and keeps a price-free projection',async()=>{const {f,api,kitchen}=await setup();try{
  const state=ok(await api('/api/admin/recipes'));const item=state.menu[0].items[0];
  const pork=ok(await api('/api/admin/recipes/ingredient',{data:{name:name('삼겹살'),unit:'g',packQuantity:1000,packPriceMinor:31700,supplier:'비밀 거래처'}}));
  ok(await api('/api/admin/recipes/recipe',{data:{menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[{type:'ingredient',refId:pork.id,quantity:200}]}],steps:[{text:name('굽기')}]}}));
  assert.equal((await kitchen()).status,401);
- for(const cookie of [f.dc+'; '+f.sc,f.cc]){
-  const view=ok(await kitchen(cookie));const text=JSON.stringify(view);
-  assert.equal(view.categories[0].items[0].variants[0].lines[0].quantity,200);
-  assert.doesNotMatch(text,/31700|packPrice|priceMinor|Minor|비밀 거래처|supplier|ratio/);
- }
+ for(const cookie of [f.dc+'; '+f.sc,f.cc])assert.equal((await kitchen(cookie)).status,401);
+ const password='synthetic-recipe-admin',salt=Buffer.alloc(16,3);
+ Object.assign(f.env,{APP_ORIGIN:'https://fixture.example',ADMIN_PASSWORD_HASH:'100000:'+salt.toString('hex')+':'+pbkdf2Sync(password,salt,100000,32,'sha256').toString('hex')});
+ const req=new Request(f.env.APP_ORIGIN),login=await passwordSignIn(req,f.env,{username:'admin',password});
+ const cookie=login.headers.get('Set-Cookie').split(';')[0];
+ const view=ok(await kitchen(cookie)),text=JSON.stringify(view);
+ assert.equal(view.categories[0].items[0].variants[0].lines[0].quantity,200);
+ assert.doesNotMatch(text,/31700|packPrice|priceMinor|Minor|비밀 거래처|supplier|ratio/);
+ const logout=await signOut(req,f.env);assert.match(logout.headers.get('Set-Cookie'),/__Host-myengga_session=;.*Max-Age=0/);
+ f.env.ADMIN_PASSWORD_HASH+='revoked';assert.equal((await kitchen(cookie)).status,401);
+
 }finally{f.close()}});
 
 test('staff cannot reach recipe admin and pages are not indexed',async()=>{const {f}=await setup();try{
