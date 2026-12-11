@@ -1,5 +1,5 @@
-import {tastingView,recipeDate,timingText,partLabel} from './recipe-reading.mjs?v=20261211-named-parts';
-import {recipePrintButton} from './recipe-print.mjs?v=20261211-named-parts';
+import {tastingView,recipeDate,timingText,partLabel} from './recipe-reading.mjs?v=20261211-recipe-codes';
+import {recipePrintButton} from './recipe-print.mjs?v=20261211-recipe-codes';
 // Kitchen recipe viewer: read-only, 4 languages, no prices.
 const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
 const T={
@@ -9,7 +9,7 @@ const T={
  password:{ko:'비밀번호',th:'รหัสผ่าน',en:'Password',my:'စကားဝှက်'},
  signIn:{ko:'로그인',th:'เข้าสู่ระบบ',en:'Sign in',my:'ဝင်မည်'},
  logout:{ko:'로그아웃',th:'ออกจากระบบ',en:'Sign out',my:'ထွက်မည်'},
- search:{ko:'메뉴 이름이나 번호로 찾기',th:'ค้นหาชื่อเมนูหรือหมายเลข',en:'Search by name or number',my:'အမည် သို့မဟုတ် နံပါတ်ဖြင့် ရှာရန်'},
+ search:{ko:'메뉴 이름·관리 코드로 찾기',th:'ค้นหาชื่อเมนูหรือหมายเลข',en:'Search by name, code or menu number',my:'အမည် သို့မဟုတ် နံပါတ်ဖြင့် ရှာရန်'},
  menus:{ko:'메뉴 레시피',th:'สูตรเมนู',en:'Menu recipes',my:'မီနူး ချက်နည်း'},
  preps:{ko:'공통 소스·육수',th:'ซอสและน้ำซุปพื้นฐาน',en:'Sauces & broths',my:'ဆော့စ်နှင့် ဟင်းရည်'},
  all:{ko:'전체',th:'ทั้งหมด',en:'All',my:'အားလုံး'},
@@ -59,7 +59,7 @@ function stepList(steps,parts=[]){const ol=el('ol','steps');for(const s of steps
 function detailMenu(item){
  const box=el('div','detail'),back=el('button','back',t('back'));back.onclick=()=>{view.open=null;render()};
  const h=el('h2',null,(item.number?item.number+'. ':'')+pick(item.name));h.append(el('span','recipe-version','V'+item.revision),badge(item.status,item.recipeOnly));
- box.append(back,h,el('p','muted','확정 레시피 v'+(item.revision||'')+' · '+recipeDate(item.updatedAt)));
+ box.append(back,...(item.code?[el('p','muted',item.code)]:[]),h,el('p','muted','확정 레시피 v'+(item.revision||'')+' · '+recipeDate(item.updatedAt)));
  if(item.confirmedAt)box.append(el('p','muted','확정일 '+recipeDate(item.confirmedAt)));
  const manage=el('a',null,'글쓰기 · 버전 관리');manage.href='/admin/recipes?menu='+encodeURIComponent(item.id);box.append(manage);
  if(pick(item.content)){const content=el('div','note',pick(item.content));box.append(el('h3',null,'레시피 본문'),content)}
@@ -101,9 +101,9 @@ function render(){
  }
  nodes.push(grid);root.replaceChildren(...nodes);
  function drawGrid(){
-  const term=view.query.trim().toLowerCase(),match=(names,number)=>!term||Object.values(names||{}).some(n=>String(n).toLowerCase().includes(term))||String(number||'')===term;
+  const term=view.query.trim().toLowerCase(),match=(names,number,code)=>!term||Object.values(names||{}).some(n=>String(n).toLowerCase().includes(term))||String(number||'')===term||String(code||'').toLowerCase().includes(term);
   const cards=[];
-  if(view.tab==='menus'){for(const c of data.categories){if(view.category&&c.id!==view.category)continue;for(const i of c.items){if(i.status==='stopped'&&!view.stopped)continue;if(!match(i.name,i.number))continue;const b=el('button','card'),img=el('img');img.alt='';img.loading='lazy';if(i.image)img.src=i.image.startsWith('assets/')?'/'+i.image:i.image;const d=el('div'),s=el('strong',null,(i.number?i.number+'. ':'')+pick(i.name));s.append(el('span','recipe-version','V'+i.revision));d.append(s,badge(i.status,i.recipeOnly));b.append(img,d);b.onclick=()=>{view.open={kind:'menu',id:i.id};view.variant=0;render();scrollTo(0,0)};cards.push(b)}}}
+  if(view.tab==='menus'){for(const c of data.categories){if(view.category&&c.id!==view.category)continue;for(const i of c.items){if(i.status==='stopped'&&!view.stopped)continue;if(!match(i.name,i.number,i.code))continue;const b=el('button','card'),img=el('img');img.alt='';img.loading='lazy';if(i.image)img.src=i.image.startsWith('assets/')?'/'+i.image:i.image;const d=el('div'),s=el('strong',null,(i.number?i.number+'. ':'')+pick(i.name));s.append(el('span','recipe-version','V'+i.revision));if(i.code)d.append(el('small',null,i.code));d.append(s,badge(i.status,i.recipeOnly));b.append(img,d);b.onclick=()=>{view.open={kind:'menu',id:i.id};view.variant=0;render();scrollTo(0,0)};cards.push(b)}}}
   else for(const p of data.preps){if(!match(p.name))continue;const b=el('button','card'),d=el('div');d.append(el('strong',null,pick(p.name)),el('small',null,t('yield')+' '+qty(p.yieldQuantity)+' '+(UNIT[p.yieldUnit]?.[lang]||p.yieldUnit)));b.append(d);b.onclick=()=>{view.open={kind:'prep',id:p.id};render();scrollTo(0,0)};cards.push(b)}
   grid.replaceChildren(...(cards.length?cards:[el('p','muted',t('empty'))]));
  }

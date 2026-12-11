@@ -11,6 +11,7 @@ import {json,need,sameOrigin,safeUrl,body,HttpError} from './security.mjs';
 import {admin} from './auth.mjs';
 import * as dal from './pos-dal.mjs';
 import {recipeMenu,MENU_KIND,menuRecords,menuRecordId} from './recipe-menu.mjs';
+import {ensureRecipeCodes} from './recipe-codes.mjs';
 
 export const KINDS={ingredient:'recipe_ingredient',prep:'recipe_prep',recipe:'recipe'};
 export const UNITS=['g','ml','ea'];
@@ -131,27 +132,29 @@ async function load(env){
 const view=r=>({id:r.id,revision:r.revision,createdAt:r.created_at,updatedAt:r.updated_at,...r.body});
 const archivedView=r=>({id:r.id,revision:r.revision,deletedAt:r.deleted_at,name:r.body.name||null,menuId:r.body.menuId||null});
 
-async function adminState(env){
+async function adminState(env,who){
  const [menu,records,archived,menuRows]=await Promise.all([recipeMenu(env),load(env),Promise.all(Object.values(KINDS).map(k=>deleted(env,k))),menuRecords(env)]);
+ const codeMap=await ensureRecipeCodes(env,who.user_id,[...menu.flatMap(c=>c.items.map(i=>i.id)),...menuRows.map(r=>r.body.menuId),...records.recipes.map(r=>r.body.menuId),...archived[2].map(r=>r.body.menuId)]);
  const c=costs({...records,menu});
  return {
-  menu:menu.map(cat=>({id:cat.id,name:cat.name,recipeOnly:!!cat.recipeOnly,items:cat.items.map(i=>({id:i.id,number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,menuRevision:i.menuRevision,variants:i.variants}))})),
+  menu:menu.map(cat=>({id:cat.id,name:cat.name,recipeOnly:!!cat.recipeOnly,items:cat.items.map(i=>({id:i.id,code:codeMap[i.id],number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,menuRevision:i.menuRevision,variants:i.variants}))})),
   ingredients:records.ingredients.map(r=>({...view(r),unitCostMinor:r.body.packQuantity>0?r.body.packPriceMinor/r.body.packQuantity:null})),
   preps:records.preps.map(r=>({...view(r),cost:c.prep[r.id]||null})),
-  recipes:records.recipes.map(r=>({...view(r),cost:c.recipe[r.id]||[],confirmed:confirmation(records.releases.find(x=>x.body.recipeId===r.id))})),
-  archived:{menuItems:menuRows.filter(r=>r.deleted_at).map(r=>({id:r.id,revision:r.revision,deletedAt:r.deleted_at,menuId:r.body.menuId,categoryId:r.body.categoryId,categoryName:r.body.categoryName,name:r.body.item.name})),ingredients:archived[0].map(archivedView),preps:archived[1].map(archivedView),recipes:archived[2].map(archivedView)}
+  recipes:records.recipes.map(r=>({...view(r),code:codeMap[r.body.menuId],cost:c.recipe[r.id]||[],confirmed:confirmation(records.releases.find(x=>x.body.recipeId===r.id))})),
+  archived:{menuItems:menuRows.filter(r=>r.deleted_at).map(r=>({id:r.id,revision:r.revision,deletedAt:r.deleted_at,menuId:r.body.menuId,code:codeMap[r.body.menuId],categoryId:r.body.categoryId,categoryName:r.body.categoryName,name:r.body.item.name})),ingredients:archived[0].map(archivedView),preps:archived[1].map(archivedView),recipes:archived[2].map(r=>({...archivedView(r),code:codeMap[r.body.menuId]}))}
  };
 }
 
 // Kitchen projection: names, amounts, steps and photos. No price, cost or supplier.
-async function kitchenState(env){
+async function kitchenState(env,who){
  const [menu,records]=await Promise.all([recipeMenu(env),load(env)]);
+ const codeMap=await ensureRecipeCodes(env,who.user_id,[...menu.flatMap(c=>c.items.map(i=>i.id)),...records.recipes.map(r=>r.body.menuId)]);
  const ing=new Map(records.ingredients.map(r=>[r.id,{name:r.body.name,unit:r.body.unit}])),pre=new Map(records.preps.map(r=>[r.id,{name:r.body.name,unit:r.body.yieldUnit}]));
  const line=l=>{const ref=(l.type==='ingredient'?ing:pre).get(l.refId);return {type:l.type,refId:l.refId,name:l.name||ref?.name||null,unit:l.unit||ref?.unit||'',quantity:l.quantity,note:l.note||'',part:l.part||''}};
  const released=new Map(records.releases.map(r=>[r.body.recipeId,r]));
  const byMenu=new Map(records.recipes.filter(r=>released.has(r.id)).map(r=>{const approved=released.get(r.id);return [r.body.menuId,{body:approved.body.snapshot,revision:approved.body.sourceRevision,updated_at:approved.body.sourceRecordedAt,confirmedAt:approved.body.confirmedAt}]}));
  return {
-  categories:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.filter(i=>byMenu.has(i.id)).map(i=>{const r=byMenu.get(i.id).body;return {id:i.id,number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,status:r.status,prepTimeMinutes:r.prepTimeMinutes,images:r.images,parts:r.parts||[],steps:r.steps,note:r.note,kitchenNotes:r.kitchenNotes,content:r.content||{},tasting:r.tasting||null,revision:byMenu.get(i.id).revision,updatedAt:byMenu.get(i.id).updated_at,confirmedAt:byMenu.get(i.id).confirmedAt,variants:r.variants.map(v=>({id:v.variantId,label:v.label||i.variants.find(x=>x.id===v.variantId)?.label||'',lines:v.lines.map(line)}))}})})).filter(cat=>cat.items.length),
+  categories:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.filter(i=>byMenu.has(i.id)).map(i=>{const r=byMenu.get(i.id).body;return {id:i.id,code:codeMap[i.id],number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,status:r.status,prepTimeMinutes:r.prepTimeMinutes,images:r.images,parts:r.parts||[],steps:r.steps,note:r.note,kitchenNotes:r.kitchenNotes,content:r.content||{},tasting:r.tasting||null,revision:byMenu.get(i.id).revision,updatedAt:byMenu.get(i.id).updated_at,confirmedAt:byMenu.get(i.id).confirmedAt,variants:r.variants.map(v=>({id:v.variantId,label:v.label||i.variants.find(x=>x.id===v.variantId)?.label||'',lines:v.lines.map(line)}))}})})).filter(cat=>cat.items.length),
   preps:records.preps.map(r=>({id:r.id,name:r.body.name,yieldQuantity:r.body.yieldQuantity,yieldUnit:r.body.yieldUnit,image:r.body.image,steps:r.body.steps,note:r.body.note,lines:r.body.lines.map(line)}))
  };
 }
@@ -173,12 +176,12 @@ export async function recipesAPI(req,env){
  const p=new URL(req.url).pathname;
  if(p==='/api/recipes'){
   need(req.method==='GET',405);
-  await admin(req,env);
-  return json(await kitchenState(env));
+  const who=await admin(req,env);
+  return json(await kitchenState(env,who));
  }
  if(!p.startsWith('/api/admin/recipes'))return null;
  const who=await admin(req,env);if(req.method!=='GET')sameOrigin(req);
- if(p==='/api/admin/recipes'){need(req.method==='GET',405);return json(await adminState(env))}
+ if(p==='/api/admin/recipes'){need(req.method==='GET',405);return json(await adminState(env,who))}
  if(p==='/api/admin/recipes/history'){
   need(req.method==='GET',405);const q=new URL(req.url).searchParams,kind=KINDS[q.get('kind')];need(kind,400);
   const {revisions}=await dal.history(env,who.user_id,kind,id(q.get('id')));
@@ -192,8 +195,9 @@ export async function recipesAPI(req,env){
   const name=words(b.name,120,{required:true,label:'메뉴 이름'});
   need(!category.items.some(i=>i.name.ko.replace(/\s/g,'')===name.ko.replace(/\s/g,'')),409,'이 카테고리에 같은 이름의 메뉴가 있습니다.');
   const menuId='recipe-custom-'+crypto.randomUUID(),item={id:menuId,number:'',name,image:'',recipeOnly:true,variants:[{id:menuId+'-0',label:'기본',priceMinor:null}]};
+  const code=(await ensureRecipeCodes(env,who.user_id,[menuId]))[menuId];
   const saved=await dal.saveLocal(env,who.user_id,MENU_KIND,menuRecordId(menuId),{menuId,categoryId:category.id,categoryName:category.name,item},null,'레시피 메뉴 추가');
-  return json({ok:true,menuId,revision:saved.revision});
+  return json({ok:true,menuId,code,revision:saved.revision});
  }
  if(p==='/api/admin/recipes/menu-item/archive'){
   const menuId=id(b.menuId),menu=await recipeMenu(env),category=menu.find(c=>c.items.some(i=>i.id===menuId)),item=category?.items.find(i=>i.id===menuId);need(item,404,'메뉴를 찾을 수 없습니다.');
@@ -238,6 +242,7 @@ export async function recipesAPI(req,env){
   const menuId=previous?previous.body.menuId:id(d.menuId);need(!previous||!d.menuId||d.menuId===menuId,400,'저장된 레시피의 메뉴는 바꿀 수 없습니다.');
   const item=await menuItem(env,menuId),data=recipeData(d,item,previous),records=await load(env);checkRefs(data,records);
   if(!previous)need(!records.recipes.some(r=>r.body.menuId===menuId),409,'이 메뉴에는 이미 레시피가 있습니다. 새로고침해 주세요.');
+  data.code=(await ensureRecipeCodes(env,who.user_id,[menuId]))[menuId];
   const refs=new Map([...records.ingredients,...records.preps].map(r=>[r.id,r.body]));
   for(const v of data.variants){v.label=item.variants.find(x=>x.id===v.variantId)?.label||'';for(const l of v.lines){const ref=refs.get(l.refId);l.name=ref.name;l.unit=ref.unit||ref.yieldUnit}}
   const saved=await dal.saveLocal(env,who.user_id,KINDS.recipe,previous?.id||crypto.randomUUID(),data,previous,previous?'메뉴 레시피 수정':'메뉴 레시피 추가');
