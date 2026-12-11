@@ -163,3 +163,19 @@ test('basic banchan category supports recipes and confirmations without creating
   const after=await catalog(f.env,{english:true});assert.equal(after.version,original.version);assert.deepEqual(after.categories,original.categories,'recipes do not change customer catalog');
  }finally{f.close()}
 });
+
+test('numbered kitchen notes preserve order, historical versions, and confirmed snapshot',async()=>{
+ const {f,api}=await setup();try{
+  const item=ok(await api('/api/admin/recipes')).menu[0].items[0];
+  const data={menuId:item.id,status:'selling',variants:[{variantId:item.variants[0].id,lines:[]}],note:{ko:'기존 메모',en:'Previous note'},kitchenNotes:['  소금은 마지막에 넣기  ','숙성 후 확인']};
+  const saved=ok(await api('/api/admin/recipes/recipe',{data}));
+  const first=ok(await api('/api/admin/recipes')).recipes.find(r=>r.id===saved.id);assert.deepEqual(first.kitchenNotes,['소금은 마지막에 넣기','숙성 후 확인']);assert.equal(first.note.en,'Previous note');
+  ok(await api('/api/admin/recipes/confirm',{id:saved.id,revision:1,version:1,releaseRevision:0}));
+  ok(await api('/api/admin/recipes/recipe',{id:saved.id,revision:1,data:{...data,kitchenNotes:['숙성 후 확인','새 메모']}}));
+  assert.deepEqual(ok(await api('/api/recipes')).categories[0].items[0].kitchenNotes,['소금은 마지막에 넣기','숙성 후 확인']);
+  const history=ok(await api('/api/admin/recipes/history?kind=recipe&id='+saved.id)).history;assert.deepEqual(history.find(h=>h.revision===1).after.kitchenNotes,['소금은 마지막에 넣기','숙성 후 확인']);
+  const {kitchenNotes,...legacy}=data;ok(await api('/api/admin/recipes/recipe',{id:saved.id,revision:2,data:legacy}));assert.deepEqual(ok(await api('/api/admin/recipes')).recipes.find(r=>r.id===saved.id).kitchenNotes,['숙성 후 확인','새 메모'],'older clients must not erase the list');
+  for(const bad of ['bad',null,Array(41).fill('메모'),['x'.repeat(2001)],[{}]])assert.equal((await api('/api/admin/recipes/recipe',{id:saved.id,revision:3,data:{...data,kitchenNotes:bad}})).status,400);
+  ok(await api('/api/admin/recipes/recipe',{id:saved.id,revision:3,data:{...data,kitchenNotes:[]}}));assert.deepEqual(ok(await api('/api/admin/recipes')).recipes.find(r=>r.id===saved.id).kitchenNotes,[]);
+ }finally{f.close()}
+});

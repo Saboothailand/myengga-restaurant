@@ -30,6 +30,6 @@ export function recipeReading(data,{title,revision,date,resolve=()=>null,languag
  for(const v of data.variants||[]){box.append(el('h3',(v.label==='기본'?text('기본','Standard'):(v.label||text('기본','Standard')))+' · '+text('재료','Ingredients')));const list=el('ul');for(const l of v.lines){const ref=l.name?l:resolve(l),name=language?recipeText(ref?.name,language):ref?.name?.ko;list.append(el('li',(l.part?l.part+text('파트 · ',' · '):'')+(name||text('(보관된 재료)','(archived ingredient)'))+' · '+l.quantity+' '+(ref?.unit==='ea'?text('개','pcs'):ref?.unit||'')+(l.note?' · '+l.note:'')))}box.append(list)}
  box.append(el('h3',text('조리 순서','Steps')));const steps=el('ol');for(const step of data.steps||[]){const li=el('li');if(step.part)li.append(el('strong',step.part+text('파트',' part')));if(step.timing)li.append(el('p',timingText(step.timing,language)));appendWords(li,step.text);if(step.image){const i=el('img');i.src=step.image;i.alt=text('조리 단계 사진','Step photo');li.append(i)}steps.append(li)}box.append(steps);
  for(const src of [...new Set([data.image,...(data.images||[])].filter(Boolean))]){const i=el('img');i.src=src;i.alt=text('레시피 사진','Recipe photo');box.append(i)}
- box.append(el('h3',text('주방 메모','Kitchen notes')));appendWords(box,data.note);
+ box.append(el('h3',text('주방 메모','Kitchen notes')));if(Array.isArray(data.kitchenNotes)){const notes=el('ol');for(const memo of data.kitchenNotes)notes.append(el('li',memo));box.append(notes)}else appendWords(box,data.note);
  box.append(tastingView(data.tasting,language));return box;
 }

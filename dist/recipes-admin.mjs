@@ -1,5 +1,5 @@
-import {TASTE,recipeDate,recipeReading} from './recipe-reading.mjs?v=20261211-input-languages';
-import {recipePrintButton} from './recipe-print.mjs?v=20261211-input-languages';
+import {TASTE,recipeDate,recipeReading} from './recipe-reading.mjs?v=20261211-numbered-notes';
+import {recipePrintButton} from './recipe-print.mjs?v=20261211-numbered-notes';
 // Admin recipe editor. Admin session only; every save and archive asks first and reports the result.
 const root=document.querySelector('#rc-root'),status=document.querySelector('#rc-status');
 const LANGS=[['ko','한국어'],['en','English']];
@@ -140,6 +140,18 @@ function stepsEditor(steps){
   row.append(node('strong',null,String(idx+1)),mid,side);box.append(row)});
  for(const [part,label] of [['','+ 단계 추가'],['A','+ A파트 단계 추가'],['B','+ B파트 단계 추가']])box.append(button(label,()=>{steps.push({part,text:blankWords(),image:'',timing:null});render()}));return box;
 }
+function kitchenNotesEditor(notes){
+ const box=node('div');box.append(node('p','rc-help','번호별로 메모를 추가합니다. 언어는 인쇄할 때 선택합니다.'));
+ notes.forEach((text,i)=>{
+  const row=node('div','rc-kitchen-note'),memo=node('textarea');memo.value=text;memo.rows=2;memo.maxLength=2000;memo.setAttribute('aria-label','주방 메모 '+(i+1));memo.oninput=()=>{notes[i]=memo.value};
+  const actions=node('div','rc-note-actions');
+  if(i)actions.append(button('↑',()=>{[notes[i-1],notes[i]]=[notes[i],notes[i-1]];render()}));
+  if(i<notes.length-1)actions.append(button('↓',()=>{[notes[i+1],notes[i]]=[notes[i],notes[i+1]];render()}));
+  const remove=button('삭제',()=>{notes.splice(i,1);render()});remove.setAttribute('aria-label','주방 메모 '+(i+1)+' 삭제');actions.append(remove);
+  row.append(node('strong',null,(i+1)+'.'),memo,actions);box.append(row);
+ });
+ if(notes.length<40)box.append(button('+ 주방 메모 추가',()=>{notes.push('');render();const inputs=root.querySelectorAll('.rc-kitchen-note textarea');inputs[inputs.length-1]?.focus()}));return box;
+}
 function uploadButton(label,onUrl){
  const wrap=node('label','button');const file=node('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.hidden=true;wrap.append(label,file);
  file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>8*1024*1024){notify('사진은 8MB 이하로 올려 주세요.',true);return}status.textContent='사진 올리는 중…';try{const r=await fetch('/api/admin/upload',{method:'POST',body:new Uint8Array(await f.arrayBuffer()),headers:{'Content-Type':f.type,'X-Myengga-Device':window.__MG_DEVICE?.id||''}});const d=await r.json();if(!r.ok)throw new Error(d.error||'사진을 올리지 못했습니다.');status.textContent='';onUrl(d.url)}catch(e){status.textContent='';notify(e.message,true)}};
@@ -219,8 +231,8 @@ function prepEditor(){
 }
 
 // ---------- menu recipe ----------
-function newRecipe(item){return {menuId:item.id,status:'selling',prepTimeMinutes:0,variants:item.variants.map(v=>({variantId:v.id,lines:[]})),steps:[],images:[],note:blankWords(),content:blankWords(),tasting:{}}}
-function draftFromRecipe(r,item){const d=structuredClone({menuId:r.menuId,status:r.status,prepTimeMinutes:r.prepTimeMinutes,variants:r.variants,steps:r.steps,images:r.images,note:r.note,content:r.content||blankWords(),tasting:r.tasting||{}});for(const v of item.variants)if(!d.variants.some(x=>x.variantId===v.id))d.variants.push({variantId:v.id,lines:[]});d.variants=d.variants.filter(x=>item.variants.some(v=>v.id===x.variantId));return d}
+function newRecipe(item){return {menuId:item.id,status:'selling',prepTimeMinutes:0,variants:item.variants.map(v=>({variantId:v.id,lines:[]})),steps:[],images:[],note:blankWords(),kitchenNotes:[],content:blankWords(),tasting:{}}}
+function draftFromRecipe(r,item){const d=structuredClone({menuId:r.menuId,status:r.status,prepTimeMinutes:r.prepTimeMinutes,variants:r.variants,steps:r.steps,images:r.images,note:r.note,kitchenNotes:r.kitchenNotes??[r.note?.ko||r.note?.en||r.note?.th||r.note?.my||''].filter(Boolean),content:r.content||blankWords(),tasting:r.tasting||{}});for(const v of item.variants)if(!d.variants.some(x=>x.variantId===v.id))d.variants.push({variantId:v.id,lines:[]});d.variants=d.variants.filter(x=>item.variants.some(v=>v.id===x.variantId));return d}
 function recipeEditor(){
  const {draft,record}=editing,item=items().find(i=>i.id===editing.menuId);
  if(!item)return node('p','rc-warn','차림표에서 이 메뉴를 찾을 수 없습니다.');
@@ -236,7 +248,7 @@ function recipeEditor(){
  });
  const imgs=node('div','rc-thumbs');draft.images.forEach((src,i)=>{const f=node('figure'),im=node('img');im.src=src;f.append(im,button('×',()=>{draft.images.splice(i,1);render()}));imgs.append(f)});
  const imgBox=node('div');imgBox.append(node('p','rc-cost',item.recipeOnly?'반찬의 담음새·완성 사진을 추가합니다 (최대 6장).':'차림표 사진은 자동으로 보이고, 여기에는 담음새·완성 사진을 추가로 넣습니다 (최대 6장).'),imgs);if(draft.images.length<6)imgBox.append(uploadButton('사진 추가',url=>{draft.images.push(url);render()}));
- parts.push(fs('조리 순서',stepsEditor(draft.steps)),fs('사진',imgBox),fs('주방 메모',wordsEditor('메모',draft.note,{area:true})));
+ parts.push(fs('조리 순서',stepsEditor(draft.steps)),fs('사진',imgBox),fs('주방 메모',kitchenNotesEditor(draft.kitchenNotes)));
  const taste=node('div','rc-row');
  for(const [key,label] of TASTE){taste.append(field(label+' (1–10점)',select([['','미평가'],...Array.from({length:10},(_,i)=>[String(i+1),String(i+1)+'점'])],draft.tasting[key]==null?'':String(draft.tasting[key]),v=>{draft.tasting[key]=v?Number(v):null})))}
  const memo=node('textarea');memo.value=draft.tasting.note||'';memo.rows=4;memo.oninput=()=>{draft.tasting.note=memo.value};

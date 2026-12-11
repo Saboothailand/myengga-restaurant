@@ -73,14 +73,18 @@ export function tastingData(value){
  }
  return out;
 }
-export function recipeData(b,item){
+function kitchenNotes(value){
+ need(Array.isArray(value)&&value.length<=40,400,'주방 메모는 40개까지 추가할 수 있습니다.');
+ return value.map(v=>text(v,2000)).filter(Boolean);
+}
+export function recipeData(b,item,previous){
  need(item,400,'차림표에서 메뉴를 찾을 수 없습니다. 차림표를 새로 불러와 주세요.');
  need(STATUSES.includes(b.status),400,'판매 상태를 확인해 주세요.');
  need(Array.isArray(b.variants),400,'사이즈별 재료를 확인해 주세요.');
  const allowed=new Set(item.variants.map(v=>v.id)),seen=new Set();
  const variants=b.variants.map(v=>{const variantId=id(v?.variantId);need(allowed.has(variantId)&&!seen.has(variantId),400,'메뉴 사이즈를 확인해 주세요.');seen.add(variantId);return {variantId,lines:lines(v.lines||[])}});
  need(Array.isArray(b.images||[])&&(b.images||[]).length<=MAX_IMAGES,400,`사진은 ${MAX_IMAGES}장까지 넣을 수 있습니다.`);
- return {menuId:item.id,title:item.name,content:words(b.content,20000,{label:'레시피 본문'}),tasting:tastingData(b.tasting),status:b.status,variants,steps:steps(b.steps),images:(b.images||[]).map(image).filter(Boolean),prepTimeMinutes:number(b.prepTimeMinutes||0,{min:0,max:600,label:'조리 시간',integer:true}),note:words(b.note,1000,{label:'메모'})};
+ return {...(b.kitchenNotes!==undefined?{kitchenNotes:kitchenNotes(b.kitchenNotes)}:previous?.body.kitchenNotes?{kitchenNotes:previous.body.kitchenNotes}:{}),menuId:item.id,title:item.name,content:words(b.content,20000,{label:'레시피 본문'}),tasting:tastingData(b.tasting),status:b.status,variants,steps:steps(b.steps),images:(b.images||[]).map(image).filter(Boolean),prepTimeMinutes:number(b.prepTimeMinutes||0,{min:0,max:600,label:'조리 시간',integer:true}),note:words(b.note,1000,{label:'메모'})};
 }
 
 // Every line must point at a live ingredient or shared prep; preps may not loop.
@@ -141,7 +145,7 @@ async function kitchenState(env){
  const released=new Map(records.releases.map(r=>[r.body.recipeId,r]));
  const byMenu=new Map(records.recipes.filter(r=>released.has(r.id)).map(r=>{const approved=released.get(r.id);return [r.body.menuId,{body:approved.body.snapshot,revision:approved.body.sourceRevision,updated_at:approved.body.sourceRecordedAt,confirmedAt:approved.body.confirmedAt}]}));
  return {
-  categories:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.filter(i=>byMenu.has(i.id)).map(i=>{const r=byMenu.get(i.id).body;return {id:i.id,number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,status:r.status,prepTimeMinutes:r.prepTimeMinutes,images:r.images,steps:r.steps,note:r.note,content:r.content||{},tasting:r.tasting||null,revision:byMenu.get(i.id).revision,updatedAt:byMenu.get(i.id).updated_at,confirmedAt:byMenu.get(i.id).confirmedAt,variants:r.variants.map(v=>({id:v.variantId,label:v.label||i.variants.find(x=>x.id===v.variantId)?.label||'',lines:v.lines.map(line)}))}})})).filter(cat=>cat.items.length),
+  categories:menu.map(cat=>({id:cat.id,name:cat.name,items:cat.items.filter(i=>byMenu.has(i.id)).map(i=>{const r=byMenu.get(i.id).body;return {id:i.id,number:i.number,name:i.name,image:i.image,recipeOnly:!!i.recipeOnly,status:r.status,prepTimeMinutes:r.prepTimeMinutes,images:r.images,steps:r.steps,note:r.note,kitchenNotes:r.kitchenNotes,content:r.content||{},tasting:r.tasting||null,revision:byMenu.get(i.id).revision,updatedAt:byMenu.get(i.id).updated_at,confirmedAt:byMenu.get(i.id).confirmedAt,variants:r.variants.map(v=>({id:v.variantId,label:v.label||i.variants.find(x=>x.id===v.variantId)?.label||'',lines:v.lines.map(line)}))}})})).filter(cat=>cat.items.length),
   preps:records.preps.map(r=>({id:r.id,name:r.body.name,yieldQuantity:r.body.yieldQuantity,yieldUnit:r.body.yieldUnit,image:r.body.image,steps:r.body.steps,note:r.body.note,lines:r.body.lines.map(line)}))
  };
 }
@@ -204,7 +208,7 @@ export async function recipesAPI(req,env){
  if(p==='/api/admin/recipes/recipe'){
   const previous=await current(env,KINDS.recipe,b),d=b.data||{};
   const menuId=previous?previous.body.menuId:id(d.menuId);need(!previous||!d.menuId||d.menuId===menuId,400,'저장된 레시피의 메뉴는 바꿀 수 없습니다.');
-  const item=await menuItem(env,menuId),data=recipeData(d,item),records=await load(env);checkRefs(data,records);
+  const item=await menuItem(env,menuId),data=recipeData(d,item,previous),records=await load(env);checkRefs(data,records);
   if(!previous)need(!records.recipes.some(r=>r.body.menuId===menuId),409,'이 메뉴에는 이미 레시피가 있습니다. 새로고침해 주세요.');
   const refs=new Map([...records.ingredients,...records.preps].map(r=>[r.id,r.body]));
   for(const v of data.variants){v.label=item.variants.find(x=>x.id===v.variantId)?.label||'';for(const l of v.lines){const ref=refs.get(l.refId);l.name=ref.name;l.unit=ref.unit||ref.yieldUnit}}

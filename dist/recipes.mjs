@@ -1,5 +1,5 @@
-import {tastingView,recipeDate,timingText} from './recipe-reading.mjs?v=20261211-input-languages';
-import {recipePrintButton} from './recipe-print.mjs?v=20261211-input-languages';
+import {tastingView,recipeDate,timingText} from './recipe-reading.mjs?v=20261211-numbered-notes';
+import {recipePrintButton} from './recipe-print.mjs?v=20261211-numbered-notes';
 // Kitchen recipe viewer: read-only, 4 languages, no prices.
 const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
 const T={
@@ -70,7 +70,7 @@ function detailMenu(item){
   const variant=item.variants[Math.min(view.variant,item.variants.length-1)];box.append(el('h3',null,t('ingredients')),lineRows(variant.lines));
  }
  if(item.steps?.length)box.append(el('h3',null,t('steps')),stepList(item.steps));
- if(pick(item.note))box.append(el('h3',null,t('note')),el('div','note',pick(item.note)));
+ if(Array.isArray(item.kitchenNotes)){if(item.kitchenNotes.length){const notes=el('ol','note');for(const memo of item.kitchenNotes)notes.append(el('li',null,memo));box.append(el('h3',null,t('note')),notes)}}else if(pick(item.note))box.append(el('h3',null,t('note')),el('div','note',pick(item.note)));
  box.append(tastingView(item.tasting));
  box.append(el('p'),recipePrintButton(item,{title:item.name,revision:item.revision,date:item.updatedAt,language:lang}));
  return box;
