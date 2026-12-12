@@ -1,10 +1,11 @@
+import {reservationExtras} from './eighth-admin.mjs';
 import {reservationYears} from './admin-display.mjs';
 import {downloadCSV,bookingStatistics} from './admin-export.mjs';
 import {bangkokToday,monthCells,shiftPeriod,bookingSummary} from './reservation-calendar.mjs';
 let view='calendar',scope='month',month=bangkokToday().slice(0,7),selectedDay=bangkokToday(),detailDay=null,filter='all',generation=0;
 const expanded=new Set();
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
-const labels={pending:'확정 대기',confirmed:'확정',cancelled:'취소'};
+const labels={pending:'확정 대기',confirmed:'확정',cancelled:'취소',no_show:'노쇼'};
 const spaces={room:'독립룸',hall:'다이닝 홀',group:'단체 모임',any:'좌석 무관'};
 function btn(text,fn,cls=''){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
 const viewIcons={
@@ -46,7 +47,7 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
   choice('연도',reservationYears(result.years||[]).map(y=>[String(y),y+'년']),String(year),v=>{month=v+month.slice(4);resetPeriod()}),
   choice('월',[['all','전체 월'],...Array.from({length:12},(_,i)=>[String(i+1).padStart(2,'0'),(i+1)+'월'])],scope==='year'?'all':month.slice(5),v=>{scope=v==='all'?'year':'month';if(v!=='all')month=month.slice(0,4)+'-'+v;resetPeriod()}),
   btn('다음 ›',()=>step(1)),btn('오늘',()=>{selectedDay=bangkokToday();month=selectedDay.slice(0,7);scope='month';detailDay=view==='list'?selectedDay:null;reload()}),btn('새로고침',reload),
-  choice('예약 상태',[['all','전체 상태'],['pending','예약'],['confirmed','확정'],['cancelled','취소']],filter,v=>{filter=v;draw()}));
+  choice('예약 상태',[['all','전체 상태'],['pending','예약'],['confirmed','확정'],['cancelled','취소'],['no_show','노쇼']],filter,v=>{filter=v;draw()}));
  const views=el('div','booking-views');
  for(const [key,text] of [['calendar','달력 보기'],['list','리스트 보기'],['stats','통계 보기']]){
   const b=btn(text,()=>{
@@ -81,6 +82,7 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
    const s=summary.days[day]||{total:0,pending:0,confirmed:0,cancelled:0},cell=el('div','booking-day'+(day===selectedDay?' selected':'')+(day===bangkokToday()?' today':''));
    const dayButton=btn('',()=>openList(day),'booking-day-select');dayButton.setAttribute('aria-label',day+' 예약 '+s.total+'건 상세 목록');dayButton.append(el('strong',null,String(Number(day.slice(-2)))),el('span',null,s.total?s.total+'건':'—'));cell.append(dayButton);
    for(const [state,label]of [['pending','대기'],['confirmed','확정'],['cancelled','취소']])if(s[state]){const b=btn(label+' '+s[state],()=>openList(day,state),'booking-status-link '+state);b.setAttribute('aria-label',day+' '+labels[state]+' '+s[state]+'건 상세 목록');cell.append(b)}
+   for(const r of result.bookings.filter(r=>r.body.date===day&&r.body.assignment)){cell.append(el('small',null,r.body.time+' · '+r.body.assignment.labels.join(', ')))}
    grid.append(cell)
   }calendar.append(grid);host.append(calendar);return;
  }
@@ -94,15 +96,15 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
  for(const name of columns)tr.append(el('th',null,name));thead.append(tr);table.append(thead);const body=el('tbody');
  for(const r of show){
   const b=r.body,row=el('tr','booking-list-row');row.dataset.bookingId=r.id;
-  for(const [i,value]of [b.date+' '+b.time,b.name,b.guests+'명',spaces[b.space]||b.space,labels[r.status]].entries()){const td=el('td',i===4?r.status:null,value);td.dataset.label=columns[i];if(i===1){const name=el('span',null,b.name);name.dataset.adminData='';td.replaceChildren(name)}row.append(td)}
+  for(const [i,value]of [b.date+' '+b.time,b.name,b.guests+'명',(spaces[b.space]||b.space)+(b.assignment?' · '+b.assignment.labels.join(', '):''),labels[r.status]].entries()){const td=el('td',i===4?r.status:null,value);td.dataset.label=columns[i];if(i===1){const name=el('span',null,b.name);name.dataset.adminData='';td.replaceChildren(name)}row.append(td)}
   const detailRow=el('tr','booking-detail-row');detailRow.hidden=!expanded.has(r.id);detailRow.dataset.reservationDetail=r.id;const cell=el('td');cell.colSpan=6;
   cell.append(el('h3',null,b.date+' '+b.time+' · '+b.name),el('p',null,'인원 '+b.guests+'명 · '+(spaces[b.space]||b.space)),el('p',null,'연락처 '+b.phone),el('p',null,'이메일 '+b.email),el('p','booking-notes','요청 사항: '+(b.notes||'없음')),el('small',null,'예약번호 '+r.id));
   const actions=el('div','actions');
   for(const [action,label]of [['confirm','예약 확정 · 이메일 발송'],['retry','미발송 이메일 재시도'],['cancel','예약 취소']]){
-   if(r.status==='cancelled'||action==='confirm'&&r.status==='confirmed')continue;
+   if(r.status==='cancelled'||action==='confirm'&&(r.status==='confirmed'||b.visitStatus==='no_show'))continue;
    const control=btn(label,async()=>{control.disabled=true;try{const value=await api('/api/admin/reservation',{method:'POST',body:JSON.stringify({id:r.id,action})});status.textContent=value.mail?.pending?'예약은 저장됐지만 일부 이메일이 미발송 상태입니다. 재시도해 주세요.':'처리했습니다.';detailDay=b.date;selectedDay=b.date;filter=action==='confirm'?'confirmed':action==='cancel'?'cancelled':filter;expanded.add(r.id);reload()}catch(e){status.textContent=e.message;control.disabled=false}},action==='cancel'?'danger':'');actions.append(control)
   }
-  cell.append(actions);detailRow.append(cell);const toggle=btn(detailRow.hidden?'상세보기':'닫기',()=>{if(expanded.has(r.id))expanded.delete(r.id);else expanded.add(r.id);draw()},'booking-detail-toggle');toggle.setAttribute('aria-expanded',String(!detailRow.hidden));const actionCell=el('td');actionCell.dataset.label='상세';actionCell.append(toggle);row.append(actionCell);body.append(row,detailRow);
+  reservationExtras({cell,actions,row:r,api,reload});cell.append(actions);detailRow.append(cell);const toggle=btn(detailRow.hidden?'상세보기':'닫기',()=>{if(expanded.has(r.id))expanded.delete(r.id);else expanded.add(r.id);draw()},'booking-detail-toggle');toggle.setAttribute('aria-expanded',String(!detailRow.hidden));const actionCell=el('td');actionCell.dataset.label='상세';actionCell.append(toggle);row.append(actionCell);body.append(row,detailRow);
  }table.append(body);wrap.append(table);host.append(wrap);
  }draw();
 }

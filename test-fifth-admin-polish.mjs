@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import {ew} from './dist/eighth-words.mjs';
 import {readFile} from 'node:fs/promises';
 import {translateAdminText} from './dist/admin-translations.mjs';
 class Element {
  constructor(tag='div'){this.tagName=tag;this.children=[];this.attributes={};this.dataset={};this.value='';this.classList={add(){}};this.listeners={};}
+ after(...nodes){this.following=nodes}
  append(...nodes){this.children.push(...nodes)}
  replaceChildren(...nodes){this.children=[...nodes]}
  setAttribute(k,v){this.attributes[k]=String(v)}
@@ -20,7 +22,7 @@ test('attendance clears restored credentials on load, pageshow and visible retur
  get('attendance-badge-id').value='saved-admin';get('attendance-punch-secret').value='saved-secret';
  const events={},docEvents={},requests=[];
  const document={getElementById:get,createElement:t=>new Element(t),documentElement:{},visibilityState:'visible',addEventListener:(k,f)=>docEvents[k]=f};
- await vm.runInNewContext(await readFile('dist/attendance-self.mjs','utf8'),{document,window:{addEventListener:(k,f)=>events[k]=f},localStorage:{getItem:()=>null,setItem(){}},setTimeout(){},fetch:async(path,options)=>{requests.push([path,JSON.parse(options.body)]);return {ok:false,json:async()=>({error:'credentials'})}}});
+ await vm.runInNewContext((await readFile('dist/attendance-self.mjs','utf8')).replace(/^import .*;\n/,''),{ew,document,window:{addEventListener:(k,f)=>events[k]=f},localStorage:{getItem:()=>null,setItem(){}},setTimeout(){},fetch:async(path,options)=>{requests.push([path,JSON.parse(options.body)]);return {ok:false,json:async()=>({error:'credentials'})}}});
  const badge=get('attendance-badge-id'),secret=get('attendance-punch-secret');
  assert.equal(badge.value,'');assert.equal(secret.value,'');
  for(const restore of [()=>events.pageshow(),()=>docEvents.visibilitychange()]){badge.value='restored';secret.value='restored';restore();assert.equal(badge.value,'');assert.equal(secret.value,'')}

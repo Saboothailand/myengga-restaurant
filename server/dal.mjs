@@ -10,7 +10,7 @@ export async function save(env,key,data,revision,who,reason='콘텐츠 수정'){
 }
 
 export async function rate(env,key,max,ttl=600){const end=Math.floor(Date.now()/1000/ttl)*ttl+ttl;const r=await env.DB.prepare('INSERT INTO rate_limits(key,count,expires) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires<? THEN 1 ELSE count+1 END,expires=? RETURNING count').bind(key,end,Math.floor(Date.now()/1000),end).first();need(r.count<=max,429,'요청이 많습니다. 잠시 후 다시 시도해 주세요.')}
-export async function listBookings(env){return (await env.DB.prepare('SELECT id,body,status,created_at,updated_at FROM reservations WHERE site_id=? AND deleted_at IS NULL ORDER BY created_at DESC LIMIT 300').bind(SITE).all()).results.map(r=>({...r,body:JSON.parse(r.body)}))}
+export async function listBookings(env,{all=false}={}){return (await env.DB.prepare('SELECT id,body,status,created_at,updated_at FROM reservations WHERE site_id=? AND deleted_at IS NULL ORDER BY created_at DESC'+(all?'':' LIMIT 300')).bind(SITE).all()).results.map(r=>({...r,body:JSON.parse(r.body)}))}
 export async function getBooking(env,id){return env.DB.prepare('SELECT * FROM reservations WHERE id=? AND site_id=? AND deleted_at IS NULL').bind(id,SITE).first()}
 export async function insertBooking(env,b){const now=new Date().toISOString();await env.DB.prepare("INSERT OR IGNORE INTO reservations(id,site_id,body,status,created_at,updated_at) VALUES(?,?,?,'pending',?,?)").bind(b.requestId,SITE,JSON.stringify(b),now,now).run();const saved=await getBooking(env,b.requestId);need(saved&&saved.body===JSON.stringify(b),409,'같은 요청 번호의 내용이 달라졌습니다. 새 요청으로 접수해 주세요.');return saved}
 export async function statusBooking(env,id,status,who='administrator'){const row=await getBooking(env,id);need(row,404);return changeBooking(env,row,{body:JSON.parse(row.body),status,deleted_at:null},who,'예약 상태 변경')}
@@ -32,3 +32,5 @@ export async function privateMail(env){const r=await env.DB.prepare("SELECT body
 export async function setPrivateMail(env,encrypted,actor){await env.DB.prepare("INSERT INTO documents(site_id,key,body,revision,updated_at,updated_by) VALUES(?,'private-resend',?,1,?,?) ON CONFLICT(site_id,key) DO UPDATE SET body=excluded.body,revision=documents.revision+1,updated_at=excluded.updated_at,updated_by=excluded.updated_by").bind(SITE,JSON.stringify(encrypted),new Date().toISOString(),actor).run()}
 
 export async function traffic(env){return (await env.DB.prepare('SELECT day,page,requests FROM daily_page_requests WHERE site_id=? AND day>=? ORDER BY day DESC,requests DESC').bind(SITE,new Date(Date.now()-29*86400000).toISOString().slice(0,10)).all()).results}
+
+export async function updateBookingDetails(env,id,details,who,reason){const row=await getBooking(env,id);need(row,404);return changeBooking(env,row,{body:details,status:row.status,deleted_at:null},who,reason)}

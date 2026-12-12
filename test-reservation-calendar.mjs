@@ -5,8 +5,10 @@ import {readFile} from 'node:fs/promises';
 import {periodRange,monthCells,shiftPeriod,bangkokToday,bookingSummary} from './dist/reservation-calendar.mjs';
 import {reservationCalendar} from './server/reservation-calendar.mjs';
 import worker from './server/worker.mjs';
+const awaitSchema=await readFile('migrations/0003_pos_engine.sql','utf8');
 function fixture(){
  const sqlite=new DatabaseSync(':memory:');
+ sqlite.exec(awaitSchema);
  sqlite.exec("CREATE TABLE reservations(id TEXT PRIMARY KEY,site_id TEXT,body TEXT,status TEXT,created_at TEXT,updated_at TEXT,deleted_at TEXT)");
  const db={prepare:sql=>({bind:(...values)=>({all:async()=>({results:sqlite.prepare(sql).all(...values)}),first:async()=>sqlite.prepare(sql).get(...values),run:async()=>sqlite.prepare(sql).run(...values)})})};
  const insert=(id,date,time,status='pending',site='myengga',deleted=null)=>sqlite.prepare('INSERT INTO reservations VALUES(?,?,?,?,?,?,?)').run(id,site,JSON.stringify({requestId:id,name:'예약 테스트',email:'fixture@example.com',phone:'000000000',date,time,guests:2,space:'hall',notes:'테스트'}),status,'2026-11-01','2026-11-01',deleted);
@@ -24,10 +26,10 @@ test('calendar returns every reservation for the selected month in time order an
  const f=fixture();try{
  for(let i=0;i<310;i++)f.insert('row-'+String(i).padStart(3,'0'),'2026-11-29',i%2?'18:30':'12:00',i%3?'pending':'confirmed');
  f.insert('cancelled','2026-11-29','19:00','cancelled');f.insert('other-site','2026-11-29','10:00','pending','another-site');f.insert('deleted','2026-11-29','10:00','pending','myengga','2026-11-02');f.insert('next-month','2026-12-01','12:00');
- const r=await reservationCalendar({DB:f.db},'2026-11');assert.equal(r.bookings.length,311);assert.equal(r.timezone,'Asia/Bangkok');assert.equal(r.model,'table');
+ const r=await reservationCalendar({DB:f.db,COMPANY_ID:'fixture-company'},'2026-11');assert.equal(r.bookings.length,311);assert.equal(r.timezone,'Asia/Bangkok');assert.equal(r.model,'table');
  assert.equal(r.summary.cancelled,1);assert.equal(r.summary.guests,620);assert.equal(r.summary.days['2026-11-29'].total,311);
  assert.equal(r.bookings[0].body.time,'12:00');assert.equal(r.bookings.at(-1).status,'cancelled');assert.ok(!r.bookings.some(x=>['other-site','deleted','next-month'].includes(x.id)));
- const year=await reservationCalendar({DB:f.db},'2026');assert.equal(year.summary.months['2026-12'].total,1);
+ const year=await reservationCalendar({DB:f.db,COMPANY_ID:'fixture-company'},'2026');assert.equal(year.summary.months['2026-12'].total,1);
  }finally{f.sqlite.close()}
 });
 test('invalid calendar period fails before querying private data',async()=>{

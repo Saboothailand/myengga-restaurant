@@ -1,3 +1,4 @@
+import {customerPrivacy} from '../dist/customer-copy.mjs';
 import {publicLabels} from '../dist/public-labels.mjs';
 import {businessHoursText,openingHoursSpecification} from '../dist/business-hours.mjs';
 import {menuPhoto,menuOffers} from '../dist/menu-photo.mjs';
@@ -71,7 +72,7 @@ if(article)html=html.replace(/<div class="news-intro">[\s\S]*?<\/div>/,'');
 html=html.replace('<dl class="contact-messengers" data-contact-ids></dl>','<dl class="contact-messengers" data-contact-ids>'+[['kakaoId','KakaoTalk'],['lineId','LINE']].filter(([k])=>site.settings[k]).map(([k,label])=>'<div><dt>'+label+'</dt><dd>'+escape(site.settings[k])+'</dd></div>').join('')+'</dl>');
 if(kind==='contact'){const section=html.match(/<section class="visit-new section-pad"[\s\S]*?<\/section>/)?.[0]||'';html=html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,'<main class="contact-page">'+section.replace(/<h2>([\s\S]*?)<\/h2>/,'<h1>$1</h1>')+'</main>')}
 if(kind==='terms')html=html.replace(/<article lang="(ko|th|en)"(?: hidden)?>/g,(_,code)=>'<article lang="'+code+'"'+(code===l?'':' hidden')+'>');
-if(kind==='privacy'){html=html.replace(/<article data-language="(ko|th|en)"(?: hidden)?>([\s\S]*?)<\/article>/g,(_,code,body)=>code===l?'<article data-language="'+code+'">'+body+'</article>':'')}
+if(kind==='privacy'){html=html.replace(/<article data-language="(ko|th|en)"(?: hidden)?>([\s\S]*?)<\/article>/g,(_,code,body)=>code===l?'<article data-language="'+code+'">'+body+'<p>'+escape(customerPrivacy[l])+'</p></article>':'')}
 if(!html.includes('footer-hours')&&html.includes('footer-bottom'))html=html.replace('<div class="footer-bottom">','<div class="footer-hours" data-business-hours></div><div class="footer-bottom">');
 const hoursCopy=businessHoursText(site.settings.businessHours,l);html=html.replace(/(<(?:div|dd)[^>]*data-business-hours[^>]*>)[\s\S]*?(<\/(?:div|dd)>)/g,(_,a,b)=>a+'<p>'+escape(hoursCopy.hours)+'</p><p>'+escape(hoursCopy.days)+'</p>'+b);
 html=html.replace(/(src|content)="([^"]+)"/g,(all,key,url)=>{const name=url.split('/').pop().split('?')[0],replacement=site.settings.photoReplacements?.[name];return replacement?key+'="'+escape(replacement)+'"':all});

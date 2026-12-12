@@ -15,7 +15,7 @@ export function shiftPeriod(period,delta){
 }
 export function bookingSummary(rows){
  const result={total:rows.length,pending:0,confirmed:0,cancelled:0,guests:0,days:{},months:{}};
- for(const r of rows){const b=r.body;result[r.status]++;if(r.status!=='cancelled')result.guests+=Number(b.guests)||0;
- for(const [group,key]of [[result.days,b.date],[result.months,b.date.slice(0,7)]]){group[key]??={total:0,pending:0,confirmed:0,cancelled:0,guests:0};group[key].total++;group[key][r.status]++;if(r.status!=='cancelled')group[key].guests+=Number(b.guests)||0;}
+ for(const r of rows){const b=r.body;result[r.status]=(result[r.status]||0)+1;if(!['cancelled','no_show'].includes(r.status))result.guests+=Number(b.guests)||0;
+ for(const [group,key]of [[result.days,b.date],[result.months,b.date.slice(0,7)]]){group[key]??={total:0,pending:0,confirmed:0,cancelled:0,guests:0};group[key].total++;group[key][r.status]=(group[key][r.status]||0)+1;if(!['cancelled','no_show'].includes(r.status))group[key].guests+=Number(b.guests)||0;}
  }return result;
 }

@@ -1,3 +1,4 @@
+import {eighthWords} from './eighth-words.mjs';
 import {operationWords} from './operations-words.mjs';
 import {ingredientCategories} from './ingredient-categories.mjs';
 export const messages={
@@ -846,6 +847,7 @@ Object.assign(messages,{
 Object.assign(messages,{'수량·요청 수정 · 비밀번호 승인':{ko:'수량·요청 수정 · 비밀번호 승인',en:'Edit quantity / requests · password approval',th:'แก้ไขจำนวน / คำขอ · อนุมัติด้วยรหัสผ่าน'}});
 Object.assign(messages,{'내부 방문 통계':{ko:'내부 방문 통계',en:'Internal visit statistics',th:'สถิติการเข้าชมภายใน'},'Google Analytics와 별도로 명가 서버에서 직접 집계합니다.':{ko:'Google Analytics와 별도로 명가 서버에서 직접 집계합니다.',en:'Collected directly by the Myeongga server, independently of Google Analytics.',th:'รวบรวมโดยเซิร์ฟเวอร์มยองกาโดยตรง แยกจาก Google Analytics'}});
 Object.assign(messages,{'표시':{ko:'표시',en:'Visible',th:'แสดง'},'숨김':{ko:'숨김',en:'Hidden',th:'ซ่อน'}});
+for(const labels of Object.values(eighthWords)){const [ko,en,th]=labels;messages[ko]={ko,en,th}}
 for(const labels of Object.values(operationWords)){const [ko,en,th]=labels;messages[ko]={ko,en,th}}
 for(const [,ko,en,th]of ingredientCategories)messages[ko]={ko,en,th};
 messages['할인·서비스']={ko:'할인·서비스',en:'Discount / complimentary',th:'ส่วนลด / ให้ฟรี'};

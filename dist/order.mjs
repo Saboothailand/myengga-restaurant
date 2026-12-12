@@ -1,3 +1,4 @@
+import {ew} from './eighth-words.mjs';
 import {requestEditor,wholeRequestValue} from './request-controls.mjs';
 import {validateRequestDetails} from './request-buttons.mjs';
 import {financeAmounts} from './finance-math.mjs';
@@ -132,7 +133,7 @@ async function load(){
  }
 }
 function draft(){if(!employee||!table)return;sessionStorage.setItem(draftKey,JSON.stringify({employee:employee.id,table:table.id,version:config.catalog.version,cart,requestId,orderRequests}));try{validateRequestDetails(orderRequests,true)}catch{return}if(config.webCommerce){const items=structuredClone(cart),details=structuredClone(orderRequests),tableId=table.id,version=config.catalog.version;cartSave=cartSave.catch(()=>{}).then(async()=>{const r=await api('/api/pos/cart',{tableId,items,catalogVersion:version,revision:draftRevision,...details});draftRevision=r.revision});cartSave.catch(report)}}
-async function pickTable(value){try{await cartSave.catch(()=>{});table=value;existing=(await api('/api/pos/table-order?table='+encodeURIComponent(table.id))).order;cart=[];orderRequests={};requestId=crypto.randomUUID();draftRevision=0;if(config.webCommerce){const d=await api('/api/pos/cart?table='+encodeURIComponent(table.id));draftRevision=d.revision;if(d.catalogVersion===config.catalog.version){cart=d.items;orderRequests={orderNote:d.orderNote||'',orderAllergy:d.orderAllergy||''}}}else{try{const d=JSON.parse(sessionStorage.getItem(draftKey));if(d.employee===employee.id&&d.table===table.id&&d.version===config.catalog.version){cart=d.cart;requestId=d.requestId;orderRequests=d.orderRequests||{}}}catch{}}step='menu';draw()}catch(e){report(e)}}
+async function pickTable(value){try{await cartSave.catch(()=>{});table=value;const tableData=await api('/api/pos/table-order?table='+encodeURIComponent(table.id));existing=tableData.order;table.customerAllergies=tableData.customerAllergies||[];cart=[];orderRequests={};requestId=crypto.randomUUID();draftRevision=0;if(config.webCommerce){const d=await api('/api/pos/cart?table='+encodeURIComponent(table.id));draftRevision=d.revision;if(d.catalogVersion===config.catalog.version){cart=d.items;orderRequests={orderNote:d.orderNote||'',orderAllergy:d.orderAllergy||''}}}else{try{const d=JSON.parse(sessionStorage.getItem(draftKey));if(d.employee===employee.id&&d.table===table.id&&d.version===config.catalog.version){cart=d.cart;requestId=d.requestId;orderRequests=d.orderRequests||{}}}catch{}}step='menu';draw();showCustomerAllergy()}catch(e){report(e)}}
 function currentVariants(){return new Map(config.catalog.categories.flatMap(c=>c.items.flatMap(m=>m.variants.map(v=>[v.id,{...v,item:m}]))))}
 function cartTotal(){const variants=currentVariants();return cart.reduce((s,x)=>s+(variants.get(x.menuId)?.priceMinor||0)*x.quantity,0)}
 function productImage(item){
@@ -204,7 +205,7 @@ function quantity(item,entry=null,entryIndex=-1){
 }
 function draw(){
  root.dataset.step=step;
- root.replaceChildren();if(config?.deliveryAllowed){const deliveryLink=el('a',null,({ko:'배달 주문',th:'ออเดอร์จัดส่ง',en:'Delivery orders',my:'ပို့ဆောင်ရေး အမှာစာများ'})[lang]||'Delivery orders');deliveryLink.href='/cashier#delivery';root.append(deliveryLink);}message.textContent='';document.documentElement.lang=lang;language.value=lang;localizeHeader();
+ root.replaceChildren();showCustomerAllergy();if(config?.deliveryAllowed){const deliveryLink=el('a',null,({ko:'배달 주문',th:'ออเดอร์จัดส่ง',en:'Delivery orders',my:'ပို့ဆောင်ရေး အမှာစာများ'})[lang]||'Delivery orders');deliveryLink.href='/cashier#delivery';root.append(deliveryLink);}message.textContent='';document.documentElement.lang=lang;language.value=lang;localizeHeader();
  if(step==='guest-closed'){root.append(el('h1',null,t('tableGuest')),el('p',null,t('tableClosed')));return;}
  if(step==='loading'){root.append(el('p',null,t('loading')));return}
  if(step==='pair'){
@@ -303,3 +304,5 @@ async function submit(){if(busy||!cart.length||wholeEditor&&!wholeEditor.valid()
 async function logout(){try{await api(config.deviceRequired?'/api/pos/logout':'/api/pos/access/logout',{});employee=null;table=null;cart=[];sessionStorage.removeItem(draftKey);await load()}catch(e){report(e)}}
 draw();
 load();
+
+function showCustomerAllergy(){document.getElementById('customer-allergy-warning')?.remove();if(!table?.customerAllergies?.length)return;const p=document.createElement('p');p.id='customer-allergy-warning';p.className='allergy-banner';p.textContent='⚠ '+ew('allergy',lang)+' : '+table.customerAllergies.join(' / ');document.body.prepend(p)}

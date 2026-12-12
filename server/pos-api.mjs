@@ -1,3 +1,4 @@
+import {tableCustomerAllergies} from './seating.mjs';
 import {discountAPI} from './discounts.mjs';
 import {repriceDiscounts} from '../dist/operations-math.mjs';
 import {requestButtonPolicy,mergeOrderRequests} from './request-buttons.mjs';
@@ -155,7 +156,7 @@ export async function posAPI(req,env){
   need(webCommerce.enabled(env),404);const who=await operator();let b;if(req.method==='POST')b=await body(req,65536);const tableId=req.method==='GET'?u.searchParams.get('table'):b.tableId,table=await dal.get(env,tableId,'table');need(table&&table.body.active,404,'테이블을 확인해 주세요.');if(req.method==='GET')return json(await webCommerce.readDraft(env,who.id,tableId));need(Array.isArray(b.items)&&b.items.length<=100&&Number.isInteger(b.revision),400);return json(await webCommerce.saveDraft(env,who.id,tableId,b.items,b.catalogVersion,b.revision,b))
  }
  if(p==='/api/pos/table-order'){
-  need(req.method==='GET',405);await orderOperator();const tableId=u.searchParams.get('table');if(guest)need(tableId===guest.table.id,403,'This QR code belongs to another table.');const table=await dal.get(env,tableId,'table');need(table&&table.body.active,404);const r=await dal.tableOrder(env,table.id);return json({order:r?viewOrder(r):null})
+  need(req.method==='GET',405);await orderOperator();const tableId=u.searchParams.get('table');if(guest)need(tableId===guest.table.id,403,'This QR code belongs to another table.');const table=await dal.get(env,tableId,'table');need(table&&table.body.active,404);const r=await dal.tableOrder(env,table.id);return json({order:r?viewOrder(r):null,...(!guest?{customerAllergies:await tableCustomerAllergies(env,tableId)}:{})})
  }
  if(p==='/api/pos/orders'){
   if(adminOrder)need(req.method==='GET',405);

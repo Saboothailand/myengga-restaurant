@@ -12,9 +12,10 @@ export async function notify(env,settings,b,kind){need(await mailReady(env,setti
 for(const recipient of new Set([b.email,settings.restaurantEmail]))await queueMail(env,b.requestId,kind,recipient,{from:settings.fromEmail,to:[recipient],reply_to:settings.restaurantEmail,subject,text:subject+'\n\n'+details});return deliver(env,b.requestId)}
 // Provider diagnostics stay in the administrator-only mail job record, never the public booking response.
 export function safeMailError(value){return String(value||'').replace(/re_[A-Za-z0-9_-]{10,}/g,'[REDACTED]').replace(/Bearer\s+\S+/gi,'Bearer [REDACTED]').replace(/\s+/g,' ').slice(0,280)}
-export async function deliver(env,id){
+export async function deliver(env,id,{kind}={}){
  const apiKey=await mailKey(env),jobs=await mailJobs(env,id);let pending=0;
  for(const job of jobs){
+  if(kind&&job.kind!==kind)continue;
   let failure='메일 발송을 완료하지 못했습니다. 관리자에서 재시도해 주세요.';
   try{
    const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+apiKey,'Content-Type':'application/json','Idempotency-Key':'myengga-'+job.id},body:job.payload,signal:AbortSignal.timeout(12000)});
