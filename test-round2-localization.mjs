@@ -9,8 +9,8 @@ const read=p=>readFile(new URL(p,import.meta.url),'utf8');
 const env={APP_ORIGIN:'https://myeong-ga.com',DB:{prepare:()=>({bind:()=>({first:async()=>null})})},ASSETS:{fetch:async req=>{let p=new URL(req.url).pathname.slice(1);if(!p.includes('.'))p+='.html';return new Response(await read('./dist/'+p))}}};
 const page=async path=>(await localizedPage(new Request(env.APP_ORIGIN+path),env)).text();
 const noCode=html=>html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
-test('Thai and English home and complete reservation markup contain no Korean text or accessibility labels',async()=>{
- for(const lang of ['th','en']){const html=noCode(await page('/'+lang));assert.ok(!/[가-힣]/.test(html.replace(/<[^>]+>/g,'')),lang+' text');for(const [,attr,value]of html.matchAll(/\b(alt|aria-label|placeholder|title)="([^"]*)"/g))assert.ok(!/[가-힣]/.test(value),lang+' '+attr+' '+value);const control=html.match(/id="booking-hour"[^>]*>/)[0];assert.ok(control.includes(lang==='en'?'Hour':'ชั่วโมง'));assert.match(html,/id="reserve-dialog"/)}
+test('Thai and English home and reservation markup are translated except fixed native language names',async()=>{
+ for(const lang of ['th','en']){const html=noCode(await page('/'+lang));const picker=html.match(/<select[^>]*id="language-select"[^>]*>[\s\S]*?<\/select>/)[0];assert.deepEqual([...picker.matchAll(/<option[^>]*>(.*?)<\/option>/g)].map(m=>m[1]),['한국어','ไทย','English']);assert.ok(!/[가-힣]/.test(html.replace(picker,'').replace(/<[^>]+>/g,'')),lang+' text outside native language picker');for(const [,attr,value]of html.matchAll(/\b(alt|aria-label|placeholder|title)="([^"]*)"/g))assert.ok(!/[가-힣]/.test(value),lang+' '+attr+' '+value);const control=html.match(/id="booking-hour"[^>]*>/)[0];assert.ok(control.includes(lang==='en'?'Hour':'ชั่วโมง'));assert.match(html,/id="reserve-dialog"/)}
  const ko=await page('/ko');for(const key of ['3층 다목적 룸','명가 2층 룸 실제 사진','명가 3층 다목적 룸 사진 4'])assert.ok(ko.includes(key));
 });
 test('client and server share translations for dynamically inserted room controls',async()=>{

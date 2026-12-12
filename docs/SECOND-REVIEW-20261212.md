@@ -38,3 +38,7 @@
 - 배포된 `theme.js`, `booking.js`, `locales.json`, `i18n.js`, `public-labels.mjs`가 로컬 커밋 파일과 SHA-256 일치.
 - 로컬 검증 기록: `output/round2-production-verification.json`.
 - 이 배포 기록만 추가하는 후속 문서 커밋은 런타임 변경이 아니므로 Worker 재배포가 필요하지 않음.
+
+## 언어 선택 이름 후속 정정 · 커밋 전용
+
+사용자 요청에 따라 language-select의 옵션을 화면 언어와 무관하게 `한국어 / ไทย / English`로 고정했다. 2차 보고서의 ภาษาเกาหลี/Korean 옵션 표기는 이 정정으로 대체한다. 나머지 번역·저작권·테마·사이드바·title은 유지한다. 한글 잔여 검사에서는 이 고정 언어 선택 옵션만 의도된 예외로 구분한다. `dist/`의 일반 화면 파일은 원본이며 일부 엔진 출력만 빌드 생성물임을 README에 기록했다. 이 후속 정정은 커밋만 하며 push·배포하지 않는다.

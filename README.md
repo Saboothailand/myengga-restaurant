@@ -60,6 +60,8 @@
 
 ## 빌드 및 적용
 
+`dist/`의 HTML·일반 JS·번역 JSON은 직접 관리하는 원본 정적 파일이며, 전체 폴더를 지우고 재생성하지 않습니다. `build:engines`가 생성하는 파일은 `dist/vendor/erp-hr.mjs`, `dist/vendor/erp-payroll-print.mjs`, `dist/payroll-list-buckets.mjs` 등 명시된 엔진 출력입니다. 일반 화면 수정은 다음 엔진 빌드에서 덮어쓰지 않습니다.
+
 `npm ci --ignore-scripts` → `npm run build:engines` → `npm test`. esbuild 0.28.2 고정, 저장한 원본 해시를 검증하고 외부 원본 저장소 없이 엔진을 빌드합니다. 테스트는 실제 SQLite 트랜잭션을 사용합니다.
 
 기존 D1에 0004·0005 마이그레이션 적용 후 `MYEONGGA_COMMERCE_ENGINE=web-v1`인 Worker를 배포합니다. 먼저 Cloudflare 내부 복원 지점을 확인하며, 별도 승인된 전체 DB export는 비공개 로컬에 보관합니다. `ACCOUNTS_SESSION_WRAP_KEY`는 기존 비밀 설정을 유지하며 운영에 LOCAL_ADMIN을 넣지 않습니다. 로컬 테스트 직원·급여·테이블·주문은 운영에 복사하지 않습니다.
