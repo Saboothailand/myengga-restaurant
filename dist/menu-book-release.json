@@ -1,9 +1,9 @@
 {
-  "version": "20261211-photo-batch",
+  "version": "20261212-official-domain",
   "pages": 15,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
-  "cover": "Approved B (unchanged)",
+  "cover": "Approved B layout retained, official website added",
   "promotion": "Latest user-supplied premium beef promotion artwork",
   "fonts": {
     "Korean": "MenuMyeongjo (menu-myeongjo.ttf)",
@@ -11,10 +11,10 @@
     "ThaiAndBaht": "Noto Serif Thai"
   },
   "salmon": "Natural pink correction retained",
-  "previewPrefix": "/assets/menu-book-20261211-photo-batch/page-",
+  "previewPrefix": "/assets/menu-book-20261212-official-domain/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "5ea7aba045c289689726af5f1745e9d1066cb1c3acc34a68d8f8e46c561b2c74",
-  "bytes": 18199681,
+  "pdfSha256": "e768f153513196ea79e2be65022818d4f64bc1312c41970a2ddccca0ec179e44",
+  "bytes": 18200280,
   "onlinePages": 16,
   "onlineReservationPage": "Interactive booking form retained as page 16",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -81,5 +81,6 @@
       "image": "/assets/arong-suyuk-selected-20261211.jpg",
       "page": 6
     }
-  ]
+  ],
+  "officialOrigin": "https://myeong-ga.com"
 }

@@ -65,3 +65,7 @@ npm run dev
 ## 2026-12-12 공식 도메인
 
 `myeong-ga.com`과 `www.myeong-ga.com`을 기존 `m31-myengga` Worker에 연결했다. www는 apex HTTPS로308하며 기존 m31.app주소도 유지한다. `PUBLIC_ORIGIN=https://myeong-ga.com`은 공개 canonical·메뉴북·사이트맵용이다. `APP_ORIGIN=https://myengga.m31.app`은 기존 관리자 세션 암호화 문맥이므로 도메인 변경을 이유로 바꾸지 않는다. 새 주소와 기존 주소는 같은 회사·D1·R2·메뉴 데이터를 사용한다. 상세 운영 검증은 `docs/CUSTOM-DOMAIN-20261212.md`를 참조한다.
+
+## 2026-12-12 주소·인쇄물 통일
+
+현재 고객용 주소·메뉴 QR·메뉴 PDF 표지·직원 매뉴얼은 `myeong-ga.com`이다. 기존 m31.app 고객 경로는 301로 새 도메인에 연결하며 직원 운영 경로/API와 세션 암호화용 APP_ORIGIN은 유지한다. 새 테이블 QR은 PUBLIC_ORIGIN을 사용한다. 명함 원본의 URL/QR도 새 주소임을 실제 PDF 렌더 판독으로 확인했으며 인쇄판은 그대로 보존했다. 현재 메뉴 발행 버전 `20261212-official-domain`; 재제작 시 `scripts/lib/menu_cover_domain.py`가 표지의 공식 주소를 유지한다. 자세한 범위는 `docs/OFFICIAL-ADDRESSES-20261212.md`.

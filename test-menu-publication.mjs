@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
+import {PDFDocument,PDFName,PDFDict} from 'pdf-lib';
 test('the original black menu viewer ignores the shared White preference without changing other screens',async()=>{
  const html=await readFile('dist/book.html','utf8'),root=html.match(/<html\b[^>]*>/)[0],data={};for(const [,key,value] of root.matchAll(/data-([\w-]+)="([^"]*)"/g))data[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=value;
  const storage=new Map([['myengga-color-theme','white'],['myengga-recipes-color-theme','white']]),listeners={};
@@ -15,7 +16,8 @@ test('the white-type publication has all online previews, matching PDF, centered
  const release=JSON.parse(await readFile('dist/menu-book-release.json')),config=JSON.parse(await readFile('dist/menu-book-config.json')),pdf=await readFile('dist'+release.pdf);
  assert.equal(createHash('sha256').update(pdf).digest('hex'),release.pdfSha256);assert.equal(pdf.length,release.bytes);assert.ok(pdf.length<25*1024*1024);assert.equal(config.pages.length,16);assert.equal(release.photoNumberBadges.count,74);
  for(let i=1;i<=15;i++){const expected=release.previewPrefix+String(i).padStart(2,'0')+'.jpg';assert.equal(config.pages[i-1].image_url,expected);const image=await readFile('dist'+expected);assert.equal(image.readUInt16BE(0),0xffd8);assert.equal(image.readUInt16BE(image.length-2),0xffd9)}
- for(const i of [1])assert.deepEqual(await readFile('dist'+release.previewPrefix+String(i).padStart(2,'0')+'.jpg'),await readFile('dist/assets/menu-book-20261211-vessels/page-'+String(i).padStart(2,'0')+'.jpg'));
+ assert.equal(release.officialOrigin,'https://myeong-ga.com');const document=await PDFDocument.load(pdf);assert.equal(document.getPageCount(),15);const links=document.getPages()[0].node.Annots().asArray().map(ref=>document.context.lookup(ref,PDFDict).lookup(PDFName.of('A'),PDFDict).lookup(PDFName.of('URI')).decodeText());assert.ok(links.includes('https://myeong-ga.com'));
+ for(let i=2;i<=15;i++)assert.deepEqual(await readFile('dist'+release.previewPrefix+String(i).padStart(2,'0')+'.jpg'),await readFile('dist/assets/menu-book-20261211-photo-batch/page-'+String(i).padStart(2,'0')+'.jpg'));
  assert.deepEqual(await readFile('dist'+release.previewPrefix+'02.jpg'),await readFile('dist'+release.promotionArtwork.image));
  assert.equal(release.typography.color,'#ffffff');assert.equal(release.photoNumberBadges.text,'#ffffff');assert.equal(release.photoNumberBadges.alignment,'Actual glyph bounding-box center');assert.equal(release.photoNumberBadges.diameterArtworkPx,72);assert.equal(release.photoNumberBadges.maxFontArtworkPx,46);assert.equal(release.typography.menuNameNumberArtworkPx,54);assert.equal(release.typography.compactMenuNameNumberArtworkPx,46);
  assert.equal(config.pages[15].booking_form,true);

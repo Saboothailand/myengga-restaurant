@@ -8,6 +8,7 @@ import {fixture} from './test-support/pos-fixture.mjs';
 test('table QR stays scoped, follows cashier approval, and records kitchen receipt and print',async()=>{
  const f=await fixture({engine:'web-v1'});
  const base='https://fixture.example';
+ f.env.PUBLIC_ORIGIN='https://myeong-ga.com';
  let key='';
  const guest=async(path,input,token=key)=>{
   const init={headers:{Origin:base,'Content-Type':'application/json','X-Myengga-Guest':token}};
@@ -21,6 +22,7 @@ test('table QR stays scoped, follows cashier approval, and records kitchen recei
   await assert.rejects(()=>f.call('/api/pos/kitchen'),{status:403});
   const another=await dal.save(f.env,'fixture','table',crypto.randomUUID(),{floor:1,number:'2',active:true},null,'fixture');
   const open=await cashier('guest-sessions',{tableId:f.table.id,action:'open'});
+  assert.equal(new URL(open.url).origin,'https://myeong-ga.com');
   key=new URL(open.url).hash.slice(1);
   assert.match(open.svg,/<svg/);
   assert.equal(open.url,(await cashier('guest-sessions',{tableId:f.table.id,action:'show'})).url);

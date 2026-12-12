@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--line)}
     <p class="note" id="t-note">세트명·구성·가격은 확정 전 시안입니다. 다른 할인·쿠폰과 함께 쓸 수 없습니다.</p>
   </div></section>
 </main>
-<aside class="review-note wrap"><strong>관리자 검토용 · Draft for review</strong><p>첨부 Course & Set의 11종과 3개 언어를 유지한 시안입니다. 실제 주문·가격·할인은 변경하지 않습니다. 사진은 사이트 메뉴 원본을 사용하며, 선택 메뉴는 대표 사진입니다.</p><p>확인 사항: 소맥 단품 합계 550바트 · 점심 판매 시간 · 음료 선택 범위 · 원가와 최종 판매 승인. 구성 고기 변경 불가. 자동 계산한 할인율은 반올림 표기입니다.</p></aside><footer class="band"><div class="wrap meta">명가 Myeongga · myengga.m31.app</div></footer>
+<aside class="review-note wrap"><strong>관리자 검토용 · Draft for review</strong><p>첨부 Course & Set의 11종과 3개 언어를 유지한 시안입니다. 실제 주문·가격·할인은 변경하지 않습니다. 사진은 사이트 메뉴 원본을 사용하며, 선택 메뉴는 대표 사진입니다.</p><p>확인 사항: 소맥 단품 합계 550바트 · 점심 판매 시간 · 음료 선택 범위 · 원가와 최종 판매 승인. 구성 고기 변경 불가. 자동 계산한 할인율은 반올림 표기입니다.</p></aside><footer class="band"><div class="wrap meta">명가 Myeongga · myeong-ga.com</div></footer>
 
 <script>
 {

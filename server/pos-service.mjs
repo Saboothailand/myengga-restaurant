@@ -67,7 +67,7 @@ export async function setGuestSession(env,origin,actor,{tableId,action}){
   session=await dal.save(env,actor,'guest_session',sessionId(tableId),{tableId,nonce:crypto.randomUUID(),open:true,openedAt:new Date().toISOString(),expires:Date.now()+sessionDuration},old,'Open table QR session');
  }
  const {nonce,expires}=session.body;
- const url=new URL('/table-order',origin);
+ const url=new URL('/table-order',env.PUBLIC_ORIGIN||origin);
  url.hash=[tableId,nonce,await signature(env,tableId,nonce)].join('.');
  const qr=qrCode(0,'M');
  qr.addData(url.href);

@@ -22,6 +22,8 @@ const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(
 async function limited(req,env,type,max){const ip=req.headers.get('CF-Connecting-IP')||'local';await db.rate(env,type+':'+await digest(ip+'|'+day()+'|myengga'),max)}
 async function seedSite(env){return (await db.document(env,'site')).body}
 async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
+ const publicDocument=/^\/(?:$|(?:ko|en|th)(?:\/|$)|(?:index|menu|book|events|privacy|terms|contact|magazine|menu-qr|table-order|myeongga\/menu-book)(?:\.html)?(?:\/|$)|(?:sitemap\.xml|robots\.txt|llms\.txt)$|downloads\/)/.test(p);
+ if(env.PUBLIC_ORIGIN&&u.hostname==='myengga.m31.app'&&['GET','HEAD'].includes(req.method)&&publicDocument)return Response.redirect(new URL(p+u.search,env.PUBLIC_ORIGIN).href,301);
  if(u.hostname==='www.myeong-ga.com'||(u.hostname==='myeong-ga.com'&&u.protocol==='http:'))return Response.redirect('https://myeong-ga.com'+p+u.search,308);
  const sound=await pageAudio(req,env);if(sound)return sound;
  if(req.method==='GET'&&['/api/menu-book','/api/publishing/view/myeongga/menu-book'].includes(p)){const view=await menuBookView(env);return json(view||{error:'Not found'},view?200:404);}

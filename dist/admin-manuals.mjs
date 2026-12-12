@@ -1,5 +1,5 @@
 // Operator-facing companion to docs/kitchen-pc-setup.md. No production data/API calls.
-const chrome='"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --kiosk-printing "https://myengga.m31.app/kitchen"';
+const chrome='"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --kiosk-printing "https://myeong-ga.com/kitchen"';
 const sections=[
  {id:'printer',title:'프린터 연결',lead:'Xprinter를 윈도우 기본 프린터로 먼저 지정합니다.',steps:[
  'Xprinter 전원과 80mm 감열지를 확인하고 USB로 PC에 연결합니다.',
@@ -23,7 +23,7 @@ const sections=[
  '계정을 중지하거나 비밀번호를 바꾸거나 ‘모든 PC 강제 로그아웃’을 누르면 기존 주방 세션이 폐기됩니다.',
  ],link:{href:'/admin?section=kitchen',text:'주방 계정·인쇄 설정 열기'},note:'주방 로그인은 30일이며 사용 중 갱신됩니다. 주방 계정에는 주문 생성·정정·취소·정산·통계·관리자 권한이 없습니다.'},
  {id:'automatic',title:'자동 인쇄 켜기',lead:'설정을 확인한 다음 주방 PC에서 직접 켭니다. 새 PC에서는 꺼져 있습니다.',steps:[
- '전용 크롬 바로가기로 https://myengga.m31.app/kitchen을 엽니다.',
+ '전용 크롬 바로가기로 https://myeong-ga.com/kitchen을 엽니다.',
  '방금 만든 주방 전용 계정으로 로그인합니다.',
  '처음에는 자동 인쇄를 끄고 테스트 티켓을 수동으로 인쇄해 용지·언어·잘림을 확인합니다.',
  '‘이 PC 자동 인쇄’를 켭니다. 설정은 이 PC의 해당 브라우저에만 저장됩니다.',

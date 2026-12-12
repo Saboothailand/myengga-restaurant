@@ -16,7 +16,7 @@
 크롬 실행 파일의 실제 위치를 확인한 뒤 바로가기 ‘대상’을 다음과 같이 지정합니다.
 
 ```text
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk-printing "https://myengga.m31.app/kitchen"
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk-printing "https://myeong-ga.com/kitchen"
 ```
 
 전체 화면이 필요하면 `--kiosk`를 추가합니다. 우선 일반 창 상태에서 설치·인쇄 확인을 끝낸 후 전체 화면을 사용하세요. 기존 크롬이 실행 중이면 새 플래그가 적용되지 않을 수 있으므로 주방 PC에서 크롬을 모두 종료한 후 전용 바로가기로 시작합니다.
