@@ -73,3 +73,5 @@ npm run dev
 표지 후속 개정: 현재 버전 `20261212-cover-address`. 하단 중앙 `myeong-ga.com`은 밝은 금색 16pt이며 온라인 첫 페이지는 release의 `coverPreview`(`page-01-address.jpg`)를 따른다. 본문 페이지는 기존 previewPrefix를 유지한다. 과거 페이지 이름을 표지 경로로 하드코딩하지 않는다.
 
 명함·메뉴 QR 재검수: 현재 버전 `20261212-cover-website-qr`. 메뉴 표지에 주소뿐 아니라 메뉴북 QR도 포함하며 `coverQr`와 `coverPreview`에 기록한다. 뒷면 명함 A/B 실제 인쇄 PDF·검토 PDF·PNG 및 인쇄 ZIP 대조 완료. 재검수에서 발견한 기존 메뉴 PDF의 QR 누락과 보완 근거는 `docs/MENU-CARD-QR-AUDIT-20261212.md`.
+
+테이블 주문 QR 출력: 직원 주문 화면에서 테이블 번호를 찾아 `테이블 QR 발급·인쇄`를 누르면 서버 시각·담당 직원 아이디/이름·테이블·주문 QR을 80mm로 출력 요청한다. 로그인 직원 자동 지정 및 캐시어의 담당 직원 선택을 지원한다. guest 인증 주체와 별도로 order.serviceEmployee를 보존하며 캐시어/주방 표시와 연결한다. 상세 동작·검증·실물 출력 한계는 docs/TABLE-QR-SLIP-20261212.md.

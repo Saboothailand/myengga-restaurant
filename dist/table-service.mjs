@@ -1,32 +1,13 @@
+import {buildTableQrTicketHtml} from './table-qr-ticket.mjs';
 import {buildKitchenTicketHtml} from './kitchen-ticket.mjs';
 import {printHtml80mm} from './print-80mm.mjs';
-import {btn,context,el,modal,table} from './pos-admin.mjs?v=table-service-3';
+import {btn,context,el,modal,table,select,value} from './pos-admin.mjs?v=20261212-table-slip';
 import {formatBangkokTime} from './pos-time.mjs';
-
-function printView(title,content){
- const doc=document.implementation.createHTMLDocument(title);
- const css=doc.createElement('style');
- css.textContent='@page{margin:12mm}body{text-align:center}'
-  +'body{font:15px/1.5 system-ui;margin:0 auto;color:#111}img{max-width:100%;width:70mm}h1{font-size:20px;margin:0}ul{padding-left:18px}li{margin-bottom:6px}';
- doc.head.append(css);
- doc.body.append(content);
- const frame=el('iframe');
- frame.title=title;
- frame.className='service-print-frame';
- frame.addEventListener('load',()=>{
-  const destination=frame.contentWindow;
-  destination.addEventListener('afterprint',()=>frame.remove(),{once:true});
-  destination.focus();
-  destination.print();
- },{once:true});
- frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;
- document.body.append(frame);
-}
 
 export async function mountGuestTables(options){
  const c=context(options);
- async function showQR(item,action){
-  const session=await c.post('/api/pos/guest-sessions',{tableId:item.id,action});
+ async function showQR(item,action,employeeCode=''){
+  const session=await c.post('/api/pos/guest-sessions',{tableId:item.id,action,...(employeeCode?{employeeCode}:{})});
   const title='Floor '+item.floor+' · Table '+item.number;
   const {h}=modal(title);
   const image=el('img',undefined,'table-service-qr');
@@ -37,11 +18,8 @@ export async function mountGuestTables(options){
   link.target='_blank';
   link.rel='noopener';
   const expires=el('p','Expires '+formatBangkokTime(session.expires));
-  h.append(image,expires,link,btn('Print QR code',()=>{
-   const body=el('section');
-   body.append(el('h1',title),image.cloneNode(),expires.cloneNode(true));
-   printView(title,body);
-  },'primary'));
+  const owner=session.serviceEmployee;
+  h.append(image,el('p','담당 / Staff: '+(owner?[owner.code,owner.name].filter(Boolean).join(' · '):'미지정 / Unassigned')),el('p','발급 / Issued: '+formatBangkokTime(session.printedAt)),expires,link,btn('80mm QR 인쇄',async()=>{await printHtml80mm(buildTableQrTicketHtml(session),{onWarning:message=>{c.status.textContent=message}})},'primary'));
   await draw();
  }
  async function draw(){
@@ -49,7 +27,9 @@ export async function mountGuestTables(options){
   if(!c.active())return;
   const rows=state.tables.sort((a,b)=>a.floor-b.floor||a.number.localeCompare(b.number,undefined,{numeric:true})).map(item=>{
    const actions=el('div',undefined,'actions');
-   actions.append(btn(item.session?'Show QR code':'Open QR session',c.run(()=>showQR(item,item.session?'show':'open')),'primary'));
+   const staff=select('담당 직원 / Staff',[['','로그인 계정 / Signed-in account'],...(state.serviceEmployees||[]).map(e=>[e.code,e.code+' · '+e.name])],'');
+   if(!item.session)actions.append(staff.node);
+   actions.append(btn(item.session?'Show QR code':'Open QR session',c.run(()=>showQR(item,item.session?'show':'open',value(staff))),'primary'));
    if(item.session)actions.append(btn('Close QR session',c.run(async()=>{
     if(!await window.MGAdmin.confirm('Stop taking guest orders for this table?',{title:'Close QR session',accept:'Close session'}))return;
     await c.post('/api/pos/guest-sessions',{tableId:item.id,action:'close'});

@@ -35,7 +35,7 @@ export async function guestTable(req,env){
  need(equal(mac,await signature(env,tableId,nonce)),401,'Scan an active table QR code to order.');
  const [session,table]=await Promise.all([dal.get(env,sessionId(tableId),'guest_session'),dal.get(env,tableId,'table')]);
  need(table?.body.active&&session?.body.nonce===nonce&&await isCurrentSession(env,session),401,'This table session has ended. Ask the cashier for a new QR code.');
- return {table,who:{id:'guest-'+nonce,code:'guest',name:'Table guest',role:'guest'}};
+ return {table,serviceEmployee:session.body.serviceEmployee||null,who:{id:'guest-'+nonce,code:'guest',name:'Table guest',role:'guest'}};
 }
 
 export async function guestSessions(env){
@@ -50,10 +50,10 @@ export async function guestSessions(env){
         AND json_extract(o.body,'$.serviceClosedAt')>=json_extract(s.body,'$.openedAt')
     )
  `).bind(dal.company(env),dal.site,Date.now()).all();
- return Object.fromEntries(results.map(row=>{const {tableId,expires}=JSON.parse(row.body);return [tableId,{expires}];}));
+ return Object.fromEntries(results.map(row=>{const {tableId,expires,openedAt,serviceEmployee}=JSON.parse(row.body);return [tableId,{expires,openedAt,serviceEmployee:serviceEmployee||null}];}));
 }
 
-export async function setGuestSession(env,origin,actor,{tableId,action}){
+export async function setGuestSession(env,origin,actor,{tableId,action},serviceEmployee=null){
  need(uuid(tableId)&&['open','close','show'].includes(action),400,'Choose a table and an action.');
  const [table,old]=await Promise.all([dal.get(env,tableId,'table'),dal.get(env,sessionId(tableId),'guest_session')]);
  need(table?.body.active,404,'This table is unavailable.');
@@ -64,15 +64,16 @@ export async function setGuestSession(env,origin,actor,{tableId,action}){
  let session=old;
  if(!await isCurrentSession(env,session)){
   need(action==='open',409,'Open a table QR session first.');
-  session=await dal.save(env,actor,'guest_session',sessionId(tableId),{tableId,nonce:crypto.randomUUID(),open:true,openedAt:new Date().toISOString(),expires:Date.now()+sessionDuration},old,'Open table QR session');
+  session=await dal.save(env,actor,'guest_session',sessionId(tableId),{tableId,serviceEmployee,nonce:crypto.randomUUID(),open:true,openedAt:new Date().toISOString(),expires:Date.now()+sessionDuration},old,'Open table QR session');
  }
+ if(!session.body.serviceEmployee&&serviceEmployee)session=await dal.save(env,actor,'guest_session',session.id,{...session.body,serviceEmployee},session,'Assign table service employee');
  const {nonce,expires}=session.body;
  const url=new URL('/table-order',env.PUBLIC_ORIGIN||origin);
  url.hash=[tableId,nonce,await signature(env,tableId,nonce)].join('.');
  const qr=qrCode(0,'M');
  qr.addData(url.href);
  qr.make();
- return {open:true,expires,url:url.href,svg:qr.createSvgTag(4,16)};
+ return {open:true,expires,openedAt:session.body.openedAt,printedAt:new Date().toISOString(),table:{id:table.id,floor:table.body.floor,number:table.body.number},serviceEmployee:session.body.serviceEmployee||null,url:url.href,svg:qr.createSvgTag(4,16)};
 }
 
 const kitchenLine=({id,name,variant,variantNames,quantity,note,requestOptions})=>({id,name,variant,variantNames,quantity,note,requestOptions});

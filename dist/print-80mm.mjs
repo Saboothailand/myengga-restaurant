@@ -11,6 +11,7 @@ export async function waitForPrintFonts(doc,{fontTimeoutMs=5000,onWarning=()=>{}
 }
 export async function printDocument80mm(doc,options={}){
  const fontVerified=await waitForPrintFonts(doc,options);
+ let imageTimer;try{await Promise.race([Promise.all(Array.from(doc.images||[],image=>image.decode())),new Promise((_,reject)=>{imageTimer=setTimeout(()=>reject(Error('인쇄 이미지를 불러오지 못했습니다. 다시 인쇄해 주세요.')),5000)})])}finally{clearTimeout(imageTimer)}
  if(options.beforePrint)await options.beforePrint();
  const win=doc.defaultView;if(!win)throw Error('인쇄 창을 열 수 없습니다.');
  win.focus();win.print();return {requestSucceeded:true,fontVerified};

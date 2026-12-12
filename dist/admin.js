@@ -344,11 +344,11 @@ const orderManagementAPI=(path,options)=>api(path.replace(/^\/api\/pos\//,'/api/
 let orderPreview;
 async function orders(){
  const preview=orderPreview;orderPreview=undefined;
- const {mountOrderBoard}=await import('./pos-admin.mjs?v=table-service-3');
+ const {mountOrderBoard}=await import('./pos-admin.mjs?v=20261212-table-slip');
  if(tab==='orders')return mountOrderBoard({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='orders',preview});
 }
 async function tableService(section){
- const {mountGuestTables,mountKitchen}=await import('./table-service.mjs?v=4');
+ const {mountGuestTables,mountKitchen}=await import('./table-service.mjs?v=20261212-table-slip');
  if(tab!==section)return;
  await (section==='service'?mountGuestTables:mountKitchen)({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab===section});if(section==='kitchen'&&tab===section){const {mountKitchenSettings}=await import('./kitchen-admin.mjs');await mountKitchenSettings({host:edit,api,status,isCurrent:()=>tab===section})}
 }

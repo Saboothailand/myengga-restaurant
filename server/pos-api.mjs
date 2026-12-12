@@ -56,6 +56,14 @@ export async function posAPI(req,env){
  }
  const orderOperator=()=>guest?.who||operator();
  const viewOrder=r=>guest?guestOrderView(r):orderView(r);
+ if(p==='/api/pos/table-qr'){
+  need(req.method==='POST',405);const who=await auth.staff(req,env);need(who.role==='staff',403);
+  const input=(await body(req,2048))||{};need(['open','show'].includes(input.action),400);
+  const current=(await guestSessions(env))[input.tableId];
+  need(!current?.serviceEmployee||current.serviceEmployee.id===who.id,409,'다른 직원이 담당 중인 테이블입니다. 캐시어에게 확인해 주세요.');
+  const owner={id:who.id,code:who.code,name:who.name,...(who.employeeId?{employeeId:who.employeeId}:{})};
+  return json(await setGuestSession(env,u.origin,who.id,input,owner));
+ }
  if(p==='/api/pos/guest-sessions'||p==='/api/pos/kitchen'){
   const who=await operator();
   need(['cashier','manager'].includes(who.role),403,'Cashier or manager access is required.');
@@ -63,9 +71,11 @@ export async function posAPI(req,env){
    if(req.method==='GET'){
     const sessions=await guestSessions(env);
     const tables=(await dal.list(env,'table')).filter(t=>t.body.active).map(t=>({id:t.id,floor:t.body.floor,number:t.body.number,session:sessions[t.id]||null}));
-    return json({tables});
+    const serviceEmployees=(await dal.list(env,'employee')).filter(e=>e.body.active).map(e=>({code:e.body.code,name:e.body.name}));return json({tables,serviceEmployees});
    }
-   return json(await setGuestSession(env,u.origin,who.id,(await body(req,2048))||{}));
+   const input=(await body(req,2048))||{};let owner={id:who.id,code:who.code,name:who.name};
+   if(input.employeeCode){const e=await dal.employeeByCode(env,String(input.employeeCode).trim());need(e?.body.active,400,'담당 직원을 확인해 주세요.');const account=await dal.get(env,'order-account-'+e.body.code,'order_account');owner={id:account?.body.active?account.id:e.id,code:e.body.code,name:e.body.name,employeeId:e.id};}
+   return json(await setGuestSession(env,u.origin,who.id,input,owner));
   }
   if(req.method==='GET')return json((await listKitchen(env)).map(ticket=>({...ticket,printBridge:printBridgeEnabled(env)})));
   return json(await advanceKitchen(env,who,(await body(req,2048))||{}));
@@ -143,14 +153,15 @@ export async function posAPI(req,env){
   const b=await body(req,65536);if(guest)need(b.tableId===guest.table.id,403,'This QR code belongs to another table.');need(uuid(b.requestId),400,'요청 번호를 확인해 주세요.');const id='order-'+b.requestId,old=await dal.get(env,id,'order');const requestHash=await digest(JSON.stringify({tableId:b.tableId,catalogVersion:b.catalogVersion,items:b.items}));
   if(old){need(old.body.employee.id===who.id&&old.body.requestHash===requestHash,409,'중복 요청의 내용이 다릅니다.');return json({order:viewOrder(old)})}
   const table=await dal.get(env,b.tableId,'table');need(table&&table.body.active,400,'테이블을 확인해 주세요.');need(!await dal.tableOrder(env,table.id),409,'이미 열린 주문이 있습니다. 추가 주문으로 진행해 주세요.');
-  const c=await catalog(env);need(c.version===b.catalogVersion,409,'메뉴가 변경됐습니다. 메뉴를 다시 불러와 주세요.');const lines=linesFromCatalog(c,b.items,who),stamp=new Date(),receivedBy=await trace(req,env,who),data={status:'pending',source:guest?'table-qr':'staff',number:'MG-'+bangkokToday().replaceAll('-','')+'-'+b.requestId.slice(0,8).toUpperCase(),tableId:table.id,table:tableSnapshot(table.body),employee:{id:who.id,code:who.code||'admin',name:who.name,...(who.orderAccount?{employeeId:who.employeeId,orderAccountId:who.id}: {})},date:bangkokToday(),time:new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(stamp),lines,totalMinor:total(lines),confirmedRevision:0,requestHash,requests:{},receivedBy,events:[{action:'create',at:stamp.toISOString(),requestedBy:receivedBy,changes:changes([],lines)}]};
-  if((await kitchenSettings(env)).kitchen_ticket_trigger==='submit')queueKitchen(data,{},'confirm',stamp.toISOString());
+  const c=await catalog(env);need(c.version===b.catalogVersion,409,'메뉴가 변경됐습니다. 메뉴를 다시 불러와 주세요.');const lines=linesFromCatalog(c,b.items,who),stamp=new Date(),receivedBy=await trace(req,env,who),data={status:'pending',source:guest?'table-qr':'staff',...(guest?.serviceEmployee?{serviceEmployee:guest.serviceEmployee}:{}),number:'MG-'+bangkokToday().replaceAll('-','')+'-'+b.requestId.slice(0,8).toUpperCase(),tableId:table.id,table:tableSnapshot(table.body),employee:{id:who.id,code:who.code||'admin',name:who.name,...(who.orderAccount?{employeeId:who.employeeId,orderAccountId:who.id}: {})},date:bangkokToday(),time:new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(stamp),lines,totalMinor:total(lines),confirmedRevision:0,requestHash,requests:{},receivedBy,events:[{action:'create',at:stamp.toISOString(),requestedBy:receivedBy,changes:changes([],lines)}]};
+  if((await kitchenSettings(env)).kitchen_ticket_trigger==='submit')queueKitchen(data,{},'confirm',stamp.toISOString(),data.serviceEmployee||data.employee);
   await dal.save(env,who.id,'order',id,data,null,'주문 접수');return json({order:viewOrder(await dal.get(env,id,'order'))},201)
  }
  if(p==='/api/pos/order'){
   const who=await orderOperator();if(req.method==='GET'){need(['cashier','manager'].includes(who.role),403);const r=await dal.get(env,u.searchParams.get('id'),'order');need(r,404);const history=await dal.history(env,who.id,'order',r.id);return json({order:orderView(r),history})}
   const b=await body(req,65536),r=await dal.get(env,b.id,'order');need(r,404);if(guest)need(b.action==='append'&&r.body.tableId===guest.table.id,403,'Only orders for this table can be added.');need(['append','confirm','correct','cancel','close','settle'].includes(b.action),400,'주문 작업을 확인해 주세요.');
   let data=structuredClone(r.body),signer=who,kitchenPrevious=r.body;
+  if(guest?.serviceEmployee&&!data.serviceEmployee)data.serviceEmployee=guest.serviceEmployee;
   if(b.action==='append'){
    need(!adminOrder,403,'Sign in as an employee to add items.');
    need(uuid(b.requestId),400);const hash=await digest(JSON.stringify({items:b.items,catalogVersion:b.catalogVersion}));
@@ -164,7 +175,7 @@ export async function posAPI(req,env){
   }
   const at=new Date().toISOString();
   if(data.status==='closed'&&r.body.status!=='closed')data.serviceClosedAt=at;
-  queueKitchen(data,kitchenPrevious,b.action==='append'&&(await kitchenSettings(env)).kitchen_ticket_trigger==='submit'?'confirm':b.action,at,who);
+  queueKitchen(data,kitchenPrevious,b.action==='append'&&(await kitchenSettings(env)).kitchen_ticket_trigger==='submit'?'confirm':b.action,at,data.serviceEmployee||who);
   const event={action:b.action,at,requestedBy:await trace(req,env,who),approvedBy:{id:signer.id,code:signer.code||'admin',name:signer.name,role:signer.role},reason:b.reason||'',changes:changes(r.body.lines,b.action==='cancel'?[]:data.lines)};data.lastAction={...event,by:signer.id};data.events=[...(data.events||[]),event];
   await dal.save(env,signer.id,'order',r.id,data,r,(b.reason||b.action)+(signer.id!==who.id?' · 요청 직원 '+who.id:''));return json({order:viewOrder(await dal.get(env,r.id,'order'))})
  }

@@ -258,13 +258,14 @@ function draw(){
   root.append(el('h1',null,t('floors')));const floors=el('div','floor-grid');for(const {number:n} of config.floors||[])floors.append(button(floorLabel(n),()=>{floor=n;step='tables';draw()},'primary'));root.append(floors);if(!config.floors?.length)root.append(el('p',null,t('noFloors')));return;
  }
  if(step==='tables'){
-  root.append(el('h1',null,floorLabel(floor)+' · '+t('tables')),button(t('floors'),()=>{step='floors';draw()}));const grid=el('div','table-grid');const tables=config.tables.filter(x=>x.floor===floor).sort((a,b)=>a.number.localeCompare(b.number,undefined,{numeric:true}));for(const x of tables){const b=button(t('table')+' '+x.number,()=>pickTable(x)),info=layoutText(x,lang);if(info)b.append(el('small','table-layout-note',info));grid.append(b)}root.append(grid);if(!tables.length)root.append(el('p',null,t('noTables')));return;
+  root.append(el('h1',null,floorLabel(floor)+' · '+t('tables')),button(t('floors'),()=>{step='floors';draw()}));const grid=el('div','table-grid');const tables=config.tables.filter(x=>x.floor===floor).sort((a,b)=>a.number.localeCompare(b.number,undefined,{numeric:true}));for(const x of tables){const b=button(t('table')+' '+x.number,()=>pickTable(x)),info=layoutText(x,lang);if(info)b.append(el('small','table-layout-note',info));grid.append(b)}const quick=field('테이블 번호 / Table number','text');quick.input.inputMode='numeric';const open=()=>{const found=tables.find(x=>x.number.trim()===quick.input.value.trim());if(found)pickTable(found);else message.textContent='테이블 번호를 확인해 주세요.'};quick.input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();open()}};root.append(quick.label,button('테이블 찾기 / Find table',open),grid);if(!tables.length)root.append(el('p',null,t('noTables')));return;
  }
  root.append(el('h1','selected-table',floorLabel(table.floor)+' · '+t('table')+' '+table.number));const seating=layoutText(table,lang);if(seating)root.append(el('p','selected-table-layout',seating));
  if(step==='success'){
   root.append(el('h2',null,t('success')),el('p',null,existing.number),el('p',null,t('cashierWait')),el('strong','bill-total',money(existing.totalMinor)),button(t('addon'),()=>{step='menu';draw()},'primary'));if(!guestMode)root.append(button(t('another'),()=>{step='floors';draw()}));return;
  }
  if(step==='menu'){
+  if(!guestMode)root.append(button('테이블 QR 발급·인쇄 / Print table QR',async()=>{try{const session=await api('/api/pos/table-qr',{method:'POST',body:JSON.stringify({tableId:table.id,action:'open'})});const [{buildTableQrTicketHtml},{printHtml80mm}]=await Promise.all([import('./table-qr-ticket.mjs'),import('./print-80mm.mjs')]);await printHtml80mm(buildTableQrTicketHtml(session),{onWarning:warning=>{message.textContent=warning}})}catch(error){message.textContent=error.message}},'primary'));
   const search=field(t('searchMenu'),'search',menuQuery);
   search.label.className='order-menu-search';
   search.input.enterKeyHint='search';
