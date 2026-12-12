@@ -1,3 +1,5 @@
+import {opsLanguage} from './operations-i18n.mjs';
+import {translateAdminText} from './admin-translations.mjs';
 import {el,money,today,field,select,value,btn,modal,context,table} from './pos-admin.mjs';
 import {financeAmounts} from './finance-math.mjs';
 import {channelCatalogLocal} from './delivery-ui-tools.mjs';
@@ -19,7 +21,73 @@ function entry(c,config,refresh){const {h,d}=modal('배달 주문 입력'),form=
  form.className='delivery-entry-form';list.className='delivery-selected-lines';const choices=el('div',undefined,'delivery-menu-choices');function menu(){choices.replaceChildren();const ch=config.channels.find(x=>x.id===value(channel));if(!ch)return;const q=value(search).toLowerCase();for(const group of channelCatalogLocal(config.catalog,ch).categories)for(const item of group.items)if(!q||Object.values(item.name).join(' ').toLowerCase().includes(q))for(const v of item.variants)choices.append(btn((item.name.ko||item.name.th)+' '+v.label+' · '+money(v.priceMinor),()=>add(v,item)))}
  channel.input.onchange=()=>{lines.splice(0);list.replaceChildren();cb.checked=false;menu();calc()};search.input.oninput=menu;platform.input.oninput=()=>{cb.checked=false;calc()};cb.onchange=calc;
  form.append(error,channel.node,number.node,customer.node,eta.node,platform.node,search.node,choices,list,summary,ack,submit);form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{await c.post('/api/pos/delivery-orders',{channelId:value(channel),platformOrderId:value(number),customerName:value(customer),riderETA:value(eta),platformTotalMinor:Math.round(Number(value(platform))*100),expectedTotalMinor:calc().payableMinor,acceptMismatch:cb.checked,catalogVersion:config.catalog.version,items:lines.map(l=>({menuId:l.variant.id,quantity:Number(value(l.quantity)),unit:'portion',note:value(l.note),requestOptionIds:l.requests}))});d.close();await refresh()}catch(e){error.textContent=e.message}finally{calc()}};h.append(form);menu();calc()}
-function settings(c,config,refresh){const {h,d}=modal('주문 채널·메뉴 가격 설정'),draft=structuredClone(config.channels),channel=select('주문 채널',draft.map(x=>[x.id,x.name]),draft[0].id),editor=el('div');h.append(channel.node,editor);function draw(){editor.replaceChildren();const ch=draft.find(x=>x.id===value(channel)),name=field('표시 이름',ch.name),color=field('색상',ch.color,'color'),enabled=select('채널 사용',[['true','사용'],['false','사용 안 함']],String(ch.enabled)),gp=field('GP 수수료율 %',ch.gpRate??'','number'),vat=select('수수료 VAT',[['','사장님 확인'],['true','VAT 있음'],['false','VAT 없음']],ch.feeVat===null?'':String(ch.feeVat)),mode=select('배달 메뉴 가격 방식',[['store','매장 가격과 같음'],['separate','채널별 별도 가격']],ch.priceMode);gp.input.min=0;gp.input.max=100;gp.input.step='.01';editor.append(name.node,color.node,enabled.node,gp.node,vat.node,mode.node);for(const [f,key]of [[name,'name'],[color,'color']])f.input.oninput=()=>ch[key]=value(f);enabled.input.onchange=()=>ch.enabled=value(enabled)==='true';gp.input.oninput=()=>ch.gpRate=value(gp)===''?null:Number(value(gp));vat.input.onchange=()=>ch.feeVat=value(vat)===''?null:value(vat)==='true';mode.input.onchange=()=>ch.priceMode=value(mode);
- for(const g of config.catalog.categories)for(const item of g.items)for(const v of item.variants){const p=ch.menu[v.id]??={enabled:true,soldOut:false,priceMinor:null},row=el('div',undefined,'card'),sell=select('판매 여부',[['true','판매'],['false','판매 안 함']],String(p.enabled)),sold=select('품절',[['false','판매 가능'],['true','품절']],String(p.soldOut)),price=field('채널 가격 THB',p.priceMinor===null?'':p.priceMinor/100,'number');price.input.min=0;price.input.step='.01';row.append(el('strong',(item.name.ko||item.name.th)+' '+v.label),sell.node,sold.node,price.node);sell.input.onchange=()=>p.enabled=value(sell)==='true';sold.input.onchange=()=>{p.soldOut=value(sold)==='true';if(p.soldOut)window.MGAdmin?.notify('배달앱에서도 품절 처리 필요')};price.input.oninput=()=>p.priceMinor=value(price)===''?null:Math.round(Number(value(price))*100);editor.append(row)} }
- channel.input.onchange=draw;draw();h.append(btn('채널 설정 저장',c.run(async()=>{await c.post('/api/pos/delivery-config',{revision:config.revision,channels:draft});d.close();await refresh()}),'primary'))}
+export function settings(c,config,refresh){
+ const {h,d}=modal('주문 채널·메뉴 가격 설정'),draft=structuredClone(config.channels);
+ const channel=select('주문 채널',draft.map(x=>[x.id,x.name]),draft[0].id),editor=el('div');
+ d.classList.add('delivery-settings-dialog');h.append(channel.node,editor);
+ function draw(){
+  editor.replaceChildren();
+  const ch=draft.find(x=>x.id===value(channel));
+  const name=field('표시 이름',ch.name),color=field('색상',ch.color,'color');
+  const enabled=select('채널 사용',[['true','사용'],['false','사용 안 함']],String(ch.enabled));
+  const gp=field('GP 수수료율 %',ch.gpRate??'','number');gp.input.min=0;gp.input.max=100;gp.input.step='.01';
+  const vat=select('수수료 VAT',[['','미확인'],['true','VAT 있음'],['false','VAT 없음']],ch.feeVat===null?'':String(ch.feeVat));
+  const mode=select('배달 메뉴 가격 방식',[['store','매장 가격과 같음'],['separate','채널별 별도 가격']],ch.priceMode);
+  const controls=el('div',undefined,'delivery-settings-controls');
+  controls.append(name.node,color.node,enabled.node,gp.node,vat.node,mode.node);editor.append(controls);
+  for(const [f,key]of [[name,'name'],[color,'color']])f.input.oninput=()=>ch[key]=value(f);
+  enabled.input.onchange=()=>ch.enabled=value(enabled)==='true';
+  gp.input.oninput=()=>ch.gpRate=value(gp)===''?null:Number(value(gp));
+  vat.input.onchange=()=>ch.feeVat=value(vat)===''?null:value(vat)==='true';
+  mode.input.onchange=()=>ch.priceMode=value(mode);
+
+  const lang=opsLanguage(),label=words=>words?.[lang]||words?.ko||words?.en||words?.th||'';
+  const tr=text=>translateAdminText(text,lang);
+  const all=config.catalog.categories.flatMap(group=>group.items.flatMap(item=>item.variants.map(variant=>({group,item,variant}))));
+  // Keep the existing default values and policy schema, including hidden/filter-excluded rows.
+  for(const {variant}of all)ch.menu[variant.id]??={enabled:true,soldOut:false,priceMinor:null};
+  let category='',query='';const selected=new Set();
+  const tabs=el('nav',undefined,'delivery-category-tabs');tabs.setAttribute('aria-label',tr('메뉴 분류'));
+  const search=field('메뉴 검색','','search'),actions=el('div',undefined,'delivery-bulk-actions'),selection=el('span'),list=el('div',undefined,'delivery-price-table');
+  list.setAttribute('role','region');list.setAttribute('aria-label',tr('채널 메뉴 가격'));list.tabIndex=0;
+  const button=(text,click)=>{const b=el('button',text);b.type='button';b.onclick=click;return b};
+  const sell=button('선택한 메뉴 판매',()=>apply(true)),stop=button('선택한 메뉴 판매 안 함',()=>apply(false)),clear=button('선택 해제',()=>{selected.clear();rows()});
+  actions.append(sell,stop,clear,el('span','선택한 메뉴'),selection);editor.append(tabs,search.node,actions,list);
+  for(const [id,text]of [['','전체'],...config.catalog.categories.map(g=>[g.id,label(g.name)])]){
+   const b=button(text,()=>{category=id;rows()});b.setAttribute('data-delivery-category',id);tabs.append(b);
+  }
+  function visible(){const term=query.trim().toLowerCase();return all.filter(({group,item,variant})=>(!category||group.id===category)&&(!term||[item.number,...Object.values(item.name||{}),variant.label].filter(Boolean).join(' ').toLowerCase().includes(term)))}
+  function apply(enabled){for(const id of selected)ch.menu[id].enabled=enabled;rows()}
+  function rows(){
+   const shown=visible();sell.disabled=stop.disabled=clear.disabled=!selected.size;selection.textContent=String(selected.size);
+   for(const tab of tabs.children)tab.setAttribute('aria-pressed',String(tab.getAttribute('data-delivery-category')===category));
+   const grid=el('table'),head=el('thead'),heading=el('tr'),body=el('tbody'),allCheck=el('input');allCheck.type='checkbox';
+   allCheck.setAttribute('aria-label',tr('현재 목록 선택'));allCheck.disabled=!shown.length;
+   allCheck.checked=!!shown.length&&shown.every(r=>selected.has(r.variant.id));
+   allCheck.indeterminate=!allCheck.checked&&shown.some(r=>selected.has(r.variant.id));
+   allCheck.onchange=()=>{for(const {variant}of shown)allCheck.checked?selected.add(variant.id):selected.delete(variant.id);rows()};
+   const chosen=el('th');chosen.scope='col';chosen.append(allCheck);heading.append(chosen);
+   for(const text of ['메뉴명','판매','품절','채널 가격 THB']){const th=el('th',text);th.scope='col';heading.append(th)}head.append(heading);grid.append(head,body);
+   for(const {item,variant}of shown){
+    const p=ch.menu[variant.id],row=el('tr'),menuName=[label(item.name),variant.label].filter(Boolean).join(' · ');
+    row.setAttribute('data-delivery-variant',variant.id);
+    const pick=el('input'),selling=el('input'),sold=el('input'),price=el('input');
+    for(const input of [pick,selling,sold])input.type='checkbox';
+    pick.setAttribute('aria-label',tr('선택')+' · '+menuName);pick.checked=selected.has(variant.id);
+    pick.onchange=()=>{pick.checked?selected.add(variant.id):selected.delete(variant.id);rows()};
+    selling.setAttribute('aria-label',tr('판매')+' · '+menuName);selling.checked=p.enabled;selling.onchange=()=>p.enabled=selling.checked;
+    sold.setAttribute('aria-label',tr('품절')+' · '+menuName);sold.checked=p.soldOut;
+    sold.onchange=()=>{p.soldOut=sold.checked;if(p.soldOut)window.MGAdmin?.notify('배달앱에서도 품절 처리 필요')};
+    price.type='number';price.min=0;price.step='.01';price.value=p.priceMinor===null?'':p.priceMinor/100;
+    price.placeholder=String(variant.priceMinor/100);price.setAttribute('aria-label',tr('채널 가격 THB')+' · '+menuName);
+    price.oninput=()=>p.priceMinor=price.value===''?null:Math.round(Number(price.value)*100);
+    for(const content of [pick,menuName,selling,sold,price]){const td=el('td');td.append(typeof content==='string'?document.createTextNode(content):content);row.append(td)}body.append(row);
+   }
+   list.replaceChildren(grid);if(!shown.length)list.append(el('p','검색 결과가 없습니다.'));
+  }
+  search.input.oninput=()=>{query=value(search);rows()};rows();
+ }
+ channel.input.onchange=draw;draw();
+ h.append(btn('채널 설정 저장',c.run(async()=>{await c.post('/api/pos/delivery-config',{revision:config.revision,channels:draft});d.close();await refresh()}),'primary'));
+}
 async function reconcile(c,config){const {h}=modal('플랫폼 정산서 대조'),channel=select('주문 채널',config.channels.filter(x=>x.id!=='store').map(x=>[x.id,x.name]),'grab'),from=field('시작일',today(),'date'),to=field('종료일',today(),'date'),upload=el('input'),view=el('div');upload.type='file';upload.accept='.csv,text/csv';h.append(channel.node,from.node,to.node,upload,view);channel.input.onchange=()=>{view.replaceChildren();upload.value=''};upload.onchange=async()=>{view.replaceChildren();try{const rows=parseCSV(await upload.files[0].text()),headers=rows.shift();if(!headers?.length)throw Error('CSV');const saved=await c.api('/api/pos/delivery-mapping?channel='+value(channel));let mappingRevision=saved.revision;const same=JSON.stringify(saved.body?.headers)===JSON.stringify(headers),options=headers.map((x,i)=>[String(i),x]),order=select('주문번호 열',options,String(same?saved.body.mapping.order:0)),amount=select('금액 열',options,String(same?saved.body.mapping.amount:1)),fee=select('수수료 열',[['','없음'],...options],same?String(saved.body.mapping.fee):'');view.append(order.node,amount.node,fee.node,btn('정산서 대조 실행',c.run(async()=>{const mapping={order:Number(value(order)),amount:Number(value(amount)),fee:value(fee)===''?'':Number(value(fee))};mappingRevision=(await c.post('/api/pos/delivery-mapping?channel='+value(channel),{revision:mappingRevision,headers,mapping})).revision;const system=(await c.api('/api/pos/delivery-orders?'+new URLSearchParams({from:value(from),to:value(to)}))).filter(r=>r.body.channel.id===value(channel)&&r.body.status!=='cancelled').map(r=>({platformOrderId:r.body.delivery.platformOrderId,totalMinor:r.body.finance.payableMinor,feeMinor:r.commission.feeMinor===null?null:r.commission.feeMinor+r.commission.feeVatMinor})),result=reconcileStatement(system,rows,mapping),labels={match:'일치',difference:'금액 차이',missing_system:'시스템에 없음',missing_statement:'정산서에 없음',invalid:'오류'};view.append(table(['플랫폼 주문번호','결과','시스템 금액','정산서 금액','수수료'],result.map(r=>[r.id,labels[r.status]+(r.feeUnconfigured?' · 수수료율 입력 필요':''),r.systemMinor==null?'—':money(r.systemMinor),r.statementMinor==null?'—':money(r.statementMinor),r.feeMinor==null?'—':money(r.feeMinor)])),btn('대조 CSV 다운로드',()=>downloadCSV('reconciliation.csv',['주문번호','결과','시스템 THB','정산서 THB','수수료 THB'],result.map(r=>[r.id,labels[r.status],r.systemMinor==null?'':r.systemMinor/100,r.statementMinor==null?'':r.statementMinor/100,r.feeMinor==null?'':r.feeMinor/100]))))})));}catch(e){view.textContent=e.message}}}

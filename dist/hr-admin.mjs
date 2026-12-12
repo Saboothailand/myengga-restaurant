@@ -72,7 +72,7 @@ async function employeeEditor(c,e,refresh,accountCode=''){const existing=!!e;e=e
  state.input.addEventListener('change',updatePasswordRequirement);
  updatePasswordRequirement();
  form.append(code.node,name.node,state.node,password.node,role.node,photoEditor.node,el('h3','급여 기본 설정'));
- const ep={...employeeProfileDefaults(),...e.profile},extra={phone:field('전화번호',ep.phone,'tel'),language:select('사용 언어',[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']],ep.language),bankName:field('은행명',ep.bankName),bankAccount:field('계좌번호',ep.bankAccount),bankHolder:field('예금주',ep.bankHolder),workPermitExpiry:field('워크퍼밋 만료일',ep.workPermitExpiry,'date')};
+ const ep={...employeeProfileDefaults(),...e.profile},extra={phone:field('전화번호',ep.phone,'tel'),language:select('사용 언어',[['ko','한국어'],['th','ไทย'],['en','English'],['my','미얀마어']],ep.language),bankName:field('은행명',ep.bankName),bankAccount:field('계좌번호',ep.bankAccount),bankHolder:field('예금주',ep.bankHolder),workPermitExpiry:field('워크퍼밋 만료일',ep.workPermitExpiry,'date')};
  const off=el('fieldset');off.append(el('legend','주 휴무 요일'));['일','월','화','수','목','금','토'].forEach((day,i)=>{const l=el('label'),cb=el('input');cb.type='checkbox';cb.value=i;cb.checked=ep.weeklyOff.includes(i);l.append(cb,el('span',day));off.append(l)});
  form.append(...Object.values(extra).map(f=>f.node),off);
  const taxMode=select('원천징수 방식',[['none','없음'],['fixed','정액 THB'],['percent','비율 %']],p.withholding?.mode||'none'),taxValue=field('원천징수 값',p.withholding?.value||0,'number');taxValue.input.min=0;taxValue.input.step='.01';form.append(taxMode.node,taxValue.node);
