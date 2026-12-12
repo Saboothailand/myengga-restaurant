@@ -2,7 +2,7 @@
 
 # 명가 · 식당 웹사이트
 
-운영 예정 도메인: https://myengga.m31.app
+공식 도메인: https://myeong-ga.com · 기존 주소: https://myengga.m31.app
 
 - 공개 페이지: `/ko`, `/th`, `/en`.
 - 차림표: `/{언어}/menu`, `/{언어}/menu/beef` 등 영문 slug. 최초 HTML에도 메뉴·가격 표시.

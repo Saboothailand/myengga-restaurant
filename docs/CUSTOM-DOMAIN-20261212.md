@@ -25,3 +25,14 @@
 공식 연결 방식 참고: [Cloudflare Workers Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
 로컬 검증 완료: 전용6개 포함 전체183개 테스트 통과, Worker dry-run·JS 구문·공백 검사 통과. 로컬 설치 생성기는 PUBLIC_ORIGIN도 localhost로 재정의해 운영 도메인으로 로컬 미리보기 링크가 향하지 않게 했다. 운영 데이터·비밀값·인증키 변경 없음.
+
+## 실제 적용·접속 검증
+
+- 기능 소스커밋 `1f76300` 푸시·배포 완료. Worker버전 `2bb19372-ba5b-486e-b86e-0293415b7b14`.
+- 기존Worker에3개 도메인 모두 enabled, 인증서 설정 존재: `myengga.m31.app`, `myeong-ga.com`, `www.myeong-ga.com`.
+- 2026-12-12 10:55 UTC 공개서버 요청31개 검사 통과. 인증서 검증을 끄지 않고 HTTPS로 확인했다. apex와www 공개A레코드도 정상 조회.
+- 새주소 루트301→/th, ko/en/th 홈페이지·메뉴·메뉴북200, 각 canonical이새주소. www308경로·쿼리 보존 및HTTP→HTTPS확인.
+- 메뉴북16쪽·마지막예약폼·검은테마, 이미지와다운로드URL의새주소확인. PDFSHA `5ea7aba045c289689726af5f1745e9d1066cb1c3acc34a68d8f8e46c561b2c74` 일치.
+- 기존주소200유지, 구/신주소메뉴JSON완전일치. 사이트맵·robots·llms 새공식주소확인.
+- 관리자·주방레시피·주문·캐시어HTML200, 비인증관리자API401, 잘못된Origin쓰기는403, 새주소동일Origin로그아웃204. 실제 사용자 세션·주문·예약·이메일을 생성하거나 변경하지 않음.
+- 새주소CSS·육회/보쌈원본 이미지의실제바이트가 배포본과같음. 실제휴대폰UI조작·물리인쇄는이접속검증에포함하지않음.

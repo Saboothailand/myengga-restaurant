@@ -3,7 +3,7 @@
 ## 먼저 확인
 
 - 저장소: https://github.com/Saboothailand/myengga-restaurant.git · main
-- 운영: https://myengga.m31.app · 관리자 `/admin` · 주문 `/order` · 캐시어 `/cashier`
+- 운영: https://myeong-ga.com (기존 https://myengga.m31.app 유지) · 관리자 `/admin` · 주문 `/order` · 캐시어 `/cashier`
 - 기존 회사·Worker·D1·R2·도메인은 `wrangler.json` 기준으로 유지. 신규 리소스를 만들지 않는다.
 - 이전 기능 배포: d451c5c, 운영 검증 aed362a, Worker `51e6eaac-c782-4481-a99f-1d62fe672fde`. 이 설치 패키지의 정확한 소스 커밋·마지막 배포 정보는 패키지의 `MANIFEST.json`을 읽는다.
 
@@ -61,3 +61,7 @@ npm run dev
 주문 계정은 인증만 별도로 보유하며, 동일 직원코드 HR 카드의 이름·사진·근무/급여 관리 및 직원별 주문 이력에 연결됩니다. 카드 등록 전 주문도 코드로 조회하며 등록 후 주문/추가 품목에는 HR ID를 스냅샷으로 보존합니다. 직원관리에서 미등록 주문 계정을 선택하여 직원카드를 등록할 수 있습니다. HR 급여/사진은 주문 로그인 응답에 노출하지 않습니다.
 
 관리자 테이블관리에서 층을 추가/삭제하며 주문 화면과 공유합니다. 층의 테이블을 먼저 정리한 후 삭제하고, 삭제 자료는 보관함에서 복원합니다. 층/테이블 추가·삭제 시 확인창과 자동 갱신을 유지합니다.
+
+## 2026-12-12 공식 도메인
+
+`myeong-ga.com`과 `www.myeong-ga.com`을 기존 `m31-myengga` Worker에 연결했다. www는 apex HTTPS로308하며 기존 m31.app주소도 유지한다. `PUBLIC_ORIGIN=https://myeong-ga.com`은 공개 canonical·메뉴북·사이트맵용이다. `APP_ORIGIN=https://myengga.m31.app`은 기존 관리자 세션 암호화 문맥이므로 도메인 변경을 이유로 바꾸지 않는다. 새 주소와 기존 주소는 같은 회사·D1·R2·메뉴 데이터를 사용한다. 상세 운영 검증은 `docs/CUSTOM-DOMAIN-20261212.md`를 참조한다.
