@@ -28,6 +28,7 @@ async function menu(){
  );
  const host=node('div');
  host.id='menu-rows';
+ filters.append(button('요청 버튼 관리',async()=>{const {openRequestButtonManager}=await import('./request-button-admin.mjs');await openRequestButtonManager(api)}));
  edit.append(filters,host);
  edit.append(button('검토 CSV 번역 가져오기 · 미리보기',()=>importMenuTranslations()));
  renderMenuRows();
@@ -159,7 +160,7 @@ function editMenuProduct(category,index,source){
  },'danger'):null;
  if(remove)actions.prepend(remove);
  dialog.addEventListener('cancel',event=>{if(save.disabled)event.preventDefault()});
- form.append(overview,descriptions,variantLabelsEditor(draft),requestOptionsEditor(draft,()=>{}),error,actions);
+ form.append(overview,descriptions,variantLabelsEditor(draft),error,actions);
  form.onsubmit=async event=>{
   event.preventDefault();
   if(save.disabled)return;
@@ -169,7 +170,7 @@ function editMenuProduct(category,index,source){
   if(defaults&&draft.ko!==initial.ko){
    draft.my||=defaults.my;
    draft.description={...defaults.description,...draft.description};
-   draft.requestOptions??=menuRequests.menuRequestOptions(initial);
+
   }
   const documentState=state.documents.menu;
   category.items.splice(index,source?1:0,draft);
@@ -308,6 +309,7 @@ async function stats(){
   edit.append(node('p','muted','방문 기록을 불러오는 중…'));
   const [list,traffic,exports]=await Promise.all([api('/api/admin/stats'),api('/api/admin/traffic'),import('./admin-export.mjs')]);if(tab!=='stats')return;
   edit.replaceChildren();
+  edit.append(node('h2',null,'내부 방문 통계'),node('p','muted','Google Analytics와 별도로 명가 서버에서 직접 집계합니다.'));
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
   const controls=node('div','filters'),result=node('div');let days=30,csvRows=[];
   controls.append(select('조회 기간',[['1','오늘'],['7','최근 7일'],['30','최근 30일']],'30',v=>{days=Number(v);draw()}),button('방문 기록 새로고침',()=>render()),button('CSV 다운로드',()=>exports.downloadCSV('myengga-traffic-'+today+'-'+days+'days.csv',['집계 종류','날짜','페이지','국가','기기','횟수'],csvRows)),button('인쇄',()=>window.print()));

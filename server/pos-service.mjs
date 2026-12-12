@@ -76,7 +76,7 @@ export async function setGuestSession(env,origin,actor,{tableId,action},serviceE
  return {open:true,expires,openedAt:session.body.openedAt,printedAt:new Date().toISOString(),table:{id:table.id,floor:table.body.floor,number:table.body.number},serviceEmployee:session.body.serviceEmployee||null,url:url.href,svg:qr.createSvgTag(4,16)};
 }
 
-const kitchenLine=({id,name,variant,variantNames,quantity,note,requestOptions})=>({id,name,variant,variantNames,quantity,note,requestOptions});
+const kitchenLine=({id,name,variant,variantNames,quantity,note,requestOptions,allergy})=>({id,name,variant,variantNames,quantity,note,requestOptions,allergy});
 export function preserveKitchenBaseline(order){
  if(order.status==='confirmed'&&!order.kitchenSent)order.kitchenSent=order.lines.map(kitchenLine);
 }
@@ -89,10 +89,10 @@ export function queueKitchen(order,previous,action,at,employee=order.employee){
  if(action!=='confirm'&&!sent.length)return;
  const next=action==='cancel'?[]:order.lines.map(kitchenLine);
  const lines=kitchenDelta(sent,next);
- if(!lines.length)return;
+ const requestsChanged=action==='correct'&&(order.orderNote!==previous.orderNote||order.orderAllergy!==previous.orderAllergy);if(!lines.length&&!requestsChanged)return;
  order.kitchenSent=next;
  const tickets=order.kitchenTickets??=[];
- tickets.push({id:crypto.randomUUID(),kind:action==='confirm'&&sent.length?'Additional order':kitchenAction(action),status:'queued',at,lines,...(employee?{employee:{id:employee.id,code:employee.code||'',name:employee.name||''}}:{})});
+ tickets.push({id:crypto.randomUUID(),kind:action==='confirm'&&sent.length?'Additional order':kitchenAction(action),status:'queued',at,lines,orderNote:order.orderNote||'',orderAllergy:order.orderAllergy||'',...(employee?{employee:{id:employee.id,code:employee.code||'',name:employee.name||''}}:{})});
 }
 
 export function kitchenOrder(order){

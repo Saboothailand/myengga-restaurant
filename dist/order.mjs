@@ -1,3 +1,5 @@
+import {requestEditor,wholeRequestValue} from './request-controls.mjs';
+import {validateRequestDetails} from './request-buttons.mjs';
 import {financeAmounts} from './finance-math.mjs';
 import {menuNumber,numberedMenuName,compareMenuNumbers} from './menu-number.mjs';
 import {layoutText} from './table-layout.mjs?v=20261204';
@@ -50,7 +52,7 @@ const guestEnglish={
  cashierWait:'Waiting for the cashier to confirm',addon:'Add another order',sending:'Submitting…',refresh:'Refresh',
  orderChanged:'The order has changed. Refresh and try again.',tooMany:'Please wait and try again.',error:'Unable to complete the request.',
 };
-let lang=sessionStorage.getItem(languageKey)||'th',step='loading',config,employee,table,existing=null,cart=[],category='0',menuQuery='',requestId=crypto.randomUUID(),floor=1,busy=false,draftRevision=0,cartSave=Promise.resolve();
+let lang=sessionStorage.getItem(languageKey)||'th',step='loading',config,employee,table,existing=null,cart=[],category='0',menuQuery='',requestId=crypto.randomUUID(),floor=1,busy=false,draftRevision=0,cartSave=Promise.resolve(),orderRequests={},wholeEditor=null;
 const root=document.querySelector('#order-screen'),message=document.querySelector('#order-message'),dialog=document.querySelector('#quantity-dialog'),language=document.querySelector('#order-language');
 const index=()=>({ko:0,th:1,my:2})[lang],t=k=>(lang==='en'?(guestEnglish[k]??messages[k]?.[1]):messages[k]?.[index()])||k,el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n},button=(text,fn,cls='')=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
 const floorLabel=n=>lang==='en'?'Floor '+n:n===1||n===2?t('floor'+n):[n+'층','ชั้น '+n,'အထပ် '+n][index()];
@@ -129,8 +131,8 @@ async function load(){
   if(!(initial&&!guestMode&&[401,403].includes(error.status)))report(error);
  }
 }
-function draft(){if(!employee||!table)return;sessionStorage.setItem(draftKey,JSON.stringify({employee:employee.id,table:table.id,version:config.catalog.version,cart,requestId}));if(config.webCommerce){const items=structuredClone(cart),tableId=table.id,version=config.catalog.version;cartSave=cartSave.catch(()=>{}).then(async()=>{const r=await api('/api/pos/cart',{tableId,items,catalogVersion:version,revision:draftRevision});draftRevision=r.revision});cartSave.catch(report)}}
-async function pickTable(value){try{await cartSave.catch(()=>{});table=value;existing=(await api('/api/pos/table-order?table='+encodeURIComponent(table.id))).order;cart=[];requestId=crypto.randomUUID();draftRevision=0;if(config.webCommerce){const d=await api('/api/pos/cart?table='+encodeURIComponent(table.id));draftRevision=d.revision;if(d.catalogVersion===config.catalog.version)cart=d.items}else{try{const d=JSON.parse(sessionStorage.getItem(draftKey));if(d.employee===employee.id&&d.table===table.id&&d.version===config.catalog.version){cart=d.cart;requestId=d.requestId}}catch{}}step='menu';draw()}catch(e){report(e)}}
+function draft(){if(!employee||!table)return;sessionStorage.setItem(draftKey,JSON.stringify({employee:employee.id,table:table.id,version:config.catalog.version,cart,requestId,orderRequests}));try{validateRequestDetails(orderRequests,true)}catch{return}if(config.webCommerce){const items=structuredClone(cart),details=structuredClone(orderRequests),tableId=table.id,version=config.catalog.version;cartSave=cartSave.catch(()=>{}).then(async()=>{const r=await api('/api/pos/cart',{tableId,items,catalogVersion:version,revision:draftRevision,...details});draftRevision=r.revision});cartSave.catch(report)}}
+async function pickTable(value){try{await cartSave.catch(()=>{});table=value;existing=(await api('/api/pos/table-order?table='+encodeURIComponent(table.id))).order;cart=[];orderRequests={};requestId=crypto.randomUUID();draftRevision=0;if(config.webCommerce){const d=await api('/api/pos/cart?table='+encodeURIComponent(table.id));draftRevision=d.revision;if(d.catalogVersion===config.catalog.version){cart=d.items;orderRequests={orderNote:d.orderNote||'',orderAllergy:d.orderAllergy||''}}}else{try{const d=JSON.parse(sessionStorage.getItem(draftKey));if(d.employee===employee.id&&d.table===table.id&&d.version===config.catalog.version){cart=d.cart;requestId=d.requestId;orderRequests=d.orderRequests||{}}}catch{}}step='menu';draw()}catch(e){report(e)}}
 function currentVariants(){return new Map(config.catalog.categories.flatMap(c=>c.items.flatMap(m=>m.variants.map(v=>[v.id,{...v,item:m}]))))}
 function cartTotal(){const variants=currentVariants();return cart.reduce((s,x)=>s+(variants.get(x.menuId)?.priceMinor||0)*x.quantity,0)}
 function productImage(item){
@@ -183,30 +185,13 @@ function quantity(item,entry=null,entryIndex=-1){
  detail.append(options);
  productHeader.append(productImage(item),detail);
  form.append(productHeader,qty.label);
- const requestInputs=[];
- if(item.requestOptions.length){
-  const requests=el('fieldset','order-request-options');
-  requests.append(el('legend',null,t('requests')));
-  for(const option of item.requestOptions){
-   const choice=el('input');
-   choice.type='checkbox';
-   choice.value=option.id;
-   choice.checked=entry?.requestOptionIds?.includes(option.id)??false;
-   const label=el('label');
-   label.append(choice,document.createTextNode(name(option)));
-   requests.append(label);
-   requestInputs.push(choice);
-  }
-  form.append(requests);
- }
- const noteLabel=el('label');
- noteLabel.append(document.createTextNode(({ko:'주방 메모 (번역하지 않음)',th:'หมายเหตุถึงครัว (ไม่แปล)',en:'Kitchen note (not translated)',my:'မီးဖိုချောင်သို့ မှတ်ချက် (ဘာသာမပြန်ပါ)'})[lang]||'Kitchen note'));
- const note=el('textarea');note.maxLength=200;note.value=entry?.note||'';note.rows=2;noteLabel.append(note);form.append(noteLabel);
+ const requestsEditor=requestEditor({options:config.catalog.requestButtons||item.requestOptions,language:lang,initial:entry||{},guest:guestMode});form.append(requestsEditor.node);
  form.append(actions);
  form.onsubmit=event=>{
   event.preventDefault();
+  if(!requestsEditor.valid())return;
   // Keep the order API shape and preserve details on older cart entries.
-  const value={menuId:options.value,quantity:qty.input.valueAsNumber,unit:entry?.unit||'portion',note:note.value,requestOptionIds:requestInputs.filter(input=>input.checked).map(input=>input.value)};
+  const value={menuId:options.value,quantity:qty.input.valueAsNumber,unit:entry?.unit||'portion',...requestsEditor.value()};
   if(entryIndex>=0)cart[entryIndex]=value;
   else cart.push(value);
   requestId=crypto.randomUUID();
@@ -308,11 +293,13 @@ function draw(){
  }
  if(step==='cart'){
   root.append(el('h2',null,t('cart')));const variants=currentVariants();cart.forEach((x,i)=>{const v=variants.get(x.menuId);if(!v)return;const row=el('article','cart-row');row.append(el('strong',null,numberedMenuName(v.item,name(v.item.name))+(variantLabel(v)?' · '+variantLabel(v):'')),el('p',null,x.quantity+' × '+money(v.priceMinor)+' · '+money(v.priceMinor*x.quantity)));const requests=v.item.requestOptions.filter(option=>x.requestOptionIds?.includes(option.id)).map(name);
-   if(x.note)requests.push(x.note);if(requests.length)row.append(el('small',null,requests.join(' · ')));const actions=el('div','order-actions');actions.append(button(t('quantity'),()=>quantity(v.item,x,i)),button(t('remove'),()=>{cart.splice(i,1);requestId=crypto.randomUUID();draft();draw()}));row.append(actions);root.append(row)});
+   if(x.allergy)requests.push('⚠ '+x.allergy);if(x.note)requests.push(x.note);if(requests.length)row.append(el('small',null,requests.join(' · ')));const actions=el('div','order-actions');actions.append(button(t('quantity'),()=>quantity(v.item,x,i)),button(t('remove'),()=>{cart.splice(i,1);requestId=crypto.randomUUID();draft();draw()}));row.append(actions);root.append(row)});
+  if(existing?.orderAllergy)root.append(el('p','allergy-banner','⚠ '+existing.orderAllergy));
+  wholeEditor=requestEditor({options:config.catalog.requestButtons,language:lang,whole:true,guest:guestMode,initial:{note:orderRequests.orderNote,allergy:orderRequests.orderAllergy},onChange:()=>{orderRequests=wholeRequestValue(wholeEditor);requestId=crypto.randomUUID();draft()}});root.append(wholeEditor.node);
   if(!cart.length)root.append(el('p',null,t('empty')));if(existing)root.append(el('p',null,t('previous')+' '+money(existing.totalMinor)));root.append(el('p',null,t('subtotal')+' '+money(cartTotal())),el('strong','bill-total',t('total')+' '+money(existing&&!existing.finance?(existing.totalMinor+cartTotal()):financeAmounts((existing?.menuTotalMinor||0)+cartTotal(),existing?.finance?.policy||config.financePolicy).payableMinor)),button(t('back'),()=>{step='menu';draw()}));const send=button(t('confirm'),submit,'primary');send.disabled=!cart.length||busy;root.append(send);
  }
 }
-async function submit(){if(busy||!cart.length)return;busy=true;draw();message.textContent=t('sending');try{draft();await cartSave;const payload={requestId,catalogVersion:config.catalog.version,items:cart};let r;if(existing)r=await api('/api/pos/order',{...payload,id:existing.id,revision:existing.revision,action:'append'});else r=await api('/api/pos/orders',{...payload,tableId:table.id});existing=r.order;cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem(draftKey);step='success';draw()}catch(e){report(e);if(!e.sessionEnded)root.append(button(t('refresh'),async()=>{try{existing=(await api('/api/pos/table-order?table='+table.id)).order;const updated=await api('/api/pos/config');if(updated.catalog.version!==config.catalog.version){cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem(draftKey)}config=updated;draw()}catch(error){report(error)}}))}finally{busy=false;root.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+async function submit(){if(busy||!cart.length||wholeEditor&&!wholeEditor.valid())return;orderRequests=wholeRequestValue(wholeEditor);busy=true;draw();message.textContent=t('sending');try{draft();await cartSave;const payload={requestId,catalogVersion:config.catalog.version,items:cart,...orderRequests};let r;if(existing)r=await api('/api/pos/order',{...payload,id:existing.id,revision:existing.revision,action:'append'});else r=await api('/api/pos/orders',{...payload,tableId:table.id});existing=r.order;cart=[];orderRequests={};requestId=crypto.randomUUID();sessionStorage.removeItem(draftKey);step='success';draw()}catch(e){report(e);if(!e.sessionEnded)root.append(button(t('refresh'),async()=>{try{existing=(await api('/api/pos/table-order?table='+table.id)).order;const updated=await api('/api/pos/config');if(updated.catalog.version!==config.catalog.version){cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem(draftKey)}config=updated;draw()}catch(error){report(error)}}))}finally{busy=false;root.querySelectorAll('button').forEach(b=>b.disabled=false)}}
 async function logout(){try{await api(config.deviceRequired?'/api/pos/logout':'/api/pos/access/logout',{});employee=null;table=null;cart=[];sessionStorage.removeItem(draftKey);await load()}catch(e){report(e)}}
 draw();
 load();

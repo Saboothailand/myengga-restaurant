@@ -1,5 +1,5 @@
 export const requestLanguages = ['ko', 'th', 'en', 'my'];
-export const maxRequestOptions = 12;
+export const maxRequestOptions = 64;
 
 const presets = {
   'less-spicy': ['덜 맵게', 'เผ็ดน้อย', 'အစပ်လျှော့ပါ'],

@@ -1,3 +1,4 @@
+import {requestButtonPolicy,saveRequestButtons} from './request-buttons.mjs';
 import {selfAttendanceAPI} from './self-attendance.mjs';
 import {importsAPI} from './imports.mjs';
 import photoProvenance from './data/photo-provenance.json' with {type:'json'};
@@ -65,6 +66,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
   if(p==='/api/admin/mail-connection'){need(req.method==='POST',405);const d=await body(req,2048);await saveMailKey(env,d.apiKey,a.user_id);return json({ok:true})}
   if(p==='/api/admin/photo-provenance'){need(req.method==='GET',405);return json(photoProvenance)}
   if(p==='/api/admin/state'){need(req.method==='GET',405);const entries=await Promise.all(['site','menu','magazine'].map(async k=>[k,await db.document(env,k)]));return json({user:{name:a.name||a.user_id,local:!!a.local},documents:Object.fromEntries(entries),mailReady:await mailReady(env,(await seedSite(env)).settings),mailKeySaved:!!(await mailKey(env)),storage:'D1 · R2'})}
+  if(p==='/api/admin/request-buttons'){if(req.method==='GET')return json(await requestButtonPolicy(env));need(req.method==='POST',405);return json(await saveRequestButtons(env,a.user_id,await body(req,50000)))}
   if(p==='/api/admin/menu-copy'){need(req.method==='GET',405);return json({items:await menuCopy(env),categories:myCategories})}
   if(p==='/api/admin/document'){need(req.method==='PUT',405);const d=await body(req);validate(d.key,d.body);need(Number.isInteger(d.revision)&&d.revision>=0);const revision=await db.save(env,d.key,d.body,d.revision,a.user_id);return json({ok:true,revision})}
   if(p==='/api/admin/upload'){need(req.method==='POST',405);need(Number(req.headers.get('Content-Length')||0)<=8*1024*1024,413,'이미지는 8MB 이하로 올려 주세요.');const data=new Uint8Array(await req.arrayBuffer());need(data.length>8&&data.length<=8*1024*1024,413);let type,ext;if(data[0]===255&&data[1]===216&&data[2]===255){type='image/jpeg';ext='jpg'}else if(data.slice(0,8).join(',')==='137,80,78,71,13,10,26,10'){type='image/png';ext='png'}else if(new TextDecoder().decode(data.slice(0,4))==='RIFF'&&new TextDecoder().decode(data.slice(8,12))==='WEBP'){type='image/webp';ext='webp'}need(type,415,'JPG·PNG·WebP 파일만 업로드할 수 있습니다.');const key='uploads/'+crypto.randomUUID()+'.'+ext;await env.MEDIA.put(key,data,{httpMetadata:{contentType:type,cacheControl:'public,max-age=31536000,immutable'}});return json({url:'/media/'+key},201)}

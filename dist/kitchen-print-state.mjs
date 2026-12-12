@@ -2,7 +2,7 @@
 const fail=message=>{const e=new Error(message);e.status=409;throw e};
 export function kitchenDelta(sent,next){
  const a=new Map(sent.map(l=>[l.id,l])),b=new Map(next.map(l=>[l.id,l]));
- return [...new Set([...a.keys(),...b.keys()])].flatMap(id=>{const quantity=(b.get(id)?.quantity||0)-(a.get(id)?.quantity||0);return quantity?[{...(b.get(id)||a.get(id)),quantity}]:[]});
+ return [...new Set([...a.keys(),...b.keys()])].flatMap(id=>{const quantity=(b.get(id)?.quantity||0)-(a.get(id)?.quantity||0);if(quantity)return [{...(b.get(id)||a.get(id)),quantity}];const old=a.get(id),next=b.get(id);return old&&next&&JSON.stringify([old.note,old.allergy,old.requestOptions])!==JSON.stringify([next.note,next.allergy,next.requestOptions])?[{...next,quantity:0,requestOnly:true}]:[]});
 }
 export function applyBrowserPrintAction(input,{action,jobId,clientId,result,fontVerified,reprint=false,owner,at}){
  const ticket=structuredClone(input);

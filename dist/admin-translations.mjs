@@ -831,6 +831,19 @@ Object.assign(messages,{
  '선택 해제':{ko:'선택 해제',en:'Clear selection',th:'ยกเลิกการเลือก'},
  '검색 결과가 없습니다.':{ko:'검색 결과가 없습니다.',en:'No matching items.',th:'ไม่พบรายการที่ตรงกัน'}
 });
+Object.assign(messages,{
+ '요청 버튼 관리':{ko:'요청 버튼 관리',en:'Request buttons',th:'จัดการปุ่มคำขอ'},
+ '모든 메뉴에 같은 요청 버튼을 표시합니다. 가격은 추가되지 않습니다.':{ko:'모든 메뉴에 같은 요청 버튼을 표시합니다. 가격은 추가되지 않습니다.',en:'The same request buttons appear for every item. There is no extra charge.',th:'แสดงปุ่มคำขอเหมือนกันทุกเมนู ไม่มีค่าใช้จ่ายเพิ่ม'},
+ '위로':{ko:'위로',en:'Move up',th:'เลื่อนขึ้น'},'아래로':{ko:'아래로',en:'Move down',th:'เลื่อนลง'},
+ '버튼 추가':{ko:'버튼 추가',en:'Add button',th:'เพิ่มปุ่ม'},'요청 버튼 저장':{ko:'요청 버튼 저장',en:'Save request buttons',th:'บันทึกปุ่มคำขอ'},
+ '4개 언어 이름을 모두 입력하세요.':{ko:'4개 언어 이름을 모두 입력하세요.',en:'Enter names in all four languages.',th:'กรอกชื่อให้ครบทั้ง 4 ภาษา'},
+ '요청 버튼을 저장할까요?':{ko:'요청 버튼을 저장할까요?',en:'Save request buttons?',th:'บันทึกปุ่มคำขอหรือไม่?'},
+ '요청 버튼을 저장했습니다.':{ko:'요청 버튼을 저장했습니다.',en:'Request buttons saved.',th:'บันทึกปุ่มคำขอแล้ว'},
+ '알레르기':{ko:'알레르기',en:'Allergy',th:'แพ้อาหาร'},'전체 메모':{ko:'전체 메모',en:'Order note',th:'หมายเหตุทั้งออเดอร์'},
+});
+Object.assign(messages,{'수량·요청 수정 · 비밀번호 승인':{ko:'수량·요청 수정 · 비밀번호 승인',en:'Edit quantity / requests · password approval',th:'แก้ไขจำนวน / คำขอ · อนุมัติด้วยรหัสผ่าน'}});
+Object.assign(messages,{'내부 방문 통계':{ko:'내부 방문 통계',en:'Internal visit statistics',th:'สถิติการเข้าชมภายใน'},'Google Analytics와 별도로 명가 서버에서 직접 집계합니다.':{ko:'Google Analytics와 별도로 명가 서버에서 직접 집계합니다.',en:'Collected directly by the Myeongga server, independently of Google Analytics.',th:'รวบรวมโดยเซิร์ฟเวอร์มยองกาโดยตรง แยกจาก Google Analytics'}});
+Object.assign(messages,{'표시':{ko:'표시',en:'Visible',th:'แสดง'},'숨김':{ko:'숨김',en:'Hidden',th:'ซ่อน'}});
 export function translateAdminText(source,language){
  if(typeof source!=='string')return source;
  const key=source.trim();
