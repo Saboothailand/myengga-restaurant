@@ -244,3 +244,18 @@ body>main,body>section,body>footer{min-width:0;max-width:100%}
  .visit-info,.visit-details,.greeting-copy,.news-card-body{overflow-wrap:anywhere}
  .restaurant-guide-table{table-layout:fixed;max-width:100%}
 }
+
+/* Keep the reservation form inside narrow viewports, including iOS date inputs. */
+#reserve-dialog{min-width:0;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior-x:none}
+#reserve-dialog #booking-form,#reserve-dialog #booking-form label,#reserve-dialog #booking-form fieldset,#reserve-dialog .calendar{min-width:0;max-width:100%;box-sizing:border-box}
+#reserve-dialog #booking-form input,#reserve-dialog #booking-form select,#reserve-dialog #booking-form textarea{min-width:0;min-inline-size:0;max-width:100%;box-sizing:border-box}
+#reserve-dialog #booking-date{display:block;width:100%;inline-size:100%;-webkit-appearance:none;appearance:none}
+#reserve-dialog #booking-date::-webkit-date-and-time-value{min-width:0;text-align:left}
+#reserve-dialog .booking-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#reserve-dialog .calendar-week,#reserve-dialog .calendar-days{grid-template-columns:repeat(7,minmax(0,1fr))}
+#reserve-dialog .calendar-head>*{min-width:0}
+#reserve-dialog .calendar-days button{min-width:0;padding-inline:0}
+#reserve-dialog #booking-form label,#reserve-dialog #booking-status{overflow-wrap:anywhere}
+@media(max-width:480px){#reserve-dialog:not(.image-dialog){width:calc(100% - 24px);max-width:calc(100% - 24px)}#reserve-dialog #booking-form input,#reserve-dialog #booking-form select,#reserve-dialog #booking-form textarea{font-size:16px}}
+/* Embedded reservations retain the full page width inside the menu book. */
+.reservation-embed #reserve-dialog:not(.image-dialog){width:100%;max-width:100%}
