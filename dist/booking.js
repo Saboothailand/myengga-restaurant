@@ -55,7 +55,7 @@ if(new URLSearchParams(location.search).get("reserve")==="1")document.querySelec
 
 if(new URLSearchParams(location.search).get('reservation_embed')==='1'){
  const dialog=document.querySelector('#reserve-dialog');
- const logo=document.createElement('img');logo.src='/assets/myeongga-calligraphy-gold.svg';logo.alt='명가 · Myeong Ga';logo.className='reservation-book-logo';dialog.prepend(logo);
+ const logo=document.createElement('img');logo.src='/assets/myeongga-calligraphy-gold.svg';logo.alt=window.i18n.t('명가 · Myeong Ga');logo.className='reservation-book-logo';dialog.prepend(logo);
  const language=window.__MG_PAGE?.language||document.documentElement.lang;
  dialog.querySelector('h2').textContent=({ko:'방문 예약하기',en:'Reserve a Table',th:'จองโต๊ะ'})[language]||'Reserve a Table';
  const preview=dialog.querySelector('.seat-preview'),details=document.createElement('details'),summary=document.createElement('summary');

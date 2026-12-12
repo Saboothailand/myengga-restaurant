@@ -1241,8 +1241,8 @@
   },
   "명가 · Myeong Ga": {
     "ko": "명가 · Myeong Ga",
-    "en": "Myeong Ga",
-    "th": "มยองกา · Myeong Ga"
+    "th": "มยองกา · Myeong Ga",
+    "en": "Myeongga"
   },
   "대중교통": {
     "ko": "대중교통",
@@ -1728,5 +1728,85 @@
     "th": "ขยาย",
     "en": "Zoom in",
     "ko": "확대"
+  },
+  "3층 다목적 룸": {
+    "ko": "3층 다목적 룸",
+    "th": "ห้องอเนกประสงค์ชั้น 3",
+    "en": "Third-floor multipurpose room"
+  },
+  "명가 2층 룸 실제 사진": {
+    "ko": "명가 2층 룸 실제 사진",
+    "th": "ภาพห้องชั้น 2 ของร้านมยองกา",
+    "en": "Myeongga second-floor room"
+  },
+  "명가 3층 다목적 룸 실제 사진": {
+    "ko": "명가 3층 다목적 룸 실제 사진",
+    "th": "ภาพห้องอเนกประสงค์ชั้น 3 ของร้านมยองกา",
+    "en": "Myeongga third-floor multipurpose room"
+  },
+  "룸 사진 4장 보기": {
+    "ko": "룸 사진 4장 보기",
+    "th": "ดูรูปห้องทั้ง 4 รูป",
+    "en": "View 4 room photos"
+  },
+  "가족 식사부터 회식과 단체 모임까지. 공간을 연결해 다양하게 이용하는 3층 룸.": {
+    "ko": "가족 식사부터 회식과 단체 모임까지. 공간을 연결해 다양하게 이용하는 3층 룸.",
+    "th": "ห้องชั้น 3 สำหรับมื้ออาหารครอบครัว งานเลี้ยงบริษัท และกลุ่ม สามารถเชื่อมพื้นที่ให้เหมาะกับการใช้งานได้",
+    "en": "A flexible third-floor space for family meals, company dinners and group gatherings, with connecting rooms."
+  },
+  "시": {
+    "ko": "시",
+    "th": "ชั่วโมง",
+    "en": "Hour"
+  },
+  "분": {
+    "ko": "분",
+    "th": "นาที",
+    "en": "Minute"
+  },
+  "한국어": {
+    "ko": "한국어",
+    "th": "ภาษาเกาหลี",
+    "en": "Korean"
+  },
+  "3층 다목적 룸 사진 1": {
+    "ko": "3층 다목적 룸 사진 1",
+    "th": "ห้องอเนกประสงค์ชั้น 3 รูปที่ 1",
+    "en": "Third-floor multipurpose room photo 1"
+  },
+  "명가 3층 다목적 룸 사진 1": {
+    "ko": "명가 3층 다목적 룸 사진 1",
+    "th": "ภาพห้องอเนกประสงค์ชั้น 3 ของร้านมยองกา รูปที่ 1",
+    "en": "Myeongga third-floor multipurpose room photo 1"
+  },
+  "3층 다목적 룸 사진 2": {
+    "ko": "3층 다목적 룸 사진 2",
+    "th": "ห้องอเนกประสงค์ชั้น 3 รูปที่ 2",
+    "en": "Third-floor multipurpose room photo 2"
+  },
+  "명가 3층 다목적 룸 사진 2": {
+    "ko": "명가 3층 다목적 룸 사진 2",
+    "th": "ภาพห้องอเนกประสงค์ชั้น 3 ของร้านมยองกา รูปที่ 2",
+    "en": "Myeongga third-floor multipurpose room photo 2"
+  },
+  "3층 다목적 룸 사진 3": {
+    "ko": "3층 다목적 룸 사진 3",
+    "th": "ห้องอเนกประสงค์ชั้น 3 รูปที่ 3",
+    "en": "Third-floor multipurpose room photo 3"
+  },
+  "명가 3층 다목적 룸 사진 3": {
+    "ko": "명가 3층 다목적 룸 사진 3",
+    "th": "ภาพห้องอเนกประสงค์ชั้น 3 ของร้านมยองกา รูปที่ 3",
+    "en": "Myeongga third-floor multipurpose room photo 3"
+  },
+  "3층 다목적 룸 사진 4": {
+    "ko": "3층 다목적 룸 사진 4",
+    "th": "ห้องอเนกประสงค์ชั้น 3 รูปที่ 4",
+    "en": "Third-floor multipurpose room photo 4"
+  },
+  "명가 3층 다목적 룸 사진 4": {
+    "ko": "명가 3층 다목적 룸 사진 4",
+    "th": "ภาพห้องอเนกประสงค์ชั้น 3 ของร้านมยองกา รูปที่ 4",
+    "en": "Myeongga third-floor multipurpose room photo 4"
   }
 }
