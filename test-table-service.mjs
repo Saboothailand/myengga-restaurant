@@ -38,7 +38,7 @@ test('table QR stays scoped, follows cashier approval, and records kitchen recei
   const orderPayload={requestId:crypto.randomUUID(),tableId:f.table.id,catalogVersion:config.catalog.version,items};
   await assert.rejects(()=>guest('orders',{...orderPayload,tableId:another.id}),{status:403});
   let {order}=await guest('orders',orderPayload);
-  assert.deepEqual(Object.keys(order).sort(),['id','number','revision','totalMinor']);
+  assert.deepEqual(Object.keys(order).sort(),['finance','id','menuTotalMinor','number','revision','totalMinor']);
   assert.deepEqual((await guest('orders',orderPayload)).order,order);
   assert.deepEqual(await cashier('kitchen'),[]);
   await assert.rejects(()=>guest('order',{id:order.id,revision:order.revision,action:'confirm'}),{status:403});

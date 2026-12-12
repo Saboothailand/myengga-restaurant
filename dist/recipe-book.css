@@ -4,3 +4,5 @@
 @media print{body:has(#recipe-book-print-area)>*:not(#recipe-book-print-area){display:none!important}body:has(#recipe-book-print-area){margin:0!important;background:#fff!important}#recipe-book-print-area{display:block!important;padding:0!important;margin:0!important;width:210mm!important}#recipe-book-print-area .rb-sheet{width:210mm!important;height:297mm!important;box-shadow:none!important;transform:none!important;margin:0!important;break-after:page;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}#recipe-book-print-area .rb-sheet:last-child{break-after:auto;page-break-after:auto}}
 
 .recipe-book-preview.rb-fullsize{display:block;overflow-x:auto}.recipe-book-preview.rb-fullsize .rb-sheet{margin:0 auto 24px}
+
+.rb-sheet{font-family:RecipeArchive,RecipeArchive-th,RecipeArchive-my,sans-serif}

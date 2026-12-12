@@ -80,6 +80,7 @@ function draw(){
  $('completed').textContent=t('completed')+' '+tickets.filter(t=>t.status==='printed').length;
  $('tickets').replaceChildren(...selected.map(t=>{
   const card=el('article');card.className='ticket'+(['failed','unknown'].includes(t.printState)?' error':'')+(/Correction|Cancellation/.test(t.kind)?' urgent':'');
+  if(t.delivery){const channel=el('h2',(t.channel?.name||'')+' · '+t.delivery.platformOrderId);channel.style.borderLeft='6px solid '+(t.channel?.color||'#555');card.append(channel,el('p',({ko:'배달',th:'จัดส่ง',en:'DELIVERY',my:'ပို့ဆောင်ရန်'})[language]));}
   card.append(el('h2',t.number+' · '+kitchenText(t.kind==='Order'?'New':t.kind==='Additional order'?'Addition':t.kind,language)),el('p',kitchenText('table',language,{floor:t.table?.floor||'',table:t.table?.number||'',time:t.orderedAt||t.at})));
   for(const line of t.lines){const text=[line.quantity+' × '+(line.name?.[language]||line.name?.ko||line.name?.en||line.name?.th||line.name?.my||''),(line.variantNames?.[language]||line.variantNames?.ko||line.variantNames?.en||line.variantNames?.th||line.variantNames?.my||''),...(line.requestOptions||[]).map(o=>(o[language]||o.ko||o.en||o.th||o.my||'')),line.note].filter(Boolean).join('\n');card.append(el('p',text))}
   if(t.fontVerified===false)card.append(el('p',kitchenText('font',language)));

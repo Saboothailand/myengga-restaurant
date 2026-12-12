@@ -1,3 +1,4 @@
+import {recipeLabel} from './recipe-languages.mjs';
 import {recipeText,recipeDate,timingText,partLabel,TASTE} from './recipe-reading.mjs?v=20261211-m-codes';
 export const BOOK_SIZE={width:595.276,height:841.89};
 const COLORS={ink:'#242d29',muted:'#69756c',green:'#294f41',gold:'#aa8751',line:'#dce2db',pale:'#f2f5f0',white:'#ffffff'};
@@ -6,13 +7,14 @@ export function bookLines(value,width,size,measure=fallbackMeasure){
  const result=[];
  for(const paragraph of String(value??'').normalize('NFC').replace(/\r/g,'').split('\n')){
   if(!paragraph){result.push('');continue}let line='';
-  for(const c of paragraph){if(line&&measure(line+c,size)>width){const space=line.lastIndexOf(' ');if(space>line.length*.45){result.push(line.slice(0,space));line=line.slice(space+1)+c}else{result.push(line);line=c}}else line+=c}
+  const segments=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(paragraph)].map(s=>s.segment):[...paragraph];
+  for(const c of segments){if(line&&measure(line+c,size)>width){const space=line.lastIndexOf(' ');if(space>line.length*.45){result.push(line.slice(0,space));line=line.slice(space+1)+c}else{result.push(line);line=c}}else line+=c}
   result.push(line);
  }
  return result;
 }
 export function recipeBook(data,options={}){
- const language=options.language==='en'?'en':'ko',en=language==='en',t=(ko,english)=>en?english:ko,measure=options.measure||fallbackMeasure;
+ const language=['ko','th','en','my'].includes(options.language)?options.language:'ko',en=language==='en',t=(ko,english)=>recipeLabel(ko,language,english),measure=options.measure||fallbackMeasure;
  const title=recipeText(options.title||data.title,language)||t('레시피','Recipe'),code=String(options.code||data.code||'').replace(/^R(?=\d+$)/,'M-'),revision=options.revision??data.revision??'',date=recipeDate(options.date||data.updatedAt,language),edition=options.edition==='confirmed'?t('확정 레시피','Approved recipe'):t('저장 레시피','Saved recipe');
  const pages=[],L=59,R=553,W=R-L,BOTTOM=779;let page,y;
  const add=(type,props)=>{const item={type,...props};if(typeof item.text==='string')item.text=item.text.normalize('NFC');page.items.push(item);return item};
@@ -69,11 +71,11 @@ export function recipeBook(data,options={}){
  }
  if(options.cover===false&&data.images?.length){heading(t('완성 사진','Finished dish'));for(const src of data.images)photo(src,220)}
  else if((data.images||[]).length>1){heading(t('추가 완성 사진','More finished photos'));for(const src of data.images.slice(1))photo(src,220)}
- const notes=Array.isArray(data.kitchenNotes)?data.kitchenNotes:(recipeText(data.note,language)?[recipeText(data.note,language)]:[]);
+ const notes=Array.isArray(data.kitchenNotes)?data.kitchenNotes.map((n,i)=>recipeText(data.kitchenNotesI18n?.[i]||{ko:n},language)):(recipeText(data.note,language)?[recipeText(data.note,language)]:[]);
  heading(t('주방 메모','Kitchen notes'));if(notes.length)for(const [i,note] of notes.entries())paragraph((i+1)+'. '+note);else paragraph(t('등록된 메모가 없습니다.','No kitchen notes recorded.'),{color:COLORS.muted});
  heading(t('맛의 평가','Taste evaluation'),t('종합: 높을수록 좋은 평가 / 각 맛: 높을수록 강함','Overall: higher is better / Each taste: higher is stronger'));
  const tasteEnglish=['Overall taste','Saltiness','Sweetness','Spiciness','Umami','Blandness','Greasiness'];
- for(const [i,[key,label]] of TASTE.entries()){ensure(30);textLine(en?tasteEnglish[i]:label,L+9,y,11);textLine(data.tasting?.[key]==null?t('미평가','Not rated'):data.tasting[key]+' / 10',R-100,y,11,COLORS.green);y+=28;add('line',{x:L,y:y-7,w:W,color:COLORS.line})}
+ for(const [i,[key,label]] of TASTE.entries()){ensure(30);textLine(recipeLabel(label,language,tasteEnglish[i]),L+9,y,11);textLine(data.tasting?.[key]==null?t('미평가','Not rated'):data.tasting[key]+' / 10',R-100,y,11,COLORS.green);y+=28;add('line',{x:L,y:y-7,w:W,color:COLORS.line})}
  if(data.tasting?.note){y+=10;paragraph(data.tasting.note,{gap:15})}
  ensure(90);y+=12;textLine(t('인쇄 후 기록','Printed copy notes'),L,y,10,COLORS.muted);y+=29;for(let i=0;i<2;i++){add('line',{x:L,y,w:W,color:COLORS.line});y+=23}
  for(const [i,p] of pages.entries()){

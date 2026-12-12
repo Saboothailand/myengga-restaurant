@@ -1,3 +1,4 @@
+import {openDelivery} from './delivery-admin.mjs';
 import {mountSales} from './sales-admin.mjs';
 import {mountOrderBoard} from './pos-admin.mjs?v=20261212-table-slip';
 import {mountGuestTables,mountKitchen} from './table-service.mjs?v=20261212-table-slip';
@@ -9,7 +10,7 @@ const views={
  service:{title:'Table QR sessions',mount:mountGuestTables},
  kitchen:{title:'Kitchen orders',mount:mountKitchen},
 };
-let view='orders';
+let view=location.hash==='#delivery'?'delivery':'orders';views.delivery={title:'배달 주문',mount:async options=>{const {context}=await import('./pos-admin.mjs');await openDelivery(context(options))}};const deliveryTab=document.createElement('button');deliveryTab.type='button';deliveryTab.textContent='배달 주문';deliveryTab.dataset.deskView='delivery';document.querySelector('[data-desk-view]')?.parentElement.append(deliveryTab);
 async function board(){
  const current=view,{title,mount}=views[current];
  form.hidden=true;logout.hidden=false;status.textContent='';

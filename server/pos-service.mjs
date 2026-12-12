@@ -97,7 +97,7 @@ export function queueKitchen(order,previous,action,at,employee=order.employee){
 
 export function kitchenOrder(order){
  const {number,table,date,time,kitchenTickets,employee}=order;
- return kitchenTickets?.map(ticket=>({...ticket,number,table,employee:ticket.employee||employee,orderedAt:[date,time].filter(Boolean).join(' ')}))||[];
+ return kitchenTickets?.map(ticket=>({...ticket,...(order.delivery?{channel:order.channel,delivery:order.delivery}:{}),number,table,employee:ticket.employee||employee,orderedAt:[date,time].filter(Boolean).join(' ')}))||[];
 }
 
 export async function listKitchen(env){

@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
 import worker from '../server/worker.mjs';
 class Element {
- constructor(tag,owner){this.tagName=tag;this.ownerDocument=owner;this.children=[];this.attrs={};this.style={};this.className='';this.value='';this._text='';this.listeners={};this.classList={add:(...xs)=>{this.className+=' '+xs.join(' ')}};}
+ constructor(tag,owner){this.tagName=tag;this.ownerDocument=owner;this.children=[];this.attrs={};this.dataset={};this.style={};this.className='';this.value='';this._text='';this.listeners={};this.classList={add:(...xs)=>{this.className+=' '+xs.join(' ')}};}
  set textContent(v){this._text=String(v);this.children=[]}get textContent(){return this._text+this.children.map(x=>typeof x==='string'?x:x.textContent).join(' ')}
  append(...nodes){for(const n of nodes){if(typeof n!=='string')n.parentElement=this;this.children.push(n)}}
  replaceChildren(...nodes){this._text='';this.children=[];this.append(...nodes)}
@@ -34,6 +34,11 @@ export async function editorDOM(env,{pathname='/admin/recipes',search='',fetchHo
  }};
  const context=vm.createContext(sandbox);
  async function module(file,vars){const source=(await readFile('dist/'+file,'utf8')).replace(/^import .*;\n/gm,'').replace(/export /g,'');return vm.runInContext('(()=>{'+source+';return {'+vars.join(',')+'}})()',context)}
+ Object.assign(sandbox,await module('recipe-languages.mjs',['missingCounts','translatableFields','translated','recipeLabel']));
+ Object.assign(sandbox,await module('operations-i18n.mjs',['ot']));
+ Object.assign(sandbox,await module('import-schema.mjs',['importSchemas','parseCSV']));
+ Object.assign(sandbox,await module('admin-export.mjs',['downloadCSV']));
+ Object.assign(sandbox,await module('csv-import.mjs',['importButton','openImport']));
  Object.assign(sandbox,await module('recipe-costing.mjs',['recipeCostSummary']));
  Object.assign(sandbox,await module('recipe-reading.mjs',['recipeReading','recipeDate','TASTE','recipeText','tastingView','timingText','partLabel']));
  Object.assign(sandbox,await module('recipe-book-layout.mjs',['recipeBook']));
@@ -41,5 +46,5 @@ export async function editorDOM(env,{pathname='/admin/recipes',search='',fetchHo
  Object.assign(sandbox,await module('recipe-print.mjs',['recipePrintButton','renderBookPages']));
  const source=(await readFile(mode==='kitchen'?'dist/recipes.mjs':'dist/recipes-admin.mjs','utf8')).replace(/^import .*;\n/gm,'').replace(/\n(?:render\(\);)?load\(\);\s*$/,'');vm.runInContext(source,context);
  const run=code=>vm.runInContext(code,context);await run('load()');
- return {async waitFor(code){const until=Date.now()+3000;while(!run(code)){if(Date.now()>until)throw new Error('UI condition timed out: '+code);await new Promise(resolve=>setTimeout(resolve,5))}},run,document,window,location,notices,confirms,requests,listeners,get printCount(){return printCount},root:document.querySelector(mode==='kitchen'?'#root':'#rc-root'),setChoice(v){choice=v},setGate(v){gate=v},buttons(text,parent=document.body){return parent.querySelectorAll('button').filter(b=>b.textContent===text)},click(text,parent=document.body){const bs=this.buttons(text,parent);if(bs.length!==1)throw new Error(`Expected 1 '${text}', found ${bs.length}`);return bs[0].onclick()},input(el,value){el.value=String(value);return el.oninput?.()},select(el,value){el.value=String(value);return el.onchange?.()},field(label,parent=document.body){const found=parent.querySelectorAll('label').find(l=>l.children[0]===label);if(!found)throw new Error('Missing label '+label);return found.children.find(n=>typeof n!=='string')},async reload(){await run('editing=null;load()')}};
+ return {async waitFor(code){const until=Date.now()+3000;while(!run(code)){if(Date.now()>until)throw new Error('UI condition timed out: '+code);await new Promise(resolve=>setTimeout(resolve,5))}},run,document,window,location,notices,confirms,requests,listeners,get printCount(){return printCount},root:document.querySelector(mode==='kitchen'?'#root':'#rc-root'),setChoice(v){choice=v},setGate(v){gate=v},buttons(text,parent=document.body){return parent.querySelectorAll('button').filter(b=>(b.textContent===text||b.attrs['data-recipe-language']&&b.textContent.startsWith(text+' · ')))},click(text,parent=document.body){const bs=this.buttons(text,parent);if(bs.length!==1)throw new Error(`Expected 1 '${text}', found ${bs.length}`);return bs[0].onclick()},input(el,value){el.value=String(value);return el.oninput?.()},select(el,value){el.value=String(value);return el.onchange?.()},field(label,parent=document.body){const found=parent.querySelectorAll('label').find(l=>l.children[0]===label);if(!found)throw new Error('Missing label '+label);return found.children.find(n=>typeof n!=='string')},async reload(){await run('editing=null;load()')}};
 }

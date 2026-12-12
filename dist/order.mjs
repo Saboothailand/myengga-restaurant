@@ -1,3 +1,4 @@
+import {financeAmounts} from './finance-math.mjs';
 import {menuNumber,numberedMenuName,compareMenuNumbers} from './menu-number.mjs';
 import {layoutText} from './table-layout.mjs?v=20261204';
 const messages={
@@ -218,7 +219,7 @@ function quantity(item,entry=null,entryIndex=-1){
 }
 function draw(){
  root.dataset.step=step;
- root.replaceChildren();message.textContent='';document.documentElement.lang=lang;language.value=lang;localizeHeader();
+ root.replaceChildren();if(config?.deliveryAllowed){const deliveryLink=el('a',null,({ko:'배달 주문',th:'ออเดอร์จัดส่ง',en:'Delivery orders',my:'ပို့ဆောင်ရေး အမှာစာများ'})[lang]||'Delivery orders');deliveryLink.href='/cashier#delivery';root.append(deliveryLink);}message.textContent='';document.documentElement.lang=lang;language.value=lang;localizeHeader();
  if(step==='guest-closed'){root.append(el('h1',null,t('tableGuest')),el('p',null,t('tableClosed')));return;}
  if(step==='loading'){root.append(el('p',null,t('loading')));return}
  if(step==='pair'){
@@ -308,7 +309,7 @@ function draw(){
  if(step==='cart'){
   root.append(el('h2',null,t('cart')));const variants=currentVariants();cart.forEach((x,i)=>{const v=variants.get(x.menuId);if(!v)return;const row=el('article','cart-row');row.append(el('strong',null,numberedMenuName(v.item,name(v.item.name))+(variantLabel(v)?' · '+variantLabel(v):'')),el('p',null,x.quantity+' × '+money(v.priceMinor)+' · '+money(v.priceMinor*x.quantity)));const requests=v.item.requestOptions.filter(option=>x.requestOptionIds?.includes(option.id)).map(name);
    if(x.note)requests.push(x.note);if(requests.length)row.append(el('small',null,requests.join(' · ')));const actions=el('div','order-actions');actions.append(button(t('quantity'),()=>quantity(v.item,x,i)),button(t('remove'),()=>{cart.splice(i,1);requestId=crypto.randomUUID();draft();draw()}));row.append(actions);root.append(row)});
-  if(!cart.length)root.append(el('p',null,t('empty')));if(existing)root.append(el('p',null,t('previous')+' '+money(existing.totalMinor)));root.append(el('p',null,t('subtotal')+' '+money(cartTotal())),el('strong','bill-total',t('total')+' '+money((existing?.totalMinor||0)+cartTotal())),button(t('back'),()=>{step='menu';draw()}));const send=button(t('confirm'),submit,'primary');send.disabled=!cart.length||busy;root.append(send);
+  if(!cart.length)root.append(el('p',null,t('empty')));if(existing)root.append(el('p',null,t('previous')+' '+money(existing.totalMinor)));root.append(el('p',null,t('subtotal')+' '+money(cartTotal())),el('strong','bill-total',t('total')+' '+money(existing&&!existing.finance?(existing.totalMinor+cartTotal()):financeAmounts((existing?.menuTotalMinor||0)+cartTotal(),existing?.finance?.policy||config.financePolicy).payableMinor)),button(t('back'),()=>{step='menu';draw()}));const send=button(t('confirm'),submit,'primary');send.disabled=!cart.length||busy;root.append(send);
  }
 }
 async function submit(){if(busy||!cart.length)return;busy=true;draw();message.textContent=t('sending');try{draft();await cartSave;const payload={requestId,catalogVersion:config.catalog.version,items:cart};let r;if(existing)r=await api('/api/pos/order',{...payload,id:existing.id,revision:existing.revision,action:'append'});else r=await api('/api/pos/orders',{...payload,tableId:table.id});existing=r.order;cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem(draftKey);step='success';draw()}catch(e){report(e);if(!e.sessionEnded)root.append(button(t('refresh'),async()=>{try{existing=(await api('/api/pos/table-order?table='+table.id)).order;const updated=await api('/api/pos/config');if(updated.catalog.version!==config.catalog.version){cart=[];requestId=crypto.randomUUID();sessionStorage.removeItem(draftKey)}config=updated;draw()}catch(error){report(error)}}))}finally{busy=false;root.querySelectorAll('button').forEach(b=>b.disabled=false)}}

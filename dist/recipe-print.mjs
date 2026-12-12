@@ -1,6 +1,6 @@
 import {recipeBook} from './recipe-book-layout.mjs?v=20261211-clear-codes';
 import {loadBookAssets,bookMeasure} from './recipe-book-assets.mjs?v=20261211-clear-codes';
-export const PRINT_LANGUAGES=[['ko','한국어'],['en','English']];
+export const PRINT_LANGUAGES=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
 const node=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
 export function renderBookPages(book,assets,host,{scaled=false}={}){
  host.replaceChildren();const width=host.clientWidth||794,scale=scaled?Math.min(1,Math.max(200,width-36)/794):1;
@@ -39,7 +39,7 @@ export function recipePrintButton(data,options={}){
    const cleanup=()=>{area.remove();document.title=previousTitle;window.removeEventListener?.('afterprint',cleanup);printCleanup=null};printCleanup=cleanup;window.addEventListener('afterprint',cleanup,{once:true});window.print();
   }catch(e){printCleanup?.();document.querySelector('#recipe-book-print-area')?.remove();status.textContent='인쇄 창을 열지 못했습니다. '+e.message}finally{busy=false;print.disabled=false}};
   download.onclick=async()=>{if(busy)return;await prepare;if(!assets)return;busy=true;download.disabled=true;status.textContent='PDF를 만들고 있습니다…';try{
-   const {createBookPDF}=await import('./recipe-pdf-export.mjs?v=20261211-clear-codes'),bytes=await createBookPDF(book,assets.fontBytes,assets.images),url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),link=node('a');link.href=url;link.download=book.filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='PDF 저장을 요청했습니다. 기기의 다운로드 또는 파일 앱에서 확인하세요.';
+   const {createBookPDF}=await import('./recipe-pdf-export.mjs?v=20261211-clear-codes'),bytes=await createBookPDF(book,assets.fontBytes,assets.images,assets.scriptFonts),url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),link=node('a');link.href=url;link.download=book.filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='PDF 저장을 요청했습니다. 기기의 다운로드 또는 파일 앱에서 확인하세요.';
   }catch(e){status.textContent='PDF를 저장하지 못했습니다. '+e.message}finally{busy=false;download.disabled=false}};
  };
  return trigger;

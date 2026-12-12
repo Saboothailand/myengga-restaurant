@@ -75,3 +75,15 @@ npm run dev
 명함·메뉴 QR 재검수: 현재 버전 `20261212-cover-website-qr`. 메뉴 표지에 주소뿐 아니라 메뉴북 QR도 포함하며 `coverQr`와 `coverPreview`에 기록한다. 뒷면 명함 A/B 실제 인쇄 PDF·검토 PDF·PNG 및 인쇄 ZIP 대조 완료. 재검수에서 발견한 기존 메뉴 PDF의 QR 누락과 보완 근거는 `docs/MENU-CARD-QR-AUDIT-20261212.md`.
 
 테이블 주문 QR 출력: 직원 주문 화면에서 테이블 번호를 찾아 `테이블 QR 발급·인쇄`를 누르면 서버 시각·담당 직원 아이디/이름·테이블·주문 QR을 80mm로 출력 요청한다. 로그인 직원 자동 지정 및 캐시어의 담당 직원 선택을 지원한다. guest 인증 주체와 별도로 order.serviceEmployee를 보존하며 캐시어/주방 표시와 연결한다. 상세 동작·검증·실물 출력 한계는 docs/TABLE-QR-SLIP-20261212.md.
+
+## 관리자 4차·배달 수동 통합 · 로컬 구현
+
+이번 기능은 커밋까지만 하며 배포하지 않는다. 최신 상태/검증은 `docs/FOURTH-ADMIN-OPERATIONS-20261212.md`, `docs/DELIVERY-INTEGRATION-PHASE1-20261212.md`를 참조한다.
+
+- 직원 추가 프로필과 원천징수는 기존 employee JSON에 추가. HR 개인 암호와 주문 전용 계정은 합치지 않는다. CSV 신규 암호 자동 생성 금지.
+- CSV 가져오기 `/api/admin/import`: 미리보기/열 오류/메뉴별 덮어쓰기 승인→기존 암호화 백업→단일 DB batch+버전 이력. 양식은 docs/csv-templates. 레시피 사이즈 열이 없으므로 사장님 결정대로 첫 variant만 재료 교체, 다른 사이즈 유지, 확정 release는 건드리지 않음.
+- recipe steps/content/part names/kitchenNotesI18n에 4개 언어. 기존 문자열도 보존. PDF는 전체 KO/TH/MY TrueType 글꼴을 포함해야 하며 subset으로 바꾸면 빈 글자가 재발할 수 있다. 글꼴 출처 문서/보존 테스트 유지.
+- VAT 기본 포함7%, 서비스 기본 꺼짐0%. order.totalMinor 저장은 메뉴 합계 그대로, 새 finance snapshot이 청구액이다. 과거 주문 snapshot 임의 생성/재계산 금지. 공통 엔진 서비스차지는 별도 상품 항목, 배달은 서비스차지 없음. 채널 가격을 위해 매장 variant 가격을 덮지 않는다.
+- `/attendance`는 HR 개인 암호+서버 태국 시각, 승인 대기/중복 방지, 다른 직원 기록 비공개. 실제 기기 제한/자동 누진세/AI 번역 미구현.
+- `/api/pos/daily-close` 마감 후 결제 수정 잠금은 transaction guard를 제거하지 않는다. 관리자/매니저 사유 해제만 허용. 플랫폼 결제는 현금 시재에서 제외.
+- 배달은 기존 주문/주방 큐/결제/정산 사용. 채널은 매장만 기본 활성, GP/VAT 여부 미확인(null). 외부 API·웹훅/실재고 차감은 활성화하지 않는다. 취소는 기존 승인 암호와 사유를 유지한다.

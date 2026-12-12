@@ -1,3 +1,6 @@
+import {deliveryAPI} from './delivery.mjs';
+import {financeAPI,financePolicy,financeAmounts,payable,assertPaymentOpen} from './finance.mjs';
+import {employeeProfile} from './employee-profile.mjs';
 import {tableLayout,tableSnapshot} from './table-layout.mjs';
 import {guestTable,guestSessions,setGuestSession,preserveKitchenBaseline,queueKitchen,listKitchen,advanceKitchen,printBridgeEnabled,kitchenSettings} from './pos-service.mjs';
 import {floors,requireFloor,saveFloor} from './pos-floors.mjs';
@@ -20,7 +23,7 @@ async function siteAdmin(req,env){try{return await admin(req,env)}catch(e){if(e.
 async function limiter(req,env,key,max=8){await rate(env,'pos:'+await digest(dal.company(env)+'|'+key+'|'+(req.headers.get('CF-Connecting-IP')||'local')),max,900)}
 function employeeView(e){const {code,name,role,active}=e.body;return {id:e.id,revision:e.revision,code,name,role,active,employmentStatus:e.body.employmentStatus||(e.body.payroll?.endDate&&e.body.payroll.endDate<=bangkokToday()?'terminated':active?'active':'paused'),photo:employeeListPhotoUrl(code),hasPhoto:!!e.body.photo_path}}
 const adminOperator=a=>({id:a.user_id,code:'admin',name:'Site Administrator',role:'manager',admin:true});
-const adminOrderRoutes=new Set(['/api/admin/pos/orders','/api/admin/pos/order','/api/admin/pos/statistics','/api/admin/pos/guest-sessions','/api/admin/pos/kitchen']);
+const adminOrderRoutes=new Set(['/api/admin/pos/orders','/api/admin/pos/order','/api/admin/pos/statistics','/api/admin/pos/guest-sessions','/api/admin/pos/kitchen','/api/admin/pos/daily-close','/api/admin/pos/finance-settings','/api/admin/pos/delivery-config','/api/admin/pos/delivery-orders','/api/admin/pos/delivery-mapping']);
 async function device(req,env){return auth.terminal(req,env)}
 async function supervisor(req,env,input,who){
  if(who.admin&&!input.approverCode){await passwordSignIn(req,env,{username:'admin',password:input.password});return who}
@@ -28,14 +31,14 @@ async function supervisor(req,env,input,who){
 }
 async function trace(req,env,who){const device=auth.deviceRequired(env)?await auth.terminal(req,env):null,client=req.headers.get('X-Myengga-Device');return {employee:{id:who.id,code:who.code||'admin',name:who.name,role:who.role,...(who.orderAccount?{employeeId:who.employeeId,orderAccountId:who.id}: {})},device:device?{id:device.id,number:device.body.number||'MGD-'+device.id.slice(0,8).toUpperCase(),name:device.body.name,paired:true}:{id:uuid(client)?client:'unknown',number:uuid(client)?'MGD-'+client.slice(0,8).toUpperCase():'기기 미확인',paired:false}}}
 function changes(before,after){const old=new Map((before||[]).map(l=>[l.id,l])),next=new Map((after||[]).map(l=>[l.id,l]));return [...new Set([...old.keys(),...next.keys()])].flatMap(id=>{const a=old.get(id),b=next.get(id);return a?.quantity===b?.quantity?[]:[{id,name:(b||a).name,before:a?.quantity||0,after:b?.quantity||0,unit:(b||a).unit,unitPriceMinor:(b||a).unitPriceMinor}]})}
-const orderView=r=>({...r.body,id:r.id,revision:r.revision,createdAt:r.created_at,updatedAt:r.updated_at});
+const orderView=r=>({...r.body,menuTotalMinor:r.body.totalMinor,totalMinor:payable(r.body),id:r.id,revision:r.revision,createdAt:r.created_at,updatedAt:r.updated_at});
 const guestOrderRoutes=new Map([
  ['/api/guest/config','/api/pos/config'],
  ['/api/guest/table-order','/api/pos/table-order'],
  ['/api/guest/orders','/api/pos/orders'],
  ['/api/guest/order','/api/pos/order'],
 ]);
-const guestOrderView=r=>({id:r.id,revision:r.revision,number:r.body.number,totalMinor:r.body.totalMinor});
+const guestOrderView=r=>({id:r.id,revision:r.revision,number:r.body.number,totalMinor:payable(r.body),menuTotalMinor:r.body.totalMinor,finance:r.body.finance});
 
 const matchRevision=(r,n)=>need(r&&Number.isInteger(n)&&r.revision===n,409,'다른 직원이 주문을 변경했습니다. 새로고침해 주세요.');
 const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
@@ -56,6 +59,8 @@ export async function posAPI(req,env){
  }
  const orderOperator=()=>guest?.who||operator();
  const viewOrder=r=>guest?guestOrderView(r):orderView(r);
+ if(p.startsWith('/api/pos/delivery')){const who=await operator();return deliveryAPI(req,env,who,input=>supervisor(req,env,input,who));}
+ if(['/api/pos/finance-settings','/api/pos/daily-close'].includes(p)){const who=await operator();return financeAPI(req,env,who)}
  if(p==='/api/pos/table-qr'){
   need(req.method==='POST',405);const who=await auth.staff(req,env);need(who.role==='staff',403);
   const input=(await body(req,2048))||{};need(['open','show'].includes(input.action),400);
@@ -90,22 +95,22 @@ export async function posAPI(req,env){
  if(p==='/api/pos/access/logout'){need(req.method==='POST',405);const r=withCookie({ok:true},auth.clearAccess());r.headers.append('Set-Cookie',auth.clear());return r}
  if(p==='/api/pos/config'){
   need(req.method==='GET',405);
-  if(guest)return json({employee:guest.who,table:{id:guest.table.id,...guest.table.body},catalog:await catalog(env,{english:true})});
+  if(guest)return json({employee:guest.who,table:{id:guest.table.id,...guest.table.body},catalog:await catalog(env,{english:true}),financePolicy:await financePolicy(env)});
   const required=auth.deviceRequired(env),d=required?await device(req,env):null;
-  let employee=null,clearSession=false;
+  let employee=null,clearSession=false,deliveryAllowed=false;
   try{
    const authenticated=await auth.staff(req,env);
-   if(authenticated.role==='staff')employee=authenticated;
+   deliveryAllowed=['cashier','manager'].includes(authenticated.role);if(authenticated.role==='staff')employee=authenticated;
   }catch(error){
    if(![401,403].includes(error.status))throw error;
    clearSession=error instanceof auth.OrderSessionChanged;
   }
   if(!employee&&(!required||!d)){
-   const locked={paired:false,devicePaired:false,deviceRequired:required,orderLoginMode:env.ORDER_LOGIN_MODE||'employee'};
+   const locked={deliveryAllowed,paired:false,devicePaired:false,deviceRequired:required,orderLoginMode:env.ORDER_LOGIN_MODE||'employee'};
    return clearSession?withCookie(locked,auth.clear()):json(locked);
   }
   const tables=(await dal.list(env,'table')).filter(t=>t.body.active).map(t=>({...t.body,id:t.id,revision:t.revision}));
-  return json({paired:true,devicePaired:!required||!!d,deviceRequired:required,orderLoginMode:env.ORDER_LOGIN_MODE||'employee',employee,tables,floors:await floors(env),catalog:await catalog(env),webCommerce:webCommerce.enabled(env),device:d?{id:d.id,number:d.body.number||'MGD-'+d.id.slice(0,8).toUpperCase(),name:d.body.name}:null});
+  return json({paired:true,devicePaired:!required||!!d,deviceRequired:required,orderLoginMode:env.ORDER_LOGIN_MODE||'employee',employee,tables,financePolicy:await financePolicy(env),floors:await floors(env),catalog:await catalog(env),webCommerce:webCommerce.enabled(env),device:d?{id:d.id,number:d.body.number||'MGD-'+d.id.slice(0,8).toUpperCase(),name:d.body.name}:null});
  }
  if(p==='/api/pos/pair'){need(auth.deviceRequired(env),409,'기기 연결 기능은 사용하지 않습니다. 직원 계정으로 로그인해 주세요.');
   need(req.method==='POST',405);await limiter(req,env,'pair',5);const b=await body(req,1024);need(/^\d{6}$/.test(b.code||''),400,'연결번호를 확인해 주세요.');const hash=await digest(dal.company(env)+'|'+b.code),d=(await dal.list(env,'device')).find(d=>d.body.status==='pending'&&d.body.expires>Date.now()&&equal(d.body.codeHash,hash));need(d,401,'연결번호가 만료됐거나 올바르지 않습니다.');
@@ -154,6 +159,7 @@ export async function posAPI(req,env){
   if(old){need(old.body.employee.id===who.id&&old.body.requestHash===requestHash,409,'중복 요청의 내용이 다릅니다.');return json({order:viewOrder(old)})}
   const table=await dal.get(env,b.tableId,'table');need(table&&table.body.active,400,'테이블을 확인해 주세요.');need(!await dal.tableOrder(env,table.id),409,'이미 열린 주문이 있습니다. 추가 주문으로 진행해 주세요.');
   const c=await catalog(env);need(c.version===b.catalogVersion,409,'메뉴가 변경됐습니다. 메뉴를 다시 불러와 주세요.');const lines=linesFromCatalog(c,b.items,who),stamp=new Date(),receivedBy=await trace(req,env,who),data={status:'pending',source:guest?'table-qr':'staff',...(guest?.serviceEmployee?{serviceEmployee:guest.serviceEmployee}:{}),number:'MG-'+bangkokToday().replaceAll('-','')+'-'+b.requestId.slice(0,8).toUpperCase(),tableId:table.id,table:tableSnapshot(table.body),employee:{id:who.id,code:who.code||'admin',name:who.name,...(who.orderAccount?{employeeId:who.employeeId,orderAccountId:who.id}: {})},date:bangkokToday(),time:new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(stamp),lines,totalMinor:total(lines),confirmedRevision:0,requestHash,requests:{},receivedBy,events:[{action:'create',at:stamp.toISOString(),requestedBy:receivedBy,changes:changes([],lines)}]};
+  data.finance=financeAmounts(data.totalMinor,await financePolicy(env));
   if((await kitchenSettings(env)).kitchen_ticket_trigger==='submit')queueKitchen(data,{},'confirm',stamp.toISOString(),data.serviceEmployee||data.employee);
   await dal.save(env,who.id,'order',id,data,null,'주문 접수');return json({order:viewOrder(await dal.get(env,id,'order'))},201)
  }
@@ -166,13 +172,14 @@ export async function posAPI(req,env){
    need(!adminOrder,403,'Sign in as an employee to add items.');
    need(uuid(b.requestId),400);const hash=await digest(JSON.stringify({items:b.items,catalogVersion:b.catalogVersion}));
    if(data.requests?.[b.requestId]){need(data.requests[b.requestId]===hash,409);return json({order:viewOrder(r)})}
-   matchRevision(r,b.revision);need(['pending','confirmed'].includes(data.status),409,'종료된 주문에는 추가할 수 없습니다.');preserveKitchenBaseline(data);kitchenPrevious={...r.body,kitchenSent:data.kitchenSent};const c=await catalog(env);need(c.version===b.catalogVersion,409,'메뉴가 변경됐습니다. 메뉴를 다시 불러와 주세요.');data.lines.push(...linesFromCatalog(c,b.items,who));need(data.lines.length<=500,400);data.totalMinor=total(data.lines);data.status='pending';data.requests??={};need(Object.keys(data.requests).length<500,400);data.requests[b.requestId]=hash;
+   need(!r.body.delivery,409,'배달 주문 화면에서 처리하세요.');matchRevision(r,b.revision);need(['pending','confirmed'].includes(data.status),409,'종료된 주문에는 추가할 수 없습니다.');preserveKitchenBaseline(data);kitchenPrevious={...r.body,kitchenSent:data.kitchenSent};const c=await catalog(env);need(c.version===b.catalogVersion,409,'메뉴가 변경됐습니다. 메뉴를 다시 불러와 주세요.');data.lines.push(...linesFromCatalog(c,b.items,who));need(data.lines.length<=500,400);data.totalMinor=total(data.lines);data.status='pending';data.requests??={};need(Object.keys(data.requests).length<500,400);data.requests[b.requestId]=hash;
   }else{
-   matchRevision(r,b.revision);
+   need(!r.body.delivery,409,'배달 주문 화면에서 처리하세요.');matchRevision(r,b.revision);
    if(['correct','cancel'].includes(b.action)){need(typeof b.reason==='string'&&b.reason.trim().length>=2&&b.reason.length<=300,400,'수정 사유를 입력해 주세요.');signer=await supervisor(req,env,b,who);need(['pending','confirmed'].includes(data.status),409,'종료된 주문은 변경할 수 없습니다.');
     if(b.action==='cancel')data.status='cancelled';else{need(Array.isArray(b.lines)&&b.lines.length===data.lines.length,400);const changed=new Map(b.lines.map(l=>[l.id,l.quantity]));need(changed.size===data.lines.length,400);data.lines=data.lines.map(l=>{const n=changed.get(l.id);need(Number.isInteger(n)&&n>=0&&n<=99,400,'수량을 확인해 주세요.');return {...l,quantity:n}}).filter(l=>l.quantity>0);need(data.lines.length>0,400,'전체 취소는 주문 취소를 이용해 주세요.');data.totalMinor=total(data.lines)}
-   }else{need(['cashier','manager'].includes(who.role),403,'캐시어 권한이 필요합니다.');if(b.action==='settle'){need(['confirmed','closed'].includes(data.status)&&data.paymentStatus!=='confirmed',409,'확정된 미정산 주문을 선택해 주세요.');need(['cash','card','transfer'].includes(b.paymentMethod),400,'결제 기록 방식을 선택해 주세요.');data.paymentStatus='confirmed';data.payment={method:b.paymentMethod,at:new Date().toISOString(),by:who.id,amountMinor:data.totalMinor};data.status='closed'}else if(b.action==='confirm'){need(data.status==='pending',409);data.status='confirmed';data.confirmedRevision=r.revision+1;data.confirmedBy=who.id;data.confirmedAt=new Date().toISOString()}else{need(data.status==='confirmed',409,'확정된 주문만 테이블을 종료할 수 있습니다.');data.status='closed'}}
+   }else{need(['cashier','manager'].includes(who.role),403,'캐시어 권한이 필요합니다.');if(b.action==='settle'){await assertPaymentOpen(env,data);need(['confirmed','closed'].includes(data.status)&&data.paymentStatus!=='confirmed',409,'확정된 미정산 주문을 선택해 주세요.');need(['cash','card','transfer'].includes(b.paymentMethod),400,'결제 기록 방식을 선택해 주세요.');data.paymentStatus='confirmed';data.payment={method:b.paymentMethod,at:new Date().toISOString(),by:who.id,amountMinor:payable(data)};data.status='closed'}else if(b.action==='confirm'){need(data.status==='pending',409);data.status='confirmed';data.confirmedRevision=r.revision+1;data.confirmedBy=who.id;data.confirmedAt=new Date().toISOString()}else{need(data.status==='confirmed',409,'확정된 주문만 테이블을 종료할 수 있습니다.');data.status='closed'}}
   }
+  if(data.finance)data.finance=financeAmounts(data.totalMinor,data.finance.policy);
   const at=new Date().toISOString();
   if(data.status==='closed'&&r.body.status!=='closed')data.serviceClosedAt=at;
   queueKitchen(data,kitchenPrevious,b.action==='append'&&(await kitchenSettings(env)).kitchen_ticket_trigger==='submit'?'confirm':b.action,at,data.serviceEmployee||who);
@@ -221,7 +228,7 @@ export async function posAPI(req,env){
    if(b.remove){need(old,404,'직원을 찾을 수 없습니다.');await dal.save(env,who.user_id,'employee',id,old.body,old,'직원 삭제 · 보관함 이동',true);return json({ok:true,archived:true,id})}
    need(uuid(id)&&/^[A-Za-z0-9-]{1,30}$/.test(b.code||'')&&typeof b.name==='string'&&b.name.trim()&&b.name.length<=100&&['staff','cashier','manager'].includes(b.role),400,'직원번호·이름·역할을 확인해 주세요.');
    const photo=b.photo_path||old?.body.photo_path||'';need(!photo||photo.startsWith('hr/employees/'+id+'/'),400,'등록 사진을 확인해 주세요.');let hash=old?.body.pin_hash||'';if(b.password){need(typeof b.password==='string'&&b.password.length>=4&&b.password.length<=100,400,'비밀번호는 4자 이상으로 입력해 주세요.');hash=await auth.hashPassword(env,b.password)}need(b.role==='staff'||hash,400,'캐시어·매니저 비밀번호를 등록해 주세요.');
-   if(b.payroll)validatePayProfile(b.payroll);need(b.employmentStatus===undefined||['active','terminated','paused'].includes(b.employmentStatus),400,'근무 상태를 확인해 주세요.');if(b.employmentStatus==='terminated')need(b.payroll?.endDate||old?.body.payroll?.endDate,400,'퇴사일을 입력해 주세요.');await dal.save(env,who.user_id,'employee',id,{code:b.code.trim(),name:b.name.trim(),role:b.role,photo_path:photo,pin_hash:hash,active:b.active!==false&&b.employmentStatus!=='terminated',employmentStatus:b.employmentStatus||old?.body.employmentStatus||(b.active===false?'paused':'active'),payroll:b.payroll||old?.body.payroll||null},old,b.remove?'직원 삭제':'직원 등록·수정',!!b.remove);return json({ok:true})}
+   if(b.payroll)validatePayProfile(b.payroll);need(b.employmentStatus===undefined||['active','terminated','paused'].includes(b.employmentStatus),400,'근무 상태를 확인해 주세요.');if(b.employmentStatus==='terminated')need(b.payroll?.endDate||old?.body.payroll?.endDate,400,'퇴사일을 입력해 주세요.');await dal.save(env,who.user_id,'employee',id,{code:b.code.trim(),name:b.name.trim(),role:b.role,photo_path:photo,pin_hash:hash,active:b.active!==false&&b.employmentStatus!=='terminated',employmentStatus:b.employmentStatus||old?.body.employmentStatus||(b.active===false?'paused':'active'),profile:employeeProfile(b.profile,old?.body.profile),payroll:b.payroll||old?.body.payroll||null},old,b.remove?'직원 삭제':'직원 등록·수정',!!b.remove);return json({ok:true})}
  }
  throw new HttpError(404,'주문 요청을 찾을 수 없습니다.');
 }

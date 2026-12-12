@@ -31,3 +31,8 @@ test('real PDF embeds a Korean font, A4 MediaBoxes and recipe photographs',async
 test('a long ingredient note continues across pages without leaving the printable area',()=>{
  const data=structuredClone(example);data.variants[0].lines[0].note='재료 확인 문장입니다. '.repeat(900);const book=recipeBook(data,{cover:false});assert.ok(book.pages.length>3);const text=allText(book);assert.equal((text.match(/문장입니다\./g)||[]).length,900);for(const page of book.pages)for(const item of page.items)assert.ok(item.y+(item.size||item.h||0)<BOOK_SIZE.height);
 });
+
+test('Thai and Myanmar print exports retain complete original font programs and the selected language',async()=>{
+ const base=await readFile('dist/fonts/recipe-archive-regular.ttf'),th=await readFile('dist/fonts/print/noto-sans-thai-regular.ttf'),my=await readFile('dist/fonts/print/noto-sans-myanmar-regular.ttf'),words={ko:'재료를 섞는다',en:'Mix ingredients',th:'ผสมส่วนผสม',my:'ပါဝင်ပစ္စည်းများ ရောမွှေပါ'};
+ for(const language of ['th','my']){const font=fontkit.create(language==='th'?th:my);for(const char of words[language])if(char!==' ')assert.ok(font.hasGlyphForCodePoint(char.codePointAt(0)));const book=recipeBook({title:words,steps:[{text:words}],variants:[]},{language,cover:false});assert.equal(book.language,language);assert.ok(allText(book).includes(words[language]));const bytes=await createBookPDF(book,base,new Map(),{th,my}),pdf=await PDFDocument.load(bytes),programs=pdf.context.enumerateIndirectObjects().filter(([,o])=>o instanceof PDFDict&&o.has(PDFName.of('FontFile2'))).map(([,o])=>decodePDFRawStream(pdf.context.lookup(o.get(PDFName.of('FontFile2')))).decode());for(const source of [base,th,my])assert.ok(programs.some(s=>Buffer.from(s).equals(source)),'No subsetting may remove script outlines');}
+});

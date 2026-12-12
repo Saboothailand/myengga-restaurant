@@ -3,3 +3,5 @@
 dist/recipe-pdf-export.mjs -whitespace
 # Preserve the upstream font license verbatim.
 dist/fonts/recipe-archive-OFL.txt -whitespace
+# Excel-compatible CSV templates intentionally retain UTF-8 BOM and CRLF.
+docs/csv-templates/*.csv -text whitespace=cr-at-eol
