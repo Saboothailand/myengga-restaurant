@@ -12,7 +12,7 @@ from reportlab.lib.utils import ImageReader
 from lib.menu_cover_domain import official_cover
 ROOT=Path(__file__).resolve().parent.parent
 SOURCE_SHA='2fa4a64be57e789ff5bd64a01932fc83682563021cdbb34d747fd6ef73e07695'
-VERSION='20261212-cover-address'
+VERSION='20261212-cover-website-qr'
 source=Path(sys.argv[1]).read_bytes();assert hashlib.sha256(source).hexdigest()==SOURCE_SHA,'Use the approved original serving-vessel PDF, before enlarged number overlays.'
 out=ROOT/'output/menu-design/photo-batch';(out/'photos').mkdir(parents=True,exist_ok=True)
 node="import fs from 'node:fs';import {menuBoardPlans} from './dist/menu-board-pages.mjs';console.log(JSON.stringify(menuBoardPlans(JSON.parse(fs.readFileSync('dist/menu.json')))))"
@@ -62,10 +62,10 @@ updated=PdfReader(pdf);assert len(updated.pages)==15
 assert 'myeong-ga.com' in updated.pages[0].extract_text()
 release_path=ROOT/'dist/menu-book-release.json';release=json.loads(release_path.read_text());old=release['previewPrefix'];dest=ROOT/'dist/assets'/('menu-book-'+VERSION);dest.mkdir(exist_ok=True)
 subprocess.run(['pdftoppm','-f','1','-l','1','-r','195','-jpeg','-jpegopt','quality=95',str(pdf),str(dest/'page')],check=True)
-(dest/'page-01.jpg').rename(dest/'page-01-address.jpg')
+(dest/'page-01.jpg').rename(dest/'page-01-website-qr.jpg')
 shutil.copyfile(promo,dest/'page-02.jpg')
 subprocess.run(['pdftoppm','-f','3','-l','15','-r','160','-jpeg','-jpegopt','quality=92',str(pdf),str(dest/'page')],check=True)
-release.update(officialOrigin='https://myeong-ga.com',cover='Approved black-and-gold B layout with centered 16pt official website',coverPreview='/assets/menu-book-'+VERSION+'/page-01-address.jpg',version=VERSION,previewPrefix='/assets/menu-book-'+VERSION+'/page-',pdfSha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),bytes=pdf.stat().st_size,
+release.update(coverQr={'target':'https://myeong-ga.com/th/menu-book','sizePt':64,'quietZoneModules':4,'background':'#ffffff','errorCorrection':'M'},officialOrigin='https://myeong-ga.com',cover='Approved black-and-gold B cover with centered website and scannable menu QR',coverPreview='/assets/menu-book-'+VERSION+'/page-01-website-qr.jpg',version=VERSION,previewPrefix='/assets/menu-book-'+VERSION+'/page-',pdfSha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),bytes=pdf.stat().st_size,
     typography={'color':'#ffffff','sourcePdfSha256':SOURCE_SHA,'nameArtworkPx':50,'englishArtworkPx':36,'thaiArtworkPx':31,'priceArtworkPx':58,'menuNameNumberArtworkPx':54,'compactMenuNameNumberArtworkPx':46,'compactRows':'44 / 32 / 29 / 52px','photoPreservation':'9 vessel edits and 4 user-supplied dish photos; user-selected premium beef promotion; other approved photo rectangles retained'},
     photoNumberBadges={'count':74,'diameterArtworkPx':72,'font':'Bold sans serif','maxFontArtworkPx':46,'background':'#151515','text':'#ffffff','alignment':'Actual glyph bounding-box center'})
 release['beverageArtwork']={'image':'/assets/hwayo-promo-20261211.jpg','source':'User supplied, unchanged JPEG','page':15,'placement':'Top image strip; existing soju, beer and makgeolli photos retained'}
