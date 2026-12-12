@@ -1,9 +1,9 @@
 {
-  "version": "20261212-official-domain",
+  "version": "20261212-cover-address",
   "pages": 15,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
-  "cover": "Approved B layout retained, official website added",
+  "cover": "Approved black-and-gold B layout with centered 16pt official website",
   "promotion": "Latest user-supplied premium beef promotion artwork",
   "fonts": {
     "Korean": "MenuMyeongjo (menu-myeongjo.ttf)",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261212-official-domain/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "e768f153513196ea79e2be65022818d4f64bc1312c41970a2ddccca0ec179e44",
-  "bytes": 18200280,
+  "pdfSha256": "3f102253d7e596be9d0995825616ccd619ca6b842a3c4184792dc3ab58744fb0",
+  "bytes": 18200281,
   "onlinePages": 16,
   "onlineReservationPage": "Interactive booking form retained as page 16",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -82,5 +82,6 @@
       "page": 6
     }
   ],
-  "officialOrigin": "https://myeong-ga.com"
+  "officialOrigin": "https://myeong-ga.com",
+  "coverPreview": "/assets/menu-book-20261212-official-domain/page-01-address.jpg"
 }
