@@ -37,7 +37,9 @@ export async function mountGuestTables(options){
    })));
    return [item.floor,item.number,item.session?'Open until '+formatBangkokTime(item.session.expires):'Closed',actions];
   });
-  c.box.replaceChildren(table(['Floor','Table','Guest ordering','Actions'],rows));
+  c.box.replaceChildren();
+  if(!(state.serviceEmployees||[]).length){const notice=el('section',undefined,'card');notice.append(el('p','먼저 직원을 등록하세요.'));const link=el('a','직원 등록 화면으로 이동');link.href='/admin?section=employees';notice.append(link);c.box.append(notice)}
+  c.box.append(table(['Floor','Table','Guest ordering','Actions'],rows));
   if(!rows.length)c.box.append(el('p','No active tables.'));
  }
  await c.run(draw)();
