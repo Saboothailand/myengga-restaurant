@@ -9,7 +9,7 @@ const config=JSON.parse(await readFile('wrangler.json','utf8'));
 // Isolated local preview. Never run remote provisioning or copy production records.
 delete config.account_id;delete config.routes;delete config.triggers;
 config.workers_dev=false;config.preview_urls=false;
-config.vars={...config.vars,APP_ORIGIN:'http://localhost:8147',COMPANY_ID:'myengga-local',LOCAL_ADMIN:'true',ORDER_DEVICE_REQUIRED:'false',STAFF_USERNAME:'staff'};
+config.vars={...config.vars,APP_ORIGIN:'http://localhost:8147',PUBLIC_ORIGIN:'http://localhost:8147',COMPANY_ID:'myengga-local',LOCAL_ADMIN:'true',ORDER_DEVICE_REQUIRED:'false',STAFF_USERNAME:'staff'};
 try{await readFile('wrangler.local.json')}catch(e){if(e.code!=='ENOENT')throw e;await writeFile('wrangler.local.json',JSON.stringify(config,null,2)+'\n')}
 let secrets='';try{secrets=await readFile('.dev.vars','utf8')}catch(e){if(e.code!=='ENOENT')throw e}
 if(!/^ACCOUNTS_SESSION_WRAP_KEY=/m.test(secrets))secrets+='\nACCOUNTS_SESSION_WRAP_KEY='+JSON.stringify(randomBytes(32).toString('hex'))+'\n';

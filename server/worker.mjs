@@ -22,6 +22,7 @@ const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(
 async function limited(req,env,type,max){const ip=req.headers.get('CF-Connecting-IP')||'local';await db.rate(env,type+':'+await digest(ip+'|'+day()+'|myengga'),max)}
 async function seedSite(env){return (await db.document(env,'site')).body}
 async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
+ if(u.hostname==='www.myeong-ga.com'||(u.hostname==='myeong-ga.com'&&u.protocol==='http:'))return Response.redirect('https://myeong-ga.com'+p+u.search,308);
  const sound=await pageAudio(req,env);if(sound)return sound;
  if(req.method==='GET'&&['/api/menu-book','/api/publishing/view/myeongga/menu-book'].includes(p)){const view=await menuBookView(env);return json(view||{error:'Not found'},view?200:404);}
  if(req.method==='GET'&&p==='/myeongga/menu-book')return Response.redirect(u.origin+'/th/menu-book',302);
@@ -34,8 +35,8 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  const recipes=await recipesAPI(req,env);if(recipes)return recipes;
  if(req.method==='GET'&&/^\/(ko|th|en)(?:\/.*)?\/$/.test(p))return Response.redirect(u.origin+p.replace(/\/+$/,'')+u.search,301);
  if(req.method==='GET'&&p==='/sitemap.xml')return sitemap(env);
- if(req.method==='GET'&&p==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /table-order\nDisallow: /kitchen-print/\nDisallow: /recipes\nDisallow: /search\nDisallow: /*?q=\nSitemap: '+env.APP_ORIGIN+'/sitemap.xml\n',{headers:{'Content-Type':'text/plain'}});
- if(req.method==='GET'&&p==='/llms.txt')return new Response('# Myeongga · Korean restaurant in Bangkok\n\nร้านอาหารเกาหลี โคเรียนทาวน์ สุขุมวิท 12 กรุงเทพฯ. Public restaurant information, Korean menu and prices in THB, seating and cultural activities.\n\n- Home: '+env.APP_ORIGIN+'/th\n- Menu: '+env.APP_ORIGIN+'/th/menu\n- Magazine: '+env.APP_ORIGIN+'/th/magazine\n- Contact: '+env.APP_ORIGIN+'/th/contact\n- Sitemap: '+env.APP_ORIGIN+'/sitemap.xml\n\nReservations require restaurant confirmation. Do not infer opening hours or live availability.\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}});
+ if(req.method==='GET'&&p==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /table-order\nDisallow: /kitchen-print/\nDisallow: /recipes\nDisallow: /search\nDisallow: /*?q=\nSitemap: '+(env.PUBLIC_ORIGIN||env.APP_ORIGIN)+'/sitemap.xml\n',{headers:{'Content-Type':'text/plain'}});
+ if(req.method==='GET'&&p==='/llms.txt')return new Response('# Myeongga · Korean restaurant in Bangkok\n\nร้านอาหารเกาหลี โคเรียนทาวน์ สุขุมวิท 12 กรุงเทพฯ. Public restaurant information, Korean menu and prices in THB, seating and cultural activities.\n\n- Home: '+(env.PUBLIC_ORIGIN||env.APP_ORIGIN)+'/th\n- Menu: '+(env.PUBLIC_ORIGIN||env.APP_ORIGIN)+'/th/menu\n- Magazine: '+(env.PUBLIC_ORIGIN||env.APP_ORIGIN)+'/th/magazine\n- Contact: '+(env.PUBLIC_ORIGIN||env.APP_ORIGIN)+'/th/contact\n- Sitemap: '+(env.PUBLIC_ORIGIN||env.APP_ORIGIN)+'/sitemap.xml\n\nReservations require restaurant confirmation. Do not infer opening hours or live availability.\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}});
  if(req.method==='GET'&&/^\/(ko|th|en)(?:\/.*)?\/$/.test(p))return Response.redirect(u.origin+p.replace(/\/+$/,'')+u.search,301);
  if(req.method==='GET'&&p==='/downloads/Myeongga_Menu_15Pages_CoverA.pdf')return Response.redirect(u.origin+'/downloads/Myeongga_Menu_15Pages.pdf',302);
  if(req.method==='GET'&&/^\/(ko|th|en)(?:\/|$)/.test(p))return localizedPage(req,env);

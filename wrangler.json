@@ -15,6 +15,16 @@
       "pattern": "myengga.m31.app",
       "custom_domain": true,
       "zone_name": "m31.app"
+    },
+    {
+      "pattern": "myeong-ga.com",
+      "custom_domain": true,
+      "zone_name": "myeong-ga.com"
+    },
+    {
+      "pattern": "www.myeong-ga.com",
+      "custom_domain": true,
+      "zone_name": "myeong-ga.com"
     }
   ],
   "d1_databases": [
@@ -39,7 +49,8 @@
     "ORDER_DEVICE_REQUIRED": "false",
     "STAFF_USERNAME": "staff",
     "ORDER_LOGIN_MODE": "numbered",
-    "PROMOTION_PREVIEW_PUBLIC": "true"
+    "PROMOTION_PREVIEW_PUBLIC": "true",
+    "PUBLIC_ORIGIN": "https://myeong-ga.com"
   },
   "triggers": {
     "crons": [
