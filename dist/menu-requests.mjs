@@ -18,6 +18,15 @@ const presets = {
 
 const englishRequests=["Less spicy", "Sauce on the side", "Dipping sauce on the side", "No spring onions", "No onions", "No sesame seeds", "No black pepper", "Broth on the side", "No ice", "Ice on the side", "No egg topping", "No cucumber topping"];
 export const requestPresets = Object.entries(presets).map(([id,[ko,th,my]],i)=>({id,ko,th,en:englishRequests[i],my}));
+export const familyRequests = [
+  {id:'child-chair',ko:'유아 의자',th:'ขอเก้าอี้เด็ก',en:'High chair',my:'ကလေးထိုင်ခုံ လိုပါသည်'},
+  {id:'child-tableware',ko:'어린이 식기',th:'ขอภาชนะสำหรับเด็ก',en:'Children’s tableware',my:'ကလေးသုံး ပန်းကန်နှင့်ဇွန်း လိုပါသည်'},
+  {id:'child-first',ko:'아이 음식 먼저',th:'เสิร์ฟอาหารเด็กก่อน',en:'Children’s food first',my:'ကလေးအစားအစာ အရင်ချပေးပါ'},
+  {id:'not-spicy',ko:'안 맵게',th:'ไม่เผ็ด',en:'Not spicy',my:'မစပ်အောင် ချက်ပေးပါ'},
+  {id:'child-less-hot',ko:'덜 뜨겁게',th:'ไม่ร้อนจัด',en:'Not too hot',my:'သိပ်မပူအောင် လုပ်ပေးပါ'},
+  {id:'child-small-pieces',ko:'잘게 잘라 주세요',th:'หั่นเป็นชิ้นเล็ก ๆ',en:'Cut into small pieces',my:'သေးသေးလှီးပေးပါ'},
+];
+requestPresets.push(...familyRequests);
 const presetById = new Map(requestPresets.map(option => [option.id, option]));
 
 const assignments = new Map();
@@ -49,4 +58,10 @@ for (const [items, options] of [
 
 export function menuRequestOptions(item) {
   return (item.requestOptions ?? (assignments.get(item.ko) ?? []).map(id => ({...presetById.get(id)}))).map(option=>({...presetById.get(option.id),...option}));
+}
+
+// Service requests are available during ordering without rewriting stored menu settings.
+export function orderRequestOptions(item,{food=true}={}) {
+ const options=menuRequestOptions(item),ids=new Set(options.map(option=>option.id));
+ return [...options,...familyRequests.filter((option,index)=>(food||index<3)&&!ids.has(option.id)).map(option=>({...option}))];
 }

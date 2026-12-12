@@ -3,14 +3,14 @@ import {menuCopy,myCategories} from './menu-copy.mjs';
 import {document,save} from './dal.mjs';
 import {digest} from './vendor/gmp/accounts-security.mjs';
 import {need} from './security.mjs';
-import {maxRequestOptions,menuRequestOptions} from '../dist/menu-requests.mjs';
+import {maxRequestOptions,orderRequestOptions} from '../dist/menu-requests.mjs';
 export async function catalog(env,{english=false}={}){
  let snapshot=await document(env,'menu');if(snapshot.body.some(c=>c.items.some(m=>!m.commerceId))){const next=structuredClone(snapshot.body);for(const c of next)for(const m of c.items)m.commerceId||=crypto.randomUUID();try{await save(env,'menu',next,snapshot.revision,'commerce-catalog-initialization')}catch(e){if(e.status!==409)throw e}snapshot=await document(env,'menu')}const menu=snapshot.body,copy=await menuCopy(env);
  const messages=await env.ASSETS.fetch(new Request('https://assets.local/locales.json')).then(r=>r.json());
  const categories=menu.map((c,ci)=>({id:String(ci),name:{ko:c.label,th:c.names?.th||messages[c.label]?.th||c.label,my:c.names?.my||c.my||myCategories[c.label]||c.label},items:c.items.map(m=>{
   const amounts=[...m.price.matchAll(/\d[\d,]*(?:\.\d{1,2})?/g)].map(x=>Math.round(Number(x[0].replaceAll(',',''))*100));need(amounts.length&&amounts.every(n=>Number.isSafeInteger(n)&&n>=0),503,'메뉴 가격을 확인해 주세요.');
   const variantLabels=amounts.length===2&&/S\s*\d/.test(m.price)?['S','L']:amounts.map(n=>(n/100).toLocaleString('en')+' ฿');
-  return {id:m.commerceId,number:m.no,name:{ko:m.ko,th:m.th,my:m.my||copy[m.ko]?.my||m.ko},nameSnapshot:labels4({...m,my:m.my||copy[m.ko]?.my||''}),description:{...copy[m.ko]?.description,...m.description},image:m.image,requestOptions:menuRequestOptions(m),variants:amounts.map((price,i)=>({id:m.commerceId+'-'+i,label:amounts.length===1?'':variantLabels[i],priceMinor:price,labelI18n:priceVariants(m)[i].names}))}
+  return {id:m.commerceId,number:m.no,name:{ko:m.ko,th:m.th,my:m.my||copy[m.ko]?.my||m.ko},nameSnapshot:labels4({...m,my:m.my||copy[m.ko]?.my||''}),description:{...copy[m.ko]?.description,...m.description},image:m.image,requestOptions:orderRequestOptions(m,{food:c.label!=='음료 · 주류'}),variants:amounts.map((price,i)=>({id:m.commerceId+'-'+i,label:amounts.length===1?'':variantLabels[i],priceMinor:price,labelI18n:priceVariants(m)[i].names}))}
  })}));
  const orderingData=categories.map(c=>({...c,items:c.items.map(({description,number,...item})=>item)}));
  const version=await digest(JSON.stringify(orderingData));
