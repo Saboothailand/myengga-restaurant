@@ -6,5 +6,6 @@ export async function reservationCalendar(env,period=bangkokToday().slice(0,7)){
  let range;try{range=periodRange(period)}catch{need(false,400,'예약 조회 연도와 월을 확인해 주세요.')}
  const result=await env.DB.prepare("SELECT id,body,status,created_at,updated_at FROM reservations WHERE site_id=? AND deleted_at IS NULL AND json_extract(body,'$.date')>=? AND json_extract(body,'$.date')<=? ORDER BY json_extract(body,'$.date'),json_extract(body,'$.time'),created_at,id").bind(SITE,range.from,range.to).all();
  const bookings=(result.results||[]).map(r=>({...r,body:JSON.parse(r.body)}));
- return {period,...range,timezone:bookingTimezone,model:projectBookingBlueprint({sitePurpose:'restaurant'}).model,bookings,summary:bookingSummary(bookings)};
+ const years=await env.DB.prepare("SELECT DISTINCT substr(json_extract(body,'$.date'),1,4) AS year FROM reservations WHERE site_id=? AND deleted_at IS NULL").bind(SITE).all();
+ return {years:(years.results||[]).map(r=>Number(r.year)).filter(Number.isInteger),period,...range,timezone:bookingTimezone,model:projectBookingBlueprint({sitePurpose:'restaurant'}).model,bookings,summary:bookingSummary(bookings)};
 }

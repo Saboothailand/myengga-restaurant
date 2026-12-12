@@ -259,3 +259,7 @@ body>main,body>section,body>footer{min-width:0;max-width:100%}
 @media(max-width:480px){#reserve-dialog:not(.image-dialog){width:calc(100% - 24px);max-width:calc(100% - 24px)}#reserve-dialog #booking-form input,#reserve-dialog #booking-form select,#reserve-dialog #booking-form textarea{font-size:16px}}
 /* Embedded reservations retain the full page width inside the menu book. */
 .reservation-embed #reserve-dialog:not(.image-dialog){width:100%;max-width:100%}
+
+/* Public review: readable story and missing-photo cards */
+.motion-ready #story .reveal{opacity:.78} .motion-ready #story .reveal.in-view{opacity:1}@media(prefers-reduced-motion:reduce){.motion-ready .reveal{opacity:1!important;transform:none!important;transition:none!important}}.photo-pending{background:#111!important;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:180px;padding:24px;text-align:center}.photo-pending strong{color:#fff;font-size:1.2rem}.menu-card:disabled{opacity:1;cursor:default}.footer-hours{font-size:14px;line-height:1.7}.error-page{min-height:65vh;padding-top:160px}
+.policy{padding-top:150px}

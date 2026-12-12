@@ -1,194 +1,177 @@
 [
   {
     "file": "soju-brand-v2.jpg",
-    "title": "File:Bottle soju.jpg",
+    "title": {
+      "ko": "소주 사진",
+      "en": "Soju photograph",
+      "th": "ภาพโซจู"
+    },
     "artist": "https://pixabay.com/es/users/gteddy-6775613/",
-    "license": "CC0",
+    "license": {
+      "ko": "CC0",
+      "en": "CC0",
+      "th": "CC0"
+    },
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Bottle_soju.jpg",
-    "changes": "Reference bottle photograph used for background and lighting generation. Brand marks belong to their owners."
-  },
-  {
-    "file": "coca-cola-v2.jpg",
-    "title": "Coca-Cola product reference",
-    "artist": "Coca-Cola",
-    "license": "Product reference",
-    "source": "https://www.shopping-d.com/cdn/shop/files/CocaColaOriginalTaste325ml6000.png?v=1733727728",
-    "license_url": "https://www.coca-cola.com/"
-  },
-  {
-    "file": "sprite-v2.jpg",
-    "title": "Sprite product reference",
-    "artist": "Coca-Cola Thailand",
-    "license": "Product reference",
-    "source": "https://www.cokeshopth.com/",
-    "license_url": "https://www.coca-cola.com/"
+    "source": "https://commons.wikimedia.org/wiki/File:Bottle_soju.jpg"
   },
   {
     "file": "storefront-original.jpg",
-    "title": "명가 매장 전면",
+    "title": {
+      "ko": "매장 외관 · Wongnai",
+      "en": "Restaurant exterior · Wongnai",
+      "th": "หน้าร้าน · Wongnai"
+    },
     "artist": "Wongnai review photo",
-    "license": "원문 저작권자 권리 유지",
+    "license": {
+      "ko": "원문 저작권자 권리 유지",
+      "en": "Rights retained by the original publisher",
+      "th": "สิทธิ์เป็นของผู้เผยแพร่ต้นฉบับ"
+    },
     "source": "https://www.wongnai.com/reviews/e88407e4f0024fcfa93ddff0021d56e6",
     "license_url": "https://www.wongnai.com/"
   },
   {
     "file": "interior-hall-original.jpg",
-    "title": "명가 홀 자료 사진",
+    "title": {
+      "ko": "다이닝 홀 · Wongnai",
+      "en": "Dining hall · Wongnai",
+      "th": "ห้องอาหาร · Wongnai"
+    },
     "artist": "Wongnai review photo",
-    "license": "원문 저작권자 권리 유지",
+    "license": {
+      "ko": "원문 저작권자 권리 유지",
+      "en": "Rights retained by the original publisher",
+      "th": "สิทธิ์เป็นของผู้เผยแพร่ต้นฉบับ"
+    },
     "source": "https://www.wongnai.com/reviews/8f3a6367b4b84a2e8ee05d5ae69ffb3e",
     "license_url": "https://www.wongnai.com/"
   },
   {
     "file": "interior-table-original.jpg",
-    "title": "명가 테이블 자료 사진",
+    "title": {
+      "ko": "매장 테이블 · TripAdvisor",
+      "en": "Restaurant tables · TripAdvisor",
+      "th": "โต๊ะในร้าน · TripAdvisor"
+    },
     "artist": "Tripadvisor contributor",
-    "license": "원문 저작권자 권리 유지",
+    "license": {
+      "ko": "원문 저작권자 권리 유지",
+      "en": "Rights retained by the original publisher",
+      "th": "สิทธิ์เป็นของผู้เผยแพร่ต้นฉบับ"
+    },
     "source": "https://www.tripadvisor.com/Restaurant_Review-g293916-d3713454-Reviews-Myeong_Ga_Korean_Restaurant-Bangkok.html",
     "license_url": "https://www.tripadvisor.com/"
   },
   {
     "file": "yoon-workshop-original.png",
-    "title": "2025 한식강좌 윤대숙 강사 활동",
+    "title": {
+      "ko": "문화·요리 활동 사진 · 2025 한식강좌 윤대숙 강사 활동",
+      "en": "Korean culinary and cultural activities",
+      "th": "กิจกรรมอาหารและวัฒนธรรมเกาหลี"
+    },
     "artist": "주태국 한국문화원",
-    "license": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
+    "license": {
+      "ko": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
+      "en": "KOGL Type 4 · Attribution, non-commercial, no derivatives",
+      "th": "KOGL ประเภท 4 · ระบุที่มา ห้ามใช้เชิงพาณิชย์ ห้ามดัดแปลง"
+    },
     "license_url": "https://www.kogl.or.kr/info/licenseType4.do",
-    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1051048",
-    "usage": "Unmodified original in local editorial draft only. Commercial publication needs separate permission or replacement."
+    "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1051048"
   },
   {
     "file": "portfolio-songpyeon-2026-original.jpg",
-    "title": "추석맞이 송편 만들기 워크숍 현장 · 주태국 한국문화원",
+    "title": {
+      "ko": "문화·요리 활동 사진 · 추석맞이 송편 만들기 워크숍 현장 · 주태국 한국문화원",
+      "en": "Korean culinary and cultural activities",
+      "th": "กิจกรรมอาหารและวัฒนธรรมเกาหลี"
+    },
     "artist": "주태국 한국문화원",
     "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1055641&page=1&pageSize=10&photoPageSize=6&searchCondition=1&searchText=&searchType=menu0023&totalCount=0",
-    "image_source": "https://cms.korean-culture.org/CONTENTS/editImage/2026/09/30/20260930182116090542.jpg",
-    "license": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
-    "changes": "Original file preserved without pixel edits."
+    "license": {
+      "ko": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
+      "en": "KOGL Type 4 · Attribution, non-commercial, no derivatives",
+      "th": "KOGL ประเภท 4 · ระบุที่มา ห้ามใช้เชิงพาณิชย์ ห้ามดัดแปลง"
+    },
+    "license_url": "https://www.kogl.or.kr/info/licenseType4.do"
   },
   {
     "file": "portfolio-korean-food-journey-2025-original.jpg",
-    "title": "음식으로 떠나는 한국 여행 현장 · 주태국 한국문화원",
+    "title": {
+      "ko": "문화·요리 활동 사진 · 음식으로 떠나는 한국 여행 현장 · 주태국 한국문화원",
+      "en": "Korean culinary and cultural activities",
+      "th": "กิจกรรมอาหารและวัฒนธรรมเกาหลี"
+    },
     "artist": "주태국 한국문화원",
     "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1052015&page=1&pageSize=10&photoPageSize=6&searchCondition=1&searchText=&searchType=menu0023&totalCount=0",
-    "image_source": "https://cms.korean-culture.org/CONTENTS/editImage/2025/07/22/20250722163842252782.jpg",
-    "license": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
-    "changes": "Original file preserved without pixel edits."
+    "license": {
+      "ko": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
+      "en": "KOGL Type 4 · Attribution, non-commercial, no derivatives",
+      "th": "KOGL ประเภท 4 · ระบุที่มา ห้ามใช้เชิงพาณิชย์ ห้ามดัดแปลง"
+    },
+    "license_url": "https://www.kogl.or.kr/info/licenseType4.do"
   },
   {
     "file": "portfolio-local-kimchi-2025-original.png",
-    "title": "현지 재료로 만드는 김치와 돼지고기 수육 현장 · 주태국 한국문화원",
+    "title": {
+      "ko": "문화·요리 활동 사진 · 현지 재료로 만드는 김치와 돼지고기 수육 현장 · 주태국 한국문화원",
+      "en": "Korean culinary and cultural activities",
+      "th": "กิจกรรมอาหารและวัฒนธรรมเกาหลี"
+    },
     "artist": "주태국 한국문화원",
     "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1051048&page=1&pageSize=10&photoPageSize=6&searchCondition=1&searchText=&searchType=menu0023&totalCount=0",
-    "image_source": "https://www.korean-culture.org/CONTENTS/editImage/2025/03/31/20250331175022800307.png",
-    "license": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
-    "changes": "Original file preserved without pixel edits."
+    "license": {
+      "ko": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
+      "en": "KOGL Type 4 · Attribution, non-commercial, no derivatives",
+      "th": "KOGL ประเภท 4 · ระบุที่มา ห้ามใช้เชิงพาณิชย์ ห้ามดัดแปลง"
+    },
+    "license_url": "https://www.kogl.or.kr/info/licenseType4.do"
   },
   {
     "file": "portfolio-kimchi-2024-original.jpg",
-    "title": "2024 한식강좌 현장 · 피플TV 보도 영상 썸네일",
+    "title": {
+      "ko": "문화·요리 활동 사진 · 2024 한식강좌 현장 · 피플TV 보도 영상 썸네일",
+      "en": "Korean culinary and cultural activities",
+      "th": "กิจกรรมอาหารและวัฒนธรรมเกาหลี"
+    },
     "artist": "피플TV",
     "source": "https://peopletv.co.kr/2637",
-    "image_source": "https://i.ytimg.com/vi/SvKxQKiPNAE/hqdefault.jpg",
-    "license": "PeopleTV / original report thumbnail",
-    "changes": "Original file preserved without pixel edits."
+    "license": {
+      "ko": "PeopleTV / original report thumbnail",
+      "en": "Rights retained by the original publisher",
+      "th": "สิทธิ์เป็นของผู้เผยแพร่ต้นฉบับ"
+    }
   },
   {
     "file": "portfolio-pattaya-2022-original.jpg",
-    "title": "파타야 시민과 함께한 김치와 한식 현장 · 주태국 한국문화원",
+    "title": {
+      "ko": "문화·요리 활동 사진 · 파타야 시민과 함께한 김치와 한식 현장 · 주태국 한국문화원",
+      "en": "Korean culinary and cultural activities",
+      "th": "กิจกรรมอาหารและวัฒนธรรมเกาหลี"
+    },
     "artist": "주태국 한국문화원",
     "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1041599&page=1&pageSize=10&photoPageSize=6&searchCondition=1&searchText=&searchType=menu0023&totalCount=0",
-    "image_source": "https://thailand.korean-culture.org/CONTENTS/editImage/2022/05/20/20220520193329837974.jpg",
-    "license": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
-    "changes": "Original file preserved without pixel edits."
+    "license": {
+      "ko": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
+      "en": "KOGL Type 4 · Attribution, non-commercial, no derivatives",
+      "th": "KOGL ประเภท 4 · ระบุที่มา ห้ามใช้เชิงพาณิชย์ ห้ามดัดแปลง"
+    },
+    "license_url": "https://www.kogl.or.kr/info/licenseType4.do"
   },
   {
     "file": "portfolio-diplomats-kimjang-2021-original.jpg",
-    "title": "세계의 이웃과 함께 담근 김치 현장 · 주태국 한국문화원",
+    "title": {
+      "ko": "문화·요리 활동 사진 · 세계의 이웃과 함께 담근 김치 현장 · 주태국 한국문화원",
+      "en": "Korean culinary and cultural activities",
+      "th": "กิจกรรมอาหารและวัฒนธรรมเกาหลี"
+    },
     "artist": "주태국 한국문화원",
     "source": "https://www.korean-culture.org/kocc/view.do?ctrcode=CTR0019&seq=1039670&page=1&pageSize=10&photoPageSize=6&searchCondition=1&searchText=&searchType=menu0023&totalCount=0",
-    "image_source": "https://www.korean-culture.org/CONTENTS/editImage/2021/10/19/20211019163533653581.jpg",
-    "license": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
-    "changes": "Original file preserved without pixel edits."
-  },
-  {
-    "file": "soup-30-20261204.jpg",
-    "title": "삼계탕",
-    "artist": "AI-generated at restaurant owner request",
-    "license": "Generated image",
-    "source": "Owner-supplied original menu composition reference",
-    "changes": "New generated photograph matching the referenced dish, angle and presentation; not a documentary restaurant photograph."
-  },
-  {
-    "file": "soup-31-20261204.jpg",
-    "title": "갈비탕",
-    "artist": "AI-generated at restaurant owner request",
-    "license": "Generated image",
-    "source": "Owner-supplied original menu composition reference",
-    "changes": "New generated photograph matching the referenced dish, angle and presentation; not a documentary restaurant photograph."
-  },
-  {
-    "file": "soup-32-20261204.jpg",
-    "title": "꼬리곰탕",
-    "artist": "AI-generated at restaurant owner request",
-    "license": "Generated image",
-    "source": "Owner-supplied original menu composition reference",
-    "changes": "New generated photograph matching the referenced dish, angle and presentation; not a documentary restaurant photograph."
-  },
-  {
-    "file": "soup-33-20261204.jpg",
-    "title": "설렁탕",
-    "artist": "AI-generated at restaurant owner request",
-    "license": "Generated image",
-    "source": "Owner-supplied original menu composition reference",
-    "changes": "New generated photograph matching the referenced dish, angle and presentation; not a documentary restaurant photograph."
-  },
-  {
-    "file": "soup-34-20261204.jpg",
-    "title": "육개장",
-    "artist": "AI-generated at restaurant owner request",
-    "license": "Generated image",
-    "source": "Owner-supplied original menu composition reference",
-    "changes": "New generated photograph matching the referenced dish, angle and presentation; not a documentary restaurant photograph."
-  },
-  {
-    "file": "soup-35-20261204.jpg",
-    "title": "국밥",
-    "artist": "AI-generated at restaurant owner request",
-    "license": "Generated image",
-    "source": "Owner-supplied original menu composition reference",
-    "changes": "New generated photograph matching the referenced dish, angle and presentation; not a documentary restaurant photograph."
-  },
-  {
-    "file": "soup-31-nolid-20261204.jpg",
-    "title": "갈비탕 · 뚜껑 제거",
-    "artist": "AI-edited at restaurant owner request",
-    "license": "Generated image",
-    "source": "soup-31-20261204.jpg",
-    "changes": "Removed the propped pot lid; preserved the soup, bowl and trivet."
-  },
-  {
-    "file": "salmon-jang-20261204.jpg",
-    "title": "연어장",
-    "artist": "AI-generated at restaurant owner request",
-    "license": "Generated image",
-    "source": "Owner-supplied menu, item 84 composition reference",
-    "changes": "New generated photograph matching the reference salmon arrangement, black plate, garnish and viewing angle. Oysters excluded at owner request."
-  },
-  {
-    "file": "salmon-jang-natural-20261204.jpg",
-    "title": "연어장 · 자연스러운 담음새",
-    "artist": "AI-edited at restaurant owner request",
-    "license": "Generated image",
-    "source": "salmon-jang-20261204.jpg",
-    "changes": "Removed the carrot tower and decorative garnish. Loosely arranged soy-marinated salmon with a few onion and chili slices; restrained color and sheen."
-  },
-  {
-    "file": "premium-beef-cover-20261204.png",
-    "title": "Premium Beef menu book cover",
-    "artist": "AI-generated at restaurant owner request",
-    "license": "Generated image",
-    "source": "Previously created Myeongga campaign 02 reference v2 artwork",
-    "changes": "Reused the existing approved campaign artwork without editing or cropping. Promotional artwork, not a documentary restaurant photograph."
+    "license": {
+      "ko": "공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지",
+      "en": "KOGL Type 4 · Attribution, non-commercial, no derivatives",
+      "th": "KOGL ประเภท 4 · ระบุที่มา ห้ามใช้เชิงพาณิชย์ ห้ามดัดแปลง"
+    },
+    "license_url": "https://www.kogl.or.kr/info/licenseType4.do"
   }
 ]

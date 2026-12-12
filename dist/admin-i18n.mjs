@@ -1,6 +1,7 @@
 import {translateAdminText} from './admin-translations.mjs?v=3';
 
 const languages=['ko','th','en'];
+const titleSource=document.title;
 const storageKey='myengga-admin-language';
 const picker=document.querySelector('#admin-language');
 const sources=new WeakMap();
@@ -71,7 +72,7 @@ function localizeTree(root){
 
 function apply(){
  document.documentElement.lang=language;
- document.title=t('명가 · 관리자');
+ document.title=t(titleSource);
  picker.value=language;
  localizeTree(document.body);
 }

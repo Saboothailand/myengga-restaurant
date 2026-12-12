@@ -123,8 +123,9 @@ async function load(){
   else step='direct';
   draw();
  }catch(error){
-  if(step==='loading'){step=guestMode?'guest-closed':'direct';draw();}
-  report(error);
+  const initial=step==='loading';
+  if(initial){step=guestMode?'guest-closed':'direct';draw();}
+  if(!(initial&&!guestMode&&[401,403].includes(error.status)))report(error);
  }
 }
 function draft(){if(!employee||!table)return;sessionStorage.setItem(draftKey,JSON.stringify({employee:employee.id,table:table.id,version:config.catalog.version,cart,requestId}));if(config.webCommerce){const items=structuredClone(cart),tableId=table.id,version=config.catalog.version;cartSave=cartSave.catch(()=>{}).then(async()=>{const r=await api('/api/pos/cart',{tableId,items,catalogVersion:version,revision:draftRevision});draftRevision=r.revision});cartSave.catch(report)}}

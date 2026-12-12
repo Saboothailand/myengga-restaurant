@@ -1,3 +1,4 @@
+import {reservationYears} from './admin-display.mjs';
 import {downloadCSV,bookingStatistics} from './admin-export.mjs';
 import {bangkokToday,monthCells,shiftPeriod,bookingSummary} from './reservation-calendar.mjs';
 let view='calendar',scope='month',month=bangkokToday().slice(0,7),selectedDay=bangkokToday(),detailDay=null,filter='all',generation=0;
@@ -42,7 +43,7 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
  const controls=el('section','booking-controls'),navigation=el('div','booking-navigation'),year=Number(month.slice(0,4));
  const step=delta=>{month=scope==='year'?shiftPeriod(month.slice(0,4),delta)+month.slice(4):shiftPeriod(month,delta);resetPeriod()};
  navigation.append(btn('‹ 이전',()=>step(-1)),
-  choice('연도',Array.from({length:21},(_,i)=>year-10+i).filter(y=>y>=2000&&y<=2099).map(y=>[String(y),y+'년']),String(year),v=>{month=v+month.slice(4);resetPeriod()}),
+  choice('연도',reservationYears(result.years||[]).map(y=>[String(y),y+'년']),String(year),v=>{month=v+month.slice(4);resetPeriod()}),
   choice('월',[['all','전체 월'],...Array.from({length:12},(_,i)=>[String(i+1).padStart(2,'0'),(i+1)+'월'])],scope==='year'?'all':month.slice(5),v=>{scope=v==='all'?'year':'month';if(v!=='all')month=month.slice(0,4)+'-'+v;resetPeriod()}),
   btn('다음 ›',()=>step(1)),btn('오늘',()=>{selectedDay=bangkokToday();month=selectedDay.slice(0,7);scope='month';detailDay=view==='list'?selectedDay:null;reload()}),btn('새로고침',reload),
   choice('예약 상태',[['all','전체 상태'],['pending','예약'],['confirmed','확정'],['cancelled','취소']],filter,v=>{filter=v;draw()}));

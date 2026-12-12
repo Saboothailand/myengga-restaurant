@@ -94,9 +94,9 @@
       "type": "text",
       "label": "Menu",
       "value": {
-        "ko": "차림표",
-        "th": "เมนูอาหาร",
-        "en": "Menu"
+        "ko": "메뉴",
+        "en": "Menu",
+        "th": "เมนูอาหาร"
       }
     },
     {
@@ -215,8 +215,8 @@
       "type": "text",
       "label": "Portfolio",
       "value": {
-        "ko": "포트폴리오",
-        "en": "Portfolio",
+        "ko": "활동·소식",
+        "en": "News & Events",
         "th": "ผลงานและกิจกรรม"
       }
     },
@@ -523,7 +523,7 @@
       "type": "text",
       "label": "명가의 차림표",
       "value": {
-        "ko": "명가의 차림표",
+        "ko": "명가의 메뉴",
         "th": "เมนูของมยองกา",
         "en": "Explore our menu"
       }
@@ -1733,9 +1733,9 @@
       "type": "text",
       "label": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
       "value": {
-        "ko": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
-        "en": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
-        "th": "제품 이미지 제작에 사용한 원본 자료와 출처입니다."
+        "ko": "외부 사진의 출처와 이용 조건입니다.",
+        "en": "Sources and rights information for externally sourced photographs.",
+        "th": "แหล่งที่มาและข้อมูลสิทธิ์ของภาพจากภายนอก"
       }
     },
     {
@@ -2030,7 +2030,7 @@
       "type": "text",
       "label": "차림표",
       "value": {
-        "ko": "차림표",
+        "ko": "메뉴",
         "en": "Menu",
         "th": "เมนูอาหาร"
       }
@@ -2305,9 +2305,9 @@
       "type": "text",
       "label": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
       "value": {
-        "ko": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
-        "en": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
-        "th": "제품 이미지 제작에 사용한 원본 자료와 출처입니다."
+        "ko": "외부 사진의 출처와 이용 조건입니다.",
+        "en": "Sources and rights information for externally sourced photographs.",
+        "th": "แหล่งที่มาและข้อมูลสิทธิ์ของภาพจากภายนอก"
       }
     },
     {
@@ -2602,8 +2602,8 @@
       "type": "text",
       "label": "포트폴리오",
       "value": {
-        "ko": "포트폴리오",
-        "en": "Portfolio",
+        "ko": "활동·소식",
+        "en": "News & Events",
         "th": "ผลงานและกิจกรรม"
       }
     },
@@ -2888,9 +2888,9 @@
       "type": "text",
       "label": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
       "value": {
-        "ko": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
-        "en": "제품 이미지 제작에 사용한 원본 자료와 출처입니다.",
-        "th": "제품 이미지 제작에 사용한 원본 자료와 출처입니다."
+        "ko": "외부 사진의 출처와 이용 조건입니다.",
+        "en": "Sources and rights information for externally sourced photographs.",
+        "th": "แหล่งที่มาและข้อมูลสิทธิ์ของภาพจากภายนอก"
       }
     },
     {
@@ -3896,6 +3896,14 @@
     "mapURL": "https://www.google.com/maps?q=13.738119382518216,100.5579666495456&z=18&output=embed",
     "kakaoId": "",
     "lineId": "",
-    "faviconURL": "/favicon.svg?v=3"
+    "faviconURL": "/favicon.svg?v=3",
+    "businessHours": {
+      "open": "11:00",
+      "close": "22:00",
+      "lastOrder": "",
+      "breakStart": "",
+      "breakEnd": "",
+      "closedDays": []
+    }
   }
 }
