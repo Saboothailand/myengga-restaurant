@@ -1,3 +1,5 @@
+import {discountAPI} from './discounts.mjs';
+import {repriceDiscounts} from '../dist/operations-math.mjs';
 import {requestButtonPolicy,mergeOrderRequests} from './request-buttons.mjs';
 import {validateRequestDetails} from './request-buttons.mjs';
 import {deliveryAPI} from './delivery.mjs';
@@ -25,7 +27,7 @@ async function siteAdmin(req,env){try{return await admin(req,env)}catch(e){if(e.
 async function limiter(req,env,key,max=8){await rate(env,'pos:'+await digest(dal.company(env)+'|'+key+'|'+(req.headers.get('CF-Connecting-IP')||'local')),max,900)}
 function employeeView(e){const {code,name,role,active}=e.body;return {id:e.id,revision:e.revision,code,name,role,active,employmentStatus:e.body.employmentStatus||(e.body.payroll?.endDate&&e.body.payroll.endDate<=bangkokToday()?'terminated':active?'active':'paused'),photo:employeeListPhotoUrl(code),hasPhoto:!!e.body.photo_path}}
 const adminOperator=a=>({id:a.user_id,code:'admin',name:'Site Administrator',role:'manager',admin:true});
-const adminOrderRoutes=new Set(['/api/admin/pos/orders','/api/admin/pos/order','/api/admin/pos/statistics','/api/admin/pos/guest-sessions','/api/admin/pos/kitchen','/api/admin/pos/daily-close','/api/admin/pos/finance-settings','/api/admin/pos/delivery-config','/api/admin/pos/delivery-orders','/api/admin/pos/delivery-mapping','/api/admin/pos/request-buttons']);
+const adminOrderRoutes=new Set(['/api/admin/pos/orders','/api/admin/pos/order','/api/admin/pos/statistics','/api/admin/pos/guest-sessions','/api/admin/pos/kitchen','/api/admin/pos/daily-close','/api/admin/pos/finance-settings','/api/admin/pos/delivery-config','/api/admin/pos/delivery-orders','/api/admin/pos/delivery-mapping','/api/admin/pos/request-buttons','/api/admin/pos/discount']);
 async function device(req,env){return auth.terminal(req,env)}
 async function supervisor(req,env,input,who){
  if(who.admin&&!input.approverCode){await passwordSignIn(req,env,{username:'admin',password:input.password});return who}
@@ -61,6 +63,7 @@ export async function posAPI(req,env){
  }
  const orderOperator=()=>guest?.who||operator();
  const viewOrder=r=>guest?guestOrderView(r):orderView(r);
+ if(p==='/api/pos/discount'){const who=await operator();return discountAPI(req,env,who)}
  if(p==='/api/pos/request-buttons'){need(req.method==='GET',405);await operator();return json(await requestButtonPolicy(env))}
  if(p.startsWith('/api/pos/delivery')){const who=await operator();return deliveryAPI(req,env,who,input=>supervisor(req,env,input,who));}
  if(['/api/pos/finance-settings','/api/pos/daily-close'].includes(p)){const who=await operator();return financeAPI(req,env,who)}
@@ -183,7 +186,7 @@ export async function posAPI(req,env){
     if(b.action==='cancel')data.status='cancelled';else{need(Array.isArray(b.lines)&&b.lines.length===data.lines.length,400);const changed=new Map(b.lines.map(l=>[l.id,l]));const active=(await requestButtonPolicy(env)).buttons.filter(b=>!b.hidden);need(changed.size===data.lines.length,400);data.lines=data.lines.map(l=>{const edited=changed.get(l.id),n=edited?.quantity;need(Number.isInteger(n)&&n>=0&&n<=99,400,'수량을 확인해 주세요.');const extra=edited.requestOptionIds!==undefined?{...validateRequestDetails({...edited,note:edited.note===l.note?'':edited.note,allergyRequested:edited.allergyRequested||(Array.isArray(edited.requestOptionIds)&&edited.requestOptionIds.includes('allergy'))}),note:edited.note===l.note?l.note:edited.note||'',requestOptions:orderLineRequests({requestOptions:[...(l.requestOptions||[]),...active]},edited.requestOptionIds).filter(o=>o.id!=='allergy')}:{};return {...l,quantity:n,...extra}}).filter(l=>l.quantity>0);need(data.lines.length>0,400,'전체 취소는 주문 취소를 이용해 주세요.');data.totalMinor=total(data.lines);if(b.orderNote!==undefined||b.orderAllergy!==undefined)Object.assign(data,validateRequestDetails(b,true))}
    }else{need(['cashier','manager'].includes(who.role),403,'캐시어 권한이 필요합니다.');if(b.action==='settle'){await assertPaymentOpen(env,data);need(['confirmed','closed'].includes(data.status)&&data.paymentStatus!=='confirmed',409,'확정된 미정산 주문을 선택해 주세요.');need(['cash','card','transfer'].includes(b.paymentMethod),400,'결제 기록 방식을 선택해 주세요.');data.paymentStatus='confirmed';data.payment={method:b.paymentMethod,at:new Date().toISOString(),by:who.id,amountMinor:payable(data)};data.status='closed'}else if(b.action==='confirm'){need(data.status==='pending',409);data.status='confirmed';data.confirmedRevision=r.revision+1;data.confirmedBy=who.id;data.confirmedAt=new Date().toISOString()}else{need(data.status==='confirmed',409,'확정된 주문만 테이블을 종료할 수 있습니다.');data.status='closed'}}
   }
-  if(data.finance)data.finance=financeAmounts(data.totalMinor,data.finance.policy);
+  if(data.finance)data.finance=data.discounts?.length?repriceDiscounts(data):financeAmounts(data.totalMinor,data.finance.policy);
   const at=new Date().toISOString();
   if(data.status==='closed'&&r.body.status!=='closed')data.serviceClosedAt=at;
   queueKitchen(data,kitchenPrevious,b.action==='append'&&(await kitchenSettings(env)).kitchen_ticket_trigger==='submit'?'confirm':b.action,at,data.serviceEmployee||who);

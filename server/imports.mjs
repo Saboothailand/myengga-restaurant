@@ -1,3 +1,4 @@
+import {ingredientCategoryIds,ingredientCategories} from '../dist/ingredient-categories.mjs';
 import {importSchemas,parseCSV} from '../dist/import-schema.mjs';
 import {employeeProfile} from './employee-profile.mjs';
 import {validatePayProfile} from './pos-hr.mjs';
@@ -9,7 +10,7 @@ import {body,sameOrigin,need,json,digest} from './security.mjs';
 import * as dal from './pos-dal.mjs';
 const blank=()=>({ko:'',th:'',en:'',my:''});
 const profile=()=>({payType:'monthly',baseMinor:0,dailyMinor:0,cutoffDay:0,payDay:0,payMonthOffset:0,ssoStatus:'pending_registration',ssoMode:'auto',manualSsoMinor:0,hireDate:'',endDate:'',workStart:'',workEnd:'',paymentMethod:'cash',hold:false});
-const enums={employment:{재직:'active',퇴사:'terminated',중지:'paused'},role:{'일반 직원':'staff',캐시어:'cashier',매니저:'manager'},pay:{월급:'monthly',일급:'daily'},offset:{'급여 마감 월':0,'다음 달':1},method:{'은행 이체':'bank',현금:'cash'},sso:{'등록 확인 필요':'pending_registration','Section 33 등록':'section_33',면제:'exempt','해당 없음':'not_applicable'},category:{야채:'vegetable',고기:'meat',허브:'herb',소스:'sauce',기타:'other'},unit:{g:'g',ml:'ml',개:'ea',ea:'ea'}};
+const enums={employment:{재직:'active',퇴사:'terminated',중지:'paused'},role:{'일반 직원':'staff',캐시어:'cashier',매니저:'manager'},pay:{월급:'monthly',일급:'daily'},offset:{'급여 마감 월':0,'다음 달':1},method:{'은행 이체':'bank',현금:'cash'},sso:{'등록 확인 필요':'pending_registration','Section 33 등록':'section_33',면제:'exempt','해당 없음':'not_applicable'},category:Object.fromEntries(ingredientCategories.map(([id,ko])=>[ko,id])),unit:{g:'g',ml:'ml',개:'ea',ea:'ea'}};
 export async function previewImport(env,input){
  need(['staff','ingredients','recipes'].includes(input.kind),400);const results=[],changes=[];
  const read=(key)=>{let rows;try{rows=parseCSV(input.files?.[key])}catch(e){results.push({file:key,line:1,key:'',action:'error',errors:[{column:'CSV',code:e.message}]});return []}const h=importSchemas[key].headers;if(JSON.stringify(rows[0])!==JSON.stringify(h)){results.push({file:key,line:1,key:'',action:'error',errors:[{column:'CSV',code:'headers'}]});return []}return rows.slice(1).map((cells,i)=>({file:key,line:i+2,key:cells[0]||'',action:'new',errors:[],cells}))};
@@ -33,7 +34,7 @@ export async function previewImport(env,input){
   }
  }else if(input.kind==='ingredients'){
   const existing=await dal.list(env,'recipe_ingredient'),rows=read('ingredients');unique(rows);
-  for(const r of rows){results.push(r);const c=r.cells,matches=existing.filter(x=>x.body.name.ko===r.key),old=matches[0];r.action=old?'update':'new';if(matches.length>1)rowError(r,0,'ambiguous');const category=enums.category[c[4]]||(['vegetable','meat','herb','sauce','other'].includes(c[4])?c[4]:exact(r,4,enums.category));const unit=exact(r,5,enums.unit),packQuantity=num(r,6),price=num(r,7,{blank:true});if(packQuantity<=0)rowError(r,6,'positive');let data;try{data=ingredientData({name:{ko:c[0],th:c[1],en:c[2],my:c[3]},category,unit,packQuantity,packPriceMinor:price===null?null:Math.round(price*100),supplier:c[8],note:c[9]},old)}catch{rowError(r,'CSV','profile')}
+  for(const r of rows){results.push(r);const c=r.cells,matches=existing.filter(x=>x.body.name.ko===r.key),old=matches[0];r.action=old?'update':'new';if(matches.length>1)rowError(r,0,'ambiguous');const category=enums.category[c[4]]||(ingredientCategoryIds.includes(c[4])?c[4]:exact(r,4,enums.category));const unit=exact(r,5,enums.unit),packQuantity=num(r,6),price=num(r,7,{blank:true});if(packQuantity<=0)rowError(r,6,'positive');let data;try{data=ingredientData({name:{ko:c[0],th:c[1],en:c[2],my:c[3]},category,unit,packQuantity,packPriceMinor:price===null?null:Math.round(price*100),supplier:c[8],note:c[9]},old)}catch{rowError(r,'CSV','profile')}
    if(!r.errors.length)changes.push({kind:'recipe_ingredient',id:old?.id||await stable('ingredient',r.key),old,data});
   }
  }else{

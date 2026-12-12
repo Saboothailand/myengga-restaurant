@@ -76,7 +76,7 @@ export async function setGuestSession(env,origin,actor,{tableId,action},serviceE
  return {open:true,expires,openedAt:session.body.openedAt,printedAt:new Date().toISOString(),table:{id:table.id,floor:table.body.floor,number:table.body.number},serviceEmployee:session.body.serviceEmployee||null,url:url.href,svg:qr.createSvgTag(4,16)};
 }
 
-const kitchenLine=({id,name,variant,variantNames,quantity,note,requestOptions,allergy})=>({id,name,variant,variantNames,quantity,note,requestOptions,allergy});
+const kitchenLine=({id,menuId,productId,name,variant,variantNames,quantity,note,requestOptions,allergy})=>({id,menuId,productId,name,variant,variantNames,quantity,note,requestOptions,allergy});
 export function preserveKitchenBaseline(order){
  if(order.status==='confirmed'&&!order.kitchenSent)order.kitchenSent=order.lines.map(kitchenLine);
 }

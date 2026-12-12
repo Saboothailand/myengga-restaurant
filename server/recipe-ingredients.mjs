@@ -1,6 +1,6 @@
 import * as dal from './pos-dal.mjs';
 const KIND='recipe_ingredient';
-const GROUPS={
+const GROUPS={seafood:[],grain:[],dried:[],dairy:[],packaging:[],
  vegetable:[
   ["napa-cabbage","배추","Napa cabbage"],
   ["radish","무","Radish"],

@@ -1,3 +1,5 @@
+import {stockAPI} from './stock-api.mjs';
+import {profitAPI} from './profit.mjs';
 import {requestButtonPolicy,saveRequestButtons} from './request-buttons.mjs';
 import {selfAttendanceAPI} from './self-attendance.mjs';
 import {importsAPI} from './imports.mjs';
@@ -62,6 +64,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  if(p==='/api/visit-stats'){sameOrigin(req);need(req.method==='POST',405);let c;try{c=JSON.parse(decodeURIComponent((req.headers.get('Cookie')||'').split(/;\s*/).find(x=>x.startsWith('myeongga_cookie_consent='))?.split('=').slice(1).join('=')))}catch{}need(c?.stats===true,403);const d=await body(req,1024);need(publicPages.has(d.path)||/^\/(ko|th|en)(?:\/(?:menu|magazine|privacy|contact|terms|menu-book)(?:\/[a-z0-9-]+)?)?$/.test(d.path),400);await limited(req,env,'stats',100);const country=/^[A-Z]{2}$/.test(req.cf?.country||'')?req.cf.country:'XX',device=/Mobile|Android|iPhone/i.test(req.headers.get('User-Agent')||'')?'mobile':'desktop';await db.visits(env,day(),d.path==='/'?'/index.html':d.path,country,device);return json({ok:true})}
  if(p==='/admin/promotions-preview'){need(req.method==='GET',405);need(env.PROMOTION_PREVIEW_PUBLIC==='true',404,'Not found');const menu=(await db.document(env,'menu')).body;return new Response(buildPromotionPreview(menu,{admin:false}),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"frame-ancestors 'self'"}})}
  if(p.startsWith('/api/admin/')){const a=await admin(req,env);if(req.method!=='GET')sameOrigin(req);
+  const stock=await stockAPI(req,env,a);if(stock)return stock;const profit=await profitAPI(req,env,a);if(profit)return profit;
   if(p==='/api/admin/promotions/preview'){need(req.method==='GET',405);const menu=(await db.document(env,'menu')).body;return new Response(buildPromotionPreview(menu),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"frame-ancestors 'self'"}})}
   if(p==='/api/admin/mail-connection'){need(req.method==='POST',405);const d=await body(req,2048);await saveMailKey(env,d.apiKey,a.user_id);return json({ok:true})}
   if(p==='/api/admin/photo-provenance'){need(req.method==='GET',405);return json(photoProvenance)}

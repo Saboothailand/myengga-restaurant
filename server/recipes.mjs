@@ -1,3 +1,4 @@
+import {ingredientCategoryIds} from '../dist/ingredient-categories.mjs';
 // Recipe management for 명가.
 // Records live in the existing pos_records table with soft deletion and the
 // shared revision history (app 'myengga-pos'):
@@ -56,7 +57,7 @@ function steps(v){
 }
 
 export function ingredientData(b,previous){
- const category=b.category??previous?.body.category??'other';need(['vegetable','meat','herb','sauce','other'].includes(category),400,'재료 분류를 선택해 주세요.');
+ const category=b.category??previous?.body.category??'other';need(ingredientCategoryIds.includes(category),400,'재료 분류를 선택해 주세요.');
  const data={category,name:words(b.name,120,{required:true,label:'재료 이름'}),unit:b.unit,packQuantity:positive(b.packQuantity,'구매 단위 양'),packPriceMinor:b.packPriceMinor===undefined||b.packPriceMinor===null||b.packPriceMinor===''?null:number(b.packPriceMinor,{min:0,max:1e11,label:'구매 가격',integer:true}),supplier:text(b.supplier,120),note:text(b.note,500)};
  need(UNITS.includes(data.unit),400,'재료 단위를 확인해 주세요.');
  const priceChanged=!previous||previous.body.packPriceMinor!==data.packPriceMinor||previous.body.packQuantity!==data.packQuantity||previous.body.unit!==data.unit;

@@ -1,3 +1,4 @@
+import {ingredientCategories} from './ingredient-categories.mjs';
 import {missingCounts,translatableFields} from './recipe-languages.mjs';
 import {importButton} from './csv-import.mjs';
 import {ot} from './operations-i18n.mjs';
@@ -9,7 +10,7 @@ const root=document.querySelector('#rc-root'),status=document.querySelector('#rc
 const logoutButton=document.querySelector('#rc-logout');
 logoutButton.onclick=async()=>{if(!await leaveEditor())return;logoutButton.disabled=true;const signInURL=recipeSignInURL();try{await api('/api/auth/logout',{});state=null;editing=null;root.replaceChildren();logoutButton.hidden=true;location.replace(signInURL)}catch(e){notify('로그아웃하지 못했습니다. '+e.message,true);logoutButton.disabled=false}};
 const LANGS=[['ko','한국어'],['th','ไทย'],['en','English'],['my','မြန်မာ']];
-const ING_CATEGORIES=[['vegetable','야채'],['meat','고기'],['herb','허브'],['sauce','소스'],['other','기타']];
+const ING_CATEGORIES=ingredientCategories.map(([id,ko])=>[id,ko]);
 let ingredientCategory='',pendingUploads=0,saving=false,observedEditor=null,draftBaseline='';
 const unitCostText=n=>n==null?'단가 미등록':'฿'+(n/100).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:4});
 const UNITS=[['g','g'],['ml','ml'],['ea','개']];

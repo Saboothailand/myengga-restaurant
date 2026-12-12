@@ -1,3 +1,4 @@
+import {ingredientCategories} from '../dist/ingredient-categories.mjs';
 // Isolated application DOM for exercising real editor handlers against SQLite.
 // This is not a browser layout/native-camera/print-driver test.
 import vm from 'node:vm';
@@ -28,7 +29,7 @@ export async function editorDOM(env,{pathname='/admin/recipes',search='',fetchHo
  const listeners={},notices=[],confirms=[],requests=[];let printCount=0,choice=true,gate=null;
  const window={MGAdmin:{notify:(m,error)=>notices.push({message:m,error}),confirm:async(m,o)=>{confirms.push({message:m,options:o});if(gate)await gate;return choice}},addEventListener:(name,fn)=>{(listeners[name]??=[]).push(fn)},print:()=>printCount++};
  const location={pathname,search,hash:'',replace(v){this.replaced=v}};
- const sandbox={document,window,location,navigator:{language:'ko'},localStorage:{getItem:()=>null,setItem(){}},URLSearchParams,structuredClone,console,scrollTo(){},confirm:()=>choice,fetch:async(path,options={})=>{
+ const sandbox={ingredientCategories,document,window,location,navigator:{language:'ko'},localStorage:{getItem:()=>null,setItem(){}},URLSearchParams,structuredClone,console,scrollTo(){},confirm:()=>choice,fetch:async(path,options={})=>{
   requests.push({path,options});if(fetchHook){const result=await fetchHook(path,options);if(result)return result}
   return worker.fetch(new Request('http://localhost'+path,{...options,headers:{Origin:'http://localhost',...options.headers}}),{...env,LOCAL_ADMIN:'true'},{waitUntil:p=>p.catch(()=>{})});
  }};

@@ -25,9 +25,10 @@ export async function newOrders(env){
 }
 export async function tableOrder(env,id){return unpack(await env.DB.prepare("SELECT * FROM pos_records WHERE company_id=? AND site_id=? AND kind='order' AND deleted_at IS NULL AND json_extract(body,'$.tableId')=? AND json_extract(body,'$.status') IN ('pending','confirmed')").bind(company(env),site,id).first())}
 export async function saveLocal(env,who,kind,id,data,previous,reason,deleted=false){
+ const extras=kind==='order'&&!deleted&&env.MYEONGGA_COMMERCE_ENGINE!=='web-v1'?await (await import('./stock.mjs')).inventoryPlan(env,who,id,data,previous?.body||{}):[];
  const stamp=new Date().toISOString(),revision=(previous?.revision||0)+1;
  const write=previous?env.DB.prepare('UPDATE pos_records SET body=?,revision=?,updated_at=?,deleted_at=? WHERE company_id=? AND site_id=? AND id=? AND kind=? AND revision=? AND deleted_at IS NULL'+(kind==='order'?orderLockSQL(env,previous.body,data):'')).bind(JSON.stringify(data),revision,stamp,deleted?stamp:null,company(env),site,id,kind,previous.revision):env.DB.prepare('INSERT INTO pos_records(company_id,site_id,id,kind,body,revision,created_at,updated_at,deleted_at) VALUES(?,?,?,?,?,1,?,?,?)').bind(company(env),site,id,kind,JSON.stringify(data),stamp,stamp,deleted?stamp:null);
- try{await saveRecordChange(env.DB,actor(env,who),{app:site+'-pos',recordType:kind,recordId:id},{previousRevision:previous?.revision||0,before:previous?.body||null,after:data,reason,write})}catch(e){throw new HttpError(409,'다른 기기에서 변경되었거나 중복된 항목입니다. 새로고침 후 확인해 주세요.')}
+ try{const db=extras.length?{prepare:s=>env.DB.prepare(s),batch:s=>env.DB.batch([...s,...extras])}:env.DB;await saveRecordChange(db,actor(env,who),{app:site+'-pos',recordType:kind,recordId:id},{previousRevision:previous?.revision||0,before:previous?.body||null,after:data,reason,write})}catch(e){throw new HttpError(409,'다른 기기에서 변경되었거나 중복된 항목입니다. 새로고침 후 확인해 주세요.')}
  return {id,kind,body:data,revision,created_at:previous?.created_at||stamp,updated_at:stamp};
 }
 export const safeEmployee=r=>({id:r.id,revision:r.revision,code:r.body.code,name:r.body.name,role:r.body.role,active:r.body.active,hasPhoto:!!r.body.photo_path,hasPassword:!!r.body.pin_hash});
