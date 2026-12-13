@@ -1,4 +1,4 @@
-import {translated} from './recipe-languages.mjs';
+import {translated,recipeLabel} from './recipe-languages.mjs';
 import {tastingView,recipeDate,timingText,partLabel} from './recipe-reading.mjs?v=20261211-m-codes';
 import {recipePrintButton} from './recipe-print.mjs?v=20261211-clear-codes';
 // Kitchen recipe viewer: read-only, 4 languages, no prices.
@@ -56,14 +56,14 @@ function lineRows(lines,parts=[]){
  for(const l of lines){const tr=el('tr'),name=el('td');name.textContent=(l.part?partLabel(l.part,parts,lang)+' · ':'')+(l.name?pick(l.name):t('removed'));if(l.type==='prep')name.append(' ',el('small',null,'· '+t('preps')));if(l.note)name.append(el('br'),el('small',null,l.note));tr.append(name,el('td','q',qty(l.quantity)+' '+(UNIT[l.unit]?.[lang]||l.unit)));table.append(tr)}
  return table;
 }
-function stepList(steps,parts=[]){const ol=el('ol','steps');for(const s of steps||[]){const li=el('li');if(s.part)li.append(el('strong',null,partLabel(s.part,parts,lang)+' · '));if(s.timing)li.append(el('strong',null,timingText(s.timing)));li.append(el('div',null,pick(s.text)));if(s.image){const img=el('img');img.src=s.image;img.alt='';img.loading='lazy';li.append(img)}ol.append(li)}return ol}
+function stepList(steps,parts=[]){const ol=el('ol','steps');for(const s of steps||[]){const li=el('li');if(s.part)li.append(el('strong',null,partLabel(s.part,parts,lang)+' · '));if(s.timing)li.append(el('strong',null,timingText(s.timing,lang)));li.append(el('div',null,pick(s.text)));if(s.image){const img=el('img');img.src=s.image;img.alt='';img.loading='lazy';li.append(img)}ol.append(li)}return ol}
 function detailMenu(item){
  const box=el('div','detail'),back=el('button','back',t('back'));back.onclick=()=>{view.open=null;render()};
  const h=el('h2',null,(item.number?item.number+'. ':'')+pick(item.name));h.append(el('span','recipe-version','V'+item.revision),badge(item.status,item.recipeOnly));
- box.append(back,...(item.code?[el('p','recipe-menu-code',item.code)]:[]),h,el('p','muted','확정 레시피 v'+(item.revision||'')+' · '+recipeDate(item.updatedAt)));
- if(item.confirmedAt)box.append(el('p','muted','확정일 '+recipeDate(item.confirmedAt)));
- const manage=el('a',null,'글쓰기 · 버전 관리');manage.href='/admin/recipes?menu='+encodeURIComponent(item.id);box.append(manage,recipePrintButton(item,{title:item.name,revision:item.revision,date:item.updatedAt,language:lang,edition:'confirmed'}));
- if(pick(item.content)){const content=el('div','note',pick(item.content));box.append(el('h3',null,'레시피 본문'),content)}
+ box.append(back,...(item.code?[el('p','recipe-menu-code',item.code)]:[]),h,el('p','muted',recipeLabel('확정 레시피',lang)+' v'+(item.revision||'')+' · '+recipeDate(item.updatedAt,lang)));
+ if(item.confirmedAt)box.append(el('p','muted',recipeLabel('확정일',lang)+' '+recipeDate(item.confirmedAt,lang)));
+ const actions=el('div','recipe-actions');if(data.canManageRecipes===true){const manage=el('a','recipe-action',recipeLabel('글쓰기 · 버전 관리',lang));manage.href='/admin/recipes?menu='+encodeURIComponent(item.id);actions.append(manage)}const print=recipePrintButton(item,{title:item.name,revision:item.revision,date:item.updatedAt,language:lang,edition:'confirmed',buttonLabel:recipeLabel('인쇄 · PDF',lang)});print.classList.add('recipe-action');actions.append(print);box.append(actions);
+ if(pick(item.content)){const content=el('div','note',pick(item.content));box.append(el('h3',null,recipeLabel('레시피 본문',lang)),content)}
  if(item.prepTimeMinutes)box.append(el('p','muted','⏱ '+item.prepTimeMinutes+' '+t('minutes')));
  const pics=[item.image,...(item.images||[])].filter(Boolean);if(pics.length){const p=el('div','photos');for(const s of pics){const i=el('img');i.src=s.startsWith('assets/')?'/'+s:s;i.alt='';i.loading='lazy';p.append(i)}box.append(p)}
  if(item.variants.length){
@@ -72,7 +72,7 @@ function detailMenu(item){
  }
  if(item.steps?.length)box.append(el('h3',null,t('steps')),stepList(item.steps,item.parts));
  if(Array.isArray(item.kitchenNotes)){if(item.kitchenNotes.length){const notes=el('ol','note');for(const [index,memo] of item.kitchenNotes.entries())notes.append(el('li',null,pick(item.kitchenNotesI18n?.[index]||{ko:memo})));box.append(el('h3',null,t('note')),notes)}}else if(pick(item.note))box.append(el('h3',null,t('note')),el('div','note',pick(item.note)));
- box.append(tastingView(item.tasting));
+ box.append(tastingView(item.tasting,lang));
 
  return box;
 }
@@ -96,7 +96,7 @@ function render(){
  const grid=el('div','grid');
  if(view.tab==='menus'){
   const stop=el('label');const cb=el('input');cb.type='checkbox';cb.checked=view.stopped;cb.onchange=()=>{view.stopped=cb.checked;drawGrid()};stop.append(cb,' '+t('showStopped'));tools.append(stop);
-  const chips=el('nav','chips categories');chips.setAttribute('aria-label','메뉴 카테고리');const all=el('button',null,t('all'));all.setAttribute('aria-pressed',String(!view.category));all.onclick=()=>{view.category='';render()};chips.append(all);
+  const chips=el('nav','chips categories');chips.setAttribute('aria-label',t('menus'));const all=el('button',null,t('all'));all.setAttribute('aria-pressed',String(!view.category));all.onclick=()=>{view.category='';render()};chips.append(all);
   for(const c of data.categories){const b=el('button',null,pick(c.name));b.setAttribute('aria-pressed',String(view.category===c.id));b.onclick=()=>{view.category=c.id;view.query='';render();root.querySelector('.chips.categories')?.scrollIntoView({block:'start'})};chips.append(b)}
   nodes.push(chips);
  }

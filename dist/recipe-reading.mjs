@@ -8,7 +8,16 @@ export function timingText(value,language='ko'){
 }
 export const TASTE=[['overall','맛 종합 평가'],['salty','짠맛'],['sweet','단맛'],['spicy','매운맛'],['umami','감칠맛'],['bland','싱거움'],['greasy','느끼함']];
 const TASTE_EN={overall:'Overall taste',salty:'Saltiness',sweet:'Sweetness',spicy:'Spiciness',umami:'Umami',bland:'Blandness',greasy:'Greasiness'};
-export const recipeDate=(value,language='ko')=>value?new Intl.DateTimeFormat(({ko:'ko-KR',en:'en-GB',th:'th-TH',my:'my-MM'})[language]||'ko-KR',{timeZone:'Asia/Bangkok',dateStyle:'medium',timeStyle:'medium'}).format(new Date(value))+(({ko:' (태국 시간)',en:' (Thailand time)',th:' (เวลาประเทศไทย)',my:' (ထိုင်းအချိန်)'})[language]||''):(({ko:'날짜 미기록',en:'Date not recorded',th:'ไม่ระบุวันที่',my:'ရက်စွဲ မရှိ'})[language]||'');
+export function recipeDate(value,language='ko'){
+ if(!value)return ({ko:'날짜 미기록',en:'Date not recorded',th:'ไม่ระบุวันที่',my:'ရက်စွဲ မရှိ'})[language]||'';
+ const date=new Date(value);if(language==='my'){
+  // Some browsers do not ship a Myanmar Intl locale. Numeric Gregorian date
+  // with Myanmar digits stays localized even when Intl falls back to English.
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p=>[p.type,p.value]));
+  return (parts.year+'-'+parts.month+'-'+parts.day+' '+parts.hour+':'+parts.minute+':'+parts.second).replace(/\d/g,d=>'၀၁၂၃၄၅၆၇၈၉'[Number(d)])+' (ထိုင်းအချိန်)';
+ }
+ return new Intl.DateTimeFormat(({ko:'ko-KR',en:'en-GB',th:'th-TH'})[language]||'ko-KR',{timeZone:'Asia/Bangkok',dateStyle:'medium',timeStyle:'medium'}).format(date)+(({ko:' (태국 시간)',en:' (Thailand time)',th:' (เวลาประเทศไทย)'})[language]||'');
+}
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 // Fallbacks are explicitly marked, never presented as completed automatic translations.
 export function recipeText(words,language){return translated(words,language||'ko')}

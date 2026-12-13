@@ -30,3 +30,11 @@ body .admin-navigation small{opacity:1}
 
 /* Checklist status keeps one item per line without the summary caption ellipsis. */
 body .summary .today-checklist-card>small{white-space:pre-line;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.6;margin-top:8px}
+
+/* 13th review: customer forms, purchasing details, delivery labels. */
+body .customer-search{width:320px;max-width:100%}body .customer-search input{width:100%;box-sizing:border-box}
+body .pos-dialog .customer-form .customer-consent{grid-column:1/-1;display:flex;align-items:center;gap:8px;width:100%;max-width:100%;margin-top:12px}body .customer-consent span{white-space:normal;overflow:visible;flex:1}
+body .customer-form .customer-field-error{grid-column:1/-1;white-space:normal;margin:4px 0;color:inherit;font-weight:700}body .customer-form .actions{grid-column:1/-1;display:flex;justify-content:flex-end;margin-top:16px}
+body .delivery-board-dialog>div>button{justify-self:start;width:auto}
+.delivery-badges{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:100%;min-width:0}.delivery-channel-badge,.delivery-allergy-badge{display:block;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;max-width:100%;padding:8px 10px;border-radius:6px;line-height:1.5}.delivery-allergy-badge{background:#ac1724;color:#fff;font-weight:700}.delivery-board td:first-child{min-width:140px;max-width:240px}
+.purchase-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.purchase-lines label{min-width:0}.purchase-lines input{width:100%;box-sizing:border-box}.purchase-pack-hint{display:block;font-size:13px;line-height:1.6;margin-top:4px}.purchase-draft-list{margin:16px 0}.purchase-draft-list>.card{margin:12px 0}

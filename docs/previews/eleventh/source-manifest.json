@@ -2,7 +2,7 @@
   "dist/admin-manuals.css": "37356fe3a4f91e3c248adda37d3bac911b2d3b9dbbe997c5a590fcaceca2a97c",
   "dist/admin-nav.css": "67cf611474165bf6c81eb9bc8931120ecb6566b4a70c3d934c5b54a77b3f9990",
   "dist/admin-readable.css": "b35b7a8c15c54b7c9ec0fa1bbf1a06237d5b7ba9d6099353233b51a3661a8f21",
-  "dist/admin-unified.css": "a468f69284b6efd2b9c494927d175075536f39feaf749865f27be2634a078f17",
+  "dist/admin-unified.css": "14bbda3ef21b0459815f1bb3b39c10937cf10a9a2e61676e17deabe668aa990e",
   "dist/admin.css": "c03c73e7e8e84afe5a8eec8d8af3c7148d95670c20f0a10a1a5961f94ec5ec7f",
   "dist/admin.html": "f84fec9777dd7361d539a5b79276c4720e98fcef1d5dee867f67ee98ffd7c5c3",
   "dist/attendance.html": "44423cb3f7d7ccb6253761217047fab7c761a0dc15c5fc5772f4684d6d06c13a",
@@ -24,7 +24,7 @@
   "dist/recipe-book.css": "3bfd671f23d9e01e557446c655c1b198e449a31289328d1802d40e33b6fd59c0",
   "dist/recipes-admin.css": "63e162d11f9621357ce9baf855e387a9c066a76dc955958b30a561fa08e1b1ca",
   "dist/recipes-admin.html": "0a8c86cc8633dd2300332c5e8a86fc68fa87e07924d1194b3ae91c46dc51e569",
-  "dist/recipes.css": "d1ac2800527958a57a794aa1c3fecd3ccd05dc2ce17640b8db694764e39e620c",
+  "dist/recipes.css": "f1ebfdde104644ba24817f099c03dc3967ecd5535eb578e9abef605300554c83",
   "dist/recipes.html": "5667a8cfa2bb88c7b420b30caf0a4d10d6af2bf42d5fd002070e6782f4df3043",
   "dist/request-controls.css": "bbd94ab9ebd63b51ef1f14666212deb6ddcbfc1fac9226221f42b950f5018809",
   "dist/reservation-embed.css": "c68071f79f0cd3caaf6261c07d0fcfe8f913cd7090c932ca936ec5b8dfe9fdd1",
@@ -34,6 +34,6 @@
   "dist/today-admin.mjs": "f92b45b9d8412a092e6baa539e7cc9f3807ed1f3aaa1f1809c09887cdcb78c1d",
   "dist/book-theme.mjs": "d4da8b90c6a5ba209597a3bd6f6c8e3b4fcd2c73842388ac9e58638b3788d978",
   "dist/theme.js": "64ed6f20dd03107ffe8f7db53c1245b6f741ed2ee047be35bc8dd754b405ab87",
-  "dist/admin.js": "aee70c2a81be86b1c2f343b4fc59ca8b68bc2c88d5071177132d598a9b3b41e0",
+  "dist/admin.js": "7bc79442d86180bed03c898519b7b4e07d7af6ef4b2bf152f6d0299523d96a76",
   "test-support/contrast-browser.js": "cc62751951bc2387e6d40ef995253eac50cd457a390e12a1fdec11fa0de98502"
 }

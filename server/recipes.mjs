@@ -180,7 +180,7 @@ export async function recipesAPI(req,env){
  if(p==='/api/recipes'){
   need(req.method==='GET',405);
   const who=await admin(req,env);
-  return json(await kitchenState(env,who));
+  return json({...await kitchenState(env,who),canManageRecipes:true});
  }
  if(!p.startsWith('/api/admin/recipes'))return null;
  const who=await admin(req,env);if(req.method!=='GET')sameOrigin(req);

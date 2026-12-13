@@ -15,7 +15,11 @@ function select(label,options,value){const l=el('label',label),i=el('select');fo
 const value=f=>f.input.value;
 function btn(text,fn,cls){const b=el('button',text,cls);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn()}finally{b.disabled=false}};return b}
 function table(headers,rows){const wrap=el('div',undefined,'table-wrap'),t=el('table'),head=el('tr');headers.forEach(h=>head.append(el('th',h)));t.append(head);for(const row of rows){const tr=el('tr');for(const c of row){const td=el('td');td.append(c instanceof Node?c:document.createTextNode(String(c??'')));tr.append(td)}t.append(tr)}wrap.append(t);return wrap}
-function context({host,api,status,isCurrent=()=>true}){const post=(url,data)=>api(url,{method:'POST',body:JSON.stringify(data)}),error=e=>{status.textContent=e.message;const d=document.querySelector('dialog[open]');if(d){let m=d.querySelector('[role=alert]');if(!m){m=el('p');m.setAttribute('role','alert');d.prepend(m)}m.textContent=e.message}},run=fn=>async()=>{try{await fn()}catch(e){error(e)}},box=el('section',undefined,'pos-admin');host.replaceChildren(box);return {box,post,error,run,api,status,active:()=>isCurrent()&&box.isConnected}}
+function context({host,api,status,isCurrent=()=>true}){
+ const clearError=()=>{status.textContent='';document.querySelectorAll('dialog[open] [data-pos-error]').forEach(n=>n.remove())};
+ const post=async(url,data)=>{clearError();return api(url,{method:'POST',body:JSON.stringify(data)})};
+ const error=e=>{status.textContent=e.message;const d=document.querySelector('dialog[open]');if(d){let m=d.querySelector('[data-pos-error]');if(!m){m=el('p');m.setAttribute('role','alert');m.setAttribute('data-pos-error','');d.prepend(m)}m.textContent=e.message}},run=fn=>async()=>{clearError();try{await fn()}catch(e){error(e)}},box=el('section',undefined,'pos-admin');host.replaceChildren(box);return {box,post,error,run,clearError,api,status,active:()=>isCurrent()&&box.isConnected}
+}
 function modal(title){const d=el('dialog',undefined,'pos-dialog'),h=el('div');h.append(el('h2',title));d.append(h);document.body.append(d);d.addEventListener('close',()=>d.remove());h.append(btn('닫기',()=>d.close()));d.showModal();return {d,h}}
 export async function mountTables(options){
  const c=context(options);let selectedFloor;

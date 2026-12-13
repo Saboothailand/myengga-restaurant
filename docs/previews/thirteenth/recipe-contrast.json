@@ -1,0 +1,2202 @@
+[
+  {
+    "count": 36,
+    "exceptions": [],
+    "failures": [],
+    "path": "/recipes",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18.4px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "span#title",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "주방 레시피"
+      },
+      {
+        "background": [
+          31,
+          27,
+          22
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(255, 255, 255)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "한국어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "ไทย"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "English"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "မြန်မာ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button#logout.langs-out",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "로그아웃"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button.back",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "← 목록"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "16px",
+        "fontWeight": "800",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "p.recipe-menu-code",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "M-0237"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "foreground": "rgb(122, 46, 31)",
+        "key": "span.recipe-version",
+        "pass": true,
+        "ratio": 9.383,
+        "required": 3,
+        "text": "V1"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "12.48px",
+        "fontWeight": "700",
+        "foreground": "rgb(47, 107, 58)",
+        "key": "span.badge.selling",
+        "pass": true,
+        "ratio": 6.393,
+        "required": 4.5,
+        "text": "사용 중"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(107, 98, 90)",
+        "key": "p.muted",
+        "pass": true,
+        "ratio": 5.966,
+        "required": 4.5,
+        "text": "확정 레시피 v1 · 2026. 12. 13. 오후 1:03:51 (태국 시간)"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(107, 98, 90)",
+        "key": "p.muted",
+        "pass": true,
+        "ratio": 5.966,
+        "required": 4.5,
+        "text": "확정일 2026. 12. 13. 오후 1:03:51 (태국 시간)"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "a.recipe-action",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "글쓰기 · 버전 관리"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button.recipe-action",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "인쇄 · PDF"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "재료"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "td",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "QA13 소고기"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "td.q",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "200 g"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "조리 순서"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "div",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "QA13 조리 확인"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "맛의 평가 · 1–10"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "맛 종합 평가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "미평가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "짠맛"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "미평가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "단맛"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "미평가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "매운맛"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "미평가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "감칠맛"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "미평가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "싱거움"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "미평가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "느끼함"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "미평가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h4",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "평가 메모"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "p",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 없음"
+      }
+    ],
+    "theme": "fixed",
+    "language": "한국어"
+  },
+  {
+    "count": 36,
+    "exceptions": [],
+    "failures": [],
+    "path": "/recipes",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18.4px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "span#title",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "สูตรอาหารในครัว"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "한국어"
+      },
+      {
+        "background": [
+          31,
+          27,
+          22
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(255, 255, 255)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ไทย"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "English"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "မြန်မာ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button#logout.langs-out",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "ออกจากระบบ"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button.back",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "← กลับ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "16px",
+        "fontWeight": "800",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "p.recipe-menu-code",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "M-0237"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "foreground": "rgb(122, 46, 31)",
+        "key": "span.recipe-version",
+        "pass": true,
+        "ratio": 9.383,
+        "required": 3,
+        "text": "V1"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "12.48px",
+        "fontWeight": "700",
+        "foreground": "rgb(47, 107, 58)",
+        "key": "span.badge.selling",
+        "pass": true,
+        "ratio": 6.393,
+        "required": 4.5,
+        "text": "ใช้งานอยู่"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(107, 98, 90)",
+        "key": "p.muted",
+        "pass": true,
+        "ratio": 5.966,
+        "required": 4.5,
+        "text": "สูตรที่อนุมัติ v1 · 13 ธ.ค. 2569 13:03:51 (เวลาประเทศไทย)"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(107, 98, 90)",
+        "key": "p.muted",
+        "pass": true,
+        "ratio": 5.966,
+        "required": 4.5,
+        "text": "วันที่อนุมัติ 13 ธ.ค. 2569 13:03:51 (เวลาประเทศไทย)"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "a.recipe-action",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "แก้ไข · ประวัติเวอร์ชัน"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button.recipe-action",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "พิมพ์ · PDF"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "วัตถุดิบ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "td",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "QA13 소고기 [ยังไม่มีคำแปล]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "td.q",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "200 g"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "ขั้นตอนการทำ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "div",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ตรวจการปรุง QA13"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "ประเมินรสชาติ · 1–10"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "รสชาติโดยรวม"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ยังไม่ประเมิน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "เค็ม"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ยังไม่ประเมิน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "หวาน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ยังไม่ประเมิน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "เผ็ด"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ยังไม่ประเมิน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "อูมามิ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ยังไม่ประเมิน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "จืด"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ยังไม่ประเมิน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "เลี่ยน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ยังไม่ประเมิน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h4",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "บันทึกการประเมิน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "p",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ไม่มีบันทึก"
+      }
+    ],
+    "theme": "fixed",
+    "language": "ไทย"
+  },
+  {
+    "count": 36,
+    "exceptions": [],
+    "failures": [],
+    "path": "/recipes",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18.4px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "span#title",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Kitchen recipes"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "한국어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "ไทย"
+      },
+      {
+        "background": [
+          31,
+          27,
+          22
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(255, 255, 255)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "English"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "မြန်မာ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button#logout.langs-out",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "Sign out"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button.back",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "← Back"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "16px",
+        "fontWeight": "800",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "p.recipe-menu-code",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "M-0237"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "foreground": "rgb(122, 46, 31)",
+        "key": "span.recipe-version",
+        "pass": true,
+        "ratio": 9.383,
+        "required": 3,
+        "text": "V1"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "12.48px",
+        "fontWeight": "700",
+        "foreground": "rgb(47, 107, 58)",
+        "key": "span.badge.selling",
+        "pass": true,
+        "ratio": 6.393,
+        "required": 4.5,
+        "text": "In use"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(107, 98, 90)",
+        "key": "p.muted",
+        "pass": true,
+        "ratio": 5.966,
+        "required": 4.5,
+        "text": "Approved recipe v1 · 13 Dec 2026, 13:03:51 (Thailand time)"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(107, 98, 90)",
+        "key": "p.muted",
+        "pass": true,
+        "ratio": 5.966,
+        "required": 4.5,
+        "text": "Approved on 13 Dec 2026, 13:03:51 (Thailand time)"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "a.recipe-action",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "Edit · Version history"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button.recipe-action",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "Print · PDF"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "Ingredients"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "td",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Beef"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "td.q",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "200 g"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "Steps"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "div",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "QA13 cooking check"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "Taste evaluation · 1–10"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Overall taste"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Not rated"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Saltiness"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Not rated"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Sweetness"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Not rated"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Spiciness"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Not rated"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Umami"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Not rated"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Blandness"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Not rated"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Greasiness"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Not rated"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h4",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Evaluation notes"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "p",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "No notes"
+      }
+    ],
+    "theme": "fixed",
+    "language": "English"
+  },
+  {
+    "count": 36,
+    "exceptions": [],
+    "failures": [],
+    "path": "/recipes",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18.4px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "span#title",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မီးဖိုချောင် ချက်နည်းများ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "한국어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "ไทย"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "English"
+      },
+      {
+        "background": [
+          31,
+          27,
+          22
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(255, 255, 255)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မြန်မာ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "button#logout.langs-out",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "ထွက်မည်"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button.back",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "← နောက်သို့"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "16px",
+        "fontWeight": "800",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "p.recipe-menu-code",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "M-0237"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "foreground": "rgb(122, 46, 31)",
+        "key": "span.recipe-version",
+        "pass": true,
+        "ratio": 9.383,
+        "required": 3,
+        "text": "V1"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "12.48px",
+        "fontWeight": "700",
+        "foreground": "rgb(47, 107, 58)",
+        "key": "span.badge.selling",
+        "pass": true,
+        "ratio": 6.393,
+        "required": 4.5,
+        "text": "အသုံးပြုနေသည်"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(107, 98, 90)",
+        "key": "p.muted",
+        "pass": true,
+        "ratio": 5.966,
+        "required": 4.5,
+        "text": "အတည်ပြု ချက်နည်း v1 · ၂၀၂၆-၁၂-၁၃ ၁၃:၀၃:၅၁ (ထိုင်းအချိန်)"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(107, 98, 90)",
+        "key": "p.muted",
+        "pass": true,
+        "ratio": 5.966,
+        "required": 4.5,
+        "text": "အတည်ပြုရက် ၂၀၂၆-၁၂-၁၃ ၁၃:၀၃:၅၁ (ထိုင်းအချိန်)"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "a.recipe-action",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "တည်းဖြတ် · ဗားရှင်းမှတ်တမ်း"
+      },
+      {
+        "background": [
+          251,
+          248,
+          244
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button.recipe-action",
+        "pass": true,
+        "ratio": 16.171,
+        "required": 4.5,
+        "text": "ပုံနှိပ် · PDF"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "ပါဝင်ပစ္စည်း"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "td",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "QA13 소고기 [ဘာသာပြန် မရှိသေးပါ]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "td.q",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "200 g"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "ချက်ပြုတ်ပုံ အဆင့်များ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17.6px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "div",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "QA13 ချက်ပြုတ်စစ်ဆေးရန်"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "19.89px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "အရသာ အကဲဖြတ်ချက် · 1–10"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "စုစုပေါင်း အရသာ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မအကဲဖြတ်ရသေး"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "အငန်"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မအကဲဖြတ်ရသေး"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "အချို"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မအကဲဖြတ်ရသေး"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "အစပ်"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မအကဲဖြတ်ရသေး"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "အချိုအရသာ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မအကဲဖြတ်ရသေး"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "အရသာပေါ့"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မအကဲဖြတ်ရသေး"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dt",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "အီခြင်း"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "dd",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မအကဲဖြတ်ရသေး"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h4",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "အကဲဖြတ် မှတ်စု"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "p",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မှတ်စုမရှိ"
+      }
+    ],
+    "theme": "fixed",
+    "language": "မြန်မာ"
+  }
+]

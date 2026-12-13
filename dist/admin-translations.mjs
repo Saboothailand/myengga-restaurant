@@ -1,3 +1,4 @@
+import {thirteenthWords,translateP13} from './thirteenth-copy.mjs';
 import {eighthWords} from './eighth-words.mjs';
 import {operationWords} from './operations-words.mjs';
 import {ingredientCategories} from './ingredient-categories.mjs';
@@ -849,13 +850,14 @@ Object.assign(messages,{'내부 방문 통계':{ko:'내부 방문 통계',en:'In
 Object.assign(messages,{'표시':{ko:'표시',en:'Visible',th:'แสดง'},'숨김':{ko:'숨김',en:'Hidden',th:'ซ่อน'}});
 messages['입고 메모는 100자 이하로 입력하세요.']={ko:'입고 메모는 100자 이하로 입력하세요.',en:'Receipt notes must be 100 characters or fewer.',th:'หมายเหตุรับสินค้าต้องไม่เกิน 100 ตัวอักษร'};
 messages['오늘']={ko:'오늘',en:'Today',th:'วันนี้'};
+for(const labels of Object.values(thirteenthWords)){const [ko,en,th]=labels;messages[ko]={ko,en,th}}
 for(const labels of Object.values(eighthWords)){const [ko,en,th]=labels;messages[ko]={ko,en,th}}
 for(const labels of Object.values(operationWords)){const [ko,en,th]=labels;messages[ko]={ko,en,th}}
 for(const [,ko,en,th]of ingredientCategories)messages[ko]={ko,en,th};
 messages['할인·서비스']={ko:'할인·서비스',en:'Discount / complimentary',th:'ส่วนลด / ให้ฟรี'};
 export function translateAdminText(source,language){
  if(typeof source!=='string')return source;
- const key=source.trim();
+ const key=source.trim();const phase13=translateP13(key,language);if(phase13!==null)return source.replace(key,()=>phase13);
  if(!key||!/[A-Za-z가-힣ก-๙]/.test(key))return source;
  const exact=Object.hasOwn(messages,key)?messages[key][language]:undefined;
  if(exact)return source.replace(key,()=>exact);

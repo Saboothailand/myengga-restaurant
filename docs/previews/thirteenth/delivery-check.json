@@ -1,0 +1,20 @@
+{
+  "badges": [
+    {
+      "height": 37,
+      "text": "전화·포장",
+      "whiteSpace": "normal",
+      "width": 79.1640625,
+      "y": 442.6796875
+    },
+    {
+      "height": 37,
+      "text": "⚠ 땅콩 / LOCAL QA13",
+      "whiteSpace": "normal",
+      "width": 159.265625,
+      "y": 487.6796875
+    }
+  ],
+  "closeWidth": 54.2265625,
+  "dialogWidth": 850
+}

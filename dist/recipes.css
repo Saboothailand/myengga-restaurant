@@ -1,2 +1,6 @@
 @font-face{font-family:RecipeMyanmar;src:url('/fonts/print/noto-sans-myanmar-myanmar-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
 body{font-family:system-ui,RecipeMyanmar,sans-serif}
+
+/* Shared touch targets for read-only recipe navigation and actions. */
+.detail .back,.recipe-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
+.recipe-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.recipe-action:focus-visible,.detail .back:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

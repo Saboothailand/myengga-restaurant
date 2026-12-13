@@ -33,7 +33,7 @@ test('administrator loading survives old requests and clears only when the curre
 });
 test('empty QR employee list gives a registration link without changing session actions or writing data',async()=>{
  const {mountGuestTables}=await import('./dist/table-service.mjs');const oldDocument=globalThis.document,oldNode=globalThis.Node;
- globalThis.Node=Element;globalThis.document={createElement:tag=>new Element(tag),createTextNode:text=>{const n=new Element('text');n.textContent=text;return n}};
+ globalThis.Node=Element;globalThis.document={querySelectorAll:()=>[],createElement:tag=>new Element(tag),createTextNode:text=>{const n=new Element('text');n.textContent=text;return n}};
  const nodes=root=>[root,...root.children.flatMap(n=>n instanceof Element?nodes(n):[])];
  try{for(const employees of [[],[{code:'0001',name:'Fixture cook'}]]){const host=new Element(),status=new Element(),calls=[];await mountGuestTables({host,status,api:async(path,options)=>{calls.push([path,options]);return {tables:[{id:'fixture',floor:1,number:'1',session:null}],serviceEmployees:employees}}});const tree=nodes(host);assert.equal(tree.some(n=>n.textContent==='먼저 직원을 등록하세요.'),!employees.length);if(!employees.length)assert.ok(tree.some(n=>n.tagName==='a'&&n.href==='/admin?section=employees'));assert.equal(calls.length,1);assert.equal(calls[0][1],undefined);assert.equal(status.textContent,'');assert.ok(tree.some(n=>n.textContent==='Open QR session'&&!n.disabled));}}
  finally{globalThis.document=oldDocument;globalThis.Node=oldNode}
