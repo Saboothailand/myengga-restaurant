@@ -1,0 +1,7086 @@
+[
+  {
+    "count": 104,
+    "exceptions": [],
+    "failures": [],
+    "path": "/admin?section=employees",
+    "rows": [
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "span",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Site administration"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "foreground": "rgb(216, 181, 117)",
+        "key": "a",
+        "pass": true,
+        "ratio": 10.047,
+        "required": 4.5,
+        "text": "View site ↗"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "foreground": "rgb(216, 181, 117)",
+        "key": "a",
+        "pass": true,
+        "ratio": 10.047,
+        "required": 4.5,
+        "text": "Take orders ↗"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "foreground": "rgb(216, 181, 117)",
+        "key": "a",
+        "pass": true,
+        "ratio": 10.047,
+        "required": 4.5,
+        "text": "Cashier ↗"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "0"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select#admin-language",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          23,
+          20,
+          15
+        ],
+        "fontSize": "11px",
+        "fontWeight": "500",
+        "foreground": "rgb(233, 216, 183)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.093,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "11px",
+        "fontWeight": "500",
+        "foreground": "rgb(23, 18, 10)",
+        "key": "button",
+        "pass": true,
+        "ratio": 7.807,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "foreground": "rgb(170, 158, 135)",
+        "key": "p#account",
+        "pass": true,
+        "ratio": 7.405,
+        "required": 4.5,
+        "text": "Myeongga Admin"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "foreground": "rgb(197, 163, 101)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.198,
+        "required": 4.5,
+        "text": "Order management"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Today"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Reservations"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Orders"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "코스 · 세트 프로모션"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Menu and prices"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "span",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "레시피"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Tables"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Table QR sessions"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Kitchen orders"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Work schedule"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Opening, closing & hygiene"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Customer records"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Inventory & purchasing"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Profit & loss"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Discount controls"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Settlement and analytics"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "foreground": "rgb(197, 163, 101)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.198,
+        "required": 4.5,
+        "text": "Staff management"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Attendance"
+      },
+      {
+        "background": [
+          40,
+          33,
+          23
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 11.27,
+        "required": 4.5,
+        "text": "Employee"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Payroll"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "foreground": "rgb(197, 163, 101)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.198,
+        "required": 4.5,
+        "text": "Site administration"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "foreground": "rgb(197, 163, 101)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.198,
+        "required": 4.5,
+        "text": "도움말"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "span",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "매뉴얼"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button#logout",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Sign out"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h1#title",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 3,
+        "text": "Employee management"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(216, 181, 117)",
+        "key": "a#checklist-alert",
+        "pass": true,
+        "ratio": 10.047,
+        "required": 4.5,
+        "text": "오픈·마감·위생 · 오픈: 미완료 / 마감: 미완료 / 위생: 미완료"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "summary",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "주문 계정 · 직원카드 연결 / Employee cards"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "같은 직원코드의 HR 직원카드에 이름·사진·근무·급여 정보를 등록하면 주문 이력과 자동 연결됩니다. 주문 로그인 권한은 별도로 유지됩니다."
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "모든 개인 주문 계정이 직원카드와 연결되어 있습니다."
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "CSV import"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(8, 8, 8)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 8.393,
+        "required": 4.5,
+        "text": "Add employee"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Photo"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Employee ID"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Employee name"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-center",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Employment status"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "주문 계정 / Order account"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "HR password"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Role"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Pay type"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Pay"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Shift"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Hire date"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-center",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Actions"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Resignation date"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Account number"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Work permit expiry"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "101"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Fixture 101"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-center",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Employed"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Password setup required"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Staff"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Monthly"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "— ~ —"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Edit account"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Cashier account"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Order history"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Archive"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "span",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "201"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Fixture 201"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-center",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Employed"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Set"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Cashier"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "Monthly"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "— ~ —"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Edit account"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Cashier account"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Order history"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Archive"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "span",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "Cashier account"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Close"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "101 · Fixture 101"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "Separate from attendance and approval passwords. Cashier accounts cannot access administra"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.752,
+        "required": 4.5,
+        "text": "Allow cashier sign-in"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.752,
+        "required": 4.5,
+        "text": "Cashier username"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.752,
+        "required": 4.5,
+        "text": "New cashier password · only to change it"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(8, 8, 8)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 8.393,
+        "required": 4.5,
+        "text": "Save"
+      }
+    ],
+    "theme": "black",
+    "view": "cashier-account",
+    "language": "en"
+  },
+  {
+    "count": 104,
+    "exceptions": [],
+    "failures": [],
+    "path": "/admin?section=employees",
+    "rows": [
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "span",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Site administration"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "foreground": "rgb(118, 83, 34)",
+        "key": "a",
+        "pass": true,
+        "ratio": 6.528,
+        "required": 4.5,
+        "text": "View site ↗"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "foreground": "rgb(118, 83, 34)",
+        "key": "a",
+        "pass": true,
+        "ratio": 6.528,
+        "required": 4.5,
+        "text": "Take orders ↗"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "foreground": "rgb(118, 83, 34)",
+        "key": "a",
+        "pass": true,
+        "ratio": 6.528,
+        "required": 4.5,
+        "text": "Cashier ↗"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "0"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select#admin-language",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          179,
+          139,
+          71
+        ],
+        "fontSize": "11px",
+        "fontWeight": "500",
+        "foreground": "rgb(21, 17, 10)",
+        "key": "button",
+        "pass": true,
+        "ratio": 6.002,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "11px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "foreground": "rgb(101, 95, 83)",
+        "key": "p#account",
+        "pass": true,
+        "ratio": 6.231,
+        "required": 4.5,
+        "text": "Myeongga Admin"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "foreground": "rgb(118, 83, 34)",
+        "key": "span",
+        "pass": true,
+        "ratio": 6.816,
+        "required": 4.5,
+        "text": "Order management"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Today"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Reservations"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Orders"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "코스 · 세트 프로모션"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Menu and prices"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 15.162,
+        "required": 4.5,
+        "text": "레시피"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Tables"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Table QR sessions"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Kitchen orders"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Work schedule"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Opening, closing & hygiene"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Customer records"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Inventory & purchasing"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Profit & loss"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Discount controls"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Settlement and analytics"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "foreground": "rgb(118, 83, 34)",
+        "key": "span",
+        "pass": true,
+        "ratio": 6.816,
+        "required": 4.5,
+        "text": "Staff management"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Attendance"
+      },
+      {
+        "background": [
+          230,
+          213,
+          180
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 10.673,
+        "required": 4.5,
+        "text": "Employee"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Payroll"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "foreground": "rgb(118, 83, 34)",
+        "key": "span",
+        "pass": true,
+        "ratio": 6.816,
+        "required": 4.5,
+        "text": "Site administration"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "foreground": "rgb(118, 83, 34)",
+        "key": "span",
+        "pass": true,
+        "ratio": 6.816,
+        "required": 4.5,
+        "text": "도움말"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "span",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "매뉴얼"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button#logout",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Sign out"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h1#title",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 3,
+        "text": "Employee management"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(118, 83, 34)",
+        "key": "a#checklist-alert",
+        "pass": true,
+        "ratio": 6.528,
+        "required": 4.5,
+        "text": "오픈·마감·위생 · 오픈: 미완료 / 마감: 미완료 / 위생: 미완료"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "summary",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "주문 계정 · 직원카드 연결 / Employee cards"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "같은 직원코드의 HR 직원카드에 이름·사진·근무·급여 정보를 등록하면 주문 이력과 자동 연결됩니다. 주문 로그인 권한은 별도로 유지됩니다."
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "모든 개인 주문 계정이 직원카드와 연결되어 있습니다."
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "CSV import"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          230,
+          213,
+          180
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(33, 27, 16)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 11.833,
+        "required": 4.5,
+        "text": "Add employee"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Photo"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Employee ID"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Employee name"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-center",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Employment status"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "주문 계정 / Order account"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "HR password"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Role"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Pay type"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Pay"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Shift"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Hire date"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-center",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Actions"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Resignation date"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Account number"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "th.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Work permit expiry"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "101"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Fixture 101"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-center",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Employed"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Password setup required"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Staff"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Monthly"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "— ~ —"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Edit account"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Cashier account"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Order history"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Archive"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "span",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "201"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Fixture 201"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-center",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Employed"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Set"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Cashier"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "Monthly"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-left",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "— ~ —"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Edit account"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Cashier account"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Order history"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Archive"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "td.admin-align-right",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "span",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 4.5,
+        "text": "—"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "Cashier account"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Close"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "101 · Fixture 101"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "Separate from attendance and approval passwords. Cashier accounts cannot access administra"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Allow cashier sign-in"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Cashier username"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "New cashier password · only to change it"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          230,
+          213,
+          180
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(33, 27, 16)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 11.833,
+        "required": 4.5,
+        "text": "Save"
+      }
+    ],
+    "theme": "white",
+    "view": "cashier-account",
+    "language": "en"
+  },
+  {
+    "count": 43,
+    "exceptions": [],
+    "failures": [],
+    "path": "/admin?section=settings",
+    "rows": [
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "POS 영수증·세금 설정"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "설정 입력은 국세청 승인 취득을 의미하지 않습니다. 승인 범위를 먼저 확인하세요."
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "POS 영수증 사용"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "VAT 등록"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "로고 표시"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "상호 · 태국어 *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "상호 · 영어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "주소 *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "세금 등록번호 · 13자리 *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "지점 · 본점 00000 *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "전화"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "PromptPay ID · 전화/세금번호"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "영수증 머리말"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "영수증 꼬리말"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "로고 경로"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "영수증 언어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "18.72px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 3,
+        "text": "POS 기기"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "기기 이름 *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "기기 번호·접두어 (대문자/숫자) *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "ภ.พ.06 승인번호 *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "국세청 기기 코드 *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "연결 기기:"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "이 기기를 연결"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "기기 추가"
+      },
+      {
+        "background": [
+          230,
+          213,
+          180
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(33, 27, 16)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 11.833,
+        "required": 4.5,
+        "text": "저장"
+      }
+    ],
+    "theme": "white",
+    "view": "fiscal-settings",
+    "language": "ko",
+    "scope": "POS settings card only"
+  },
+  {
+    "count": 43,
+    "exceptions": [],
+    "failures": [],
+    "path": "/admin?section=settings",
+    "rows": [
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "POS 영수증·세금 설정"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "설정 입력은 국세청 승인 취득을 의미하지 않습니다. 승인 범위를 먼저 확인하세요."
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "POS 영수증 사용"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "VAT 등록"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "로고 표시"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "상호 · 태국어 *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "상호 · 영어"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "주소 *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "세금 등록번호 · 13자리 *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "지점 · 본점 00000 *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "전화"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "PromptPay ID · 전화/세금번호"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "영수증 머리말"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "영수증 꼬리말"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "로고 경로"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "영수증 언어"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "18.72px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 3,
+        "text": "POS 기기"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "기기 이름 *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "기기 번호·접두어 (대문자/숫자) *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "ภ.พ.06 승인번호 *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "국세청 기기 코드 *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "연결 기기:"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "이 기기를 연결"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "기기 추가"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(8, 8, 8)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 8.393,
+        "required": 4.5,
+        "text": "저장"
+      }
+    ],
+    "theme": "black",
+    "view": "fiscal-settings",
+    "language": "ko",
+    "scope": "POS settings card only"
+  },
+  {
+    "count": 43,
+    "exceptions": [],
+    "failures": [],
+    "path": "/admin?section=settings",
+    "rows": [
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "ตั้งค่าใบเสร็จและภาษี POS"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "การบันทึกไม่ใช่การอนุมัติจากกรมสรรพากร โปรดตรวจสอบขอบเขตการอนุมัติ"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "เปิดใช้ใบเสร็จ POS"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "จดทะเบียน VAT"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "แสดงโลโก้"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "ชื่อร้านภาษาไทย *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "ชื่อร้านภาษาอังกฤษ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "ที่อยู่ *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "เลขผู้เสียภาษี 13 หลัก *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "สาขา · สำนักงานใหญ่ 00000 *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "โทรศัพท์"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "พร้อมเพย์ · โทรศัพท์/เลขผู้เสียภาษี"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "ข้อความหัวใบเสร็จ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "ข้อความท้ายใบเสร็จ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "เส้นทางโลโก้"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "ภาษาใบเสร็จ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "18.72px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 3,
+        "text": "เครื่อง POS"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "ชื่อเครื่อง *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "รหัสเครื่อง/คำนำหน้า (A–Z/0–9) *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "เลขอนุมัติ ภ.พ.06 *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "เลขรหัสประจำเครื่องจากกรมสรรพากร *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "เครื่องที่ผูก:"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ผูกเครื่องนี้"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "เพิ่มเครื่อง"
+      },
+      {
+        "background": [
+          230,
+          213,
+          180
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(33, 27, 16)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 11.833,
+        "required": 4.5,
+        "text": "บันทึก"
+      }
+    ],
+    "theme": "white",
+    "view": "fiscal-settings",
+    "language": "th",
+    "scope": "POS settings card only"
+  },
+  {
+    "count": 43,
+    "exceptions": [],
+    "failures": [],
+    "path": "/admin?section=settings",
+    "rows": [
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "ตั้งค่าใบเสร็จและภาษี POS"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "การบันทึกไม่ใช่การอนุมัติจากกรมสรรพากร โปรดตรวจสอบขอบเขตการอนุมัติ"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "เปิดใช้ใบเสร็จ POS"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "จดทะเบียน VAT"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "แสดงโลโก้"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "ชื่อร้านภาษาไทย *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "ชื่อร้านภาษาอังกฤษ"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "ที่อยู่ *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "เลขผู้เสียภาษี 13 หลัก *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "สาขา · สำนักงานใหญ่ 00000 *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "โทรศัพท์"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "พร้อมเพย์ · โทรศัพท์/เลขผู้เสียภาษี"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "ข้อความหัวใบเสร็จ"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "ข้อความท้ายใบเสร็จ"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "เส้นทางโลโก้"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "ภาษาใบเสร็จ"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "18.72px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 3,
+        "text": "เครื่อง POS"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "ชื่อเครื่อง *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "รหัสเครื่อง/คำนำหน้า (A–Z/0–9) *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "เลขอนุมัติ ภ.พ.06 *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "เลขรหัสประจำเครื่องจากกรมสรรพากร *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "เครื่องที่ผูก:"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ผูกเครื่องนี้"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "เพิ่มเครื่อง"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(8, 8, 8)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 8.393,
+        "required": 4.5,
+        "text": "บันทึก"
+      }
+    ],
+    "theme": "black",
+    "view": "fiscal-settings",
+    "language": "th",
+    "scope": "POS settings card only"
+  },
+  {
+    "count": 43,
+    "exceptions": [],
+    "failures": [],
+    "path": "/admin?section=settings",
+    "rows": [
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "POS receipt & tax settings"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "Saving these settings is not tax-authority approval. Check the approval scope."
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Enable POS receipts"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "VAT registered"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Show logo"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Trading name · Thai *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Trading name · English"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Address *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Tax ID · 13 digits *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Branch · head office 00000 *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Phone"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "PromptPay ID · phone/tax ID"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Receipt header"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Receipt footer"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Logo path"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Receipt language"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "18.72px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 3,
+        "text": "POS terminals"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Terminal name *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Terminal number/prefix (A–Z/0–9) *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "ภ.พ.06 approval number *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(81, 75, 64)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.5,
+        "required": 4.5,
+        "text": "Revenue Department device code *"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "Bound device:"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Bind this device"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Add terminal"
+      },
+      {
+        "background": [
+          230,
+          213,
+          180
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(33, 27, 16)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 11.833,
+        "required": 4.5,
+        "text": "Save"
+      }
+    ],
+    "theme": "white",
+    "view": "fiscal-settings",
+    "language": "en",
+    "scope": "POS settings card only"
+  },
+  {
+    "count": 43,
+    "exceptions": [],
+    "failures": [],
+    "path": "/admin?section=settings",
+    "rows": [
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "POS receipt & tax settings"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "Saving these settings is not tax-authority approval. Check the approval scope."
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Enable POS receipts"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "VAT registered"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Show logo"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Trading name · Thai *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Trading name · English"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Address *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Tax ID · 13 digits *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Branch · head office 00000 *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Phone"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "PromptPay ID · phone/tax ID"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Receipt header"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Receipt footer"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Logo path"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Receipt language"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "18.72px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 3,
+        "text": "POS terminals"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Terminal name *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Terminal number/prefix (A–Z/0–9) *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "ภ.พ.06 approval number *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "foreground": "rgb(188, 177, 158)",
+        "key": "span",
+        "pass": true,
+        "ratio": 8.988,
+        "required": 4.5,
+        "text": "Revenue Department device code *"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "Bound device:"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Bind this device"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Add terminal"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(8, 8, 8)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 8.393,
+        "required": 4.5,
+        "text": "Save"
+      }
+    ],
+    "theme": "black",
+    "view": "fiscal-settings",
+    "language": "en",
+    "scope": "POS settings card only"
+  }
+]

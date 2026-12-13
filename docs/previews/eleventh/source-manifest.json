@@ -8,7 +8,7 @@
   "dist/attendance.html": "44423cb3f7d7ccb6253761217047fab7c761a0dc15c5fc5772f4684d6d06c13a",
   "dist/book.css": "c8d833748269be2843ca3ce918fa88fccf40d77e9dd99e46f52e705f33058d27",
   "dist/book.html": "62e3a3f5711984c22876a2664e48dae11fb95c463d09943440c241d7cd90f1bb",
-  "dist/cashier.html": "7a9dd93fd7bf7a02d23783b5315955b5c0192e26435c1b65105f7b27fe2da808",
+  "dist/cashier.html": "fc6f080a9b45e05628b54cd17a4c31a1525d9b2f479d70cc34c5589cfd18b36d",
   "dist/checklists.html": "012b53d1fdb6a9ba636793c67158edf343fbbe420b51e01c075c5363fa1c4808",
   "dist/events.html": "1f12131cfd00cf84b45c932c446502d4bda3302c3fe76ce6e8f33f6999fd45d7",
   "dist/index.html": "449163048be8dbbf3f23156ddd2dbdc6ada4bb2164a1615a22aef2b4d0756f5b",
@@ -34,11 +34,16 @@
   "dist/today-admin.mjs": "f92b45b9d8412a092e6baa539e7cc9f3807ed1f3aaa1f1809c09887cdcb78c1d",
   "dist/book-theme.mjs": "d4da8b90c6a5ba209597a3bd6f6c8e3b4fcd2c73842388ac9e58638b3788d978",
   "dist/theme.js": "64ed6f20dd03107ffe8f7db53c1245b6f741ed2ee047be35bc8dd754b405ab87",
-  "dist/admin.js": "ff62c7d9a429ab867151bbabace21b6c70e2272b14443d7df014cc04705218d0",
+  "dist/admin.js": "d54ae2b66bdfa5f67ae20d13d37c5fcc305b65325aaf1f5d0e03ed7250cb5563",
   "test-support/contrast-browser.js": "cc62751951bc2387e6d40ef995253eac50cd457a390e12a1fdec11fa0de98502",
-  "dist/fiscal-ui.mjs": "8a8c06820f6689021bd101599b041fa6a59a3d78649128ff375c2044c1997fcf",
+  "dist/fiscal-ui.mjs": "4e6d03eb828e23ecd8440eb49a910afc925e58d524de79f41bc24b8f8e2e5d52",
   "dist/fiscal-i18n.mjs": "07e30ef4aaa447c4380e8d21e1d0d4308b84761de6a0f1b2e28d8e838f34b349",
   "dist/fiscal-render.mjs": "c5c1c268b04301338b18affea8a944e743fe22be3b1bb99a342c799c49f584a2",
   "dist/fiscal-math.mjs": "8060ef7773e4a72313a8cb806cb020c184ca736fed299fe2ceeae2a1b154b0af",
-  "dist/finance-admin.mjs": "0b65039a96a1b533f4e4add3f597bccbaa49e448389f0915db2fb262dae879a6"
+  "dist/finance-admin.mjs": "0b65039a96a1b533f4e4add3f597bccbaa49e448389f0915db2fb262dae879a6",
+  "dist/cashier.mjs": "9db09e468ae02d48b0fb0b4a481314d81137e647715e3c78804f55d4f04471a5",
+  "dist/cashier-account-ui.mjs": "85ce70f45762e7ee93b5729c312566c00f729aff23240861974aa008a1bded17",
+  "dist/cashier-copy.mjs": "5d70c5951bed866c052386edb265eac340a9c79bc354f8e162cf9a36536f0626",
+  "dist/fiscal-validation.mjs": "aa3e6b690c21b7751db875afebfab8035ec5955bb4ef9d0b3290a4023cb125ad",
+  "dist/settings-copy.mjs": "b993e328b1781d7912614cad7155fcfc879977d5284cae04295e9c42d37dfe2f"
 }

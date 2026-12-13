@@ -127,7 +127,7 @@ test('menu request choices belong to the selected product and preserve all four 
   f.close();
  }
 });
-test('admin cookies authorize only the admin order board while cashier cookies authorize the cashier board',async()=>{
+test('admin sessions open cashier operations while dedicated cashier sessions cannot open administrator APIs',async()=>{
  const f=await fixture({engine:'web-v1'});
  try{
   const password='synthetic-admin-fixture',salt=Buffer.alloc(16,1);
@@ -142,8 +142,8 @@ test('admin cookies authorize only the admin order board while cashier cookies a
   const config=(await f.call('/api/pos/config',null,session)).data;
   assert.equal(config.employee,undefined);
   assert.equal(config.catalog,undefined);
-  await assert.rejects(()=>f.call('/api/pos/orders',null,session),error=>error.status===401);
-  await assert.rejects(()=>f.call('/api/pos/orders',{tableId:f.table.id},session),error=>error.status===401);
+  assert.equal((await f.call('/api/pos/orders',null,session)).status,200);
+  await assert.rejects(()=>f.call('/api/pos/orders',{tableId:f.table.id},session),error=>error.status===403);
   await assert.rejects(()=>f.call('/api/pos/cart?table='+f.table.id,null,session),error=>error.status===401);
   assert.equal((await f.call('/api/admin/pos/orders',null,session)).status,200);
   assert.equal((await f.call('/api/admin/pos/statistics',null,session)).status,200);

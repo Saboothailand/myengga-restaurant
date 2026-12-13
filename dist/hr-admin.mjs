@@ -1,3 +1,6 @@
+import {translated} from './settings-copy.mjs';
+import {cashierAccountEditor} from './cashier-account-ui.mjs';
+import {cw} from './cashier-copy.mjs';
 import {withPrintHeader} from './print-header.mjs';
 import {importButton} from './csv-import.mjs';
 import {employeeProfileDefaults,permitStatus,maskedAccount} from './employee-profile.mjs';
@@ -60,7 +63,7 @@ function monthDates(period,p){const y=Number(period.slice(0,4)),m=Number(period.
 async function employeeEditor(c,e,refresh,accountCode=''){const existing=!!e;e=e||{id:crypto.randomUUID(),code:accountCode,name:'',role:'staff',active:true,employmentStatus:'active'};const p={...profileDefaults(),...e.payroll},{d,h}=modal(existing?'Edit employee account':'Add employee account'),form=el('form');let imagePath=e.photo_path||'',uploadedPhoto;
  const photoEditor=createEmployeePhotoEditor(d,e);
  if(accountCode)h.append(el('p','주문 계정 '+accountCode+'와 직원코드로 연결됩니다. 주문 비밀번호는 그대로 유지됩니다.'));
- if(existing)h.append(btn('Order history',c.run(()=>employeeOrders(c,e))));
+ if(existing)h.append(btn('Order history',c.run(()=>employeeOrders(c,e))),translated(btn(cw('manage'),c.run(()=>cashierAccountEditor(c,e,refresh))),'manage',cw));
  const code=field('Employee ID',e.code),name=field('Employee name',isUnassigned(e)?'':e.name),role=select('역할',[['staff','일반 직원'],['cashier','캐시어'],['manager','매니저']],e.role),state=select('Employment status',[['active','Employed'],['terminated','Resigned'],['paused','Suspended']],employment(e)),password=field(e.hasPassword?'New personal password · optional':'Personal password','','password');
  code.input.required=true;
  code.input.maxLength=30;
@@ -142,6 +145,7 @@ export async function mountEmployees(options){
     const actions=el('div',undefined,'actions');
     actions.append(
      btn('Edit account',c.run(()=>employeeEditor(c,e,draw))),
+     translated(btn(cw('manage'),c.run(()=>cashierAccountEditor(c,e,draw))),'manage',cw),
      btn('Order history',c.run(()=>employeeOrders(c,e))),
      btn('Archive',c.run(async()=>{
       await c.post('/api/admin/pos/employee',{id:e.id,revision:e.revision,remove:true,label:e.name});

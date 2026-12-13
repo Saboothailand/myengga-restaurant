@@ -1,0 +1,1 @@
+export function translated(node,key,translate,suffix=''){node.setAttribute('data-admin-content','');for(const lang of ['ko','en','th','my'])node.setAttribute('data-admin-'+lang,translate(key,lang)+suffix);node.textContent=translate(key)+suffix;return node}
