@@ -27,3 +27,6 @@ body .pos-dialog input[type=checkbox],body main input[type=checkbox]{display:inl
 .today-card{display:block;text-decoration:none;color:inherit!important}.today-card:focus-visible{outline:3px solid currentColor;outline-offset:3px}.today-card small{display:block;margin-top:8px;white-space:normal}.today-card strong{font-size:24px}.today-heading{margin-bottom:16px}
 /* Preserve the black palette; remove dimming from functional navigation labels. */
 body .admin-navigation small{opacity:1}
+
+/* Checklist status keeps one item per line without the summary caption ellipsis. */
+body .summary .today-checklist-card>small{white-space:pre-line;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.6;margin-top:8px}

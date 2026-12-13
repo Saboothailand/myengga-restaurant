@@ -22,106 +22,106 @@
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "홈"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "명가 이야기"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴북"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "공간 안내"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "활동·소식"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "찾아오시는 길"
       },
@@ -1006,7 +1006,7 @@
         "foreground": "rgb(57, 44, 24)",
         "key": "span",
         "pass": true,
-        "ratio": 11.533,
+        "ratio": 11.528,
         "required": 4.5,
         "text": "메뉴북 · 책자로 보기 ↗"
       },
@@ -1336,7 +1336,7 @@
         "foreground": "rgb(57, 44, 24)",
         "key": "span",
         "pass": true,
-        "ratio": 11.533,
+        "ratio": 11.528,
         "required": 4.5,
         "text": "구글 지도 길찾기 ↗"
       },
@@ -1808,106 +1808,106 @@
     "rows": [
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "홈"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "명가 이야기"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 85, 28)",
         "key": "span",
         "pass": true,
-        "ratio": 6.693,
+        "ratio": 6.411,
         "required": 4.5,
         "text": "메뉴"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴북"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "공간 안내"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "활동·소식"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "찾아오시는 길"
       },
@@ -15984,106 +15984,106 @@
     "rows": [
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "홈"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "명가 이야기"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴북"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "공간 안내"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 85, 28)",
         "key": "span",
         "pass": true,
-        "ratio": 6.693,
+        "ratio": 6.411,
         "required": 4.5,
         "text": "활동·소식"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "찾아오시는 길"
       },
@@ -17284,106 +17284,106 @@
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "홈"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "명가 이야기"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴북"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "공간 안내"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "활동·소식"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "찾아오시는 길"
       },
@@ -17849,106 +17849,106 @@
     "rows": [
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "홈"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "명가 이야기"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴북"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "공간 안내"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "활동·소식"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "찾아오시는 길"
       },
@@ -18664,106 +18664,106 @@
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "홈"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "명가 이야기"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "메뉴북"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "공간 안내"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "활동·소식"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "찾아오시는 길"
       },
@@ -19299,7 +19299,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 6.555,
+        "ratio": 6.472,
         "required": 3,
         "text": "名"
       },
@@ -19314,7 +19314,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 6.555,
+        "ratio": 6.472,
         "required": 3,
         "text": "家"
       },
@@ -19329,7 +19329,7 @@
         "foreground": "rgb(168, 152, 121)",
         "key": "span",
         "pass": true,
-        "ratio": 5.59,
+        "ratio": 5.522,
         "required": 4.5,
         "text": "명가의 이야기"
       },
@@ -19344,7 +19344,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 7.02,
+        "ratio": 6.912,
         "required": 4.5,
         "text": "정성으로 차린 한식, 명가"
       },
@@ -19359,7 +19359,7 @@
         "foreground": "rgb(255, 255, 255)",
         "key": "span",
         "pass": true,
-        "ratio": 17.838,
+        "ratio": 17.52,
         "required": 3,
         "text": "익숙한 맛의 깊이."
       },
@@ -19374,7 +19374,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 7.574,
+        "ratio": 7.454,
         "required": 3,
         "text": "소중한 만남의 온기."
       },
@@ -19389,7 +19389,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.471,
+        "ratio": 10.325,
         "required": 4.5,
         "text": "노릇하게 구운 소갈비 한 점,"
       },
@@ -19404,7 +19404,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.471,
+        "ratio": 10.325,
         "required": 4.5,
         "text": "따뜻한 국물 한 숟갈에 담긴 마음."
       },
@@ -19419,7 +19419,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.471,
+        "ratio": 10.325,
         "required": 4.5,
         "text": "가족과의 식사, 반가운 사람들과의 모임."
       },
@@ -19434,7 +19434,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.471,
+        "ratio": 10.325,
         "required": 4.5,
         "text": "함께 나누고 싶은 한국의 맛을"
       },
@@ -19449,7 +19449,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.471,
+        "ratio": 10.325,
         "required": 4.5,
         "text": "명가의 차림표에서 만나보세요."
       },
@@ -19935,16 +19935,16 @@
       },
       {
         "background": [
-          10,
-          10,
-          10
+          9,
+          9,
+          9
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(225, 197, 143)",
         "key": "span",
         "pass": true,
-        "ratio": 11.845,
+        "ratio": 11.939,
         "required": 4.5,
         "text": "메뉴북 · 책자로 보기 ↗"
       },
@@ -20205,16 +20205,16 @@
       },
       {
         "background": [
-          10,
-          10,
-          10
+          9,
+          9,
+          9
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(225, 197, 143)",
         "key": "span",
         "pass": true,
-        "ratio": 11.845,
+        "ratio": 11.939,
         "required": 4.5,
         "text": "구글 지도 길찾기 ↗"
       },
@@ -37881,106 +37881,106 @@
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หน้าแรก"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เรื่องราวของมยองกา"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เมนูอาหาร"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หนังสือเมนู"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "พื้นที่รับรอง"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "ผลงานและกิจกรรม"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "การเดินทาง"
       },
@@ -40042,106 +40042,106 @@
     "rows": [
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หน้าแรก"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เรื่องราวของมยองกา"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 85, 28)",
         "key": "span",
         "pass": true,
-        "ratio": 6.693,
+        "ratio": 6.411,
         "required": 4.5,
         "text": "เมนูอาหาร"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หนังสือเมนู"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "พื้นที่รับรอง"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "ผลงานและกิจกรรม"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "การเดินทาง"
       },
@@ -55868,106 +55868,106 @@
     "rows": [
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หน้าแรก"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เรื่องราวของมยองกา"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เมนูอาหาร"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หนังสือเมนู"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "พื้นที่รับรอง"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 85, 28)",
         "key": "span",
         "pass": true,
-        "ratio": 6.693,
+        "ratio": 6.411,
         "required": 4.5,
         "text": "ผลงานและกิจกรรม"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "การเดินทาง"
       },
@@ -57168,106 +57168,106 @@
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หน้าแรก"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เรื่องราวของมยองกา"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เมนูอาหาร"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หนังสือเมนู"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "พื้นที่รับรอง"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "ผลงานและกิจกรรม"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "การเดินทาง"
       },
@@ -57733,106 +57733,106 @@
     "rows": [
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หน้าแรก"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เรื่องราวของมยองกา"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เมนูอาหาร"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หนังสือเมนู"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "พื้นที่รับรอง"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "ผลงานและกิจกรรม"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "การเดินทาง"
       },
@@ -58548,106 +58548,106 @@
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หน้าแรก"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เรื่องราวของมยองกา"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "เมนูอาหาร"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "หนังสือเมนู"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "พื้นที่รับรอง"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "ผลงานและกิจกรรม"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "การเดินทาง"
       },
@@ -59183,7 +59183,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 6.373,
+        "ratio": 6.374,
         "required": 3,
         "text": "名"
       },
@@ -59198,7 +59198,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 6.373,
+        "ratio": 6.374,
         "required": 3,
         "text": "家"
       },
@@ -59213,7 +59213,7 @@
         "foreground": "rgb(168, 152, 121)",
         "key": "span",
         "pass": true,
-        "ratio": 5.441,
+        "ratio": 5.442,
         "required": 4.5,
         "text": "เรื่องราวของมยองกา"
       },
@@ -59228,7 +59228,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 6.782,
+        "ratio": 6.783,
         "required": 4.5,
         "text": "อาหารเกาหลีด้วยความใส่ใจ มยองกา"
       },
@@ -59243,7 +59243,7 @@
         "foreground": "rgb(255, 255, 255)",
         "key": "span",
         "pass": true,
-        "ratio": 17.117,
+        "ratio": 17.12,
         "required": 3,
         "text": "รสชาติคุ้นเคยที่ล้ำลึก"
       },
@@ -59258,7 +59258,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 7.303,
+        "ratio": 7.304,
         "required": 3,
         "text": "ความอบอุ่นของการพบกัน"
       },
@@ -59273,7 +59273,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.153,
+        "ratio": 10.154,
         "required": 4.5,
         "text": "ซี่โครงเนื้อย่างหอมหนึ่งคำ"
       },
@@ -59288,7 +59288,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.153,
+        "ratio": 10.154,
         "required": 4.5,
         "text": "ซุปอุ่นหนึ่งช้อนที่เต็มไปด้วยความใส่ใจ"
       },
@@ -59303,7 +59303,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.153,
+        "ratio": 10.154,
         "required": 4.5,
         "text": "มื้ออาหารกับครอบครัวและการพบปะคนที่คิดถึง"
       },
@@ -59318,7 +59318,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.153,
+        "ratio": 10.154,
         "required": 4.5,
         "text": "รสชาติอาหารเกาหลีที่อยากแบ่งปัน"
       },
@@ -59333,7 +59333,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.153,
+        "ratio": 10.154,
         "required": 4.5,
         "text": "พบกันได้ในเมนูของมยองกา"
       },
@@ -79790,106 +79790,106 @@
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Home"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Our story"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu Book"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Spaces"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "News & Events"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Find us"
       },
@@ -80774,7 +80774,7 @@
         "foreground": "rgb(57, 44, 24)",
         "key": "span",
         "pass": true,
-        "ratio": 11.528,
+        "ratio": 11.54,
         "required": 4.5,
         "text": "Menu book · Browse the pages ↗"
       },
@@ -81104,7 +81104,7 @@
         "foreground": "rgb(57, 44, 24)",
         "key": "span",
         "pass": true,
-        "ratio": 11.528,
+        "ratio": 11.54,
         "required": 4.5,
         "text": "Get directions on Google Maps ↗"
       },
@@ -81576,106 +81576,106 @@
     "rows": [
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Home"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Our story"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 85, 28)",
         "key": "span",
         "pass": true,
-        "ratio": 6.693,
+        "ratio": 6.411,
         "required": 4.5,
         "text": "Menu"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu Book"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Spaces"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "News & Events"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Find us"
       },
@@ -97417,106 +97417,106 @@
     "rows": [
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Home"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Our story"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu Book"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Spaces"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 85, 28)",
         "key": "span",
         "pass": true,
-        "ratio": 6.693,
+        "ratio": 6.411,
         "required": 4.5,
         "text": "News & Events"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Find us"
       },
@@ -98717,106 +98717,106 @@
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Home"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Our story"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu Book"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Spaces"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "News & Events"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Find us"
       },
@@ -99282,106 +99282,106 @@
     "rows": [
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Home"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Our story"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu Book"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Spaces"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "News & Events"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Find us"
       },
@@ -100097,106 +100097,106 @@
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Home"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Our story"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "a.nav-book-link",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Menu Book"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Spaces"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "News & Events"
       },
       {
         "background": [
-          255,
-          253,
-          248
+          250,
+          248,
+          243
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(118, 83, 34)",
         "key": "span",
         "pass": true,
-        "ratio": 6.816,
+        "ratio": 6.528,
         "required": 4.5,
         "text": "Find us"
       },
@@ -100732,7 +100732,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 6.375,
+        "ratio": 6.46,
         "required": 3,
         "text": "名"
       },
@@ -100747,7 +100747,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 6.375,
+        "ratio": 6.46,
         "required": 3,
         "text": "家"
       },
@@ -100762,7 +100762,7 @@
         "foreground": "rgb(168, 152, 121)",
         "key": "span",
         "pass": true,
-        "ratio": 5.443,
+        "ratio": 5.512,
         "required": 4.5,
         "text": "THE MYEONGGA STORY"
       },
@@ -100777,7 +100777,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 6.785,
+        "ratio": 6.897,
         "required": 4.5,
         "text": "Korean cuisine, prepared with care"
       },
@@ -100792,7 +100792,7 @@
         "foreground": "rgb(255, 255, 255)",
         "key": "span",
         "pass": true,
-        "ratio": 17.126,
+        "ratio": 17.475,
         "required": 3,
         "text": "The depth of familiar flavours."
       },
@@ -100807,7 +100807,7 @@
         "foreground": "rgb(197, 163, 101)",
         "key": "span",
         "pass": true,
-        "ratio": 7.307,
+        "ratio": 7.437,
         "required": 3,
         "text": "The warmth of being together."
       },
@@ -100822,7 +100822,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.157,
+        "ratio": 10.305,
         "required": 4.5,
         "text": "A piece of beautifully grilled beef,"
       },
@@ -100837,7 +100837,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.157,
+        "ratio": 10.305,
         "required": 4.5,
         "text": "a spoonful of warm soup, a little care in every bite."
       },
@@ -100852,7 +100852,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.157,
+        "ratio": 10.305,
         "required": 4.5,
         "text": "A family meal, a gathering of familiar faces."
       },
@@ -100867,7 +100867,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.157,
+        "ratio": 10.305,
         "required": 4.5,
         "text": "Discover Korean flavours made for sharing"
       },
@@ -100882,7 +100882,7 @@
         "foreground": "rgb(217, 213, 206)",
         "key": "span",
         "pass": true,
-        "ratio": 10.157,
+        "ratio": 10.305,
         "required": 4.5,
         "text": "on the Myeongga menu."
       },
@@ -101368,16 +101368,16 @@
       },
       {
         "background": [
-          8,
-          8,
-          8
+          9,
+          9,
+          9
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(225, 197, 143)",
         "key": "span",
         "pass": true,
-        "ratio": 12.002,
+        "ratio": 11.939,
         "required": 4.5,
         "text": "Menu book · Browse the pages ↗"
       },
@@ -101638,16 +101638,16 @@
       },
       {
         "background": [
-          8,
-          8,
-          8
+          9,
+          9,
+          9
         ],
         "fontSize": "14px",
         "fontWeight": "400",
         "foreground": "rgb(225, 197, 143)",
         "key": "span",
         "pass": true,
-        "ratio": 12.002,
+        "ratio": 11.939,
         "required": 4.5,
         "text": "Get directions on Google Maps ↗"
       },

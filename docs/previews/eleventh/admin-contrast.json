@@ -3,7 +3,7 @@
     "count": 78,
     "exceptions": [],
     "failures": [],
-    "path": "/admin",
+    "path": "/admin?section=today",
     "rows": [
       {
         "background": [
@@ -1038,7 +1038,7 @@
         "pass": true,
         "ratio": 8.5,
         "required": 4.5,
-        "text": "오픈: 미완료 · 마감: 미완료 · 위생: 미완료"
+        "text": "오픈: 미완료\n마감: 미완료\n위생: 미완료"
       },
       {
         "background": [
@@ -28628,7 +28628,7 @@
     "count": 78,
     "exceptions": [],
     "failures": [],
-    "path": "/admin",
+    "path": "/admin?section=today",
     "rows": [
       {
         "background": [
@@ -29663,7 +29663,7 @@
         "pass": true,
         "ratio": 6.537,
         "required": 4.5,
-        "text": "오픈: 미완료 · 마감: 미완료 · 위생: 미완료"
+        "text": "오픈: 미완료\n마감: 미완료\n위생: 미완료"
       },
       {
         "background": [

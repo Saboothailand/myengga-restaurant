@@ -10,12 +10,12 @@ export async function mountToday(options){
  // on a language switch, without another API read or changing operating records.
  const localized=(tag,copy)=>{const node=el(tag,copy(opsLanguage()));node.setAttribute('data-admin-content','');for(const l of languages)node.setAttribute('data-admin-'+l,copy(l));return node};
  const grid=el('div',undefined,'summary');c.box.append(el('p',r.date+' · Asia/Bangkok','today-heading'),grid);
- const add=(key,value,target,detail)=>{const a=el('a',undefined,'card today-card');a.href='/admin?section='+target;a.append(localized('span',l=>t(key,l)),el('strong',String(value)));if(detail)a.append(localized('small',typeof detail==='function'?detail:()=>detail));grid.append(a)};
+ const add=(key,value,target,detail)=>{const a=el('a',undefined,'card today-card');a.href='/admin?section='+target;if(key==='checks')a.classList.add('today-checklist-card');a.append(localized('span',l=>t(key,l)),el('strong',String(value)));if(detail)a.append(localized('small',typeof detail==='function'?detail:()=>detail));grid.append(a)};
  add('reservations',r.reservations,'bookings');
  add('next',r.next?.time||'—','bookings',r.next?String(r.next.guests):'');
  add('orders',r.active,'orders');add('kitchen',r.kitchen,'kitchen');
  add('paid',money(r.paidMinor),'sales');add('unpaid',money(r.unpaid.totalMinor),'sales',String(r.unpaid.count));
- add('checks',r.checklists.filter(c=>c.complete).length+' / '+r.checklists.length,'checklists',l=>r.checklists.map(c=>(c.name[l]||c.name.ko)+': '+t(c.complete?'done':'missing',l)).join(' · '));
+ add('checks',r.checklists.filter(c=>c.complete).length+' / '+r.checklists.length,'checklists',l=>r.checklists.map(c=>(c.name[l]||c.name.ko)+': '+t(c.complete?'done':'missing',l)).join('\n'));
  add('low',r.low.length,'inventory',l=>r.low.map(n=>n[l]||n.ko).join(', '));
  add('pending',r.pendingAttendance,'attendance');
  add('working',r.working.length,'workforce',l=>r.working.length?r.working.map(s=>s.name+' '+s.start+'–'+s.end).join(', '):t('noSchedule',l));

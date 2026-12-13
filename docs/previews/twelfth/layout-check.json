@@ -1,0 +1,51 @@
+{
+  "beforeHeader": {
+    "white": {
+      "header": "rgba(250, 248, 243, 0.96)",
+      "nav": "rgb(255, 253, 248)"
+    },
+    "black": {
+      "header": "rgba(8, 8, 8, 0.72)",
+      "nav": "rgba(0, 0, 0, 0)"
+    }
+  },
+  "afterHeader": {
+    "white": {
+      "header": "rgb(250, 248, 243)",
+      "nav": "rgb(250, 248, 243)"
+    },
+    "black": {
+      "header": "rgba(8, 8, 8, 0.72)",
+      "nav": "rgba(0, 0, 0, 0)"
+    }
+  },
+  "cards": [
+    {
+      "clientHeight": 62,
+      "language": "ko",
+      "overflow": "visible",
+      "scrollHeight": 62,
+      "text": "오픈: 미완료\n마감: 미완료\n위생: 미완료",
+      "textOverflow": "clip",
+      "whiteSpace": "pre-line"
+    },
+    {
+      "clientHeight": 62,
+      "language": "th",
+      "overflow": "visible",
+      "scrollHeight": 62,
+      "text": "เปิดร้าน: ยังไม่ครบ\nปิดร้าน: ยังไม่ครบ\nสุขอนามัย: ยังไม่ครบ",
+      "textOverflow": "clip",
+      "whiteSpace": "pre-line"
+    },
+    {
+      "clientHeight": 62,
+      "language": "en",
+      "overflow": "visible",
+      "scrollHeight": 62,
+      "text": "Opening: Incomplete\nClosing: Incomplete\nHygiene: Incomplete",
+      "textOverflow": "clip",
+      "whiteSpace": "pre-line"
+    }
+  ]
+}
