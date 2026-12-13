@@ -1,0 +1,53 @@
+[
+  {
+    "language": "ko",
+    "title": "오늘",
+    "cards": [
+      "오늘 예약",
+      "다음 예약",
+      "진행 중 주문",
+      "주방 대기",
+      "오늘 결제 매출",
+      "미결제",
+      "오픈·마감·위생",
+      "최소 재고 미달",
+      "미승인 출퇴근",
+      "오늘 근무자",
+      "알레르기 주문"
+    ]
+  },
+  {
+    "language": "th",
+    "title": "วันนี้",
+    "cards": [
+      "การจองวันนี้",
+      "การจองถัดไป",
+      "ออเดอร์ที่ดำเนินการ",
+      "รอครัว",
+      "ยอดชำระวันนี้",
+      "ยังไม่ชำระ",
+      "เปิด / ปิด / สุขอนามัย",
+      "สต็อกต่ำ",
+      "ลงเวลารออนุมัติ",
+      "พนักงานตามตารางวันนี้",
+      "ออเดอร์แพ้อาหาร"
+    ]
+  },
+  {
+    "language": "en",
+    "title": "Today",
+    "cards": [
+      "Today’s bookings",
+      "Next booking",
+      "Active orders",
+      "Kitchen queue",
+      "Paid sales today",
+      "Unpaid",
+      "Opening / closing / hygiene",
+      "Low stock",
+      "Attendance awaiting approval",
+      "Scheduled today",
+      "Allergy orders"
+    ]
+  }
+]

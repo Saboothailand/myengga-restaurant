@@ -1,5 +1,6 @@
+import {withPrintHeader} from './print-header.mjs';
 import {printFonts} from './kitchen-ticket.mjs';
-export const preparePrintFrameHtml=html=>'\uFEFF'+String(html).replaceAll('<script type="module" src="/kitchen-autoprint.mjs"></script>','');
+export const preparePrintFrameHtml=html=>'\uFEFF'+withPrintHeader(html).replaceAll('<script type="module" src="/kitchen-autoprint.mjs"></script>','');
 // Transport only. Never writes order/print state. print() means request, not physical output.
 export async function waitForPrintFonts(doc,{fontTimeoutMs=5000,onWarning=()=>{}}={}){
  let timeout;const fonts=doc.fonts;

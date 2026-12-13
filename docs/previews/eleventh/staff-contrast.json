@@ -1,0 +1,1912 @@
+[
+  {
+    "count": 13,
+    "exceptions": [],
+    "failures": [],
+    "path": "/attendance",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "한국어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ไทย"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "English"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မြန်မာ"
+      },
+      {
+        "background": [
+          246,
+          245,
+          239
+        ],
+        "fontSize": "30px",
+        "fontWeight": "700",
+        "foreground": "rgb(32, 38, 32)",
+        "key": "h1#title",
+        "pass": true,
+        "ratio": 14.142,
+        "required": 3,
+        "text": "직원 출퇴근"
+      },
+      {
+        "background": [
+          246,
+          245,
+          239
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(32, 38, 32)",
+        "key": "span#code-label",
+        "pass": true,
+        "ratio": 14.142,
+        "required": 4.5,
+        "text": "직원번호"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "input#attendance-badge-id",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          246,
+          245,
+          239
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(32, 38, 32)",
+        "key": "span#password-label",
+        "pass": true,
+        "ratio": 14.142,
+        "required": 4.5,
+        "text": "개인 비밀번호"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "input#attendance-punch-secret",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button#in",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "출근"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button#out",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "퇴근"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button#own-schedule",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "내 근무표"
+      },
+      {
+        "background": [
+          246,
+          245,
+          239
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 238)",
+        "key": "a#staff-checklists",
+        "pass": true,
+        "ratio": 8.604,
+        "required": 4.5,
+        "text": "오픈·마감·위생"
+      }
+    ],
+    "theme": "fixed",
+    "requestedTheme": "white"
+  },
+  {
+    "count": 28,
+    "exceptions": [],
+    "failures": [],
+    "path": "/checklists",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "한국어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ไทย"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "English"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မြန်မာ"
+      },
+      {
+        "background": [
+          250,
+          249,
+          246
+        ],
+        "fontSize": "30px",
+        "fontWeight": "700",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "h1#title",
+        "pass": true,
+        "ratio": 16.865,
+        "required": 3,
+        "text": "오픈·마감·위생"
+      },
+      {
+        "background": [
+          250,
+          249,
+          246
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "span#code-label",
+        "pass": true,
+        "ratio": 16.865,
+        "required": 4.5,
+        "text": "직원번호"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(17, 17, 17)",
+        "key": "input#checklist-badge-entry",
+        "pass": true,
+        "ratio": 18.883,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          250,
+          249,
+          246
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "span#password-label",
+        "pass": true,
+        "ratio": 16.865,
+        "required": 4.5,
+        "text": "개인 비밀번호"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(17, 17, 17)",
+        "key": "input#checklist-punch-secret",
+        "pass": true,
+        "ratio": 18.883,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "select#template",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          246,
+          243,
+          234
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(34, 34, 34)",
+        "key": "button.check-toggle",
+        "pass": true,
+        "ratio": 14.339,
+        "required": 4.5,
+        "text": "○ 가스 밸브·환기 확인"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          246,
+          243,
+          234
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(34, 34, 34)",
+        "key": "button.check-toggle",
+        "pass": true,
+        "ratio": 14.339,
+        "required": 4.5,
+        "text": "○ 숯·그릴 점검"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "span",
+        "pass": true,
+        "ratio": 17.756,
+        "required": 4.5,
+        "text": "0–5 ℃"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "30px",
+        "fontWeight": "400",
+        "foreground": "rgb(17, 17, 17)",
+        "key": "input.temperature",
+        "pass": true,
+        "ratio": 18.883,
+        "required": 3,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "span",
+        "pass": true,
+        "ratio": 17.756,
+        "required": 4.5,
+        "text": "≤ -18 ℃"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "30px",
+        "fontWeight": "400",
+        "foreground": "rgb(17, 17, 17)",
+        "key": "input.temperature",
+        "pass": true,
+        "ratio": 18.883,
+        "required": 3,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          246,
+          243,
+          234
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(34, 34, 34)",
+        "key": "button.check-toggle",
+        "pass": true,
+        "ratio": 14.339,
+        "required": 4.5,
+        "text": "○ 홀 청소"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          246,
+          243,
+          234
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(34, 34, 34)",
+        "key": "button.check-toggle",
+        "pass": true,
+        "ratio": 14.339,
+        "required": 4.5,
+        "text": "○ 반찬 준비"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          246,
+          243,
+          234
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(34, 34, 34)",
+        "key": "button.check-toggle",
+        "pass": true,
+        "ratio": 14.339,
+        "required": 4.5,
+        "text": "○ 화장실 점검"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "span#remaining",
+        "pass": true,
+        "ratio": 17.756,
+        "required": 4.5,
+        "text": "미완료 항목 7"
+      },
+      {
+        "background": [
+          233,
+          223,
+          199
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(21, 21, 21)",
+        "key": "button#submit",
+        "pass": true,
+        "ratio": 13.778,
+        "required": 4.5,
+        "text": "기록하기"
+      }
+    ],
+    "theme": "fixed",
+    "requestedTheme": "white"
+  },
+  {
+    "count": 12,
+    "exceptions": [],
+    "failures": [],
+    "path": "/kitchen",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18.4px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "span",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Kitchen orders"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "한국어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ไทย"
+      },
+      {
+        "background": [
+          31,
+          27,
+          22
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(255, 255, 255)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "English"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မြန်မာ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "20px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "Kitchen sign in"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(107, 98, 90)",
+        "key": "p.login-hint",
+        "pass": true,
+        "ratio": 5.966,
+        "required": 4.5,
+        "text": "Sign in with your kitchen account."
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "span",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Account ID"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "input",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "span",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Password"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "input",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          122,
+          46,
+          31
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(255, 255, 255)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 9.383,
+        "required": 4.5,
+        "text": "Sign in"
+      }
+    ],
+    "theme": "fixed",
+    "requestedTheme": "white"
+  },
+  {
+    "count": 8,
+    "exceptions": [],
+    "failures": [],
+    "path": "/order",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "select#order-language",
+        "pass": true,
+        "ratio": 15.685,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          179,
+          139,
+          71
+        ],
+        "fontSize": "11px",
+        "fontWeight": "500",
+        "foreground": "rgb(21, 17, 10)",
+        "key": "button",
+        "pass": true,
+        "ratio": 6.002,
+        "required": 4.5,
+        "text": "สว่าง"
+      },
+      {
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "11px",
+        "fontWeight": "500",
+        "foreground": "rgb(57, 44, 24)",
+        "key": "button",
+        "pass": true,
+        "ratio": 11.528,
+        "required": 4.5,
+        "text": "มืด"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "22px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 3,
+        "text": "เข้าสู่ระบบรับออเดอร์"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p.order-login-help",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "เข้าสู่ระบบด้วยบัญชีรับออเดอร์ของร้าน"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.685,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.685,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          179,
+          139,
+          71
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(21, 17, 10)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 6.002,
+        "required": 4.5,
+        "text": "เข้าสู่ระบบ"
+      }
+    ],
+    "theme": "white",
+    "requestedTheme": "white"
+  },
+  {
+    "count": 13,
+    "exceptions": [],
+    "failures": [],
+    "path": "/attendance",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "한국어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ไทย"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "English"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မြန်မာ"
+      },
+      {
+        "background": [
+          246,
+          245,
+          239
+        ],
+        "fontSize": "30px",
+        "fontWeight": "700",
+        "foreground": "rgb(32, 38, 32)",
+        "key": "h1#title",
+        "pass": true,
+        "ratio": 14.142,
+        "required": 3,
+        "text": "직원 출퇴근"
+      },
+      {
+        "background": [
+          246,
+          245,
+          239
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(32, 38, 32)",
+        "key": "span#code-label",
+        "pass": true,
+        "ratio": 14.142,
+        "required": 4.5,
+        "text": "직원번호"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "input#attendance-badge-id",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          246,
+          245,
+          239
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(32, 38, 32)",
+        "key": "span#password-label",
+        "pass": true,
+        "ratio": 14.142,
+        "required": 4.5,
+        "text": "개인 비밀번호"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "input#attendance-punch-secret",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button#in",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "출근"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button#out",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "퇴근"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button#own-schedule",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "내 근무표"
+      },
+      {
+        "background": [
+          246,
+          245,
+          239
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 238)",
+        "key": "a#staff-checklists",
+        "pass": true,
+        "ratio": 8.604,
+        "required": 4.5,
+        "text": "오픈·마감·위생"
+      }
+    ],
+    "theme": "fixed",
+    "requestedTheme": "black"
+  },
+  {
+    "count": 28,
+    "exceptions": [],
+    "failures": [],
+    "path": "/checklists",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "한국어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ไทย"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "English"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မြန်မာ"
+      },
+      {
+        "background": [
+          250,
+          249,
+          246
+        ],
+        "fontSize": "30px",
+        "fontWeight": "700",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "h1#title",
+        "pass": true,
+        "ratio": 16.865,
+        "required": 3,
+        "text": "오픈·마감·위생"
+      },
+      {
+        "background": [
+          250,
+          249,
+          246
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "span#code-label",
+        "pass": true,
+        "ratio": 16.865,
+        "required": 4.5,
+        "text": "직원번호"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(17, 17, 17)",
+        "key": "input#checklist-badge-entry",
+        "pass": true,
+        "ratio": 18.883,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          250,
+          249,
+          246
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "span#password-label",
+        "pass": true,
+        "ratio": 16.865,
+        "required": 4.5,
+        "text": "개인 비밀번호"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(17, 17, 17)",
+        "key": "input#checklist-punch-secret",
+        "pass": true,
+        "ratio": 18.883,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "select#template",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          246,
+          243,
+          234
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(34, 34, 34)",
+        "key": "button.check-toggle",
+        "pass": true,
+        "ratio": 14.339,
+        "required": 4.5,
+        "text": "○ 가스 밸브·환기 확인"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          246,
+          243,
+          234
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(34, 34, 34)",
+        "key": "button.check-toggle",
+        "pass": true,
+        "ratio": 14.339,
+        "required": 4.5,
+        "text": "○ 숯·그릴 점검"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "span",
+        "pass": true,
+        "ratio": 17.756,
+        "required": 4.5,
+        "text": "0–5 ℃"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "30px",
+        "fontWeight": "400",
+        "foreground": "rgb(17, 17, 17)",
+        "key": "input.temperature",
+        "pass": true,
+        "ratio": 18.883,
+        "required": 3,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "span",
+        "pass": true,
+        "ratio": 17.756,
+        "required": 4.5,
+        "text": "≤ -18 ℃"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "30px",
+        "fontWeight": "400",
+        "foreground": "rgb(17, 17, 17)",
+        "key": "input.temperature",
+        "pass": true,
+        "ratio": 18.883,
+        "required": 3,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          246,
+          243,
+          234
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(34, 34, 34)",
+        "key": "button.check-toggle",
+        "pass": true,
+        "ratio": 14.339,
+        "required": 4.5,
+        "text": "○ 홀 청소"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          246,
+          243,
+          234
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(34, 34, 34)",
+        "key": "button.check-toggle",
+        "pass": true,
+        "ratio": 14.339,
+        "required": 4.5,
+        "text": "○ 반찬 준비"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          246,
+          243,
+          234
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(34, 34, 34)",
+        "key": "button.check-toggle",
+        "pass": true,
+        "ratio": 14.339,
+        "required": 4.5,
+        "text": "○ 화장실 점검"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "메모 추가"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "foreground": "rgb(24, 24, 24)",
+        "key": "span#remaining",
+        "pass": true,
+        "ratio": 17.756,
+        "required": 4.5,
+        "text": "미완료 항목 7"
+      },
+      {
+        "background": [
+          233,
+          223,
+          199
+        ],
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "foreground": "rgb(21, 21, 21)",
+        "key": "button#submit",
+        "pass": true,
+        "ratio": 13.778,
+        "required": 4.5,
+        "text": "기록하기"
+      }
+    ],
+    "theme": "fixed",
+    "requestedTheme": "black"
+  },
+  {
+    "count": 12,
+    "exceptions": [],
+    "failures": [],
+    "path": "/kitchen",
+    "rows": [
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "18.4px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "span",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Kitchen orders"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "한국어"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "ไทย"
+      },
+      {
+        "background": [
+          31,
+          27,
+          22
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(255, 255, 255)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "English"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15.2px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "button",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "မြန်မာ"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "20px",
+        "fontWeight": "700",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 3,
+        "text": "Kitchen sign in"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(107, 98, 90)",
+        "key": "p.login-hint",
+        "pass": true,
+        "ratio": 5.966,
+        "required": 4.5,
+        "text": "Sign in with your kitchen account."
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "span",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Account ID"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "input",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(31, 27, 22)",
+        "key": "span",
+        "pass": true,
+        "ratio": 17.12,
+        "required": 4.5,
+        "text": "Password"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(0, 0, 0)",
+        "key": "input",
+        "pass": true,
+        "ratio": 21,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          122,
+          46,
+          31
+        ],
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "foreground": "rgb(255, 255, 255)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 9.383,
+        "required": 4.5,
+        "text": "Sign in"
+      }
+    ],
+    "theme": "fixed",
+    "requestedTheme": "black"
+  },
+  {
+    "count": 8,
+    "exceptions": [],
+    "failures": [],
+    "path": "/order",
+    "rows": [
+      {
+        "background": [
+          16,
+          16,
+          13
+        ],
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 226, 203)",
+        "key": "select#order-language",
+        "pass": true,
+        "ratio": 14.861,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          23,
+          20,
+          15
+        ],
+        "fontSize": "11px",
+        "fontWeight": "500",
+        "foreground": "rgb(233, 216, 183)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.093,
+        "required": 4.5,
+        "text": "สว่าง"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "11px",
+        "fontWeight": "500",
+        "foreground": "rgb(23, 18, 10)",
+        "key": "button",
+        "pass": true,
+        "ratio": 7.807,
+        "required": 4.5,
+        "text": "มืด"
+      },
+      {
+        "background": [
+          13,
+          12,
+          10
+        ],
+        "fontSize": "22px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 226, 203)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 15.247,
+        "required": 3,
+        "text": "เข้าสู่ระบบรับออเดอร์"
+      },
+      {
+        "background": [
+          13,
+          12,
+          10
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 226, 203)",
+        "key": "p.order-login-help",
+        "pass": true,
+        "ratio": 15.247,
+        "required": 4.5,
+        "text": "เข้าสู่ระบบด้วยบัญชีรับออเดอร์ของร้าน"
+      },
+      {
+        "background": [
+          16,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 226, 203)",
+        "key": "input",
+        "pass": true,
+        "ratio": 14.861,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          16,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 226, 203)",
+        "key": "input",
+        "pass": true,
+        "ratio": 14.861,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(16, 14, 9)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 8.083,
+        "required": 4.5,
+        "text": "เข้าสู่ระบบ"
+      }
+    ],
+    "theme": "black",
+    "requestedTheme": "black"
+  }
+]

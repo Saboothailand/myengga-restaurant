@@ -1,3 +1,4 @@
+import {withPrintHeader} from './print-header.mjs';
 import {tx,channelName} from './tenth-copy.mjs';
 import {protectApproval,approvalPayload} from './approval-security.mjs';
 import {nw,unitLabel} from './ninth-ui.mjs';
@@ -9,8 +10,8 @@ import {downloadCSV} from './admin-export.mjs';
 import {printHtml80mm} from './print-80mm.mjs';
 import {escapeHtml,printFontCss} from './kitchen-ticket.mjs';
 const receiptHeaders=['재료명_ko','날짜','구매수량','구매단위당기본수량','총액_THB','공급처명'];
-function printPage(title,text,width='A4'){return '<!doctype html><html><meta charset="utf-8"><style>'+printFontCss+'@page{size:'+width+';margin:10mm}body{font:14px "Noto Sans Thai","Noto Sans KR","Noto Sans Myanmar",sans-serif;white-space:pre-wrap}</style><h1>'+escapeHtml(title)+'</h1>'+escapeHtml(text)+'</html>'}
-export async function previewPrint(title,html){const {h}=modal(title),frame=el('iframe');frame.title=title;frame.style.cssText='width:100%;height:70vh';frame.srcdoc=html;h.append(btn(ow('printA4',opsLanguage()),async()=>{await frame.contentDocument.fonts.ready;frame.contentWindow.print()}),frame)}
+function printPage(title,text,width='A4'){return withPrintHeader('<!doctype html><html><meta charset="utf-8"><style>'+printFontCss+'@page{size:'+width+';margin:10mm}body{font:14px "Noto Sans Thai","Noto Sans KR","Noto Sans Myanmar",sans-serif;white-space:pre-wrap}</style><h1>'+escapeHtml(title)+'</h1>'+escapeHtml(text)+'</html>',{title})}
+export async function previewPrint(title,html){const {h}=modal(title),frame=el('iframe');frame.title=title;frame.style.cssText='width:100%;height:70vh';frame.srcdoc=withPrintHeader(html,{title});h.append(btn(ow('printA4',opsLanguage()),async()=>{await frame.contentDocument.fonts.ready;frame.contentWindow.print()}),frame)}
 async function receiptUpload(c,t){const label=el('label',t('photo')),file=el('input'),status=el('span');file.type='file';file.accept='image/jpeg,image/png,image/webp';let url='';file.onchange=()=>c.run(async()=>{if(!file.files[0])return;const r=await c.api('/api/admin/ops-receipt',{method:'POST',body:new Uint8Array(await file.files[0].arrayBuffer())});url=r.url;status.textContent=t('received')})();label.append(file,status);return {node:label,value:()=>url}}
 export async function mountOperations(options){const c=context(options);let language=opsLanguage(),view=options.view||'inventory',stock,report,from=today(),to=from;const t=k=>ow(k,language),name=i=>i.body.name[language]||i.body.name.ko;
  const post=(url,b)=>c.post(url,b),form=title=>{const {h,d}=modal(title);return {h,d,save:(fn)=>h.append(btn(t('save'),c.run(async()=>{if(!await window.MGAdmin?.confirm?.(t('save')+'?')&&window.MGAdmin?.confirm)return;await fn();d.close();await draw()}),'primary'))}};

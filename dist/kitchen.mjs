@@ -51,7 +51,7 @@ async function printTicket(ticket,reprint=false){
  try{saveJob(jobId,base)}catch(e){await action({...base,action:'browser-result',result:'failed'});throw Error(kitchenText('storage','ko'))}
  let result;
  try{
-  const outcome=await printHtml80mm(buildKitchenTicketHtml(claimed,{printedAt:new Date().toISOString()}),{
+  const outcome=await printHtml80mm(buildKitchenTicketHtml(claimed,{printedAt:new Date().toISOString(),printedBy:$('account').textContent}),{
    onWarning:warning,
    beforePrint:async()=>{await api('session');if(!authenticated)throw Error(kitchenText('sessionExpired','ko'));},
   });

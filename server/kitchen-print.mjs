@@ -36,7 +36,7 @@ export async function kitchenPrintAPI(req,env){
   const ticket=order&&kitchenOrder(order.body).find(item=>item.id===ticketId&&item.status==='received'&&item.printState==='queued');
   need(ticket,409,'This print job has already been taken.');
   await advanceKitchen(env,printer,{orderId,ticketId,jobId,action:'claim-print'},true);
-  return new Response(buildKitchenTicketHtml(ticket,{printedAt:new Date().toISOString()}),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private,no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'}});
+  return new Response(buildKitchenTicketHtml(ticket,{printedAt:new Date().toISOString(),printedBy:printer.name||printer.id}),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private,no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'}});
  }
  await verifyDevice(req,env);
  if(path==='/api/device/ping'){

@@ -27,7 +27,7 @@ test('administrator loading survives old requests and clears only when the curre
  const $=key=>{if(!nodes.has(key))nodes.set(key,new Element());return nodes.get(key)};
  const gates={},pending=key=>new Promise(resolve=>gates[key]=resolve),tableGate=pending('tables'),bookingGate=pending('bookings');
  const context={tab:'tables',names:{tables:'Tables',bookings:'Bookings'},edit:new Element(),status:new Element(),$,document:{querySelector:()=>new Element(),querySelectorAll:()=>[]}};
- for(const name of ['promotions','manuals','tableService','pages','hero','menu','magazine','settings','stats','orders','employees','payroll','devices','sales','backups','attendance'])context[name]=()=>{};
+ for(const name of ['todayDashboard','promotions','manuals','tableService','pages','hero','menu','magazine','settings','stats','orders','employees','payroll','devices','sales','backups','attendance'])context[name]=()=>{};
  context.tables=()=>tableGate;context.bookings=()=>bookingGate;
  vm.createContext(context);vm.runInContext(source.slice(start,end),context);context.render();assert.equal($('#admin-loading').hidden,false);await new Promise(setImmediate);context.tab='bookings';context.render();await new Promise(setImmediate);gates.tables();await new Promise(setImmediate);assert.equal($('#admin-loading').hidden,false);gates.bookings();await new Promise(setImmediate);assert.equal($('#admin-loading').hidden,true);
 });

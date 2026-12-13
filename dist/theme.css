@@ -26,3 +26,14 @@ html[data-theme=white] .menu-page .menu-toolbar{background:#faf8f3f5}
 html[data-theme=white] .language-switch option,html[data-theme=white] .policy select,html[data-theme=white] #booking-form input,html[data-theme=white] #booking-form select,html[data-theme=white] #booking-form textarea{background:#fff;color:#25231f}
 html[data-theme=white] .hero em{color:#e1c58f}
 html[data-theme=white] .brand-logo,html[data-theme=white] #order-app header>img{filter:brightness(.65) contrast(1.05)}
+
+/* White-theme semantic ink. Light gold is reserved for decoration. Black uses original fallbacks. */
+html[data-theme=white]{--ink-primary:#25231f;--ink-muted:#625a4c;--ink-accent:#76551c;--gold-text:var(--ink-accent);--gold-decoration:#d8b575;--bg:#faf8f3;--panel:#fffdf8;--text:var(--ink-primary);--muted:var(--ink-muted);--gold:var(--ink-accent);--pale:var(--ink-accent);--photo-shade:rgba(0,0,0,.76)}
+html[data-theme=white] .hero,html[data-theme=white] .interlude{--ink-primary:#fff;--ink-muted:#f3ebdd;--ink-accent:#e1c58f;--text:#fff;--muted:#f3ebdd;--gold:#e1c58f;--pale:#e1c58f;color:var(--ink-primary);background:#080808}
+html[data-theme=white] .hero .hero-shade,html[data-theme=white] .interlude-shade{background:var(--photo-shade)}
+html[data-theme=white] .hero a,html[data-theme=white] .hero h1,html[data-theme=white] .hero p,html[data-theme=white] .interlude h2{color:var(--ink-primary)}
+html[data-theme=white] .skip-link{background:var(--ink-accent);color:#fff}
+html[data-theme=white] ::placeholder{color:var(--ink-muted);opacity:1}
+html[data-theme=white] .skip{background:var(--ink-accent);color:#fff}
+html[data-theme=white] .reveal{opacity:1!important;transform:none!important;transition:none!important}
+html[data-theme=white]{--book-bg:#faf8f3;--book-panel:#fffdf8;--book-text:var(--ink-primary);--book-muted:var(--ink-muted);--book-border:#a18b61}

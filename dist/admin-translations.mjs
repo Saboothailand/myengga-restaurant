@@ -848,6 +848,7 @@ Object.assign(messages,{'수량·요청 수정 · 비밀번호 승인':{ko:'수�
 Object.assign(messages,{'내부 방문 통계':{ko:'내부 방문 통계',en:'Internal visit statistics',th:'สถิติการเข้าชมภายใน'},'Google Analytics와 별도로 명가 서버에서 직접 집계합니다.':{ko:'Google Analytics와 별도로 명가 서버에서 직접 집계합니다.',en:'Collected directly by the Myeongga server, independently of Google Analytics.',th:'รวบรวมโดยเซิร์ฟเวอร์มยองกาโดยตรง แยกจาก Google Analytics'}});
 Object.assign(messages,{'표시':{ko:'표시',en:'Visible',th:'แสดง'},'숨김':{ko:'숨김',en:'Hidden',th:'ซ่อน'}});
 messages['입고 메모는 100자 이하로 입력하세요.']={ko:'입고 메모는 100자 이하로 입력하세요.',en:'Receipt notes must be 100 characters or fewer.',th:'หมายเหตุรับสินค้าต้องไม่เกิน 100 ตัวอักษร'};
+messages['오늘']={ko:'오늘',en:'Today',th:'วันนี้'};
 for(const labels of Object.values(eighthWords)){const [ko,en,th]=labels;messages[ko]={ko,en,th}}
 for(const labels of Object.values(operationWords)){const [ko,en,th]=labels;messages[ko]={ko,en,th}}
 for(const [,ko,en,th]of ingredientCategories)messages[ko]={ko,en,th};
