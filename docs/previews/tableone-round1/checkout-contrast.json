@@ -1,0 +1,5668 @@
+[
+  {
+    "view": "finance",
+    "count": 19,
+    "exceptions": [],
+    "failures": [],
+    "path": "/",
+    "rows": [
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 3,
+        "text": "TableOne · LOCAL TEST"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ko"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "th"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "en"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "my"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Finance"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Receipt settings"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "New TEST order"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "X report"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "VAT·서비스차지 설정"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "하루 마감"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "교대 리포트 X"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "시스템 현금 매출 0.00 ฿"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "18.72px",
+        "fontWeight": "700",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 3,
+        "text": "채널별 매출"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "시작 현금 저장"
+      }
+    ],
+    "theme": "white"
+  },
+  {
+    "view": "finance",
+    "count": 19,
+    "exceptions": [],
+    "failures": [],
+    "path": "/",
+    "rows": [
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 3,
+        "text": "TableOne · LOCAL TEST"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ko"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "th"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "en"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "my"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Finance"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Receipt settings"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "New TEST order"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "X report"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "VAT·서비스차지 설정"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "하루 마감"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "교대 리포트 X"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "시스템 현금 매출 0.00 ฿"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "18.72px",
+        "fontWeight": "700",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h3",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 3,
+        "text": "채널별 매출"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "시작 현금 저장"
+      }
+    ],
+    "theme": "black"
+  },
+  {
+    "view": "checkout",
+    "language": "ko",
+    "requestedTheme": "white",
+    "count": 37,
+    "exceptions": [],
+    "failures": [],
+    "path": "/",
+    "rows": [
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 3,
+        "text": "TableOne · LOCAL TEST"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ko"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "th"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "en"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "my"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Finance"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Receipt settings"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "New TEST order"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "X report"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0001"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · confirmed"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0002"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0002"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "닫기"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "미결제 잔액: 107.00 ฿"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "계산·영수증"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "테이블 옮기기"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "테이블 합치기"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "계산·영수증"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "닫기"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "금액 확인"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "합계 THB: 107.00 ฿"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "제거"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "혼합 결제 추가"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "금액 QR 표시"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          230,
+          213,
+          180
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(33, 27, 16)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 11.833,
+        "required": 4.5,
+        "text": "결제 완료·영수증 발행"
+      }
+    ],
+    "theme": "white"
+  },
+  {
+    "view": "checkout",
+    "language": "ko",
+    "requestedTheme": "black",
+    "count": 37,
+    "exceptions": [],
+    "failures": [],
+    "path": "/",
+    "rows": [
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 3,
+        "text": "TableOne · LOCAL TEST"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ko"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "th"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "en"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "my"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Finance"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Receipt settings"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "New TEST order"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "X report"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0001"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · confirmed"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0002"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "TEST-0002"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "닫기"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "미결제 잔액: 107.00 ฿"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "계산·영수증"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "테이블 옮기기"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "테이블 합치기"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "계산·영수증"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "닫기"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "금액 확인"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "합계 THB: 107.00 ฿"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "제거"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "혼합 결제 추가"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "금액 QR 표시"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(8, 8, 8)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 8.393,
+        "required": 4.5,
+        "text": "결제 완료·영수증 발행"
+      }
+    ],
+    "theme": "black"
+  },
+  {
+    "view": "checkout",
+    "language": "th",
+    "requestedTheme": "white",
+    "count": 40,
+    "exceptions": [],
+    "failures": [],
+    "path": "/",
+    "rows": [
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 3,
+        "text": "TableOne · LOCAL TEST"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ko"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "th"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "en"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "my"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Finance"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Receipt settings"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "New TEST order"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "X report"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0001"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · confirmed"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0002"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0003"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0003"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "닫기"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "ยอดคงเหลือ: 107.00 ฿"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ชำระเงินและใบเสร็จ"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ย้ายโต๊ะ"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "รวมโต๊ะ"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "ชำระเงินและใบเสร็จ"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ปิด"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ตรวจสอบยอด"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "รวม THB: 107.00 ฿"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "นำออก"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "เพิ่มช่องทางชำระ"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "แสดง QR พร้อมยอด"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          230,
+          213,
+          180
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(33, 27, 16)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 11.833,
+        "required": 4.5,
+        "text": "ยืนยันชำระและออกใบเสร็จ"
+      }
+    ],
+    "theme": "white"
+  },
+  {
+    "view": "checkout",
+    "language": "th",
+    "requestedTheme": "black",
+    "count": 40,
+    "exceptions": [],
+    "failures": [],
+    "path": "/",
+    "rows": [
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 3,
+        "text": "TableOne · LOCAL TEST"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ko"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "th"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "en"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "my"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Finance"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Receipt settings"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "New TEST order"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "X report"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0001"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · confirmed"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0002"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0003"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "TEST-0003"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "닫기"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "ยอดคงเหลือ: 107.00 ฿"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ชำระเงินและใบเสร็จ"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ย้ายโต๊ะ"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "รวมโต๊ะ"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "ชำระเงินและใบเสร็จ"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ปิด"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ตรวจสอบยอด"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "รวม THB: 107.00 ฿"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "นำออก"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "เพิ่มช่องทางชำระ"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "แสดง QR พร้อมยอด"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(8, 8, 8)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 8.393,
+        "required": 4.5,
+        "text": "ยืนยันชำระและออกใบเสร็จ"
+      }
+    ],
+    "theme": "black"
+  },
+  {
+    "view": "checkout",
+    "language": "en",
+    "requestedTheme": "white",
+    "count": 43,
+    "exceptions": [],
+    "failures": [],
+    "path": "/",
+    "rows": [
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 3,
+        "text": "TableOne · LOCAL TEST"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ko"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "th"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "en"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "my"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Finance"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Receipt settings"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "New TEST order"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "X report"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0001"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · confirmed"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0002"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0003"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0004"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0004"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "닫기"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "Unpaid balance: 107.00 ฿"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Checkout & receipt"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Move table"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Merge tables"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "Checkout & receipt"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Close"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Review amount"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "Total THB: 107.00 ฿"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Remove"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Add payment leg"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Show amount QR"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          230,
+          213,
+          180
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(33, 27, 16)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 11.833,
+        "required": 4.5,
+        "text": "Complete payment & issue receipt"
+      }
+    ],
+    "theme": "white"
+  },
+  {
+    "view": "checkout",
+    "language": "en",
+    "requestedTheme": "black",
+    "count": 43,
+    "exceptions": [],
+    "failures": [],
+    "path": "/",
+    "rows": [
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 3,
+        "text": "TableOne · LOCAL TEST"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ko"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "th"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "en"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "my"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Finance"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Receipt settings"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "New TEST order"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "X report"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0001"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · confirmed"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0002"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0003"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0004"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "TEST-0004"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "닫기"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "Unpaid balance: 107.00 ฿"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Checkout & receipt"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Move table"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Merge tables"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "Checkout & receipt"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Close"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Review amount"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "Total THB: 107.00 ฿"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Remove"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Add payment leg"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Show amount QR"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(8, 8, 8)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 8.393,
+        "required": 4.5,
+        "text": "Complete payment & issue receipt"
+      }
+    ],
+    "theme": "black"
+  },
+  {
+    "view": "checkout",
+    "language": "my",
+    "requestedTheme": "white",
+    "count": 46,
+    "exceptions": [],
+    "failures": [],
+    "path": "/",
+    "rows": [
+      {
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 14.778,
+        "required": 3,
+        "text": "TableOne · LOCAL TEST"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ko"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "th"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "en"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "my"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Finance"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Receipt settings"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "New TEST order"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "X report"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0001"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · confirmed"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0002"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0003"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0004"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0005"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "TEST-0005"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "닫기"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "မပေးချေရသေးသောလက်ကျန်: 107.00 ฿"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ငွေရှင်း/ပြေစာ"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "စားပွဲရွှေ့"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "စားပွဲပေါင်း"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "ငွေရှင်း/ပြေစာ"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ပိတ်ရန်"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ပမာဏစစ်ရန်"
+      },
+      {
+        "background": [
+          255,
+          253,
+          248
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(37, 35, 31)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.429,
+        "required": 4.5,
+        "text": "စုစုပေါင်း THB: 107.00 ฿"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "input",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ဖယ်ရှား"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ရောနှောပေးချေမှုထည့်"
+      },
+      {
+        "background": [
+          247,
+          243,
+          233
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(41, 36, 27)",
+        "key": "button",
+        "pass": true,
+        "ratio": 13.91,
+        "required": 4.5,
+        "text": "ပမာဏပါ QR ပြရန်"
+      },
+      {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(32, 30, 25)",
+        "key": "select",
+        "pass": true,
+        "ratio": 16.651,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          230,
+          213,
+          180
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(33, 27, 16)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 11.833,
+        "required": 4.5,
+        "text": "ငွေရှင်းပြီး ပြေစာထုတ်"
+      }
+    ],
+    "theme": "white"
+  },
+  {
+    "view": "checkout",
+    "language": "my",
+    "requestedTheme": "black",
+    "count": 46,
+    "exceptions": [],
+    "failures": [],
+    "path": "/",
+    "rows": [
+      {
+        "background": [
+          12,
+          12,
+          12
+        ],
+        "fontSize": "27px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h1",
+        "pass": true,
+        "ratio": 15.504,
+        "required": 3,
+        "text": "TableOne · LOCAL TEST"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "White"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Black"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ko"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "th"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "en"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "my"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Finance"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Receipt settings"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "New TEST order"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "X report"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0001"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · confirmed"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0002"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0003"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0004"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "TEST-0005"
+      },
+      {
+        "background": [
+          17,
+          16,
+          13
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 15.079,
+        "required": 4.5,
+        "text": "107.00 THB · awaiting_transfer"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "Open"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "TEST-0005"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "닫기"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "မပေးချေရသေးသောလက်ကျန်: 107.00 ฿"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ငွေရှင်း/ပြေစာ"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "စားပွဲရွှေ့"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "စားပွဲပေါင်း"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "21px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "h2",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "ငွေရှင်း/ပြေစာ"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ပိတ်ရန်"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ပမာဏစစ်ရန်"
+      },
+      {
+        "background": [
+          22,
+          19,
+          14
+        ],
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "foreground": "rgb(238, 228, 208)",
+        "key": "p",
+        "pass": true,
+        "ratio": 14.682,
+        "required": 4.5,
+        "text": "စုစုပေါင်း THB: 107.00 ฿"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "input",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[input control]"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ဖယ်ရှား"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ရောနှောပေးချေမှုထည့်"
+      },
+      {
+        "background": [
+          25,
+          22,
+          16
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(234, 215, 180)",
+        "key": "button",
+        "pass": true,
+        "ratio": 12.786,
+        "required": 4.5,
+        "text": "ပမာဏပါ QR ပြရန်"
+      },
+      {
+        "background": [
+          9,
+          9,
+          9
+        ],
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "foreground": "rgb(238, 229, 211)",
+        "key": "select",
+        "pass": true,
+        "ratio": 15.914,
+        "required": 4.5,
+        "text": "[select control]"
+      },
+      {
+        "background": [
+          197,
+          163,
+          101
+        ],
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "foreground": "rgb(8, 8, 8)",
+        "key": "button.primary",
+        "pass": true,
+        "ratio": 8.393,
+        "required": 4.5,
+        "text": "ငွေရှင်းပြီး ပြေစာထုတ်"
+      }
+    ],
+    "theme": "black"
+  }
+]

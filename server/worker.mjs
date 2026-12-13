@@ -1,3 +1,4 @@
+import {publicFiscalReceipt} from './fiscal.mjs';
 import {todayReport} from './today.mjs';
 import {workforceAPI} from './workforce.mjs';
 import {checklistAPI} from './checklists.mjs';
@@ -51,6 +52,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  if(p.startsWith('/api/employee/')){const result=await workforceAPI(req,env)||await checklistAPI(req,env);if(result)return result;}
  const punch=await selfAttendanceAPI(req,env);if(punch)return punch;
  const imported=await importsAPI(req,env);if(imported)return imported;
+ const receipt=await publicFiscalReceipt(req,env);if(receipt)return receipt;
  const pos=await posAPI(req,env);if(pos)return pos;
  const recipes=await recipesAPI(req,env);if(recipes)return recipes;
  if(req.method==='GET'&&/^\/(ko|th|en)(?:\/.*)?\/$/.test(p))return Response.redirect(u.origin+p.replace(/\/+$/,'')+u.search,301);

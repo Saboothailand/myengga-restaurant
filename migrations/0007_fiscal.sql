@@ -1,0 +1,12 @@
+CREATE TABLE pos_fiscal_counters(company_id TEXT NOT NULL,site_id TEXT NOT NULL,terminal TEXT NOT NULL,type TEXT NOT NULL,last_value INTEGER NOT NULL CHECK(last_value>0),PRIMARY KEY(company_id,site_id,terminal,type));
+CREATE TABLE pos_fiscal_documents(company_id TEXT NOT NULL,site_id TEXT NOT NULL,id TEXT NOT NULL,type TEXT NOT NULL,terminal TEXT NOT NULL,sequence INTEGER NOT NULL,number TEXT NOT NULL,order_id TEXT,parent_id TEXT,day TEXT NOT NULL,request_id TEXT NOT NULL,body TEXT NOT NULL CHECK(json_valid(body)),PRIMARY KEY(company_id,site_id,id),UNIQUE(company_id,site_id,terminal,type,sequence),UNIQUE(company_id,site_id,number),UNIQUE(company_id,site_id,request_id));
+CREATE UNIQUE INDEX fiscal_one_invoice ON pos_fiscal_documents(company_id,site_id,parent_id) WHERE type='invoice';
+CREATE UNIQUE INDEX fiscal_one_z ON pos_fiscal_documents(company_id,site_id,day) WHERE type='z';
+CREATE TABLE pos_fiscal_events(company_id TEXT NOT NULL,site_id TEXT NOT NULL,id TEXT NOT NULL,document_id TEXT NOT NULL,at TEXT NOT NULL,actor TEXT NOT NULL,action TEXT NOT NULL,body TEXT NOT NULL CHECK(json_valid(body)),PRIMARY KEY(company_id,site_id,id));
+CREATE TABLE pos_fiscal_access(company_id TEXT NOT NULL,site_id TEXT NOT NULL,document_id TEXT NOT NULL,token_hash TEXT NOT NULL UNIQUE,PRIMARY KEY(company_id,site_id,token_hash));
+CREATE TABLE pos_fiscal_guards(id TEXT PRIMARY KEY,valid INTEGER NOT NULL CHECK(valid=1));
+CREATE TRIGGER fiscal_document_no_update BEFORE UPDATE ON pos_fiscal_documents BEGIN SELECT RAISE(ABORT,'Immutable fiscal document'); END;
+CREATE TRIGGER fiscal_document_no_delete BEFORE DELETE ON pos_fiscal_documents BEGIN SELECT RAISE(ABORT,'Immutable fiscal document'); END;
+CREATE TRIGGER fiscal_event_no_update BEFORE UPDATE ON pos_fiscal_events BEGIN SELECT RAISE(ABORT,'Immutable fiscal event'); END;
+CREATE TRIGGER fiscal_event_no_delete BEFORE DELETE ON pos_fiscal_events BEGIN SELECT RAISE(ABORT,'Immutable fiscal event'); END;
+CREATE UNIQUE INDEX fiscal_original_print_once ON pos_fiscal_events(company_id,site_id,document_id) WHERE action='original_print';

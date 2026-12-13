@@ -1,0 +1,9 @@
+// Integer satang only. Cumulative allocation makes the last satang deterministic.
+export function allocate(total,weights){
+ if(!Number.isSafeInteger(total)||total<0||weights.some(w=>!Number.isSafeInteger(w)||w<0))throw Error('Invalid amount');
+ const sum=weights.reduce((n,w)=>n+BigInt(w),0n);if(!sum)return weights.map(()=>0);
+ let used=0n,cumulative=0n;return weights.map(w=>{cumulative+=BigInt(w);const next=(BigInt(total)*cumulative*2n+sum)/(sum*2n),n=next-used;used=next;return Number(n)})
+}
+export function payments(rows,total,{refund=false}={}){if(!Array.isArray(rows)||!rows.length||rows.length>10||!Number.isSafeInteger(total)||total<0)throw Error('Invalid payment');let sum=0;return rows.map(p=>{if(!['cash','qr','card','platform'].includes(p.method)||!Number.isSafeInteger(p.amountMinor)||p.amountMinor<0)throw Error('Invalid payment');sum+=p.amountMinor;const tendered=p.method==='cash'&&!refund?p.tenderedMinor:p.amountMinor;if(!Number.isSafeInteger(tendered)||tendered<p.amountMinor)throw Error('Insufficient cash');return {method:p.method,amountMinor:p.amountMinor,tenderedMinor:tendered,changeMinor:tendered-p.amountMinor}}).map((p,i,a)=>{if(i===a.length-1&&sum!==total)throw Error('Payment total mismatch');return p})}
+export function crc16(s){let crc=0xffff;for(const ch of s){crc^=ch.charCodeAt(0)<<8;for(let i=0;i<8;i++)crc=crc&0x8000?(crc<<1)^0x1021:crc<<1;crc&=0xffff}return crc.toString(16).toUpperCase().padStart(4,'0')}
+export function promptPay(id,minor){if(!/^(0\d{9}|\d{13})$/.test(id)||!Number.isSafeInteger(minor)||minor<=0)throw Error('Invalid PromptPay');const tlv=(k,v)=>k+String(v.length).padStart(2,'0')+v,account=tlv('00','A000000677010111')+tlv(id.length===10?'01':'02',id.length===10?'0066'+id.slice(1):id),s='000201010212'+tlv('29',account)+'530376454'+String((minor/100).toFixed(2).length).padStart(2,'0')+(minor/100).toFixed(2)+'5802TH6304';return s+crc16(s)}

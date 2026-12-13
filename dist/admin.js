@@ -282,6 +282,7 @@ function reservationMailSettings(settings){
  return section;
 }
 function settings(){
+ const fiscalHost=node('div');edit.append(fiscalHost);import('./fiscal-ui.mjs').then(m=>m.mountFiscalSettings(fiscalHost,api,status)).catch(e=>status.textContent=e.message);
  const s=data('site').settings;
  const purchasing=node('section','card settings-card');purchasing.append(node('h2',null,'발주 담당자 이름'),input('발주 담당자 이름',s.purchaseContactName||'',v=>s.purchaseContactName=v),select('발주 끝인사 존칭',[['ครับ','ครับ'],['ค่ะ','ค่ะ']],s.purchasePoliteness||'ครับ',v=>s.purchasePoliteness=v),node('p','muted','이름은 선택입니다. 존칭 기본값은 ครับ입니다.'));edit.append(purchasing);
  edit.append(reservationMailSettings(s));

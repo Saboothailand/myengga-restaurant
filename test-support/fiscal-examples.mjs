@@ -1,0 +1,11 @@
+// Reproducible print examples. No live business data or receipt access values.
+import {writeFile} from 'node:fs/promises';
+import {fiscalHTML} from '../dist/fiscal-render.mjs';
+const dir='docs/previews/tableone-round1/';
+const seller={nameTh:'ร้านตัวอย่าง',nameEn:'Example restaurant',address:'LOCAL TEST · NOT A REAL TAX DOCUMENT',phone:'',taxId:'0000000000000',branch:'00000',vatRegistered:true,header:'TEST ONLY',footer:'ตัวอย่างเท่านั้น / EXAMPLE ONLY',language:'th-en',showLogo:false};
+const terminal={name:'TEST cashier',number:'POS1',rdCode:'LOCAL TEST',approvalNumber:'LOCAL TEST'};
+const base={type:'receipt',number:'POS1-R-00000001',at:'2026-12-13T13:42:49Z',day:'2026-12-13',seller,terminal,issuedBy:{name:'TEST operator'},policy:{vatMode:'included',vatRate:7,serviceEnabled:false,serviceRate:0},lines:[{name:{th:'อาหารตัวอย่าง',en:'Example food'},quantity:2,amountMinor:10700,displayMinor:10700}],totals:{menuMinor:10700,discountMinor:0,supplyMinor:10000,serviceMinor:0,vatMinor:700,payableMinor:10700},payments:[{method:'cash',amountMinor:10700,tenderedMinor:20000,changeMinor:9300}]};
+await writeFile(dir+'receipt-80.html',fiscalHTML(base));
+await writeFile(dir+'invoice-a4.html',fiscalHTML({...base,type:'invoice',number:'POS1-F-00000001',parentNumber:base.number,buyer:{name:'TEST buyer',address:'LOCAL TEST ADDRESS',taxId:'0000000000000',branch:'00000'}},{format:'a4'}));
+await writeFile(dir+'credit-80.html',fiscalHTML({...base,type:'credit',number:'POS1-C-00000001',parentNumber:base.number,invoiceNumber:'POS1-F-00000001',reason:'TEST partial refund',lines:[{...base.lines[0],quantity:1,amountMinor:5350,displayMinor:5350}],totals:{menuMinor:5350,discountMinor:0,supplyMinor:5000,serviceMinor:0,vatMinor:350,payableMinor:5350},originalTotals:base.totals,payments:[{method:'cash',amountMinor:5350,tenderedMinor:5350,changeMinor:0}]}));
+await writeFile(dir+'z-80.html',fiscalHTML({...base,type:'z',number:'SITE-Z-00000001',lines:[],totals:{},payments:[],report:{orders:1,paidMinor:5350,supplyMinor:5000,serviceMinor:0,vatMinor:350,discountMinor:0,cancelledMinor:0,refundMinor:5350,openingMinor:10000,actualMinor:15350,expectedMinor:15350,differenceMinor:0,methods:{cash:5350},range:['POS1-R-00000001','POS1-R-00000001']}}));

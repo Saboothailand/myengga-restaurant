@@ -34,6 +34,11 @@
   "dist/today-admin.mjs": "f92b45b9d8412a092e6baa539e7cc9f3807ed1f3aaa1f1809c09887cdcb78c1d",
   "dist/book-theme.mjs": "d4da8b90c6a5ba209597a3bd6f6c8e3b4fcd2c73842388ac9e58638b3788d978",
   "dist/theme.js": "64ed6f20dd03107ffe8f7db53c1245b6f741ed2ee047be35bc8dd754b405ab87",
-  "dist/admin.js": "7bc79442d86180bed03c898519b7b4e07d7af6ef4b2bf152f6d0299523d96a76",
-  "test-support/contrast-browser.js": "cc62751951bc2387e6d40ef995253eac50cd457a390e12a1fdec11fa0de98502"
+  "dist/admin.js": "ff62c7d9a429ab867151bbabace21b6c70e2272b14443d7df014cc04705218d0",
+  "test-support/contrast-browser.js": "cc62751951bc2387e6d40ef995253eac50cd457a390e12a1fdec11fa0de98502",
+  "dist/fiscal-ui.mjs": "e25b6109581c0b60f2e9df92665d6a7a2854521472116e4aac80f76f00e0b59a",
+  "dist/fiscal-i18n.mjs": "399ed83852aae64c7fc4a92a9d0248a8cb664ed9e48823c2571271a6bb3c5105",
+  "dist/fiscal-render.mjs": "c5c1c268b04301338b18affea8a944e743fe22be3b1bb99a342c799c49f584a2",
+  "dist/fiscal-math.mjs": "8060ef7773e4a72313a8cb806cb020c184ca736fed299fe2ceeae2a1b154b0af",
+  "dist/finance-admin.mjs": "0b65039a96a1b533f4e4add3f597bccbaa49e448389f0915db2fb262dae879a6"
 }
