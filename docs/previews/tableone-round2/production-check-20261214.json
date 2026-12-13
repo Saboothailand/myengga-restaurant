@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-12-14T06:31:58.999030+07:00",
+  "sourceCommit": "76c9091",
+  "results": [
+    {
+      "path": "/ko",
+      "status": 200
+    },
+    {
+      "path": "/th",
+      "status": 200
+    },
+    {
+      "path": "/en",
+      "status": 200
+    },
+    {
+      "path": "/admin",
+      "status": 200
+    },
+    {
+      "path": "/cashier",
+      "status": 200
+    },
+    {
+      "path": "/order",
+      "status": 200
+    },
+    {
+      "path": "/attendance",
+      "status": 200
+    },
+    {
+      "path": "/kitchen",
+      "status": 200
+    },
+    {
+      "path": "/cashier.html",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "path": "/cashier.mjs",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "path": "/cashier-copy.mjs",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "path": "/cashier-account-ui.mjs",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "path": "/fiscal-validation.mjs",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "path": "/settings-copy.mjs",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "path": "/fiscal-ui.mjs",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "path": "/hr-admin.mjs",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "path": "/admin-feedback.js",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "path": "/admin.js",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "path": "/api/pos/orders",
+      "status": 401
+    },
+    {
+      "path": "/api/pos/fiscal",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/pos/fiscal",
+      "status": 401
+    },
+    {
+      "path": "/api/pos/statistics",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/pos/cashier-account?employeeId=missing",
+      "status": 401
+    },
+    {
+      "path": "/api/pos/cashier-session",
+      "status": 200,
+      "state": {
+        "authenticated": false,
+        "who": null,
+        "hasAccounts": false
+      }
+    }
+  ]
+}
