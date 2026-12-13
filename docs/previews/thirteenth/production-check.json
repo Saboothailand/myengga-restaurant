@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-13T06:23:42.627Z",
+  "commit": "84cfecf",
+  "workerVersion": "8c1156f0-4994-4def-b1ff-e35eb34a2f26",
+  "assets": [
+    {
+      "path": "/admin-translations.mjs",
+      "status": 200,
+      "sha256": "410660ce6b052dca1256b0d1bf96568b206ab6d8bee87f14c179e75e6d2db31e",
+      "matchesLocal": true
+    },
+    {
+      "path": "/admin-unified.css",
+      "status": 200,
+      "sha256": "14bbda3ef21b0459815f1bb3b39c10937cf10a9a2e61676e17deabe668aa990e",
+      "matchesLocal": true
+    },
+    {
+      "path": "/admin.js",
+      "status": 200,
+      "sha256": "7bc79442d86180bed03c898519b7b4e07d7af6ef4b2bf152f6d0299523d96a76",
+      "matchesLocal": true
+    },
+    {
+      "path": "/delivery-admin.mjs",
+      "status": 200,
+      "sha256": "3d12a450faa2c368e72826ee0b337eb7deb05d8a34edaf80737eb4e42b8505f2",
+      "matchesLocal": true
+    },
+    {
+      "path": "/eighth-admin.mjs",
+      "status": 200,
+      "sha256": "e15c0c2894cc5041795d98f2fbcd528de4859e2e95fc39429219849a95768095",
+      "matchesLocal": true
+    },
+    {
+      "path": "/operations-admin.mjs",
+      "status": 200,
+      "sha256": "623c5def89aae7b3c47402d5217c1734aa395cefc1bec5e5286721c3db09950a",
+      "matchesLocal": true
+    },
+    {
+      "path": "/pos-admin.mjs",
+      "status": 200,
+      "sha256": "82a7c593bfc1ba8da20256e0be9af4c08346e70cea9669a9a354ee0335446ba7",
+      "matchesLocal": true
+    },
+    {
+      "path": "/recipe-languages.mjs",
+      "status": 200,
+      "sha256": "de597f387e157c7e3bc0973f60fc7948d6827490a4ffb664045c92c6626c9234",
+      "matchesLocal": true
+    },
+    {
+      "path": "/recipe-reading.mjs",
+      "status": 200,
+      "sha256": "af80e3b53d0379365b656e993f425d9f9984424f2057087fd26b2cf5fa96d184",
+      "matchesLocal": true
+    },
+    {
+      "path": "/recipes.css",
+      "status": 200,
+      "sha256": "f1ebfdde104644ba24817f099c03dc3967ecd5535eb578e9abef605300554c83",
+      "matchesLocal": true
+    },
+    {
+      "path": "/recipes.mjs",
+      "status": 200,
+      "sha256": "038c208e5755af7832f26960e1c8d185103f9ccc6423a01b402573a0c260d7f2",
+      "matchesLocal": true
+    },
+    {
+      "path": "/customer-phone.mjs",
+      "status": 200,
+      "sha256": "e2cfe8b3eafedbf028b142ca6220d2170a54594096c553df605e878b51a2a5b2",
+      "matchesLocal": true
+    },
+    {
+      "path": "/purchase-copy.mjs",
+      "status": 200,
+      "sha256": "2085da80190e77ec7261c5d84928dc6bc7c718488369aacd749b487b4f1a050f",
+      "matchesLocal": true
+    },
+    {
+      "path": "/thirteenth-copy.mjs",
+      "status": 200,
+      "sha256": "f447fc485bc85f8e5483c88690f176d09e5ab1376915c0493f10c0e13610d718",
+      "matchesLocal": true
+    }
+  ],
+  "pages": [
+    {
+      "path": "/recipes",
+      "status": 200
+    },
+    {
+      "path": "/admin",
+      "status": 200
+    },
+    {
+      "path": "/api/recipes",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/stock",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/customers",
+      "status": 401
+    }
+  ]
+}

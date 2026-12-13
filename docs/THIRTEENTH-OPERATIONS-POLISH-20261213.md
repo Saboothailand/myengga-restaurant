@@ -103,3 +103,14 @@ Thai 복사 문구 캡처는 클립보드에서 읽은 **실제 복사 텍스트
 - `test-third-admin-review.mjs`: 변경된 공통 DOM 오류 처리에 맞춰 기존 모의 document의 querySelectorAll 지원을 추가. 기존 QR 안내 검증을 유지.
 - 관리자 11개 화면 × 화이트/블랙 **22조합** 및 주방 레시피 **4개 언어** 대비 미달 0([관리자](previews/thirteenth/admin-contrast.json), [레시피](previews/thirteenth/recipe-contrast.json)). 기존 사진·비활성 UI 예외는 유지. 기존 11차 회귀 측정/스타일 해시도 새 관리자 측정으로 갱신.
 - Worker 배포 **사전 검사(dry-run)만** 통과. 실제 push·배포·운영 DB 변경·메일/LINE 발송·하드웨어 인쇄는 하지 않음.
+
+## 후속 요청에 따른 운영 배포 완료
+
+사장님의 후속 13차 push·배포 진행 요청으로 배포했다. 위 커밋 전용 기록은 최초 지시 당시의 상태다.
+
+- 코드 커밋 **84cfecf** → `origin/main` push 완료.
+- 기존 `m31-myengga` Worker 버전 **8c1156f0-4994-4def-b1ff-e35eb34a2f26**에 배포. 기존 D1/R2/도메인·비밀 설정 유지, 마이그레이션 없음.
+- 배포 후 운영 파일 **14개 모두 HTTP200**, SHA-256이 커밋 원본과 일치([검증 기록](previews/thirteenth/production-check.json)).
+- `/recipes`, `/admin`은 200. 비로그인 `/api/recipes`, `/api/admin/stock`, `/api/admin/customers`는 401로 차단.
+- 배포 확인은 읽기 전용 GET으로 수행했다. 인증 후 실운영 화면 클릭 검사는 이 기록에서 완료로 주장하지 않는다.
+- **TEST-0001 취소·데이터 정리·예약 폼 제출·실제 이메일 발송은 하지 않았다.** 취소는 사장님 직접 승인 단계로 남겼다.
