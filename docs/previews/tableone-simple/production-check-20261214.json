@@ -1,0 +1,107 @@
+{
+  "at": "2026-12-13T22:59:02.471Z",
+  "sourceCommit": "4624658",
+  "workerVersion": "48072974-25c4-4e01-8984-1e4043f94d14",
+  "assets": [
+    {
+      "path": "/admin.js",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "path": "/fiscal-ui.mjs",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "path": "/fiscal-i18n.mjs",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "path": "/fiscal-math.mjs",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "path": "/fiscal-render.mjs",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "path": "/pos-admin.mjs",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "path": "/finance-admin.mjs",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "path": "/delivery-admin.mjs",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "path": "/sales-admin.mjs",
+      "status": 200,
+      "matchesLocal": true
+    }
+  ],
+  "pages": [
+    {
+      "path": "/ko",
+      "status": 200
+    },
+    {
+      "path": "/th",
+      "status": 200
+    },
+    {
+      "path": "/en",
+      "status": 200
+    },
+    {
+      "path": "/admin",
+      "status": 200
+    },
+    {
+      "path": "/cashier",
+      "status": 200
+    },
+    {
+      "path": "/order",
+      "status": 200
+    },
+    {
+      "path": "/kitchen",
+      "status": 200
+    },
+    {
+      "path": "/attendance",
+      "status": 200
+    },
+    {
+      "path": "/checklists",
+      "status": 200
+    }
+  ],
+  "security": [
+    {
+      "path": "/api/pos/fiscal",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "path": "/api/admin/pos/fiscal",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "path": "/api/pos/daily-close",
+      "status": 401,
+      "expected": 401
+    }
+  ]
+}
