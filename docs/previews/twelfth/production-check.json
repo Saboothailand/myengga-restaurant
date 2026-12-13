@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-13T05:29:17.950Z",
+  "commit": "428a700",
+  "workerVersion": "45483efe-45cb-4619-a726-09fb686c0712",
+  "assets": [
+    {
+      "path": "/theme.css",
+      "status": 200,
+      "sha256": "e6bf652613f48d08d0a87f477eb4b44316f14798133c8202ea7dd4dfacc68b96",
+      "matchesLocal": true
+    },
+    {
+      "path": "/admin-unified.css",
+      "status": 200,
+      "sha256": "a468f69284b6efd2b9c494927d175075536f39feaf749865f27be2634a078f17",
+      "matchesLocal": true
+    },
+    {
+      "path": "/today-admin.mjs",
+      "status": 200,
+      "sha256": "f92b45b9d8412a092e6baa539e7cc9f3807ed1f3aaa1f1809c09887cdcb78c1d",
+      "matchesLocal": true
+    }
+  ],
+  "pages": [
+    {
+      "path": "/ko",
+      "status": 200
+    },
+    {
+      "path": "/th",
+      "status": 200
+    },
+    {
+      "path": "/en",
+      "status": 200
+    },
+    {
+      "path": "/admin",
+      "status": 200
+    }
+  ]
+}

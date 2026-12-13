@@ -33,3 +33,13 @@
 - [요약](previews/twelfth/contrast-summary.json). 기존 대비 회귀 검사가 오래된 CSS 결과를 쓰지 않도록 `previews/eleventh/public-contrast.json`, `admin-contrast.json`의 오늘 결과와 `source-manifest.json`의 변경 파일 3개 해시를 이번 재측정으로 갱신했다. 다른 관리자 화면/직원 화면 기록은 변경하지 않았다.
 - 기존 `test-eleventh-theme.mjs` **7/7 통과**, `node --check dist/today-admin.mjs`, `git diff --check` 통과. 이번 작은 표시 변경에 전체 주문·급여 회귀를 다시 실행하지 않았다.
 - 요청대로 **로컬 커밋만**, push·배포 없음. 운영 사이트는 11차 배포 상태로 유지된다.
+
+## 후속 요청에 따른 push·배포 완료
+
+사장님의 후속 “모두 push하고 배포” 요청으로 12차 커밋 제한을 해제했다.
+
+- 코드 커밋 `428a700` → `origin/main` push 완료.
+- 관련 회귀 테스트 7/7 및 Worker 배포 사전 검사 통과.
+- 기존 `m31-myengga` Worker 버전 `45483efe-45cb-4619-a726-09fb686c0712` 배포 완료.
+- 운영 `theme.css`, `admin-unified.css`, `today-admin.mjs` 3개 모두 200, SHA-256이 로컬 코드와 일치. `/ko /th /en /admin` 모두 200.
+- [운영 확인 결과](previews/twelfth/production-check.json). 운영 데이터와 설정값 변경 없음.
