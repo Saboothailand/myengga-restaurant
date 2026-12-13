@@ -124,3 +124,7 @@ npm run dev
 ## TableOne 2차 운영 배포 · 2026-12-14
 
 사용자의 후속 “푸쉬하고 배포해”로 2차 코드 `76c9091`을 origin/main에 push하고 기존 Worker에 배포했다. 운영 버전 `a3a09b8a-2f8b-4604-bd00-c4e1b2a49119`. `0008_cashier_accounts.sql` 유일 인덱스만 운영 적용 완료. 운영 직원/주문/결제/예약/재고 변경 및 캐셔 계정 생성 없음. 실제 /cashier에서 계정 없음·관리자 로그인 안내를 확인했다. 운영 관리자 세션으로 결제/환불을 시험한 것은 아니며, 실제 Chrome 저장 암호 자동 채움 확인도 현장 항목으로 유지한다. 세부 증거는 `docs/DEPLOYMENT-TABLEONE-ROUND2-20261214.md`.
+
+## TableOne POS 사용 해제 긴급 수정 · 2026-12-14 · 커밋 전용
+
+후속 긴급 요청은 다시 커밋 전용이며 push/배포/운영 D1·R2 접근을 하지 않는다. `docs/tableone-hotfix-fiscal-findings.md` 참조. 발행 이력으로 enabled=false를 막는 조건을 제거하되 기존 기기 접두어/문서/counter는 보존한다. enabled는 새 receipt/invoice 발행만 제어하며 기존 재출력·승인 환불·원장 projection과 기존 Z 승인 재마감은 꺼도 유지한다. 과거 자료를 삭제하거나 설정을 임의로 끄지 않았다. 사장님 확인·별도 배포 뒤 운영에서 사용 안 함 저장이 필요하다. 새 migration 없음.
