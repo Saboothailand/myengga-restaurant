@@ -1,4 +1,5 @@
-import {hasAllergy,allergyEntries} from './request-buttons.mjs';
+import {tx} from './tenth-copy.mjs';import {opsLanguage} from './operations-i18n.mjs';
+import {hasAllergy,allergyEntries,allergyText} from './request-buttons.mjs';
 import {buildTableQrTicketHtml} from './table-qr-ticket.mjs';
 import {buildKitchenTicketHtml} from './kitchen-ticket.mjs';
 import {printHtml80mm} from './print-80mm.mjs';
@@ -47,13 +48,13 @@ export async function mountGuestTables(options){
 }
 
 function ticketContent(ticket){
- const body=el('div');if(hasAllergy(ticket))body.append(el('p','⚠ '+allergyEntries(ticket).join(' / '),'allergy-banner'));if(ticket.orderNote)body.append(el('p',ticket.orderNote));
- body.append(el('h3',ticket.kind+' · '+ticket.number),el('p','Floor '+ticket.table.floor+' · Table '+ticket.table.number),el('p',ticket.orderedAt?'Order time (Bangkok): '+ticket.orderedAt:formatBangkokTime(ticket.at)));
+ const language=opsLanguage(),body=el('div');if(hasAllergy(ticket))body.append(el('p','⚠ '+allergyEntries(ticket,language).join(' / '),'allergy-banner'));if(ticket.orderNote)body.append(el('p',ticket.orderNote));
+ body.append(el('h3',(({Order:tx('order',language),Correction:({ko:'정정',en:'Correction',th:'แก้ไข'})[language],Cancellation:({ko:'취소',en:'Cancellation',th:'ยกเลิก'})[language],'Additional order':({ko:'추가 주문',en:'Additional order',th:'ออเดอร์เพิ่ม'})[language]})[ticket.kind]||ticket.kind)+' · '+ticket.number),el('p',ticket.delivery?ticket.channel.name+' · '+tx('orderNumber',language)+' '+ticket.delivery.platformOrderId:tx('floor',language)+' '+ticket.table.floor+' · '+tx('table',language)+' '+ticket.table.number),el('p',ticket.orderedAt?tx('orderTime',language)+': '+ticket.orderedAt:formatBangkokTime(ticket.at)));
  const lines=el('ul');
  for(const line of ticket.lines){
-  const description=[line.name?.th||line.name?.ko||line.name?.en,line.variant].filter(Boolean).join(' · ');
-  const note=[...(line.requestOptions||[]).map(option=>option.th||option.ko),line.allergy,line.note].filter(Boolean);
-  const item=el('li',(line.allergy?'⚠ ':'')+(line.quantity<0?'−':'+')+Math.abs(line.quantity)+' × '+description);
+  const description=[line.name?.[language]||line.name?.ko||line.name?.en,line.variant].filter(Boolean).join(' · ');
+  const note=[...(line.requestOptions||[]).map(option=>option[language]||option.ko),allergyText(line.allergy||'',language),line.note].filter(Boolean);
+  const item=el('li',(line.allergy?'⚠ ':'')+(line.quantity<0?'−':ticket.kind==='Additional order'?'+':'')+Math.abs(line.quantity)+' × '+description);
   if(note.length)item.append(el('div',note.join(' · ')));
   lines.append(item);
  }

@@ -30,16 +30,19 @@ export const requestUi={
  guest:{ko:'알레르기가 있으면 직원에게도 꼭 말씀해 주세요.',th:'หากแพ้อาหาร โปรดแจ้งพนักงานด้วย',en:'If you have an allergy, please also tell a member of staff.',my:'အစားအစာနှင့် ဓာတ်မတည့်ပါက ဝန်ထမ်းကိုလည်း အသိပေးပါ။'},
 };
 export const allergens=[
- {ko:'땅콩',th:'ถั่วลิสง',en:'Peanuts',my:'မြေပဲ'},
- {ko:'갑각류(새우·게)',th:'สัตว์น้ำเปลือกแข็ง (กุ้ง ปู)',en:'Crustaceans (shrimp, crab)',my:'ပုစွန်၊ ကဏန်း'},
- {ko:'해산물',th:'อาหารทะเล',en:'Seafood',my:'ပင်လယ်စာ'},
- {ko:'계란',th:'ไข่',en:'Eggs',my:'ကြက်ဥ'},
- {ko:'우유',th:'นม',en:'Milk',my:'နို့'},
- {ko:'밀',th:'ข้าวสาลี',en:'Wheat',my:'ဂျုံ'},
- {ko:'콩',th:'ถั่วเหลือง',en:'Soy',my:'ပဲပုပ်'},
- {ko:'참깨',th:'งา',en:'Sesame',my:'နှမ်း'},
+ {id:'pn',ko:'땅콩',th:'ถั่วลิสง',en:'Peanuts',my:'မြေပဲ'},
+ {id:'cr',ko:'갑각류(새우·게)',th:'สัตว์น้ำเปลือกแข็ง (กุ้ง ปู)',en:'Crustaceans (shrimp, crab)',my:'ပုစွန်၊ ကဏန်း'},
+ {id:'sf',ko:'해산물',th:'อาหารทะเล',en:'Seafood',my:'ပင်လယ်စာ'},
+ {id:'eg',ko:'계란',th:'ไข่',en:'Eggs',my:'ကြက်ဥ'},
+ {id:'mk',ko:'우유',th:'นม',en:'Milk',my:'နို့'},
+ {id:'wh',ko:'밀',th:'ข้าวสาลี',en:'Wheat',my:'ဂျုံ'},
+ {id:'sy',ko:'콩',th:'ถั่วเหลือง',en:'Soy',my:'ပဲပုပ်'},
+ {id:'ss',ko:'참깨',th:'งา',en:'Sesame',my:'နှမ်း'},
 ];
-export function allergyEntries(order){return [...(order.orderAllergy?[order.orderAllergy]:[]),...(order.lines||[]).filter(l=>l.allergy).map(l=>l.allergy)].filter((x,i,a)=>a.indexOf(x)===i)}
+export function parseAllergy(value=''){const m=/^@a\[([a-z,]+)\](?: (.*))?$/s.exec(value);if(!m)return {codes:[],text:value};const codes=m[1].split(',');if(codes.some(id=>!allergens.some(a=>a.id===id)))return {codes:[],text:value};return {codes:[...new Set(codes)],text:m[2]||''}}
+export function encodeAllergy(codes,text=''){return codes.length?'@a['+[...new Set(codes)].join(',')+']'+(text.trim()?' '+text.trim():''):text.trim()}
+export function allergyText(value,language='ko'){const {codes,text}=parseAllergy(value);return [...codes.map(id=>requestText(allergens.find(a=>a.id===id),language)),text].filter(Boolean).join(' / ')}
+export function allergyEntries(order,language='ko'){const values=[...(order.orderAllergy?[order.orderAllergy]:[]),...(order.lines||[]).filter(l=>l.allergy).map(l=>l.allergy)].filter((x,i,a)=>a.indexOf(x)===i);return values.map(v=>Array.isArray(language)?[...new Set(language.map(l=>allergyText(v,l)))].join(' / '):allergyText(v,language))}
 export const hasAllergy=order=>allergyEntries(order).length>0;
 export function validateRequestDetails(input={},whole=false){
  const noteKey=whole?'orderNote':'note',allergyKey=whole?'orderAllergy':'allergy',flagKey=whole?'orderAllergyRequested':'allergyRequested';

@@ -1,3 +1,4 @@
+import {allergyText} from './request-buttons.mjs';
 import {ew} from './eighth-words.mjs';
 import {requestEditor,wholeRequestValue} from './request-controls.mjs';
 import {validateRequestDetails} from './request-buttons.mjs';
@@ -294,8 +295,8 @@ function draw(){
  }
  if(step==='cart'){
   root.append(el('h2',null,t('cart')));const variants=currentVariants();cart.forEach((x,i)=>{const v=variants.get(x.menuId);if(!v)return;const row=el('article','cart-row');row.append(el('strong',null,numberedMenuName(v.item,name(v.item.name))+(variantLabel(v)?' · '+variantLabel(v):'')),el('p',null,x.quantity+' × '+money(v.priceMinor)+' · '+money(v.priceMinor*x.quantity)));const requests=v.item.requestOptions.filter(option=>x.requestOptionIds?.includes(option.id)).map(name);
-   if(x.allergy)requests.push('⚠ '+x.allergy);if(x.note)requests.push(x.note);if(requests.length)row.append(el('small',null,requests.join(' · ')));const actions=el('div','order-actions');actions.append(button(t('quantity'),()=>quantity(v.item,x,i)),button(t('remove'),()=>{cart.splice(i,1);requestId=crypto.randomUUID();draft();draw()}));row.append(actions);root.append(row)});
-  if(existing?.orderAllergy)root.append(el('p','allergy-banner','⚠ '+existing.orderAllergy));
+   if(x.allergy)requests.push('⚠ '+allergyText(x.allergy,lang));if(x.note)requests.push(x.note);if(requests.length)row.append(el('small',null,requests.join(' · ')));const actions=el('div','order-actions');actions.append(button(t('quantity'),()=>quantity(v.item,x,i)),button(t('remove'),()=>{cart.splice(i,1);requestId=crypto.randomUUID();draft();draw()}));row.append(actions);root.append(row)});
+  if(existing?.orderAllergy)root.append(el('p','allergy-banner','⚠ '+allergyText(existing.orderAllergy,lang)));
   wholeEditor=requestEditor({options:config.catalog.requestButtons,language:lang,whole:true,guest:guestMode,initial:{note:orderRequests.orderNote,allergy:orderRequests.orderAllergy},onChange:()=>{orderRequests=wholeRequestValue(wholeEditor);requestId=crypto.randomUUID();draft()}});root.append(wholeEditor.node);
   if(!cart.length)root.append(el('p',null,t('empty')));if(existing)root.append(el('p',null,t('previous')+' '+money(existing.totalMinor)));root.append(el('p',null,t('subtotal')+' '+money(cartTotal())),el('strong','bill-total',t('total')+' '+money(existing&&!existing.finance?(existing.totalMinor+cartTotal()):financeAmounts((existing?.menuTotalMinor||0)+cartTotal(),existing?.finance?.policy||config.financePolicy).payableMinor)),button(t('back'),()=>{step='menu';draw()}));const send=button(t('confirm'),submit,'primary');send.disabled=!cart.length||busy;root.append(send);
  }

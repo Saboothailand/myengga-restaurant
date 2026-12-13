@@ -1,4 +1,4 @@
-import {allergyEntries} from './request-buttons.mjs';
+import {allergyEntries,allergyText} from './request-buttons.mjs';
 // DB-free renderer shared directly by the browser and Worker (no build/copy step).
 export const printFonts=[
  ['ko','Noto Sans KR','noto-sans-kr-korean','한글'],
@@ -20,14 +20,14 @@ export function formatTicketTime(value){
  return !Number.isNaN(d.valueOf())?new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(d):String(value);
 }
 export function buildKitchenTicketHtml(ticket,options={}){
- const languages=(options.languages||ticket.printLanguages||langs).filter(l=>langs.includes(l)),allergies=allergyEntries(ticket);
+ const languages=(options.languages||ticket.printLanguages||langs).filter(l=>langs.includes(l)),allergies=allergyEntries(ticket,languages);
  const kind=ticket.kind||'Order',danger=/cancel|correct|취소|정정/i.test(kind);
  const type=({Order:'신규 / New','Additional order':'추가 / Additional',Correction:'정정 / Correction',Cancellation:'취소 / Cancellation'})[kind]||kind;
  const nameOf=l=>l.name||Object.fromEntries(langs.map(k=>[k,l['name_'+k]||'']));
  const rows=(ticket.lines||[]).map(line=>{
   const options=languageLines(labels(line.variantNames||line.variant));
   const requests=(line.requestOptions||[]).filter(x=>x.id!=='allergy').map(x=>languageLines(Object.fromEntries(Object.entries(labels(x)).map(([l,text])=>[l,'→ '+text])),'request',languages)).join('');
-  return `<section class="item"><div class="qty">${line.requestOnly?'↳':escapeHtml(line.quantity??line.qty??'')}</div><div class="detail">${line.allergy?'<strong class=allergy-marker>⚠</strong>':''}${languageLines(nameOf(line),'menu-name',languages)}${line.requestOnly?'<div>요청 변경 / Request update / แก้ไขคำขอ / မှာကြားချက်ပြင်ဆင်မှု</div>':''}${options?'<div class="options">'+options+'</div>':''}${requests?'<div class="requests">'+requests+'</div>':''}${line.allergy?'<div class=allergy-detail>⚠ '+escapeHtml(line.allergy)+'</div>':''}${line.note?'<div class="note" lang="ko">메모 / Note<br>'+escapeHtml(line.note)+'</div>':''}</div></section>`;
+  return `<section class="item"><div class="qty">${line.requestOnly?'↳':escapeHtml(line.quantity??line.qty??'')}</div><div class="detail">${line.allergy?'<strong class=allergy-marker>⚠</strong>':''}${languageLines(nameOf(line),'menu-name',languages)}${line.requestOnly?'<div>요청 변경 / Request update / แก้ไขคำขอ / မှာကြားချက်ပြင်ဆင်မှု</div>':''}${options?'<div class="options">'+options+'</div>':''}${requests?'<div class="requests">'+requests+'</div>':''}${line.allergy?'<div class=allergy-detail>⚠ '+escapeHtml([...new Set(languages.map(l=>allergyText(line.allergy,l)))].join(' / '))+'</div>':''}${line.note?'<div class="note" lang="ko">메모 / Note<br>'+escapeHtml(line.note)+'</div>':''}</div></section>`;
  }).join('');
  const reprint=Number.isInteger(options.reprintCount)?options.reprintCount:ticket.reprintCount||0;
  const printed=options.printedAt||ticket.printedAt||'';

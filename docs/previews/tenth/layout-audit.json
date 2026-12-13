@@ -1,0 +1,245 @@
+[
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 46,
+    "numericCells": 0,
+    "touching": [],
+    "view": "bookings",
+    "width": 1393
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 13,
+    "numericCells": 6,
+    "touching": [],
+    "view": "sales",
+    "width": 1393
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 8,
+    "numericCells": 7,
+    "touching": [],
+    "view": "profit",
+    "width": 1393
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 152,
+    "numericCells": 416,
+    "touching": [],
+    "view": "inventory",
+    "width": 1393
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 5,
+    "numericCells": 16,
+    "touching": [],
+    "view": "workforce",
+    "width": 1393
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 3,
+    "numericCells": 0,
+    "touching": [],
+    "view": "checklists",
+    "width": 1393
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 10,
+    "numericCells": 3,
+    "touching": [],
+    "view": "tables",
+    "width": 1393
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 2,
+    "numericCells": 0,
+    "touching": [],
+    "view": "employees",
+    "width": 1393
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 5,
+    "numericCells": 3,
+    "touching": [],
+    "view": "control",
+    "width": 1393
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 46,
+    "numericCells": 0,
+    "touching": [],
+    "view": "bookings",
+    "width": 768
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 13,
+    "numericCells": 6,
+    "touching": [],
+    "view": "sales",
+    "width": 768
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 8,
+    "numericCells": 7,
+    "touching": [],
+    "view": "profit",
+    "width": 768
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 152,
+    "numericCells": 416,
+    "touching": [],
+    "view": "inventory",
+    "width": 768
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 5,
+    "numericCells": 16,
+    "touching": [],
+    "view": "workforce",
+    "width": 768
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 3,
+    "numericCells": 0,
+    "touching": [],
+    "view": "checklists",
+    "width": 768
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 10,
+    "numericCells": 3,
+    "touching": [],
+    "view": "tables",
+    "width": 768
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 2,
+    "numericCells": 0,
+    "touching": [],
+    "view": "employees",
+    "width": 768
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 5,
+    "numericCells": 3,
+    "touching": [],
+    "view": "control",
+    "width": 768
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 46,
+    "numericCells": 0,
+    "touching": [],
+    "view": "bookings",
+    "width": 390
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 13,
+    "numericCells": 6,
+    "touching": [],
+    "view": "sales",
+    "width": 390
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 8,
+    "numericCells": 7,
+    "touching": [],
+    "view": "profit",
+    "width": 390
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 152,
+    "numericCells": 416,
+    "touching": [],
+    "view": "inventory",
+    "width": 390
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 5,
+    "numericCells": 16,
+    "touching": [],
+    "view": "workforce",
+    "width": 390
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 3,
+    "numericCells": 0,
+    "touching": [],
+    "view": "checklists",
+    "width": 390
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 10,
+    "numericCells": 3,
+    "touching": [],
+    "view": "tables",
+    "width": 390
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 2,
+    "numericCells": 0,
+    "touching": [],
+    "view": "employees",
+    "width": 390
+  },
+  {
+    "badHeights": [],
+    "badNumeric": [],
+    "buttons": 5,
+    "numericCells": 3,
+    "touching": [],
+    "view": "control",
+    "width": 390
+  }
+]
