@@ -1,0 +1,2184 @@
+{
+  "count": 145,
+  "exceptions": [],
+  "failures": [],
+  "path": "/th",
+  "rows": [
+    {
+      "background": [
+        118,
+        85,
+        28
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "foreground": "rgb(255, 255, 255)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.804,
+      "required": 4.5,
+      "text": "ข้ามไปยังเนื้อหา"
+    },
+    {
+      "background": [
+        255,
+        253,
+        248
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.816,
+      "required": 4.5,
+      "text": "หน้าแรก"
+    },
+    {
+      "background": [
+        255,
+        253,
+        248
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.816,
+      "required": 4.5,
+      "text": "เรื่องราวของมยองกา"
+    },
+    {
+      "background": [
+        255,
+        253,
+        248
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.816,
+      "required": 4.5,
+      "text": "เมนูอาหาร"
+    },
+    {
+      "background": [
+        255,
+        253,
+        248
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "a.nav-book-link",
+      "pass": true,
+      "ratio": 6.816,
+      "required": 4.5,
+      "text": "หนังสือเมนู"
+    },
+    {
+      "background": [
+        255,
+        253,
+        248
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.816,
+      "required": 4.5,
+      "text": "พื้นที่รับรอง"
+    },
+    {
+      "background": [
+        255,
+        253,
+        248
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.816,
+      "required": 4.5,
+      "text": "ผลงานและกิจกรรม"
+    },
+    {
+      "background": [
+        255,
+        253,
+        248
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.816,
+      "required": 4.5,
+      "text": "การเดินทาง"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "span",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 4.5,
+      "text": "การสำรองที่นั่ง"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "foreground": "rgb(101, 95, 83)",
+      "key": "span",
+      "pass": true,
+      "ratio": 5.968,
+      "required": 4.5,
+      "text": "◎"
+    },
+    {
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "select#language-select",
+      "pass": true,
+      "ratio": 15.685,
+      "required": 4.5,
+      "text": "[select control]"
+    },
+    {
+      "background": [
+        179,
+        139,
+        71
+      ],
+      "fontSize": "11px",
+      "fontWeight": "500",
+      "foreground": "rgb(21, 17, 10)",
+      "key": "button",
+      "pass": true,
+      "ratio": 6.002,
+      "required": 4.5,
+      "text": "White"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "11px",
+      "fontWeight": "500",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "button",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 4.5,
+      "text": "Black"
+    },
+    {
+      "background": [
+        61,
+        61,
+        61
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(225, 197, 143)",
+      "key": "p.eyebrow",
+      "pass": true,
+      "ratio": 6.489,
+      "required": 4.5,
+      "text": "ร้านอาหารเกาหลี โคเรียนทาวน์ · สุขุมวิท 12 กรุงเทพฯ"
+    },
+    {
+      "background": [
+        61,
+        61,
+        61
+      ],
+      "fontSize": "57.6px",
+      "fontWeight": "400",
+      "foreground": "rgb(255, 255, 255)",
+      "key": "h1",
+      "pass": true,
+      "ratio": 10.829,
+      "required": 3,
+      "text": "มยองกา ร้านอาหารเกาหลี\nโคเรียนทาวน์ สุขุมวิท 12"
+    },
+    {
+      "background": [
+        61,
+        61,
+        61
+      ],
+      "fontSize": "16px",
+      "fontWeight": "300",
+      "foreground": "rgb(255, 255, 255)",
+      "key": "p.hero-desc",
+      "pass": true,
+      "ratio": 10.829,
+      "required": 4.5,
+      "text": "ปิ้งย่างเกาหลี ปูดองซีอิ๊ว และสำรับอาหารเกาหลี\nใกล้ BTS อโศก และ MRT สุขุมวิท ดูเมนูพร้อมร"
+    },
+    {
+      "background": [
+        179,
+        139,
+        71
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(21, 17, 10)",
+      "key": "a.button.gold",
+      "pass": true,
+      "ratio": 6.002,
+      "required": 4.5,
+      "text": "เปิดดูเมนู"
+    },
+    {
+      "background": [
+        179,
+        139,
+        71
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(21, 17, 10)",
+      "key": "button.slide-dot.active",
+      "pass": true,
+      "ratio": 6.002,
+      "required": 4.5,
+      "text": "01"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "button.slide-dot",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 4.5,
+      "text": "02"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "button.slide-dot",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 4.5,
+      "text": "03"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "button.slide-pause",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 4.5,
+      "text": "Ⅱ"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "32px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "button.hero-arrow.prev",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 3,
+      "text": "‹"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "32px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "button.hero-arrow.next",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 3,
+      "text": "›"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "43px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "名"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "43px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "家"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "9px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เรื่องราวของมยองกา"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "อาหารเกาหลีด้วยความใส่ใจ มยองกา"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "33px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "รสชาติคุ้นเคยที่ล้ำลึก"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "33px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "ความอบอุ่นของการพบกัน"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "ซี่โครงเนื้อย่างหอมหนึ่งคำ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "ซุปอุ่นหนึ่งช้อนที่เต็มไปด้วยความใส่ใจ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "มื้ออาหารกับครอบครัวและการพบปะคนที่คิดถึง"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "รสชาติอาหารเกาหลีที่อยากแบ่งปัน"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "พบกันได้ในเมนูของมยองกา"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "11px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เส้นทางแห่งการแบ่งปันอาหารเกาหลี"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "38.4px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "เรื่องราวที่เชื่อมต่อ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "38.4px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "จากโต๊ะอาหาร"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "จากอาหารเกาหลีในกรุงเทพฯ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "สู่วัฒนธรรมอาหารที่เรียนรู้และแบ่งปัน"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "11px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "ภาพหน้าร้าน · Wongnai"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "27px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "2026"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "23px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 4.5,
+      "text": "แบ่งปันความอุดมสมบูรณ์ของชูซอกผ่านซงพยอน"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "ในเวิร์กช็อปวันที่ 24 กันยายน ณ ศูนย์วัฒนธรรม คุณยุนแดซุกอธิบายความหมายของซงพยอนและสาธิตวิ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "อ่านบันทึกกิจกรรมปี 2026 ↗"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "27px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "2025"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "23px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 4.5,
+      "text": "ต่อยอดอาหารเกาหลีด้วยวัตถุดิบท้องถิ่น"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "คลาสศูนย์วัฒนธรรมจับคู่กิมจิสวิสชาร์ดจากวัตถุดิบท้องถิ่นกับหมูต้ม"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "อ่านบันทึกศูนย์วัฒนธรรมเกาหลี ↗"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "27px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "2024"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "23px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 4.5,
+      "text": "เรียนรู้รสชาติเกาหลีร่วมกัน"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "คลาสอาหารเกาหลีของศูนย์วัฒนธรรมสอนกิมจิผักกาดขาวและแพนเค้กกิมจิ ภายใต้หัวข้อกิมจิภูมิภาคแล"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "อ่านบทความ ↗"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "คำต้อนรับจากมยองกา"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "38.4px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "ความใส่ใจในทุกมื้อ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "38.4px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "เพื่อความทรงจำที่อยากกลับมา"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "ยินดีต้อนรับและขอบคุณที่มาเยือนมยองกา"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "อาหารที่คุ้นเคยในเมืองใหม่ช่วยเติมความอบอุ่นใจ เราหวังว่าสำรับของเราจะต้อนรับผู้ที่คิดถึงร"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เราจะใส่ใจทุกขั้นตอน ตั้งแต่เตรียมวัตถุดิบ หมักกิมจิ ไปจนถึงจัดสำรับ พร้อมต้อนรับให้คุณเพล"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เราจะรักษาและแบ่งปันรสชาติเกาหลี พร้อมสานความสัมพันธ์ที่ดีกับคุณต่อไป"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "23px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "มยองกา · พัคจงกัก และยุนแดซุก"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "พบเรื่องราวในอาหารแต่ละจาน"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "38.4px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "เปิดอีกหน้า"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "38.4px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "เพื่อดูเมนู"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "จากปิ้งย่างถ่านถึงซุปร้อนและอาหารเกาหลี"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "ชมอาหารและราคาทั้งหมดในหน้าเมนูโดยเฉพาะ"
+    },
+    {
+      "background": [
+        179,
+        139,
+        71
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(21, 17, 10)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.002,
+      "required": 4.5,
+      "text": "เปิดเมนูทั้งหมด ↗"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "span",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 4.5,
+      "text": "หนังสือเมนู · เปิดอ่าน ↗"
+    },
+    {
+      "background": [
+        61,
+        61,
+        61
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(225, 197, 143)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.489,
+      "required": 4.5,
+      "text": "ปิ้งย่างเกาหลีด้วยเตาถ่าน"
+    },
+    {
+      "background": [
+        61,
+        61,
+        61
+      ],
+      "fontSize": "48px",
+      "fontWeight": "400",
+      "foreground": "rgb(255, 255, 255)",
+      "key": "span",
+      "pass": true,
+      "ratio": 10.829,
+      "required": 3,
+      "text": "มยองกา ปิ้งย่างด้วยถ่านจริง"
+    },
+    {
+      "background": [
+        61,
+        61,
+        61
+      ],
+      "fontSize": "48px",
+      "fontWeight": "400",
+      "foreground": "rgb(225, 197, 143)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.489,
+      "required": 3,
+      "text": "หอมกลิ่นถ่าน อร่อยในทุกคำ"
+    },
+    {
+      "background": [
+        61,
+        61,
+        61
+      ],
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "foreground": "rgb(255, 255, 255)",
+      "key": "span",
+      "pass": true,
+      "ratio": 10.829,
+      "required": 4.5,
+      "text": "ที่มยองกา เราใช้ถ่านในการปิ้งย่างเนื้อ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "11px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "พื้นที่สำหรับช่วงเวลาร่วมกัน"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "38.4px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "มยองกา"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "38.4px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "พื้นที่รับรอง"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "ตั้งแต่มื้ออาหารครอบครัวถึงงานเลี้ยงกลุ่ม"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เลือกพื้นที่ให้เหมาะกับโอกาสของคุณ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "27px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "ห้องส่วนตัว"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "พื้นที่สงบสำหรับรับประทานอาหารและพูดคุย"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "span",
+      "pass": true,
+      "ratio": 12.786,
+      "required": 4.5,
+      "text": "สอบถามจองโต๊ะ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "27px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "โถงรับประทานอาหาร"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "พื้นที่สบายสำหรับเพลิดเพลินกับปิ้งย่างเกาหลี"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "span",
+      "pass": true,
+      "ratio": 12.786,
+      "required": 4.5,
+      "text": "สอบถามจองโต๊ะ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "27px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "ห้องอเนกประสงค์ ชั้น 3"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "ห้องชั้น 3 สำหรับมื้ออาหารครอบครัวและงานเลี้ยงกลุ่ม พร้อมพื้นที่ที่เปิดเชื่อมต่อกันได้"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "span",
+      "pass": true,
+      "ratio": 12.786,
+      "required": 4.5,
+      "text": "สอบถามจองโต๊ะ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "11px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "สุขุมวิท 12 · โคเรียนทาวน์"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "38.4px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "เดินทางมาที่"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "38.4px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 3,
+      "text": "การเดินทาง"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "span",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 4.5,
+      "text": "นำทางด้วย Google Maps ↗"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "มยองกา · Myeong Ga"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "212/16–17, Sukhumvit Plaza (Korean Town),"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "Soi Sukhumvit 12, Bangkok 10110, Thailand"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "ขนส่งสาธารณะ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เดินไปทางโคเรียนทาวน์จาก BTS อโศก หรือ MRT สุขุมวิท"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "โทรสอบถาม"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "+66 (0)2 229 4658"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "+66 (0)62 258 5595"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "ก่อนมาเยือน"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "โปรดโทรยืนยันเวลาเปิดและที่นั่งก่อนมา"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "p",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เวลาเปิดทำการ: 11:00–22:00"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "p",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เปิดทุกวัน"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "dt",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "KakaoTalk"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "dd",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "myeonggabkk"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "dt",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "LINE"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "dd",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "myeonggabkk1"
+    },
+    {
+      "background": [
+        179,
+        139,
+        71
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(21, 17, 10)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.002,
+      "required": 4.5,
+      "text": "ขอจองโต๊ะ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "10px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 85, 28)",
+      "key": "p.eyebrow",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "Myeong Ga · มยองกา · โคเรียนทาวน์"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "24px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "h2#restaurant-guide-title",
+      "pass": true,
+      "ratio": 14.778,
+      "required": 3,
+      "text": "ร้านอาหารเกาหลี สุขุมวิท 12 ใกล้อโศก"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "p",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "มยองกาอยู่ในสุขุมวิทพลาซ่า (โคเรียนทาวน์) กรุงเทพฯ พบปิ้งย่างเกาหลี ปูดองซีอิ๊ว บิบิมบับ แ"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "th",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "เมนูอาหาร"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "เนื้อวัว"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "เนื้อหมู"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "อาหารย่าง"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "ซุป"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "ซุปหม้อร้อน"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "เส้น"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "ข้าวและซุป"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "อาหารจานพิเศษและแพนเค้ก"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "อาหารทานเล่น"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "อาหารทะเลและเมนูพิเศษ"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "a",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "เครื่องดื่มและสุรา"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "th",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "ที่ตั้ง · การเดินทาง"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "p",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "โคเรียนทาวน์ สุขุมวิท 12 กรุงเทพฯ เดินทางจาก BTS อโศก หรือ MRT สุขุมวิท"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "a.guide-text-link",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "ดูแผนที่และเบอร์โทรร้าน ↗"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "th",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "ราคา · การสำรองที่นั่ง"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "a.guide-text-link",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "เมนูอาหารเกาหลีพร้อมราคา ↗"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "a.guide-text-link",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "เปิดหนังสือเมนู ↗"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "p",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "กรุณาติดต่อร้านเพื่อตรวจสอบเวลาเปิดและที่นั่ง การจองจะสมบูรณ์เมื่อร้านยืนยัน"
+    },
+    {
+      "background": [
+        241,
+        236,
+        223
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "th",
+      "pass": true,
+      "ratio": 11.505,
+      "required": 4.5,
+      "text": "เรื่องราว · กิจกรรม"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "p",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "พบเรื่องราวการแบ่งปันอาหารเกาหลีและกิจกรรมวัฒนธรรมของมยองกา"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "a.guide-text-link",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "ชมกิจกรรมและเรื่องราวอาหารเกาหลี ↗"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "มื้อดี ๆ กับคนดี ๆ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "การตั้งค่าคุกกี้"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เกี่ยวกับภาพ"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "p",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เวลาเปิดทำการ: 11:00–22:00"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "p",
+      "pass": true,
+      "ratio": 6.411,
+      "required": 4.5,
+      "text": "เปิดทุกวัน"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "11px",
+      "fontWeight": "400",
+      "foreground": "rgb(101, 95, 83)",
+      "key": "span",
+      "pass": true,
+      "ratio": 5.968,
+      "required": 4.5,
+      "text": "© 2026 มยองกา สงวนลิขสิทธิ์"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "a.official-site",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "myeong-ga.com"
+    },
+    {
+      "background": [
+        250,
+        248,
+        243
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "a",
+      "pass": true,
+      "ratio": 6.528,
+      "required": 4.5,
+      "text": "ความเป็นส่วนตัวและคุกกี้"
+    },
+    {
+      "background": [
+        255,
+        253,
+        248
+      ],
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "foreground": "rgb(37, 35, 31)",
+      "key": "span",
+      "pass": true,
+      "ratio": 15.429,
+      "required": 4.5,
+      "text": "ตัวเลือกความเป็นส่วนตัวของคุณ"
+    },
+    {
+      "background": [
+        255,
+        253,
+        248
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(98, 90, 76)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.694,
+      "required": 4.5,
+      "text": "การตั้งค่าจำเป็นใช้สำหรับเว็บไซต์ สถิติทางเลือกจะเก็บเมื่อยินยอมเท่านั้น"
+    },
+    {
+      "background": [
+        255,
+        253,
+        248
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(118, 83, 34)",
+      "key": "a.under-link",
+      "pass": true,
+      "ratio": 6.816,
+      "required": 4.5,
+      "text": "ความเป็นส่วนตัวและคุกกี้"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "span",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 4.5,
+      "text": "เฉพาะที่จำเป็น"
+    },
+    {
+      "background": [
+        242,
+        236,
+        223
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(57, 44, 24)",
+      "key": "span",
+      "pass": true,
+      "ratio": 11.528,
+      "required": 4.5,
+      "text": "ตั้งค่า"
+    },
+    {
+      "background": [
+        179,
+        139,
+        71
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "foreground": "rgb(21, 17, 10)",
+      "key": "span",
+      "pass": true,
+      "ratio": 6.002,
+      "required": 4.5,
+      "text": "ยอมรับทั้งหมด"
+    }
+  ],
+  "theme": "white"
+}

@@ -107,3 +107,13 @@
 - `npm run deploy:check`, 변경 JS 구문 검사, `git diff --check` 통과.
 - 마지막 사용자 지시가 push·배포를 명시하므로 커밋 후 기존 main/Cloudflare Worker로 배포한다. 실제 커밋/Worker 버전/운영 GET 결과는 아래 릴리스 기록에 완료 후 추가한다.
 - 실물 80mm 인쇄 품질·태블릿 카메라·저장된 Chrome 자격 증명 자동 채움은 이번 11차에서 실제 시험하지 않았으므로 완료로 표시하지 않는다.
+
+## 운영 배포 완료
+
+- 코드 커밋: **caceb24baaaadb6f44ae69d928c6053085a51d6b**. 앞선 미푸시 승인 테스트 커밋 `09c007a`와 함께 `origin/main` push 완료.
+- 기존 Worker `m31-myengga` 배포 버전: **5590ba66-20af-46cf-be37-1f6b81d5f166**.
+- `myeong-ga.com`, `www.myeong-ga.com`, 기존 `myengga.m31.app` 연결 유지. DB 마이그레이션·비밀값 변경 없음.
+- 운영 GET: `/ko /th /en /ko/menu /th/menu-book /en/privacy /admin /admin/recipes /attendance /checklists /kitchen /order` 모두 200. `/api/admin/today`는 비로그인 요청에 401로 차단.
+- 운영 CSS/JS 7개 응답 SHA-256이 로컬 커밋의 바이트와 모두 일치([기록](previews/eleventh/production-get-check.json)).
+- 실제 운영 `/th` 화이트 브라우저 재측정: **145개 글자/컨트롤, 미달 0, 예외 0**([결과](previews/eleventh/production-home-contrast.json), [운영 캡처](previews/eleventh/production-home-white.jpg)).
+- 현재 브라우저의 운영 관리자 세션은 로그인 전이어서 운영 Today의 인증 후 값은 읽지 않았다. 로그인 화면과 인증 차단 확인, 로컬 관리자 화면/격리 API 테스트, 배포된 모듈 해시 확인을 구분한다.

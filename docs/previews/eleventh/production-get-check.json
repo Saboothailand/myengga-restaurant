@@ -1,0 +1,103 @@
+{
+  "at": "2026-12-13T04:43:46.011Z",
+  "codeCommit": "caceb24baaaadb6f44ae69d928c6053085a51d6b",
+  "workerVersion": "5590ba66-20af-46cf-be37-1f6b81d5f166",
+  "assets": [
+    {
+      "path": "/theme.css",
+      "status": 200,
+      "sha256": "bc932c2f2a0d77089a7e584d1f97631b25cd314dd8a5f7925c254f569a059702",
+      "matchesLocal": true
+    },
+    {
+      "path": "/admin-unified.css",
+      "status": 200,
+      "sha256": "7a5cce43ab6506eb101411fe5ea1bcae43b26ff4a69c51a70b01ac4b1cacce4e",
+      "matchesLocal": true
+    },
+    {
+      "path": "/admin.js",
+      "status": 200,
+      "sha256": "aee70c2a81be86b1c2f343b4fc59ca8b68bc2c88d5071177132d598a9b3b41e0",
+      "matchesLocal": true
+    },
+    {
+      "path": "/today-admin.mjs",
+      "status": 200,
+      "sha256": "3e370f7a330ddc8e96941a7602f2f1fb08db514d194b4270e91432f7fd7c1c95",
+      "matchesLocal": true
+    },
+    {
+      "path": "/print-header.mjs",
+      "status": 200,
+      "sha256": "9931ffe9934f5f816575e66f6734ad3b39881fec371d2e25a87ea08c6ca0b347",
+      "matchesLocal": true
+    },
+    {
+      "path": "/kitchen-ticket.mjs",
+      "status": 200,
+      "sha256": "8c5ddf846a9a1fc680a284d4eeb9ff67c154ed00e4488701334e0aa28909a8a2",
+      "matchesLocal": true
+    },
+    {
+      "path": "/book-theme.mjs",
+      "status": 200,
+      "sha256": "d4da8b90c6a5ba209597a3bd6f6c8e3b4fcd2c73842388ac9e58638b3788d978",
+      "matchesLocal": true
+    }
+  ],
+  "pages": [
+    {
+      "path": "/ko",
+      "status": 200
+    },
+    {
+      "path": "/th",
+      "status": 200
+    },
+    {
+      "path": "/en",
+      "status": 200
+    },
+    {
+      "path": "/ko/menu",
+      "status": 200
+    },
+    {
+      "path": "/th/menu-book",
+      "status": 200
+    },
+    {
+      "path": "/en/privacy",
+      "status": 200
+    },
+    {
+      "path": "/admin",
+      "status": 200
+    },
+    {
+      "path": "/admin/recipes",
+      "status": 200
+    },
+    {
+      "path": "/attendance",
+      "status": 200
+    },
+    {
+      "path": "/checklists",
+      "status": 200
+    },
+    {
+      "path": "/kitchen",
+      "status": 200
+    },
+    {
+      "path": "/order",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/today",
+      "status": 401
+    }
+  ]
+}
