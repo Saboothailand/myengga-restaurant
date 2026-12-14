@@ -128,3 +128,7 @@ npm run dev
 ## TableOne POS 사용 해제 긴급 수정 · 2026-12-14 · 커밋 전용
 
 후속 긴급 요청은 다시 커밋 전용이며 push/배포/운영 D1·R2 접근을 하지 않는다. `docs/tableone-hotfix-fiscal-findings.md` 참조. 발행 이력으로 enabled=false를 막는 조건을 제거하되 기존 기기 접두어/문서/counter는 보존한다. enabled는 새 receipt/invoice 발행만 제어하며 기존 재출력·승인 환불·원장 projection과 기존 Z 승인 재마감은 꺼도 유지한다. 과거 자료를 삭제하거나 설정을 임의로 끄지 않았다. 사장님 확인·별도 배포 뒤 운영에서 사용 안 함 저장이 필요하다. 새 migration 없음.
+
+## POS 사용 해제 긴급 수정 운영 배포 · 2026-12-14
+
+사용자 후속 “푸쉬 베포해줘”로 `90e3086`을 origin/main에 push하고 기존 Worker에 배포했다. 운영 버전 `f43b8ee5-cca4-486d-bd03-f2e9875813ea`. migration/운영 설정/문서 변경 없음. 운영 페이지 8개·변경 정적 파일 6개 일치 및 비로그인 API 차단 확인. POS 사용 설정은 자동으로 끄지 않았다. 관리자가 사이트 설정에서 사용 안 함을 저장해야 한다. 증거: `docs/DEPLOYMENT-FISCAL-HOTFIX-20261214.md`.
