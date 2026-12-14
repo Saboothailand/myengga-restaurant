@@ -36,7 +36,13 @@ const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(
 async function limited(req,env,type,max){const ip=req.headers.get('CF-Connecting-IP')||'local';await db.rate(env,type+':'+await digest(ip+'|'+day()+'|myengga'),max)}
 async function seedSite(env){return (await db.document(env,'site')).body}
 async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
- if(['GET','HEAD'].includes(req.method)&&['/plan','/plan/'].includes(p))return Response.redirect('https://myeongga-group-2027.poweryongin.workers.dev/'+u.search,302);
+ if(['GET','HEAD'].includes(req.method)&&(p==='/plan'||p.startsWith('/plan/'))){
+  const target=new URL((p.slice(5)||'/')+u.search,'https://myeongga-group-2027.poweryongin.workers.dev');
+  const upstream=await fetch(target,{method:req.method,redirect:'follow',headers:{Accept:req.headers.get('Accept')||'*/*'}});
+  const headers=new Headers(upstream.headers);headers.delete('Set-Cookie');headers.delete('Content-Length');headers.delete('Content-Encoding');
+  if(req.method==='GET'&&(headers.get('Content-Type')||'').includes('text/html')){headers.delete('ETag');headers.set('Cache-Control','no-cache');const html=(await upstream.text()).replace(/(href|src)="\/assets\//g,'$1="/plan/assets/');return new Response(html,{status:upstream.status,headers});}
+  return new Response(upstream.body,{status:upstream.status,headers});
+ }
  const publicDocument=/^\/(?:$|(?:ko|en|th)(?:\/|$)|(?:index|menu|book|events|privacy|terms|contact|magazine|menu-qr|table-order|myeongga\/menu-book)(?:\.html)?(?:\/|$)|(?:sitemap\.xml|robots\.txt|llms\.txt)$|downloads\/)/.test(p);
  if(env.PUBLIC_ORIGIN&&u.hostname==='myengga.m31.app'&&['GET','HEAD'].includes(req.method)&&publicDocument)return Response.redirect(new URL(p+u.search,env.PUBLIC_ORIGIN).href,301);
  if(u.hostname==='www.myeong-ga.com'||(u.hostname==='myeong-ga.com'&&u.protocol==='http:'))return Response.redirect('https://myeong-ga.com'+p+u.search,308);
