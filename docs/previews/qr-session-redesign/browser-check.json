@@ -1,0 +1,373 @@
+{
+  "checks": [
+    {
+      "name": "white/1393: 24 table cards",
+      "passed": true
+    },
+    {
+      "name": "white/1393: one staff selection",
+      "passed": true
+    },
+    {
+      "name": "white/1393: no staff guidance",
+      "passed": true
+    },
+    {
+      "name": "white/1393: read only on entry",
+      "passed": true
+    },
+    {
+      "name": "white/1393: aligned geometry",
+      "passed": true,
+      "detail": {
+        "overflow": false,
+        "headerHeight": 76,
+        "englishHints": 0,
+        "cardWidths": [
+          347,
+          347,
+          347
+        ],
+        "buttonHeights": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "name": "white: compact header",
+      "passed": true,
+      "detail": {
+        "overflow": false,
+        "headerHeight": 76,
+        "englishHints": 0,
+        "cardWidths": [
+          347,
+          347,
+          347
+        ],
+        "buttonHeights": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "name": "white/1393: AA contrast",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "floor filter",
+      "passed": true
+    },
+    {
+      "name": "number search",
+      "passed": true
+    },
+    {
+      "name": "empty search recovery shown",
+      "passed": true
+    },
+    {
+      "name": "clear filters restores all",
+      "passed": true
+    },
+    {
+      "name": "filtering never writes",
+      "passed": true
+    },
+    {
+      "name": "white/768: 24 table cards",
+      "passed": true
+    },
+    {
+      "name": "white/768: one staff selection",
+      "passed": true
+    },
+    {
+      "name": "white/768: no staff guidance",
+      "passed": true
+    },
+    {
+      "name": "white/768: read only on entry",
+      "passed": true
+    },
+    {
+      "name": "white/768: aligned geometry",
+      "passed": true,
+      "detail": {
+        "overflow": false,
+        "headerHeight": 147,
+        "englishHints": 0,
+        "cardWidths": [
+          355,
+          355,
+          355
+        ],
+        "buttonHeights": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "name": "white/768: AA contrast",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "white/390: 24 table cards",
+      "passed": true
+    },
+    {
+      "name": "white/390: one staff selection",
+      "passed": true
+    },
+    {
+      "name": "white/390: no staff guidance",
+      "passed": true
+    },
+    {
+      "name": "white/390: read only on entry",
+      "passed": true
+    },
+    {
+      "name": "white/390: aligned geometry",
+      "passed": true,
+      "detail": {
+        "overflow": false,
+        "headerHeight": 133,
+        "englishHints": 0,
+        "cardWidths": [
+          358,
+          358,
+          358
+        ],
+        "buttonHeights": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "name": "white/390: AA contrast",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "black/1393: 24 table cards",
+      "passed": true
+    },
+    {
+      "name": "black/1393: one staff selection",
+      "passed": true
+    },
+    {
+      "name": "black/1393: no staff guidance",
+      "passed": true
+    },
+    {
+      "name": "black/1393: read only on entry",
+      "passed": true
+    },
+    {
+      "name": "black/1393: aligned geometry",
+      "passed": true,
+      "detail": {
+        "overflow": false,
+        "headerHeight": 76,
+        "englishHints": 0,
+        "cardWidths": [
+          347,
+          347,
+          347
+        ],
+        "buttonHeights": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "name": "black: compact header",
+      "passed": true,
+      "detail": {
+        "overflow": false,
+        "headerHeight": 76,
+        "englishHints": 0,
+        "cardWidths": [
+          347,
+          347,
+          347
+        ],
+        "buttonHeights": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "name": "black/1393: AA contrast",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "black/768: 24 table cards",
+      "passed": true
+    },
+    {
+      "name": "black/768: one staff selection",
+      "passed": true
+    },
+    {
+      "name": "black/768: no staff guidance",
+      "passed": true
+    },
+    {
+      "name": "black/768: read only on entry",
+      "passed": true
+    },
+    {
+      "name": "black/768: aligned geometry",
+      "passed": true,
+      "detail": {
+        "overflow": false,
+        "headerHeight": 147,
+        "englishHints": 0,
+        "cardWidths": [
+          355,
+          355,
+          355
+        ],
+        "buttonHeights": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "name": "black/768: AA contrast",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "black/390: 24 table cards",
+      "passed": true
+    },
+    {
+      "name": "black/390: one staff selection",
+      "passed": true
+    },
+    {
+      "name": "black/390: no staff guidance",
+      "passed": true
+    },
+    {
+      "name": "black/390: read only on entry",
+      "passed": true
+    },
+    {
+      "name": "black/390: aligned geometry",
+      "passed": true,
+      "detail": {
+        "overflow": false,
+        "headerHeight": 133,
+        "englishHints": 0,
+        "cardWidths": [
+          358,
+          358,
+          358
+        ],
+        "buttonHeights": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "name": "black/390: AA contrast",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "existing open sessions distinguished",
+      "passed": true
+    },
+    {
+      "name": "opening uses existing endpoint and selected staff",
+      "passed": true
+    },
+    {
+      "name": "QR dialog contrast",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "close still requires confirmation",
+      "passed": true
+    },
+    {
+      "name": "cancel confirmation never closes session",
+      "passed": true
+    },
+    {
+      "name": "confirmed close uses existing action",
+      "passed": true
+    },
+    {
+      "name": "en: immediate language switch",
+      "passed": true
+    },
+    {
+      "name": "en: no Korean UI labels",
+      "passed": true
+    },
+    {
+      "name": "en: mobile translation fits",
+      "passed": true
+    },
+    {
+      "name": "th: immediate language switch",
+      "passed": true
+    },
+    {
+      "name": "th: no Korean UI labels",
+      "passed": true
+    },
+    {
+      "name": "th: mobile translation fits",
+      "passed": true
+    },
+    {
+      "name": "ko: immediate language switch",
+      "passed": true
+    },
+    {
+      "name": "ko: mobile translation fits",
+      "passed": true
+    },
+    {
+      "name": "unregistered tables empty state",
+      "passed": true
+    },
+    {
+      "name": "no browser errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "noStaffReadOnly": true,
+  "fixtures": "Only in-memory browser API interception; no operating database or printer calls.",
+  "passed": 59,
+  "total": 59
+}

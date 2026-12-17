@@ -148,7 +148,7 @@ export const messages={
  "Open order board": {"en": "Open order board", "th": "เปิดรายการออเดอร์", "ko": "주문게시판 열기"},
  // admin-nav.js
  "관리자 메뉴 열기": {"en": "Open admin menu", "th": "เปิดเมนูผู้ดูแล"},
- "관리 메뉴 · Menu": {"en": "Admin menu", "th": "เมนูผู้ดูแล"},
+ "관리 메뉴 · Menu": {"ko": "관리 메뉴", "en": "Admin menu", "th": "เมนูผู้ดูแล"},
  "관리자 메뉴 닫기": {"en": "Close admin menu", "th": "ปิดเมนูผู้ดูแล"},
  "메뉴 바깥 영역 닫기": {"en": "Close menu overlay", "th": "ปิดเมนู"},
  // admin-feedback.js

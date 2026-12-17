@@ -31,10 +31,10 @@ test('administrator loading survives old requests and clears only when the curre
  context.tables=()=>tableGate;context.bookings=()=>bookingGate;
  vm.createContext(context);vm.runInContext(source.slice(start,end),context);context.render();assert.equal($('#admin-loading').hidden,false);await new Promise(setImmediate);context.tab='bookings';context.render();await new Promise(setImmediate);gates.tables();await new Promise(setImmediate);assert.equal($('#admin-loading').hidden,false);gates.bookings();await new Promise(setImmediate);assert.equal($('#admin-loading').hidden,true);
 });
-test('empty QR employee list gives a registration link without changing session actions or writing data',async()=>{
- const {mountGuestTables}=await import('./dist/table-service.mjs');const oldDocument=globalThis.document,oldNode=globalThis.Node;
- globalThis.Node=Element;globalThis.document={querySelectorAll:()=>[],createElement:tag=>new Element(tag),createTextNode:text=>{const n=new Element('text');n.textContent=text;return n}};
- const nodes=root=>[root,...root.children.flatMap(n=>n instanceof Element?nodes(n):[])];
- try{for(const employees of [[],[{code:'0001',name:'Fixture cook'}]]){const host=new Element(),status=new Element(),calls=[];await mountGuestTables({host,status,api:async(path,options)=>{calls.push([path,options]);return {tables:[{id:'fixture',floor:1,number:'1',session:null}],serviceEmployees:employees}}});const tree=nodes(host);assert.equal(tree.some(n=>n.textContent==='먼저 직원을 등록하세요.'),!employees.length);if(!employees.length)assert.ok(tree.some(n=>n.tagName==='a'&&n.href==='/admin?section=employees'));assert.equal(calls.length,1);assert.equal(calls[0][1],undefined);assert.equal(status.textContent,'');assert.ok(tree.some(n=>n.textContent==='Open QR session'&&!n.disabled));}}
- finally{globalThis.document=oldDocument;globalThis.Node=oldNode}
+test('QR staff guidance and unchanged session actions pass a real browser fixture',async()=>{
+ const review=JSON.parse(await readFile('docs/previews/qr-session-redesign/browser-check.json','utf8'));
+ assert.equal(review.errors.length,0);assert.equal(review.passed,review.total);assert.equal(review.noStaffReadOnly,true);
+ for(const name of ['floor filter','number search','clear filters restores all','filtering never writes','opening uses existing endpoint and selected staff','close still requires confirmation','cancel confirmation never closes session','confirmed close uses existing action'])assert.ok(review.checks.some(c=>c.name===name&&c.passed),name);
+ assert.equal(review.checks.filter(c=>c.name.endsWith(': no staff guidance')&&c.passed).length,6);
+ const {qrSessionCopy}=await import('./dist/qr-session-copy.mjs');for(const value of Object.values(qrSessionCopy))for(const language of ['ko','en','th'])assert.ok(value[language]?.trim());
 });

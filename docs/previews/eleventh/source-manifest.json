@@ -2,9 +2,9 @@
   "dist/admin-manuals.css": "37356fe3a4f91e3c248adda37d3bac911b2d3b9dbbe997c5a590fcaceca2a97c",
   "dist/admin-nav.css": "67cf611474165bf6c81eb9bc8931120ecb6566b4a70c3d934c5b54a77b3f9990",
   "dist/admin-readable.css": "b35b7a8c15c54b7c9ec0fa1bbf1a06237d5b7ba9d6099353233b51a3661a8f21",
-  "dist/admin-unified.css": "14bbda3ef21b0459815f1bb3b39c10937cf10a9a2e61676e17deabe668aa990e",
+  "dist/admin-unified.css": "20888ef8fb509226269f9010d1e8d98ca1c005adb3d563b947503471bb9ca619",
   "dist/admin.css": "c03c73e7e8e84afe5a8eec8d8af3c7148d95670c20f0a10a1a5961f94ec5ec7f",
-  "dist/admin.html": "f84fec9777dd7361d539a5b79276c4720e98fcef1d5dee867f67ee98ffd7c5c3",
+  "dist/admin.html": "9053e4ceb8f13d88f13234c1fb0e2651cff8ec181c29db35dc4f54658a474c57",
   "dist/attendance.html": "44423cb3f7d7ccb6253761217047fab7c761a0dc15c5fc5772f4684d6d06c13a",
   "dist/book.css": "c8d833748269be2843ca3ce918fa88fccf40d77e9dd99e46f52e705f33058d27",
   "dist/book.html": "62e3a3f5711984c22876a2664e48dae11fb95c463d09943440c241d7cd90f1bb",
@@ -34,7 +34,7 @@
   "dist/today-admin.mjs": "f92b45b9d8412a092e6baa539e7cc9f3807ed1f3aaa1f1809c09887cdcb78c1d",
   "dist/book-theme.mjs": "d4da8b90c6a5ba209597a3bd6f6c8e3b4fcd2c73842388ac9e58638b3788d978",
   "dist/theme.js": "64ed6f20dd03107ffe8f7db53c1245b6f741ed2ee047be35bc8dd754b405ab87",
-  "dist/admin.js": "17b49dcab06c9683cb1daace272de41176074ba2b27784265c3bb8569c7804f6",
+  "dist/admin.js": "891a5e7dc1f8c3d0b398bb3e48845885a73406a00e2d08b06a3b897f65fe571a",
   "test-support/contrast-browser.js": "cc62751951bc2387e6d40ef995253eac50cd457a390e12a1fdec11fa0de98502",
   "dist/fiscal-ui.mjs": "d7ec5285f9f6dd5190c78bee6d8ea04788f0c31317cd983abc4cc050b7312c8e",
   "dist/fiscal-i18n.mjs": "abe91cfd4490e92a26c4804dd61f00998074752667494bdbc7c183cec9fa1ae8",
@@ -45,5 +45,11 @@
   "dist/cashier-account-ui.mjs": "85ce70f45762e7ee93b5729c312566c00f729aff23240861974aa008a1bded17",
   "dist/cashier-copy.mjs": "5d70c5951bed866c052386edb265eac340a9c79bc354f8e162cf9a36536f0626",
   "dist/fiscal-validation.mjs": "aa3e6b690c21b7751db875afebfab8035ec5955bb4ef9d0b3290a4023cb125ad",
-  "dist/settings-copy.mjs": "b993e328b1781d7912614cad7155fcfc879977d5284cae04295e9c42d37dfe2f"
+  "dist/settings-copy.mjs": "b993e328b1781d7912614cad7155fcfc879977d5284cae04295e9c42d37dfe2f",
+  "dist/table-service.mjs": "a5a5ed011fbe6da9aa6c21d18270d18521d01e2afa2e32bcbcf78eb6787e73a3",
+  "dist/table-sessions.mjs": "606521af87614ad07c6402332542998608c36d60408584b94e2061159dd31d43",
+  "dist/qr-session-copy.mjs": "5a02df53821047ba69ee9c310b367631231ed5f31bbfc3dc456b91264c8e7314",
+  "dist/admin-qr-sessions.css": "26f2d5ab600d1effdb515cf3ee821687ee3f5ac073de5481829cc2b0a6845682",
+  "dist/admin-translations.mjs": "0f8f090807d0d8575619e2400e253e087bce44956d4734ef0691d7f13f973ec4",
+  "test-support/qr-sessions-browser.mjs": "819e8d4a29c55b08c402fa28125891c6160545a77a46ae254e4b2be0c6c11ada"
 }
