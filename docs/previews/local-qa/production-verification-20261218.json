@@ -1,0 +1,178 @@
+{
+  "checked_at": "2026-12-17T23:27:06.492494+00:00",
+  "source_commit": "af418df",
+  "implementation_commit": "8af8525",
+  "worker_version": "44cb687d-3de7-4c4e-bb01-79bdfebb5372",
+  "read_only": true,
+  "checks": [
+    {
+      "path": "/ko",
+      "status": 200,
+      "url": "https://myeong-ga.com/ko",
+      "passed": true
+    },
+    {
+      "path": "/th",
+      "status": 200,
+      "url": "https://myeong-ga.com/th",
+      "passed": true
+    },
+    {
+      "path": "/en",
+      "status": 200,
+      "url": "https://myeong-ga.com/en",
+      "passed": true
+    },
+    {
+      "path": "/ko/menu",
+      "status": 200,
+      "url": "https://myeong-ga.com/ko/menu",
+      "passed": true
+    },
+    {
+      "path": "/th/menu",
+      "status": 200,
+      "url": "https://myeong-ga.com/th/menu",
+      "passed": true
+    },
+    {
+      "path": "/en/menu",
+      "status": 200,
+      "url": "https://myeong-ga.com/en/menu",
+      "passed": true
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "url": "https://myeong-ga.com/admin",
+      "passed": true
+    },
+    {
+      "path": "/cashier",
+      "status": 200,
+      "url": "https://myeong-ga.com/cashier",
+      "passed": true
+    },
+    {
+      "path": "/plan",
+      "status": 200,
+      "url": "https://myeong-ga.com/plan",
+      "passed": true
+    },
+    {
+      "path": "/api/admin/today",
+      "status": 401,
+      "url": "https://myeong-ga.com/api/admin/today",
+      "passed": true
+    },
+    {
+      "path": "/api/admin/pos/statistics?from=2026-12-18&to=2026-12-18&grain=day",
+      "status": 401,
+      "url": "https://myeong-ga.com/api/admin/pos/statistics?from=2026-12-18&to=2026-12-18&grain=day",
+      "passed": true
+    },
+    {
+      "path": "/api/pos/fiscal?orderId=verification-read-only",
+      "status": 401,
+      "url": "https://myeong-ga.com/api/pos/fiscal?orderId=verification-read-only",
+      "passed": true
+    },
+    {
+      "path": "/admin-translations.mjs",
+      "status": 200,
+      "url": "https://myeong-ga.com/admin-translations.mjs",
+      "matches_local": true,
+      "sha256": "e39137ad6d87c02f791d489f1fb0729153dc6f31eaf633efb4b31784d30ce3af",
+      "passed": true
+    },
+    {
+      "path": "/admin-unified.css",
+      "status": 200,
+      "url": "https://myeong-ga.com/admin-unified.css",
+      "matches_local": true,
+      "sha256": "7e479ae6fd127b2d7ce3cf7bffe35ddb80a77dc99694bf48c1f2c33ac4720b37",
+      "passed": true
+    },
+    {
+      "path": "/cashier.html",
+      "status": 200,
+      "url": "https://myeong-ga.com/cashier.html",
+      "matches_local": true,
+      "sha256": "ed484f05ccc256fb1ffa0b716a1a9d6d66c2bc3275ac894dbb343ae9eb3f221c",
+      "passed": true
+    },
+    {
+      "path": "/fiscal-i18n.mjs",
+      "status": 200,
+      "url": "https://myeong-ga.com/fiscal-i18n.mjs",
+      "matches_local": true,
+      "sha256": "da44aa7b94e736df9f2d41c6c83df693e02cd521a22ac85ea4b6f36b0b2cb344",
+      "passed": true
+    },
+    {
+      "path": "/fiscal-ui.mjs",
+      "status": 200,
+      "url": "https://myeong-ga.com/fiscal-ui.mjs",
+      "matches_local": true,
+      "sha256": "c8bc69966dd17231f860aac3eef13af7138ed916ee52c1262b3f43cc3d088469",
+      "passed": true
+    },
+    {
+      "path": "/operations-admin.mjs",
+      "status": 200,
+      "url": "https://myeong-ga.com/operations-admin.mjs",
+      "matches_local": true,
+      "sha256": "269cdb3ce63e7d826f3d94abfcdbe5640a017c5dbb89ca55e5f03b3c2877f82f",
+      "passed": true
+    },
+    {
+      "path": "/order.css",
+      "status": 200,
+      "url": "https://myeong-ga.com/order.css",
+      "matches_local": true,
+      "sha256": "3c9c86f2e902509beee7ac9f9c91850cdc85e8f70dde89ec51a1e075fa5814f9",
+      "passed": true
+    },
+    {
+      "path": "/order.mjs",
+      "status": 200,
+      "url": "https://myeong-ga.com/order.mjs",
+      "matches_local": true,
+      "sha256": "6cfa01bdba8f442a4c4e719ed690a5d352d086482dd16c4653be517638a53aa3",
+      "passed": true
+    },
+    {
+      "path": "/pos-admin.mjs",
+      "status": 200,
+      "url": "https://myeong-ga.com/pos-admin.mjs",
+      "matches_local": true,
+      "sha256": "2e6b1be11dd3c6d1bb206a691c11045e02098c20314769f063d426eb9b66f673",
+      "passed": true
+    },
+    {
+      "path": "/sales-admin.mjs",
+      "status": 200,
+      "url": "https://myeong-ga.com/sales-admin.mjs",
+      "matches_local": true,
+      "sha256": "bff8f0af907e6476fad9de185df51e276eac2d7aca55596e982bda967c606988",
+      "passed": true
+    },
+    {
+      "path": "/style.css",
+      "status": 200,
+      "url": "https://myeong-ga.com/style.css",
+      "matches_local": true,
+      "sha256": "39a7c3b96f49f38ce8cb6a6aa39c3532c000ccd5fdb900859e1300556949ae0d",
+      "passed": true
+    },
+    {
+      "path": "/today-admin.mjs",
+      "status": 200,
+      "url": "https://myeong-ga.com/today-admin.mjs",
+      "matches_local": true,
+      "sha256": "764c47d27f742a0849675e9bf3d778876fc1d8a546d50ed7f8b488e1116effd6",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
