@@ -1,0 +1,16 @@
+{
+  "scope": "local D1 only",
+  "migrations": [
+    "0001_site.sql",
+    "0002_page_requests.sql",
+    "0003_pos_engine.sql",
+    "0004_web_commerce.sql",
+    "0005_backup_protection.sql",
+    "0006_kitchen_accounts.sql",
+    "0006_recipes.sql",
+    "0007_fiscal.sql",
+    "0008_cashier_accounts.sql"
+  ],
+  "fiscal_documents": 0,
+  "fiscal_counters": 0
+}

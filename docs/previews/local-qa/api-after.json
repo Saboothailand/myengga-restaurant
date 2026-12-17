@@ -1,0 +1,66 @@
+[
+  {
+    "path": "/api/admin/today",
+    "status": 200,
+    "keys": [
+      "date",
+      "reservations",
+      "next",
+      "active",
+      "kitchen",
+      "paidMinor",
+      "paidOrders",
+      "unpaid",
+      "checklists",
+      "low",
+      "pendingAttendance",
+      "working",
+      "allergyOrders"
+    ],
+    "error": null
+  },
+  {
+    "path": "/api/admin/pos/statistics?from=2026-12-17&to=2026-12-17&grain=day",
+    "status": 200,
+    "keys": [
+      "from",
+      "to",
+      "grain",
+      "timezone",
+      "summary",
+      "channels",
+      "periods",
+      "methods",
+      "menus"
+    ],
+    "error": null
+  },
+  {
+    "path": "/api/admin/pos/statistics?from=2026-12-17&to=2026-12-17&grain=month",
+    "status": 200,
+    "keys": [
+      "from",
+      "to",
+      "grain",
+      "timezone",
+      "summary",
+      "channels",
+      "periods",
+      "methods",
+      "menus"
+    ],
+    "error": null
+  },
+  {
+    "path": "/api/pos/fiscal?orderId=order-255900c8-b1bd-403a-85af-bf3f1b990fa4",
+    "status": 200,
+    "keys": [
+      "enabled",
+      "terminal",
+      "promptPayAvailable",
+      "tables",
+      "documents"
+    ],
+    "error": null
+  }
+]

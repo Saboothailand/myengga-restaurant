@@ -4,7 +4,7 @@ export const todayCopy={
  title:['오늘','Today','วันนี้'],reservations:['오늘 예약','Today’s bookings','การจองวันนี้'],next:['다음 예약','Next booking','การจองถัดไป'],orders:['진행 중 주문','Active orders','ออเดอร์ที่ดำเนินการ'],kitchen:['주방 대기','Kitchen queue','รอครัว'],paid:['오늘 결제 매출','Paid sales today','ยอดชำระวันนี้'],unpaid:['미결제','Unpaid','ยังไม่ชำระ'],checks:['오픈·마감·위생','Opening / closing / hygiene','เปิด / ปิด / สุขอนามัย'],low:['최소 재고 미달','Low stock','สต็อกต่ำ'],pending:['미승인 출퇴근','Attendance awaiting approval','ลงเวลารออนุมัติ'],working:['오늘 근무자','Scheduled today','พนักงานตามตารางวันนี้'],allergy:['알레르기 주문','Allergy orders','ออเดอร์แพ้อาหาร'],done:['완료','Complete','ครบแล้ว'],missing:['미완료','Incomplete','ยังไม่ครบ'],noSchedule:['저장된 근무표 없음','No saved schedule','ไม่มีตารางที่บันทึก']
 };
 export async function mountToday(options){
- const c=context(options),languages=['ko','en','th'],index=l=>languages.indexOf(l),t=(k,l)=>todayCopy[k][index(l)<0?0:index(l)],r=await c.api('/api/admin/today');
+ const c=context(options),languages=['ko','en','th'],index=l=>languages.indexOf(l),t=(k,l)=>todayCopy[k][index(l)<0?0:index(l)],r=await c.api('/api/admin/today').catch(e=>{c.error(e,()=>mountToday(options));return null});if(!r)return;
  if(!c.active())return;
  // The existing administrator language observer updates explicit localized content
  // on a language switch, without another API read or changing operating records.

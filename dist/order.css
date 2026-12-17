@@ -106,3 +106,6 @@ html[lang=my] #order-app header>.theme-switch button{white-space:nowrap}
 
 /* Same focal crop as the printed menu board. */
 .order-menu-item img[src$="saenggalbi-v2.jpg"],.order-menu-item img[src$="saenggalbi-v2.thumb.webp"]{transform:scale(1.3);transform-origin:right center;clip-path:inset(11.538462% 0 11.538462% 23.076923%)}
+
+/* Existing theme ink keeps basket recovery notices readable on white. */
+html[data-theme=white] #order-message{color:var(--ink-accent,#76551c)}

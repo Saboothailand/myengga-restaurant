@@ -1,0 +1,507 @@
+{
+  "origin": "http://127.0.0.1:8147",
+  "mutations": "disposable in-memory SQLite only",
+  "results": [
+    {
+      "name": "local Today cards after migration",
+      "passed": true
+    },
+    {
+      "name": "local sales is populated",
+      "passed": true
+    },
+    {
+      "name": "local profit is populated",
+      "passed": true
+    },
+    {
+      "name": "local control is populated",
+      "passed": true
+    },
+    {
+      "name": "local tables is populated",
+      "passed": true
+    },
+    {
+      "name": "local employees is populated",
+      "passed": true
+    },
+    {
+      "name": "local payroll is populated",
+      "passed": true
+    },
+    {
+      "name": "local attendance is populated",
+      "passed": true
+    },
+    {
+      "name": "local promotions is populated",
+      "passed": true
+    },
+    {
+      "name": "local kitchen is populated",
+      "passed": true
+    },
+    {
+      "name": "today failure displays retry",
+      "passed": true
+    },
+    {
+      "name": "today retry recovers",
+      "passed": true
+    },
+    {
+      "name": "sales failure displays retry",
+      "passed": true
+    },
+    {
+      "name": "sales retry recovers",
+      "passed": true
+    },
+    {
+      "name": "profit failure displays retry",
+      "passed": true
+    },
+    {
+      "name": "profit retry recovers",
+      "passed": true
+    },
+    {
+      "name": "control failure displays retry",
+      "passed": true
+    },
+    {
+      "name": "control retry recovers",
+      "passed": true
+    },
+    {
+      "name": "1400px detail visible without horizontal scrolling",
+      "passed": true,
+      "details": {
+        "wrap": 1084,
+        "scroll": 1084,
+        "right": 1322.46875,
+        "viewport": 1400,
+        "table": 1084
+      }
+    },
+    {
+      "name": "1280px detail still fits",
+      "passed": true
+    },
+    {
+      "name": "cashier Korean header/sidebar localized",
+      "passed": true
+    },
+    {
+      "name": "cashier English selection remains available",
+      "passed": true
+    },
+    {
+      "name": "390px document has no overflow",
+      "passed": true
+    },
+    {
+      "name": "ko mobile single category UI",
+      "passed": true
+    },
+    {
+      "name": "th mobile single category UI",
+      "passed": true
+    },
+    {
+      "name": "en mobile single category UI",
+      "passed": true
+    },
+    {
+      "name": "home story has no empty intermediary band",
+      "passed": true,
+      "details": {
+        "top": 900,
+        "heroBottom": 900,
+        "padding": "72px"
+      }
+    },
+    {
+      "name": "fiscal failure retains correction and cancel",
+      "passed": true
+    },
+    {
+      "name": "fiscal failure visible inside order detail",
+      "passed": true
+    },
+    {
+      "name": "fiscal failure does not expose legacy settle fallback",
+      "passed": true
+    },
+    {
+      "name": "missing PromptPay immediately visible in top modal",
+      "passed": true
+    },
+    {
+      "name": "QR error belongs to top modal",
+      "passed": true
+    },
+    {
+      "name": "QR display required before confirmation in UI",
+      "passed": true
+    },
+    {
+      "name": "server qr_confirm visible in top modal",
+      "passed": true
+    },
+    {
+      "name": "cash checkout writes a receipt only to fixture",
+      "passed": true
+    },
+    {
+      "name": "equal split preserves total and separate receipts",
+      "passed": true
+    },
+    {
+      "name": "added item count notice",
+      "passed": true
+    },
+    {
+      "name": "re-adding same menu shows increased basket quantity",
+      "passed": true
+    },
+    {
+      "name": "guest order can be confirmed",
+      "passed": true
+    },
+    {
+      "name": "409 keeps basket and opens cart",
+      "passed": true
+    },
+    {
+      "name": "refresh shows retained cart without doubling",
+      "passed": true
+    },
+    {
+      "name": "browser reload exposes saved basket",
+      "passed": true
+    },
+    {
+      "name": "contrast admin today white",
+      "passed": true
+    },
+    {
+      "name": "contrast admin bookings white",
+      "passed": true
+    },
+    {
+      "name": "contrast admin sales white",
+      "passed": true
+    },
+    {
+      "name": "contrast admin profit white",
+      "passed": true
+    },
+    {
+      "name": "contrast admin inventory white",
+      "passed": true
+    },
+    {
+      "name": "contrast admin workforce white",
+      "passed": true
+    },
+    {
+      "name": "contrast admin checklists white",
+      "passed": true
+    },
+    {
+      "name": "contrast admin tables white",
+      "passed": true
+    },
+    {
+      "name": "contrast admin employees white",
+      "passed": true
+    },
+    {
+      "name": "contrast admin manuals white",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko white",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/menu white",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/menu-book white",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/magazine white",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/contact white",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/privacy white",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/terms white",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/zzz white",
+      "passed": true
+    },
+    {
+      "name": "contrast public th white",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/menu white",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/menu-book white",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/magazine white",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/contact white",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/privacy white",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/terms white",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/zzz white",
+      "passed": true
+    },
+    {
+      "name": "contrast public en white",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/menu white",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/menu-book white",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/magazine white",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/contact white",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/privacy white",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/terms white",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/zzz white",
+      "passed": true
+    },
+    {
+      "name": "contrast staff /attendance white",
+      "passed": true
+    },
+    {
+      "name": "contrast staff /checklists white",
+      "passed": true
+    },
+    {
+      "name": "contrast staff /kitchen white",
+      "passed": true
+    },
+    {
+      "name": "contrast staff /order white",
+      "passed": true
+    },
+    {
+      "name": "contrast admin today black",
+      "passed": true
+    },
+    {
+      "name": "contrast admin bookings black",
+      "passed": true
+    },
+    {
+      "name": "contrast admin sales black",
+      "passed": true
+    },
+    {
+      "name": "contrast admin profit black",
+      "passed": true
+    },
+    {
+      "name": "contrast admin inventory black",
+      "passed": true
+    },
+    {
+      "name": "contrast admin workforce black",
+      "passed": true
+    },
+    {
+      "name": "contrast admin checklists black",
+      "passed": true
+    },
+    {
+      "name": "contrast admin tables black",
+      "passed": true
+    },
+    {
+      "name": "contrast admin employees black",
+      "passed": true
+    },
+    {
+      "name": "contrast admin manuals black",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko black",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/menu black",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/menu-book black",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/magazine black",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/contact black",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/privacy black",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/terms black",
+      "passed": true
+    },
+    {
+      "name": "contrast public ko/zzz black",
+      "passed": true
+    },
+    {
+      "name": "contrast public th black",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/menu black",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/menu-book black",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/magazine black",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/contact black",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/privacy black",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/terms black",
+      "passed": true
+    },
+    {
+      "name": "contrast public th/zzz black",
+      "passed": true
+    },
+    {
+      "name": "contrast public en black",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/menu black",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/menu-book black",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/magazine black",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/contact black",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/privacy black",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/terms black",
+      "passed": true
+    },
+    {
+      "name": "contrast public en/zzz black",
+      "passed": true
+    },
+    {
+      "name": "contrast staff /attendance black",
+      "passed": true
+    },
+    {
+      "name": "contrast staff /checklists black",
+      "passed": true
+    },
+    {
+      "name": "contrast staff /kitchen black",
+      "passed": true
+    },
+    {
+      "name": "contrast staff /order black",
+      "passed": true
+    },
+    {
+      "name": "browser JavaScript errors absent",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "visible basket notice contrast white",
+      "passed": true,
+      "ratio": 6.693
+    },
+    {
+      "name": "visible basket notice contrast black",
+      "passed": true,
+      "ratio": 12.383
+    }
+  ],
+  "errors": [],
+  "additional_verification": "Active guest notice remeasured after white-theme ink correction; menu-book pairs remeasured with its independent theme key."
+}

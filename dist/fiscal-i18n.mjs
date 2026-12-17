@@ -29,6 +29,10 @@ rows.invoice_refunded=['환불된 영수증은 정식 세금계산서를 발행�
 rows.invoiceIssued=['발행된 정식 세금계산서','Issued full tax invoice','ใบกำกับภาษีเต็มรูปที่ออกแล้ว','ထုတ်ပြီး အခွန်ပြေစာအပြည့်'];
 rows.fiscal_disabled=['POS 영수증 사용이 꺼져 있습니다. 새 영수증·정식 세금계산서는 발행하지 않습니다. 기존 문서는 재출력·환불할 수 있습니다.','POS receipts are off. New receipts and full tax invoices are not issued. Existing documents can be reprinted or refunded.','ปิด POS แล้ว ไม่ออกใบเสร็จหรือใบกำกับภาษีเต็มรูปใหม่ เอกสารเดิมยังพิมพ์ซ้ำและคืนเงินได้','POS ပြေစာပိတ်ထားသည်။ ပြေစာနှင့် အခွန်ပြေစာအပြည့်အသစ် မထုတ်ပါ။ မူလစာရွက်များ ပြန်ပုံနှိပ်၊ ပြန်အမ်းနိုင်သည်။'];
 
+rows.loadFailed=['영수증 정보를 불러오지 못했습니다. 새로고침 후 다시 시도하세요.','Receipt information could not be loaded. Refresh and try again.','โหลดข้อมูลใบเสร็จไม่ได้ โปรดรีเฟรชแล้วลองอีกครั้ง','ပြေစာအချက်အလက် မဖွင့်နိုင်ပါ။ ပြန်ဖွင့်ပြီး ထပ်စမ်းပါ။'];
+rows.promptpay_setup=['설정에서 PromptPay ID를 먼저 입력하세요.','Enter the PromptPay ID in settings first.','กรอกหมายเลขพร้อมเพย์ในการตั้งค่าก่อน','ဆက်တင်တွင် PromptPay ID ကို ဦးစွာဖြည့်ပါ။'];
+rows.qr_confirm=['금액 QR을 먼저 표시하고 입금 확인 후 체크하세요.','Show the amount QR first, then verify the transfer and check the confirmation.','แสดง QR พร้อมยอดก่อน ตรวจสอบเงินเข้า แล้วเลือกยืนยัน','ပမာဏပါ QR ကိုအရင်ပြပါ။ ငွေဝင်စစ်ပြီး အတည်ပြုကိုရွေးပါ။'];
+
 export function fiscalLanguage(){return (typeof location!=='undefined'&&!location.pathname.startsWith('/admin')?localStorage.getItem('myengga-fiscal-language'):null)||localStorage.getItem('myengga-admin-language')||'ko'}
 export function ft(k,lang=fiscalLanguage()){const a=rows[k];return a?.[({ko:0,en:1,th:2,my:3})[lang]??0]||k}
 

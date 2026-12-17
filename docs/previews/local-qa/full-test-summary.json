@@ -1,0 +1,10 @@
+{
+  "command": "npm test",
+  "tests": 300,
+  "pass": 300,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "duration_ms": 77343.41773,
+  "scope": "Local fixtures only; no production access"
+}
