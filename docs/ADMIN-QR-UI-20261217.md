@@ -43,3 +43,13 @@
 | 태국어 | [PC](previews/qr-session-redesign/language-th.png) · [모바일](previews/qr-session-redesign/language-th-mobile.png) |
 
 배포 후 확인 주소: `https://myeong-ga.com/admin?section=service`. 관리자 로그인 후 새로고침한다.
+
+## 운영 배포 확인
+
+- UI 소스 커밋: `86a0fc1`. 조사 문서 커밋 `518a346`과 함께 main에 push했다.
+- Worker 버전: `127b215b-8b96-401f-a90e-75ca1f267340`. 기존 m31-myengga와 도메인을 그대로 사용했다.
+- 2026-12-17 운영 읽기 조회: 관리자·캐셔·한국어 홈·사업계획 `/plan` 모두 HTTP 200. `/plan`은 외부 주소로 이동하지 않는다.
+- 변경 정적 파일 7개가 운영 응답과 로컬 파일의 SHA-256 기준으로 전부 일치한다. 인증 없는 관리자 세션 API는 HTTP 401로 보호된다.
+- 예약 이메일 설정은 변경하지 않았고 `/api/booking-config`의 `ready:false`는 유지된다.
+- 운영 데이터 쓰기·실제 메일 발송·실제 QR 발급/종료는 수행하지 않았다.
+- 세부 증거: [production-verification.json](previews/qr-session-redesign/production-verification.json).

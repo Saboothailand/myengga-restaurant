@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-12-17T00:38:29.916840+00:00",
+  "source_commit": "86a0fc1",
+  "worker_version": "127b215b-8b96-401f-a90e-75ca1f267340",
+  "read_only": true,
+  "passed": true,
+  "checks": [
+    {
+      "path": "/admin?section=service",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/admin?section=service"
+    },
+    {
+      "path": "/cashier",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/cashier"
+    },
+    {
+      "path": "/ko",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/ko"
+    },
+    {
+      "path": "/plan",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/plan"
+    },
+    {
+      "path": "/api/booking-config",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/api/booking-config",
+      "ready": false
+    },
+    {
+      "path": "/api/admin/pos/guest-sessions",
+      "status": 401,
+      "final_url": "https://myeong-ga.com/api/admin/pos/guest-sessions"
+    },
+    {
+      "path": "/admin.js?v=20261217-qr",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/admin.js?v=20261217-qr",
+      "sha256": "891a5e7dc1f8c3d0b398bb3e48845885a73406a00e2d08b06a3b897f65fe571a",
+      "matches_local": true
+    },
+    {
+      "path": "/admin-unified.css?v=20261217-qr",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/admin-unified.css?v=20261217-qr",
+      "sha256": "20888ef8fb509226269f9010d1e8d98ca1c005adb3d563b947503471bb9ca619",
+      "matches_local": true
+    },
+    {
+      "path": "/admin-translations.mjs?v=20261217-qr",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/admin-translations.mjs?v=20261217-qr",
+      "sha256": "0f8f090807d0d8575619e2400e253e087bce44956d4734ef0691d7f13f973ec4",
+      "matches_local": true
+    },
+    {
+      "path": "/table-service.mjs?v=20261217-qr",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/table-service.mjs?v=20261217-qr",
+      "sha256": "a5a5ed011fbe6da9aa6c21d18270d18521d01e2afa2e32bcbcf78eb6787e73a3",
+      "matches_local": true
+    },
+    {
+      "path": "/table-sessions.mjs?v=20261217-qr",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/table-sessions.mjs?v=20261217-qr",
+      "sha256": "606521af87614ad07c6402332542998608c36d60408584b94e2061159dd31d43",
+      "matches_local": true
+    },
+    {
+      "path": "/qr-session-copy.mjs?v=20261217-qr",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/qr-session-copy.mjs?v=20261217-qr",
+      "sha256": "5a02df53821047ba69ee9c310b367631231ed5f31bbfc3dc456b91264c8e7314",
+      "matches_local": true
+    },
+    {
+      "path": "/admin-qr-sessions.css?v=20261217-qr",
+      "status": 200,
+      "final_url": "https://myeong-ga.com/admin-qr-sessions.css?v=20261217-qr",
+      "sha256": "26f2d5ab600d1effdb515cf3ee821687ee3f5ac073de5481829cc2b0a6845682",
+      "matches_local": true
+    }
+  ]
+}
