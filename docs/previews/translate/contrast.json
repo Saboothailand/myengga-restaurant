@@ -16523,38 +16523,7 @@
   "path": "/admin?section=translate",
   "theme": "black",
   "count": 230,
-  "failures": [
-   {
-    "key": "strong.required-setting",
-    "text": "입력 필요",
-    "foreground": "rgb(155, 41, 41)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "13.6px",
-    "fontWeight": "700",
-    "ratio": 2.555,
-    "required": 4.5,
-    "pass": false
-   },
-   {
-    "key": "strong.required-setting",
-    "text": "입력 필요",
-    "foreground": "rgb(155, 41, 41)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "13.6px",
-    "fontWeight": "700",
-    "ratio": 2.555,
-    "required": 4.5,
-    "pass": false
-   }
-  ],
+  "failures": [],
   "exceptions": [],
   "rows": [
    {
@@ -19935,7 +19904,7 @@
    {
     "key": "strong.required-setting",
     "text": "입력 필요",
-    "foreground": "rgb(155, 41, 41)",
+    "foreground": "rgb(255, 155, 147)",
     "background": [
      12,
      12,
@@ -19943,9 +19912,9 @@
     ],
     "fontSize": "13.6px",
     "fontWeight": "700",
-    "ratio": 2.555,
+    "ratio": 9.652,
     "required": 4.5,
-    "pass": false
+    "pass": true
    },
    {
     "key": "input",
@@ -19980,7 +19949,7 @@
    {
     "key": "strong.required-setting",
     "text": "입력 필요",
-    "foreground": "rgb(155, 41, 41)",
+    "foreground": "rgb(255, 155, 147)",
     "background": [
      12,
      12,
@@ -19988,9 +19957,9 @@
     ],
     "fontSize": "13.6px",
     "fontWeight": "700",
-    "ratio": 2.555,
+    "ratio": 9.652,
     "required": 4.5,
-    "pass": false
+    "pass": true
    },
    {
     "key": "input",

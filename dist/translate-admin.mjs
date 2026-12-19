@@ -1,4 +1,4 @@
-import {translateLanguages,languageLabel,pairLanguages,pairLabel} from './translate-languages.mjs';
+import {translateLanguages,languageLabel,pairCode,pairLanguages,pairLabel} from './translate-languages.mjs';
 import {playable,recordingToWav,toBase64} from './translate-audio.mjs';
 import {escapeHtml,printFontCss} from './kitchen-ticket.mjs';
 const path='/api/admin/translate',maxRecordingMs=30000;
@@ -38,11 +38,15 @@ export async function mountTranslate({host,api,isCurrent}){
 
  const pairBar=el('div','actions translate-pairs'),speakIn=el('div','actions');
  function drawPairs(){
-  pairBar.replaceChildren(...pairs.map(p=>{const b=choice(pairLabel(p),!managing&&p===pair,()=>{managing=false;selectPair(p)});b.setAttribute('data-admin-data','');return b}),choice('언어쌍 관리',managing,()=>{managing=true;drawPairs()}));
+  // A reopened record may use a pair that has since been removed; show it while it is in use.
+  pairBar.replaceChildren(...(pairs.includes(pair)?pairs:[...pairs,pair]).map(p=>{const b=choice(pairLabel(p),!managing&&p===pair,()=>{managing=false;selectPair(p)});b.setAttribute('data-admin-data','');return b}),choice('언어쌍 관리',managing,()=>{managing=true;drawPairs()}));
   speakIn.replaceChildren(el('span','muted','말할 언어'),...pairLanguages(pair).map(code=>languageChoice(code,code===spoken,()=>{if(recorder)return;spoken=code;drawPairs()})));
   desk.hidden=managing;manage.hidden=!managing;if(managing)drawManage();
  }
  function selectPair(next){if(recorder)recorder.stop();if(next!==pair){pair=next;spoken=pairLanguages(next)[0]}drawPairs()}
+
+ // Open a record in its own languages, so translating again goes the same way.
+ function reopen(item){selectPair(pairCode(item.source,item.target));spoken=item.source;drawPairs();input.value=item.input;show(item);input.scrollIntoView({block:'center'})}
 
  const input=el('textarea');input.rows=5;input.maxLength=state.limits.text;localizeInput(input,'번역할 내용','두 언어 중 아무 언어로 입력하면 다른 언어로 번역합니다');
  const output=el('div','translate-output');output.setAttribute('data-admin-data','');output.setAttribute('aria-live','polite');
@@ -98,7 +102,7 @@ export async function mountTranslate({host,api,isCurrent}){
    const card=el('article','translate-item'),text=el('div');text.setAttribute('data-admin-data','');
    text.append(el('small','muted',languageLabel(item.source)+' → '+languageLabel(item.target)+' · '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',dateStyle:'short',timeStyle:'short'}).format(new Date(item.at))),el('p',null,item.input),el('p','translate-result',item.output));
    const actions=el('div','actions'),listen=button('읽어 주기');speakItem(listen,()=>item.output);listen.disabled=!state.ready;
-   actions.append(listen,button('다시 열기',()=>{input.value=item.input;show(item);input.scrollIntoView({block:'center'})}),button('80mm 인쇄',()=>printSlip(item)),
+   actions.append(listen,button('다시 열기',()=>reopen(item)),button('80mm 인쇄',()=>printSlip(item)),
     button('삭제',async()=>{if(!await window.MGAdmin.confirm('이 번역 기록을 삭제하시겠습니까?',{danger:true}))return;try{await post({action:'delete',id:item.id});notify('번역 기록을 삭제했습니다.');await refresh()}catch(error){notify(error.message,true)}},'danger'));
    card.append(text,actions);history.append(card);
   }

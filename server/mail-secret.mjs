@@ -7,6 +7,7 @@ async function open(env,value,purpose){if(!value)return '';try{return new TextDe
 export async function saveMailKey(env,value,actor){need(typeof value==='string'&&/^re_[A-Za-z0-9_-]{16,180}$/.test(value),400,'Resend API 키 형식을 확인해 주세요.');await setPrivateMail(env,await seal(env,value,'myengga-resend'),actor)}
 export async function mailKey(env){if(env.RESEND_API_KEY)return env.RESEND_API_KEY;return open(env,await privateMail(env),'myengga-resend')}
 export const geminiKeyFormat=value=>typeof value==='string'&&/^[A-Za-z0-9._-]{20,200}$/.test(value);
-export async function saveGeminiKey(env,value,actor){await setPrivateGemini(env,await seal(env,value,'myengga-gemini'),actor)}
+export async function saveGeminiKey(env,value,actor,checked){await setPrivateGemini(env,{...await seal(env,value,'myengga-gemini'),checked},actor)}
+export async function geminiKeyState(env){const stored=await privateGemini(env);return {saved:!!(await geminiKey(env)),checked:stored?.checked!==false}}
 // The key saved in admin settings wins, so replacing it there always takes effect.
 export async function geminiKey(env){return await open(env,await privateGemini(env),'myengga-gemini')||env.GEMINI_API_KEY||''}

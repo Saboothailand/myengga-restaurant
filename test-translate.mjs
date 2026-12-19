@@ -86,10 +86,12 @@ test('the Gemini key is checked, stored encrypted, kept out of backups and never
  const call=async data=>(await translateAPI(new Request(base+'/api/admin/gemini-connection',data?{method:'POST',body:JSON.stringify(data)}:{}),f.env,who)).json();
  globalThis.fetch=async(url,options)=>{assert.ok(!String(url).includes(key));assert.equal(options.headers['x-goog-api-key'],key);return new Response('secret provider detail',{status})};
  try{
-  assert.deepEqual(await call(),{saved:false});
+  assert.deepEqual(await call(),{saved:false,checked:true});
   await assert.rejects(()=>call({apiKey:'short'}),error=>error.status===400);
-  status=400;await assert.rejects(()=>call({apiKey:key}),error=>error.status===400&&!error.message.includes('secret'));assert.deepEqual(await call(),{saved:false});
-  status=200;assert.deepEqual(await call({apiKey:key}),{ok:true});assert.deepEqual(await call(),{saved:true});
+  status=400;await assert.rejects(()=>call({apiKey:key}),error=>error.status===400&&!error.message.includes('secret'));assert.equal((await call()).saved,false);
+  status=500;await assert.rejects(()=>call({apiKey:key}),error=>error.status===502);assert.equal((await call()).saved,false);
+  status=429;assert.deepEqual(await call({apiKey:key}),{ok:true,checked:false});assert.deepEqual(await call(),{saved:true,checked:false});
+  status=200;assert.deepEqual(await call({apiKey:key}),{ok:true,checked:true});assert.deepEqual(await call(),{saved:true,checked:true});
   const row=f.sqlite.prepare("SELECT body FROM documents WHERE key='private-gemini'").get();assert.ok(!row.body.includes(key));
   f.env.GEMINI_API_KEY='older-secret';assert.equal(await geminiKey(f.env),key);
   let sealed;const put=f.env.MEDIA.put.bind(f.env.MEDIA);f.env.MEDIA.put=async(name,value,...rest)=>{sealed=typeof value==='string'?value:await new Response(value).text();return put(name,value,...rest)};

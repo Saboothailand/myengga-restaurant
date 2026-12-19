@@ -67,6 +67,7 @@ export const translateWords={
  "번역 화면의 번역·음성 입력·읽어 주기에 사용합니다. 키는 암호화해 저장하며 다시 표시하지 않습니다.": {"en": "Used for translation, voice input and read aloud. The key is stored encrypted and is never shown again.", "th": "ใช้สำหรับการแปล การพูดเพื่อพิมพ์ และการอ่านออกเสียง คีย์จะถูกเก็บแบบเข้ารหัสและจะไม่แสดงอีก"},
  "저장된 키가 있습니다. 새 키를 입력하면 교체됩니다.": {"en": "A key is saved. Enter a new key to replace it.", "th": "มีคีย์ที่บันทึกไว้แล้ว กรอกคีย์ใหม่เพื่อเปลี่ยน"},
  "저장된 키가 없습니다. 번역과 음성 기능을 쓰려면 키를 등록해 주세요.": {"en": "No key is saved. Add one to use translation and voice.", "th": "ยังไม่มีคีย์ที่บันทึกไว้ เพิ่มคีย์เพื่อใช้การแปลและเสียง"},
+ "키를 저장했지만 Google 사용량 제한으로 아직 확인하지 못했습니다. 잠시 후 키를 다시 저장해 확인해 주세요.": {"en": "The key is saved, but Google's usage limit stopped the check. Save the key again shortly to check it.", "th": "บันทึกคีย์แล้ว แต่ยังตรวจสอบไม่ได้เพราะถึงขีดจำกัดการใช้งานของ Google กรุณาบันทึกคีย์อีกครั้งภายหลังเพื่อตรวจสอบ"},
  "Gemini API 키 형식을 확인해 주세요.": {"en": "Check the Gemini API key format.", "th": "กรุณาตรวจสอบรูปแบบคีย์ Gemini API"},
  "Google에서 이 키를 사용할 수 없다고 답했습니다. 키를 확인해 주세요.": {"en": "Google rejected this key. Check the key.", "th": "Google ไม่ยอมรับคีย์นี้ กรุณาตรวจสอบคีย์"},
  "Google에 연결하지 못해 키를 확인하지 못했습니다. 다시 시도해 주세요.": {"en": "Could not reach Google to check the key. Please try again.", "th": "เชื่อมต่อ Google เพื่อตรวจสอบคีย์ไม่ได้ กรุณาลองอีกครั้ง"}

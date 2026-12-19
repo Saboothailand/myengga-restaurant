@@ -3,7 +3,7 @@
 import * as dal from './pos-dal.mjs';
 import {rate} from './dal.mjs';
 import {body,json,need,HttpError} from './security.mjs';
-import {geminiKey,geminiKeyFormat,saveGeminiKey} from './mail-secret.mjs';
+import {geminiKey,geminiKeyFormat,geminiKeyState,saveGeminiKey} from './mail-secret.mjs';
 import {languageName,translateLanguages,pairCode,pairLanguages,direction} from '../dist/translate-languages.mjs';
 export const limits={text:3000,speak:600,audio:1500000,history:100,pairs:21};
 // Myanmar-Thai is the ERP default; Korean-Thai is added for this restaurant.
@@ -54,7 +54,7 @@ async function changePairs(env,who,b){
  return json({pairs:next});
 }
 async function connection(req,env,who){
- if(req.method==='GET')return json({saved:!!(await geminiKey(env))});
+ if(req.method==='GET')return json(await geminiKeyState(env));
  need(req.method==='POST',405);
  const value=(await body(req,2048)).apiKey;need(geminiKeyFormat(value),400,'Gemini API 키 형식을 확인해 주세요.');
  await rate(env,'gemini-key:'+who.user_id,20);
@@ -64,8 +64,9 @@ async function connection(req,env,who){
  await response.body?.cancel();
  need(![400,401,403].includes(response.status),400,'Google에서 이 키를 사용할 수 없다고 답했습니다. 키를 확인해 주세요.');
  need(response.ok||response.status===429,502,'Google에 연결하지 못해 키를 확인하지 못했습니다. 다시 시도해 주세요.');
- await saveGeminiKey(env,value,who.user_id);
- return json({ok:true});
+ // 429: Google was too busy to say whether the key works. Keep it, but do not call it checked.
+ await saveGeminiKey(env,value,who.user_id,response.ok);
+ return json({ok:true,checked:response.ok});
 }
 export async function translateAPI(req,env,who){
  const path=new URL(req.url).pathname;
