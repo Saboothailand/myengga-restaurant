@@ -1,0 +1,11 @@
+.translate-desk{display:grid;gap:16px;max-width:900px}
+.translate-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.translate-bar label{flex:1 1 160px;display:grid;gap:6px}
+.translate-bar select{width:100%;min-height:44px}
+.translate-desk textarea{width:100%;font-size:17px;line-height:1.6;padding:12px;resize:vertical}
+.translate-output{min-height:96px;padding:14px;border:1px solid #8a8a7a;border-radius:8px;font-size:20px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.translate-desk .actions{display:flex;flex-wrap:wrap;gap:8px}
+.translate-desk [hidden]{display:none!important}
+.translate-item{padding:14px 0;border-top:1px solid #8a8a7a;display:grid;gap:8px}
+.translate-item p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.translate-result{font-weight:700}
