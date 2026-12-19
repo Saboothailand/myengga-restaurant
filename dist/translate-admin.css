@@ -1,4 +1,5 @@
-.translate-desk{display:grid;gap:16px;max-width:900px}
+.translate-desk{max-width:900px}
+.translate-desk,.translate-work,.translate-manage,.translate-result-box{display:grid;gap:16px;}
 .translate-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
 .translate-bar label{flex:1 1 160px;display:grid;gap:6px}
 .translate-bar select{width:100%;min-height:44px}
@@ -9,3 +10,9 @@
 .translate-item{padding:14px 0;border-top:1px solid #8a8a7a;display:grid;gap:8px}
 .translate-item p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 .translate-result{font-weight:700}
+.translate-desk .actions{align-items:center}
+.translate-pairs{padding-bottom:12px;border-bottom:1px solid #8a8a7a}
+.translate-history-head,.translate-pair{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.translate-pair{padding:10px 0;border-top:1px solid #8a8a7a}
+.translate-notice{margin:0;padding:14px;border:2px solid #a4292e;border-radius:8px;line-height:1.6}
+.translate-notice a{text-decoration:underline;font-weight:700}

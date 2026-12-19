@@ -290,6 +290,7 @@ function settings(){
  const s=data('site').settings;
  const purchasing=node('section','card settings-card');purchasing.append(node('h2',null,'발주 담당자 이름'),input('발주 담당자 이름',s.purchaseContactName||'',v=>s.purchaseContactName=v),select('발주 끝인사 존칭',[['ครับ','ครับ'],['ค่ะ','ค่ะ']],s.purchasePoliteness||'ครับ',v=>s.purchasePoliteness=v),node('p','muted','이름은 선택입니다. 존칭 기본값은 ครับ입니다.'));edit.append(purchasing);
  edit.append(reservationMailSettings(s));
+ const geminiHost=node('div');edit.append(geminiHost);import('./gemini-settings.mjs').then(m=>m.mountGeminiSettings(geminiHost,api)).catch(e=>status.textContent=e.message);
  if(location.hash==='#resend-connection')document.getElementById('resend-connection').scrollIntoView({block:'start'});
  s.brand||={ko:'명가',en:'Myeongga',th:'มยองกา'};
  s.description||={ko:'',en:'',th:''};

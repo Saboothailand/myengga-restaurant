@@ -6,6 +6,15 @@ export const translateLanguages=[
 const find=code=>translateLanguages.find(l=>l.code===code);
 export const languageName=code=>find(code)?.name||'';
 export const languageLabel=code=>find(code)?.label||'Auto';
+// A pair works in both directions, so ko-th and th-ko are the same pair.
+export const pairCode=(a,b)=>[a,b].sort().join('-');
+export const pairLanguages=pair=>{const parts=typeof pair==='string'?pair.split('-'):[];return parts.length===2?parts:['','']};
+export const pairLabel=pair=>pairLanguages(pair).map(languageLabel).join(' ↔ ');
+// Which way a translation went, read from the scripts used. Only the label and print depend on it.
+export function direction(text,output,a,b){
+ for(const [from,to] of [[a,b],[b,a]])if(detectLanguage(text)===from||detectLanguage(output)===to)return {source:from,target:to};
+ return {source:a,target:b};
+}
 // Script check only. Text without a known script stays 'auto' instead of being guessed.
 export function detectLanguage(text){
  if(/[가-힣]/.test(text))return 'ko';

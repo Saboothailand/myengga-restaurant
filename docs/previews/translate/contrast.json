@@ -1,8 +1,8 @@
 [
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "white",
-  "count": 33,
+  "count": 59,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -217,6 +217,51 @@
     "pass": true
    },
    {
+    "key": "button.primary",
+    "text": "မြန်မာ ↔ ไทย",
+    "foreground": "rgb(33, 27, 16)",
+    "background": [
+     230,
+     213,
+     180
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 11.833,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "한국어 ↔ ไทย",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "언어쌍 관리",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
     "key": "p.muted",
     "text": "입력한 내용은 번역을 위해 Google Gemini로 전송됩니다. 비밀번호나 급여 같은 정보는 입력하지 마세요.",
     "foreground": "rgb(81, 75, 64)",
@@ -232,23 +277,38 @@
     "pass": true
    },
    {
-    "key": "select",
-    "text": "[select control]",
-    "foreground": "rgb(32, 30, 25)",
+    "key": "span.muted",
+    "text": "말할 언어",
+    "foreground": "rgb(81, 75, 64)",
     "background": [
-     255,
-     255,
-     255
+     246,
+     247,
+     243
     ],
-    "fontSize": "15px",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.031,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.primary",
+    "text": "မြန်မာ",
+    "foreground": "rgb(33, 27, 16)",
+    "background": [
+     230,
+     213,
+     180
+    ],
+    "fontSize": "14px",
     "fontWeight": "500",
-    "ratio": 16.651,
+    "ratio": 11.833,
     "required": 4.5,
     "pass": true
    },
    {
     "key": "button",
-    "text": "언어 바꾸기",
+    "text": "ไทย",
     "foreground": "rgb(41, 36, 27)",
     "background": [
      247,
@@ -258,21 +318,6 @@
     "fontSize": "14px",
     "fontWeight": "500",
     "ratio": 13.91,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "select",
-    "text": "[select control]",
-    "foreground": "rgb(32, 30, 25)",
-    "background": [
-     255,
-     255,
-     255
-    ],
-    "fontSize": "15px",
-    "fontWeight": "500",
-    "ratio": 16.651,
     "required": 4.5,
     "pass": true
    },
@@ -338,7 +383,7 @@
    },
    {
     "key": "div.translate-output",
-    "text": "[STUB] ไม่ใส่ผักชี และขอเผ็ดน้อย",
+    "text": "[STUB] 고수 빼 주세요",
     "foreground": "rgb(37, 35, 31)",
     "background": [
      246,
@@ -412,6 +457,231 @@
     "pass": true
    },
    {
+    "key": "button",
+    "text": "새로고침",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "small.muted",
+    "text": "ไทย → 한국어 · 19/12/2026, 21:16",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.031,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "ไม่เผ็ด",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.translate-result",
+    "text": "[STUB] 고수 빼 주세요",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "읽어 주기",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "다시 열기",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "80mm 인쇄",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭제",
+    "foreground": "rgb(172, 32, 32)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 6.356,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "small.muted",
+    "text": "한국어 → ไทย · 19/12/2026, 21:16",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.031,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "고수 빼 주세요",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.translate-result",
+    "text": "[STUB] ไม่ใส่ผักชี",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "읽어 주기",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "다시 열기",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "80mm 인쇄",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭제",
+    "foreground": "rgb(172, 32, 32)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 6.356,
+    "required": 4.5,
+    "pass": true
+   },
+   {
     "key": "small.muted",
     "text": "한국어 → ไทย · 19/12/2026, 20:59",
     "foreground": "rgb(81, 75, 64)",
@@ -453,6 +723,126 @@
     "fontSize": "16px",
     "fontWeight": "700",
     "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "읽어 주기",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "다시 열기",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "80mm 인쇄",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭제",
+    "foreground": "rgb(172, 32, 32)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 6.356,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "small.muted",
+    "text": "한국어 → ไทย · 19/12/2026, 20:59",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.031,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "고수 빼 주세요",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.translate-result",
+    "text": "[STUB] ไม่ใส่ผักชี และขอเผ็ดน้อย",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "읽어 주기",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
     "required": 4.5,
     "pass": true
    },
@@ -505,7 +895,407 @@
   "view": "translate"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
+  "theme": "white",
+  "count": 26,
+  "failures": [],
+  "exceptions": [],
+  "rows": [
+   {
+    "key": "span",
+    "text": "☰",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "24px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "사이트 보기 ↗",
+    "foreground": "rgb(118, 83, 34)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.929,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "주문받기 ↗",
+    "foreground": "rgb(118, 83, 34)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.929,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "캐시어 ↗",
+    "foreground": "rgb(118, 83, 34)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.929,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(52, 65, 49)",
+    "background": [
+     247,
+     248,
+     245
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 10.121,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "0",
+    "foreground": "rgb(52, 65, 49)",
+    "background": [
+     247,
+     248,
+     245
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 10.121,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select#admin-language",
+    "text": "[select control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "화이트",
+    "foreground": "rgb(21, 17, 10)",
+    "background": [
+     179,
+     139,
+     71
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.002,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "블랙",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h1#title",
+    "text": "번역",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "25px",
+    "fontWeight": "650",
+    "ratio": 14.577,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "strong.admin-notice-label",
+    "text": "오픈·마감·위생",
+    "foreground": "rgb(61, 80, 62)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "ratio": 8.06,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "오픈 · 미완료",
+    "foreground": "rgb(98, 109, 92)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 5.042,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "마감 · 미완료",
+    "foreground": "rgb(98, 109, 92)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 5.042,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "위생 · 미완료",
+    "foreground": "rgb(98, 109, 92)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 5.042,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "မြန်မာ ↔ ไทย",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "한국어 ↔ ไทย",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.primary",
+    "text": "언어쌍 관리",
+    "foreground": "rgb(33, 27, 16)",
+    "background": [
+     230,
+     213,
+     180
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 11.833,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "언어쌍 관리",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "언어쌍을 고르면 두 언어 중 아무 언어로 입력해도 다른 언어로 번역합니다.",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.031,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.primary",
+    "text": "언어쌍 추가",
+    "foreground": "rgb(33, 27, 16)",
+    "background": [
+     230,
+     213,
+     180
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 11.833,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "strong",
+    "text": "မြန်မာ ↔ ไทย",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭제",
+    "foreground": "rgb(172, 32, 32)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 6.356,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "strong",
+    "text": "한국어 ↔ ไทย",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭제",
+    "foreground": "rgb(172, 32, 32)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 6.356,
+    "required": 4.5,
+    "pass": true
+   }
+  ],
+  "view": "translate-manage"
+ },
+ {
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 24,
   "failures": [],
@@ -875,7 +1665,3467 @@
   "view": "textprint"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
+  "theme": "white",
+  "count": 230,
+  "failures": [],
+  "exceptions": [],
+  "rows": [
+   {
+    "key": "span",
+    "text": "☰",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "24px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "사이트 보기 ↗",
+    "foreground": "rgb(118, 83, 34)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.929,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "주문받기 ↗",
+    "foreground": "rgb(118, 83, 34)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.929,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "캐시어 ↗",
+    "foreground": "rgb(118, 83, 34)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.929,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(52, 65, 49)",
+    "background": [
+     247,
+     248,
+     245
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 10.121,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "0",
+    "foreground": "rgb(52, 65, 49)",
+    "background": [
+     247,
+     248,
+     245
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 10.121,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select#admin-language",
+    "text": "[select control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "화이트",
+    "foreground": "rgb(21, 17, 10)",
+    "background": [
+     179,
+     139,
+     71
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.002,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "블랙",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h1#title",
+    "text": "사이트 설정",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "25px",
+    "fontWeight": "650",
+    "ratio": 14.577,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "button#save.primary",
+    "text": "변경 내용 저장",
+    "foreground": "rgb(33, 27, 16)",
+    "background": [
+     230,
+     213,
+     180
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 11.833,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "strong.admin-notice-label",
+    "text": "오픈·마감·위생",
+    "foreground": "rgb(61, 80, 62)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "ratio": 8.06,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "오픈 · 미완료",
+    "foreground": "rgb(98, 109, 92)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 5.042,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "마감 · 미완료",
+    "foreground": "rgb(98, 109, 92)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 5.042,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "위생 · 미완료",
+    "foreground": "rgb(98, 109, 92)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 5.042,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "POS 영수증·세금 설정",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "설정 입력은 국세청 승인 취득을 의미하지 않습니다. 승인 범위를 먼저 확인하세요.",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "POS 영수증 사용",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "VAT 등록",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "로고 표시",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "상호 · 태국어",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "상호 · 영어",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "주소",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "세금 등록번호 · 13자리",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "지점 · 본점 00000 *",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "전화",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "PromptPay ID · 전화/세금번호",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "영수증 머리말",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "영수증 꼬리말",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "로고 경로",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "영수증 언어",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h3",
+    "text": "POS 기기",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "18.72px",
+    "fontWeight": "700",
+    "ratio": 15.429,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "기기 추가",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.primary",
+    "text": "저장",
+    "foreground": "rgb(33, 27, 16)",
+    "background": [
+     230,
+     213,
+     180
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 11.833,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "발주 담당자 이름",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "이름은 선택입니다. 존칭 기본값은 ครับ입니다.",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "예약 이메일 · Resend",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "발송용 API 키와 Resend에서 인증한 도메인의 발신 주소를 사용하세요.",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "API 키 저장",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "이메일 주소 저장",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "번역 · Google Gemini",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "번역 화면의 번역·음성 입력·읽어 주기에 사용합니다. 키는 암호화해 저장하며 다시 표시하지 않습니다.",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "저장된 키가 있습니다. 새 키를 입력하면 교체됩니다.",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "Gemini 키 저장",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "매장 이름 · 검색 소개",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "매장 이름",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "검색 소개",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "textarea",
+    "text": "[textarea control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "textarea",
+    "text": "[textarea control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "textarea",
+    "text": "[textarea control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "영업시간",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "요일별 영업시간과 휴무일을 설정합니다.",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "일요일",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "월요일",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "화요일",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "수요일",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "목요일",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "금요일",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "토요일",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "이미지 출처 · 관리자 자료",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soju-brand-v2.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "File:Bottle soju.jpg · CC0 · https://commons.wikimedia.org/wiki/File:Bottle_soju.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "coca-cola-v2.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "Coca-Cola product reference · Product reference · https://www.shopping-d.com/cdn/shop/file",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "sprite-v2.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "Sprite product reference · Product reference · https://www.cokeshopth.com/",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "storefront-original.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "명가 매장 전면 · 원문 저작권자 권리 유지 · https://www.wongnai.com/reviews/e88407e4f0024fcfa93ddff0021d56e",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "interior-hall-original.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "명가 홀 자료 사진 · 원문 저작권자 권리 유지 · https://www.wongnai.com/reviews/8f3a6367b4b84a2e8ee05d5ae69ff",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "interior-table-original.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "명가 테이블 자료 사진 · 원문 저작권자 권리 유지 · https://www.tripadvisor.com/Restaurant_Review-g293916-d3713",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "yoon-workshop-original.png",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "2025 한식강좌 윤대숙 강사 활동 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korean-culture.org/kocc",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-songpyeon-2026-original.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "추석맞이 송편 만들기 워크숍 현장 · 주태국 한국문화원 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korean-cultu",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-korean-food-journey-2025-original.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "음식으로 떠나는 한국 여행 현장 · 주태국 한국문화원 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korean-cultur",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-local-kimchi-2025-original.png",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "현지 재료로 만드는 김치와 돼지고기 수육 현장 · 주태국 한국문화원 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korea",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-kimchi-2024-original.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "2024 한식강좌 현장 · 피플TV 보도 영상 썸네일 · PeopleTV / original report thumbnail · https://peopletv.co",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-pattaya-2022-original.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "파타야 시민과 함께한 김치와 한식 현장 · 주태국 한국문화원 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korean-cu",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-diplomats-kimjang-2021-original.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "세계의 이웃과 함께 담근 김치 현장 · 주태국 한국문화원 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korean-cult",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-30-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "삼계탕 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-31-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "갈비탕 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-32-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "꼬리곰탕 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-33-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "설렁탕 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-34-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "육개장 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-35-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "국밥 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-31-nolid-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "갈비탕 · 뚜껑 제거 · Generated image · soup-31-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "salmon-jang-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "연어장 · Generated image · Owner-supplied menu, item 84 composition reference",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "salmon-jang-natural-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "연어장 · 자연스러운 담음새 · Generated image · salmon-jang-20261204.jpg",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "premium-beef-cover-20261204.png",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "Premium Beef menu book cover · Generated image · Previously created Myeongga campaign 02 r",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "사이트 아이콘 · 파비콘",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "브라우저 탭에 표시되는 작은 아이콘입니다. 정사각형 PNG를 권장합니다. 업로드 후 변경 내용 저장을 눌러 적용하세요.",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.5,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "기본 금색 名 아이콘으로 복원",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "급여 인쇄 로고",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     255,
+     253,
+     248
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.429,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "Resend API 키는 서버 비밀 설정으로 관리합니다. 아래 발신 주소는 Resend에서 인증한 주소여야 합니다.",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.031,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "strong.required-setting",
+    "text": "입력 필요",
+    "foreground": "rgb(155, 41, 41)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "13.6px",
+    "fontWeight": "700",
+    "ratio": 7.115,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "strong.required-setting",
+    "text": "입력 필요",
+    "foreground": "rgb(155, 41, 41)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "13.6px",
+    "fontWeight": "700",
+    "ratio": 7.115,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   }
+  ],
+  "view": "settings"
+ },
+ {
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 40,
   "failures": [],
@@ -1485,7 +5735,7 @@
   "view": "today"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 106,
   "failures": [],
@@ -3085,7 +7335,7 @@
   "view": "bookings"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 78,
   "failures": [],
@@ -4265,7 +8515,7 @@
   "view": "sales"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 64,
   "failures": [],
@@ -5235,7 +9485,7 @@
   "view": "profit"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 71,
   "failures": [],
@@ -6310,7 +10560,7 @@
   "view": "inventory"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 60,
   "failures": [],
@@ -7220,7 +11470,7 @@
   "view": "workforce"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 31,
   "failures": [],
@@ -7695,7 +11945,7 @@
   "view": "checklists"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 41,
   "failures": [],
@@ -8320,7 +12570,7 @@
   "view": "tables"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 38,
   "failures": [],
@@ -8900,7 +13150,7 @@
   "view": "employees"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "white",
   "count": 113,
   "failures": [],
@@ -10605,9 +14855,9 @@
   "view": "manuals"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "black",
-  "count": 39,
+  "count": 59,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -10822,6 +15072,51 @@
     "pass": true
    },
    {
+    "key": "button.primary",
+    "text": "မြန်မာ ↔ ไทย",
+    "foreground": "rgb(8, 8, 8)",
+    "background": [
+     197,
+     163,
+     101
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.393,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "한국어 ↔ ไทย",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "언어쌍 관리",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
     "key": "p.muted",
     "text": "입력한 내용은 번역을 위해 Google Gemini로 전송됩니다. 비밀번호나 급여 같은 정보는 입력하지 마세요.",
     "foreground": "rgb(162, 150, 129)",
@@ -10837,23 +15132,38 @@
     "pass": true
    },
    {
-    "key": "select",
-    "text": "[select control]",
-    "foreground": "rgb(238, 229, 211)",
+    "key": "span.muted",
+    "text": "말할 언어",
+    "foreground": "rgb(162, 150, 129)",
     "background": [
-     9,
-     9,
-     9
+     12,
+     12,
+     12
     ],
-    "fontSize": "15px",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.722,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.primary",
+    "text": "မြန်မာ",
+    "foreground": "rgb(8, 8, 8)",
+    "background": [
+     197,
+     163,
+     101
+    ],
+    "fontSize": "14px",
     "fontWeight": "500",
-    "ratio": 15.914,
+    "ratio": 8.393,
     "required": 4.5,
     "pass": true
    },
    {
     "key": "button",
-    "text": "언어 바꾸기",
+    "text": "ไทย",
     "foreground": "rgb(234, 215, 180)",
     "background": [
      25,
@@ -10863,21 +15173,6 @@
     "fontSize": "14px",
     "fontWeight": "500",
     "ratio": 12.786,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "select",
-    "text": "[select control]",
-    "foreground": "rgb(238, 229, 211)",
-    "background": [
-     9,
-     9,
-     9
-    ],
-    "fontSize": "15px",
-    "fontWeight": "500",
-    "ratio": 15.914,
     "required": 4.5,
     "pass": true
    },
@@ -10943,7 +15238,7 @@
    },
    {
     "key": "div.translate-output",
-    "text": "[STUB] ไม่ใส่ผักชี และขอเผ็ดน้อย",
+    "text": "[STUB] 고수 빼 주세요",
     "foreground": "rgb(238, 228, 208)",
     "background": [
      12,
@@ -11017,8 +15312,128 @@
     "pass": true
    },
    {
+    "key": "button",
+    "text": "새로고침",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
     "key": "small.muted",
-    "text": "한국어 → ไทย · 19/12/2026, 20:59",
+    "text": "ไทย → 한국어 · 19/12/2026, 21:16",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.722,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "ไม่เผ็ด",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.translate-result",
+    "text": "[STUB] 고수 빼 주세요",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "읽어 주기",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "다시 열기",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "80mm 인쇄",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭���",
+    "foreground": "rgb(255, 153, 153)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.825,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "small.muted",
+    "text": "한국어 → ไทย · 19/12/2026, 21:16",
     "foreground": "rgb(162, 150, 129)",
     "background": [
      12,
@@ -11048,7 +15463,7 @@
    },
    {
     "key": "p.translate-result",
-    "text": "[STUB] ไม่ใส่ผักชี และขอเผ็ดน้อย",
+    "text": "[STUB] ไม่ใส่ผักชี",
     "foreground": "rgb(238, 228, 208)",
     "background": [
      12,
@@ -11058,6 +15473,21 @@
     "fontSize": "16px",
     "fontWeight": "700",
     "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "읽어 주기",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
     "required": 4.5,
     "pass": true
    },
@@ -11148,6 +15578,126 @@
     "fontSize": "16px",
     "fontWeight": "700",
     "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "읽어 주기",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "다시 열기",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "80mm 인쇄",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭제",
+    "foreground": "rgb(255, 153, 153)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.825,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "small.muted",
+    "text": "한국어 → ไทย · 19/12/2026, 20:59",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.722,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "고수 빼 주세요",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.translate-result",
+    "text": "[STUB] ไม่ใส่ผักชี และขอเผ็ดน้อย",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "읽어 주기",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
     "required": 4.5,
     "pass": true
    },
@@ -11200,7 +15750,407 @@
   "view": "translate"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
+  "theme": "black",
+  "count": 26,
+  "failures": [],
+  "exceptions": [],
+  "rows": [
+   {
+    "key": "span",
+    "text": "☰",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "24px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "사이트 보기 ↗",
+    "foreground": "rgb(216, 181, 117)",
+    "background": [
+     21,
+     24,
+     17
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.214,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "주문받기 ↗",
+    "foreground": "rgb(216, 181, 117)",
+    "background": [
+     21,
+     24,
+     17
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.214,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "캐시어 ↗",
+    "foreground": "rgb(216, 181, 117)",
+    "background": [
+     21,
+     24,
+     17
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.214,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "0",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select#admin-language",
+    "text": "[select control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "화이트",
+    "foreground": "rgb(233, 216, 183)",
+    "background": [
+     23,
+     20,
+     15
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 13.093,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "블랙",
+    "foreground": "rgb(23, 18, 10)",
+    "background": [
+     197,
+     163,
+     101
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 7.807,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h1#title",
+    "text": "번역",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "25px",
+    "fontWeight": "650",
+    "ratio": 15.504,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "strong.admin-notice-label",
+    "text": "오픈·마감·위생",
+    "foreground": "rgb(213, 218, 203)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "ratio": 11.688,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "오픈 · 미완료",
+    "foreground": "rgb(194, 202, 182)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.86,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "마감 · 미완료",
+    "foreground": "rgb(194, 202, 182)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.86,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "위생 · 미완료",
+    "foreground": "rgb(194, 202, 182)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.86,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "မြန်မာ ↔ ไทย",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "한국어 ↔ ไทย",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.primary",
+    "text": "언어쌍 관리",
+    "foreground": "rgb(8, 8, 8)",
+    "background": [
+     197,
+     163,
+     101
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.393,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "언어쌍 관리",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "언어쌍을 고르면 두 언어 중 아무 언어로 입력해도 다른 언어로 번역합니다.",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.722,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.primary",
+    "text": "언어쌍 추가",
+    "foreground": "rgb(8, 8, 8)",
+    "background": [
+     197,
+     163,
+     101
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.393,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "strong",
+    "text": "မြန်မာ ↔ ไทย",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭제",
+    "foreground": "rgb(255, 153, 153)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.825,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "strong",
+    "text": "한국어 ↔ ไทย",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭제",
+    "foreground": "rgb(255, 153, 153)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.825,
+    "required": 4.5,
+    "pass": true
+   }
+  ],
+  "view": "translate-manage"
+ },
+ {
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 24,
   "failures": [],
@@ -11570,7 +16520,3498 @@
   "view": "textprint"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
+  "theme": "black",
+  "count": 230,
+  "failures": [
+   {
+    "key": "strong.required-setting",
+    "text": "입력 필요",
+    "foreground": "rgb(155, 41, 41)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "13.6px",
+    "fontWeight": "700",
+    "ratio": 2.555,
+    "required": 4.5,
+    "pass": false
+   },
+   {
+    "key": "strong.required-setting",
+    "text": "입력 필요",
+    "foreground": "rgb(155, 41, 41)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "13.6px",
+    "fontWeight": "700",
+    "ratio": 2.555,
+    "required": 4.5,
+    "pass": false
+   }
+  ],
+  "exceptions": [],
+  "rows": [
+   {
+    "key": "span",
+    "text": "☰",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "24px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "사이트 보기 ↗",
+    "foreground": "rgb(216, 181, 117)",
+    "background": [
+     21,
+     24,
+     17
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.214,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "주문받기 ↗",
+    "foreground": "rgb(216, 181, 117)",
+    "background": [
+     21,
+     24,
+     17
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.214,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "캐시어 ↗",
+    "foreground": "rgb(216, 181, 117)",
+    "background": [
+     21,
+     24,
+     17
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.214,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "0",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select#admin-language",
+    "text": "[select control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "화이트",
+    "foreground": "rgb(233, 216, 183)",
+    "background": [
+     23,
+     20,
+     15
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 13.093,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "블랙",
+    "foreground": "rgb(23, 18, 10)",
+    "background": [
+     197,
+     163,
+     101
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 7.807,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h1#title",
+    "text": "사이트 설정",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "25px",
+    "fontWeight": "650",
+    "ratio": 15.504,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "button#save.primary",
+    "text": "변경 내용 저장",
+    "foreground": "rgb(8, 8, 8)",
+    "background": [
+     197,
+     163,
+     101
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.393,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "strong.admin-notice-label",
+    "text": "오픈·마감·위생",
+    "foreground": "rgb(213, 218, 203)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "ratio": 11.688,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "오픈 · 미완료",
+    "foreground": "rgb(194, 202, 182)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.86,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "마감 · 미완료",
+    "foreground": "rgb(194, 202, 182)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.86,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "위생 · 미완료",
+    "foreground": "rgb(194, 202, 182)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.86,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "POS 영수증·세금 설정",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "설정 입력은 국세청 승인 취득을 의미하지 않습니다. 승인 범위를 먼저 확인하세요.",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "POS 영수증 사용",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "VAT 등록",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "로고 표시",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "상호 · 태국어",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "상호 · 영어",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "주소",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "세금 등록번호 · 13자리",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "지점 · 본점 00000 *",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "전화",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "PromptPay ID · 전화/세금번호",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "영수증 머리말",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "영수증 꼬리말",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "로고 경로",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "영수증 언어",
+    "foreground": "rgb(188, 177, 158)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "ratio": 8.988,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h3",
+    "text": "POS 기기",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "18.72px",
+    "fontWeight": "700",
+    "ratio": 15.079,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "기기 추가",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.primary",
+    "text": "저장",
+    "foreground": "rgb(8, 8, 8)",
+    "background": [
+     197,
+     163,
+     101
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.393,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "발주 담당자 이름",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select",
+    "text": "[select control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "이름은 선택입니다. 존칭 기본값은 ครับ입니다.",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.537,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "예약 이메일 · Resend",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "발송용 API 키와 Resend에서 인증한 도메인의 발신 주소를 사용하세요.",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.537,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "API 키 저장",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "이메일 주소 저장",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "번역 · Google Gemini",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "번역 화면의 번역·음성 입력·읽어 주기에 사용합니다. 키는 암호화해 저장하며 다시 표시하지 않습니다.",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.537,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "저장된 키가 있습니다. 새 키를 입력하면 교체됩니다.",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.537,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "Gemini 키 저장",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "매장 이름 · 검색 소개",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "매장 이름",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "검색 소개",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "textarea",
+    "text": "[textarea control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "textarea",
+    "text": "[textarea control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "textarea",
+    "text": "[textarea control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "영업시간",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "요일별 영업시간과 휴무일을 설정합니다.",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "일요일",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "월요일",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "화요일",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "수요일",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "목요일",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "금요일",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "legend",
+    "text": "토요일",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "이미지 출처 · 관리자 자료",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soju-brand-v2.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "File:Bottle soju.jpg · CC0 · https://commons.wikimedia.org/wiki/File:Bottle_soju.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "coca-cola-v2.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "Coca-Cola product reference · Product reference · https://www.shopping-d.com/cdn/shop/file",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "sprite-v2.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "Sprite product reference · Product reference · https://www.cokeshopth.com/",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "storefront-original.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "명가 매장 전면 · 원문 저작권자 권리 유지 · https://www.wongnai.com/reviews/e88407e4f0024fcfa93ddff0021d56e",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "interior-hall-original.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "명가 홀 자료 사진 · 원문 저작권자 권리 유지 · https://www.wongnai.com/reviews/8f3a6367b4b84a2e8ee05d5ae69ff",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "interior-table-original.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "명가 테이블 자료 사진 · 원문 저작권자 권리 유지 · https://www.tripadvisor.com/Restaurant_Review-g293916-d3713",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "yoon-workshop-original.png",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "2025 한식강좌 윤대숙 강사 활동 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korean-culture.org/kocc",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-songpyeon-2026-original.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "추석맞이 송편 만들기 워크숍 현장 · 주태국 한국문화원 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korean-cultu",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-korean-food-journey-2025-original.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "음식으로 떠나는 한국 여행 현장 · 주태국 한국문화원 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korean-cultur",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-local-kimchi-2025-original.png",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "현지 재료로 만드는 김치와 돼지고기 수육 현장 · 주태국 한국문화원 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korea",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-kimchi-2024-original.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "2024 한식강좌 현장 · 피플TV 보도 영상 썸네일 · PeopleTV / original report thumbnail · https://peopletv.co",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-pattaya-2022-original.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "파타야 시민과 함께한 김치와 한식 현장 · 주태국 한국문화원 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korean-cu",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "portfolio-diplomats-kimjang-2021-original.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "세계의 이웃과 함께 담근 김치 현장 · 주태국 한국문화원 · 공공누리 제4유형 · 출처표시·상업적 이용금지·변경금지 · https://www.korean-cult",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "원본 사진으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-30-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "삼계탕 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-31-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "갈비탕 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-32-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "꼬리곰탕 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-33-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "설렁탕 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-34-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "육개장 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-35-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "국밥 · Generated image · Owner-supplied original menu composition reference",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "soup-31-nolid-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "갈비탕 · 뚜껑 제거 · Generated image · soup-31-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "salmon-jang-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "연어장 · Generated image · Owner-supplied menu, item 84 composition reference",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "salmon-jang-natural-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "연어장 · 자연스러운 담음새 · Generated image · salmon-jang-20261204.jpg",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "summary",
+    "text": "premium-beef-cover-20261204.png",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p",
+    "text": "Premium Beef menu book cover · Generated image · Previously created Myeongga campaign 02 r",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "사이트 아이콘 · 파비콘",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "브라우저 탭에 표시되는 작은 아이콘입니다. 정사각형 PNG를 권장합니다. 업로드 후 변경 내용 저장을 눌러 적용하세요.",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.537,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "기본 금색 名 아이콘으로 복원",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "급여 인쇄 로고",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     17,
+     16,
+     13
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.079,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "Resend API 키는 서버 비밀 설정으로 관리합니다. 아래 발신 주소는 Resend에서 인증한 주소여야 합니다.",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.722,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "strong.required-setting",
+    "text": "입력 필요",
+    "foreground": "rgb(155, 41, 41)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "13.6px",
+    "fontWeight": "700",
+    "ratio": 2.555,
+    "required": 4.5,
+    "pass": false
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "strong.required-setting",
+    "text": "입력 필요",
+    "foreground": "rgb(155, 41, 41)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "13.6px",
+    "fontWeight": "700",
+    "ratio": 2.555,
+    "required": 4.5,
+    "pass": false
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   }
+  ],
+  "view": "settings"
+ },
+ {
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 40,
   "failures": [],
@@ -12180,7 +20621,7 @@
   "view": "today"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 106,
   "failures": [],
@@ -13780,7 +22221,7 @@
   "view": "bookings"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 78,
   "failures": [],
@@ -14960,7 +23401,7 @@
   "view": "sales"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 64,
   "failures": [],
@@ -15930,7 +24371,7 @@
   "view": "profit"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 71,
   "failures": [],
@@ -17005,7 +25446,7 @@
   "view": "inventory"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 60,
   "failures": [],
@@ -17915,7 +26356,7 @@
   "view": "workforce"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 31,
   "failures": [],
@@ -18390,7 +26831,7 @@
   "view": "checklists"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 41,
   "failures": [],
@@ -19015,7 +27456,7 @@
   "view": "tables"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 38,
   "failures": [],
@@ -19595,7 +28036,7 @@
   "view": "employees"
  },
  {
-  "path": "/admin?section=textprint",
+  "path": "/admin?section=translate",
   "theme": "black",
   "count": 108,
   "failures": [],
