@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {textSlipHtml,readHistory,remember,forget} from './dist/text-print-admin.mjs';
+import {slipHtml} from './dist/translate-admin.mjs';
 const store=(initial={})=>({data:initial,getItem(k){return this.data[k]??null},setItem(k,v){this.data[k]=v}});
 test('text slip escapes input, keeps line breaks and lets the paper follow the text',()=>{
  const html=textSlipHtml('<script>alert(1)</script>\nห้ามเข้า');
  assert.ok(!html.includes('<script>'));assert.match(html,/<br>ห้ามเข้า/);assert.match(html,/size:80mm auto/);assert.doesNotMatch(html,/height:\s*\d+mm/);
+ for(const slip of [html,slipHtml({input:'a',output:'b'})])assert.match(slip,/body\{width:72mm;margin:0 auto;/);
 });
 test('print history keeps the latest 100, moves repeats to the top and survives broken storage',()=>{
  const s=store();for(let i=0;i<105;i++)assert.equal(remember(s,'t'+i),true);

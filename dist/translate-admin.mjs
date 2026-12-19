@@ -8,7 +8,7 @@ export function slipHtml(item){
  const block=(text,cls)=>`<div class="${cls}">${escapeHtml(text)}</div>`;
  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Translation</title><style>${printFontCss}
  @page{margin:0;size:80mm auto}*{margin:0;padding:0;box-sizing:border-box;color:#000}
- body{width:80mm;padding:4mm 3mm;font-family:'Noto Sans','Noto Sans KR','Noto Sans Thai','Noto Sans Myanmar',sans-serif;font-weight:700;overflow-wrap:anywhere}
+ body{width:72mm;margin:0 auto;padding:4mm 1mm;font-family:'Noto Sans','Noto Sans KR','Noto Sans Thai','Noto Sans Myanmar',sans-serif;font-weight:700;overflow-wrap:anywhere}
  .input{font-size:11pt;line-height:1.5;border-bottom:2px solid #000;padding-bottom:3mm;margin-bottom:3mm}.output{font-size:14pt;line-height:1.6}
  </style></head><body>${block(item.input,'input')}${block(item.output,'output')}</body></html>`;
 }

@@ -4,11 +4,11 @@ import {openSlip,localizeInput} from './translate-admin.mjs';
 const key='myeongga-text-print-history',limit=100,maxLength=3000;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const button=(text,fn,cls)=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
-// Paper length follows the text: no fixed height.
+// Paper length follows the text: no fixed height. 80mm receipt printers usually print 72mm across, so stay inside that.
 export function textSlipHtml(text){
  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Print</title><style>${printFontCss}
  @page{margin:0;size:80mm auto}*{margin:0;padding:0;box-sizing:border-box;color:#000}
- body{width:80mm;padding:4mm;font-family:'Noto Sans','Noto Sans KR','Noto Sans Thai','Noto Sans Myanmar',sans-serif;font-size:13pt;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+ body{width:72mm;margin:0 auto;padding:4mm 1mm;font-family:'Noto Sans','Noto Sans KR','Noto Sans Thai','Noto Sans Myanmar',sans-serif;font-size:13pt;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
  </style></head><body>${escapeHtml(text)}</body></html>`;
 }
 export function readHistory(storage){try{const rows=JSON.parse(storage.getItem(key)||'[]');return Array.isArray(rows)?rows.filter(r=>typeof r?.text==='string'&&!Number.isNaN(Date.parse(r.at))):[]}catch{return []}}
