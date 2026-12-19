@@ -21,8 +21,8 @@ test('renders names, variants and requests in all four languages with fixed font
  assert.ok(h.includes(' &lt;&gt;&amp;<br>메모 그대로 '));
  for(const [,family]of printFonts)assert.ok(h.includes("font-family:'"+family+"'"));
 });
-test('80mm box, 3mm padding, black text and large quantity are explicit',()=>{
- const h=html();assert.match(h,/@page \{ margin: 0; size: 80mm auto;/);assert.match(h,/padding:3mm 3mm 4mm 3mm/);assert.match(h,/font-size:26pt/);assert.doesNotMatch(h,/#(?:555|999|777|444)|@import/);
+test('80mm paper keeps the 72mm body and black text with large quantity',()=>{
+ const h=html();assert.match(h,/@page \{ margin: 0; size: 80mm auto;/);assert.match(h,/padding:3mm 1mm 4mm 1mm/);assert.match(h,/font-size:26pt/);assert.doesNotMatch(h,/#(?:555|999|777|444)|@import/);
 });
 test('legacy blank language and absent note create no empty language rows',()=>{
  const h=buildKitchenTicketHtml({number:'old',lines:[{quantity:1,name:{ko:'밥',th:'',my:''},variant:''}]});assert.match(h,/lang="ko" class="menu-name"/);assert.doesNotMatch(h,/lang="my" class="menu-name"|class="note"/);

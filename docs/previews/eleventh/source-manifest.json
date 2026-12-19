@@ -38,7 +38,7 @@
   "test-support/contrast-browser.js": "cc62751951bc2387e6d40ef995253eac50cd457a390e12a1fdec11fa0de98502",
   "dist/fiscal-ui.mjs": "c8bc69966dd17231f860aac3eef13af7138ed916ee52c1262b3f43cc3d088469",
   "dist/fiscal-i18n.mjs": "da44aa7b94e736df9f2d41c6c83df693e02cd521a22ac85ea4b6f36b0b2cb344",
-  "dist/fiscal-render.mjs": "35192aa90306570820f0c7cf95e1993f509242a66bc627da139e90e8d58a546d",
+  "dist/fiscal-render.mjs": "1678f626fe5ae6e96157ae146c7e71f6afb0a71928beb84ff692ab288c4114a2",
   "dist/fiscal-math.mjs": "8060ef7773e4a72313a8cb806cb020c184ca736fed299fe2ceeae2a1b154b0af",
   "dist/finance-admin.mjs": "b68460848a8f359ee71e84e040261329d221837e4cd85fda05319c75ed18f1eb",
   "dist/cashier.mjs": "6f1a897d1c0d96ed53cbf631baceb8b4111ac1c42eb6fe2b85783e6bf7e42974",
