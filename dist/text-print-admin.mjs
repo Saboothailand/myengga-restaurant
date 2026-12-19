@@ -40,7 +40,7 @@ export function mountTextPrint({host,storage}){
   }
  }
  const actions=el('div','actions');actions.append(button('80mm 인쇄',()=>printText(input.value),'primary'),button('지우기',()=>{input.value='';input.focus()}));
- const box=el('div','translate-desk');
+ const box=el('div','translate-desk text-print-desk');
  box.append(el('p','muted','입력한 문구를 80mm 용지에 그대로 인쇄합니다. 인쇄 기록은 이 기기의 브라우저에만 남습니다.'),input,actions,history);
  draw();host.replaceChildren(box);
 }
