@@ -38,4 +38,14 @@ export const translateWords={
  "번역할 내용을 입력해 주세요.": {"en": "Enter text to translate.", "th": "โปรดพิมพ์ข้อความที่ต้องการแปล"},
  "한 번에 3,000자까지 번역할 수 있습니다.": {"en": "You can translate up to 3,000 characters at a time.", "th": "แปลได้ครั้งละไม่เกิน 3,000 ตัวอักษร"},
  "번역 결과를 받지 못했습니다. 다시 시도해 주세요.": {"en": "No translation was returned. Please try again.", "th": "ไม่ได้รับผลการแปล โปรดลองอีกครั้ง"},
+ "문구 인쇄": {"en": "Print text", "th": "พิมพ์ข้อความ"},
+ "인쇄할 문구": {"en": "Text to print", "th": "ข้อความที่ต้องการพิมพ์"},
+ "인쇄할 문구를 입력하세요": {"en": "Type the text to print", "th": "พิมพ์ข้อความที่ต้องการพิมพ์ลงกระดาษ"},
+ "인쇄할 문구를 입력해 주세요.": {"en": "Enter the text to print.", "th": "กรุณาพิมพ์ข้อความก่อนสั่งพิมพ์"},
+ "입력한 문구를 80mm 용지에 그대로 인쇄합니다. 인쇄 기록은 이 기기의 브라우저에만 남습니다.": {"en": "Prints your text as typed on 80mm paper. Print history stays only in this device's browser.", "th": "พิมพ์ข้อความตามที่กรอกลงกระดาษ 80 มม. ประวัติการพิมพ์จะอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น"},
+ "최근 인쇄": {"en": "Recent prints", "th": "การพิมพ์ล่าสุด"},
+ "아직 인쇄 기록이 없습니다.": {"en": "No prints yet.", "th": "ยังไม่มีประวัติการพิมพ์"},
+ "이 인쇄 기록을 삭제하시겠습니까?": {"en": "Delete this print record?", "th": "ต้องการลบประวัติการพิมพ์นี้หรือไม่"},
+ "인쇄 기록을 삭제했습니다.": {"en": "Print record deleted.", "th": "ลบประวัติการพิมพ์แล้ว"},
+ "인쇄 기록을 이 기기에 저장하지 못했습니다.": {"en": "The print history could not be saved on this device.", "th": "บันทึกประวัติการพิมพ์ในเครื่องนี้ไม่สำเร็จ"}
 };

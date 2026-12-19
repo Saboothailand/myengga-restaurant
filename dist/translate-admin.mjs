@@ -12,6 +12,19 @@ export function slipHtml(item){
  .input{font-size:11pt;line-height:1.5;border-bottom:2px solid #000;padding-bottom:3mm;margin-bottom:3mm}.output{font-size:14pt;line-height:1.6}
  </style></head><body>${block(item.input,'input')}${block(item.output,'output')}</body></html>`;
 }
+// The admin translator skips textareas (they hold user text), so their hints are set here.
+export function localizeInput(input,label,hint){
+ const apply=()=>{const t=window.MGAdminLanguage?.t||(s=>s);input.placeholder=t(hint);input.setAttribute('aria-label',t(label))};
+ const onLanguage=()=>{if(input.isConnected)apply();else document.removeEventListener('adminlanguagechange',onLanguage)};
+ apply();document.addEventListener('adminlanguagechange',onLanguage);
+}
+export function openSlip(html,notify){
+ const w=window.open('','_blank','width=420,height=640');
+ if(!w){notify('인쇄 창이 차단되었습니다. 팝업을 허용해 주세요.',true);return false}
+ w.document.write(html);w.document.close();
+ w.document.fonts.ready.then(()=>{w.focus();w.print()});
+ return true;
+}
 export async function mountTranslate({host,api,isCurrent}){
  const notify=(message,error)=>window.MGAdmin.notify(message,error);
  const state=await api(path);if(!isCurrent())return;
@@ -23,7 +36,7 @@ export async function mountTranslate({host,api,isCurrent}){
  const [fromLabel,from]=picker('입력 언어',true,'auto'),[toLabel,to]=picker('번역 언어',false,'th');
  const swap=button('언어 바꾸기',()=>{const typed=detectLanguage(input.value),current=from.value==='auto'?(typed==='auto'?'ko':typed):from.value;if(current===to.value)return;from.value=to.value;to.value=current;if(result){input.value=result.output;show(null)}});
  const bar=el('div','translate-bar');bar.append(fromLabel,swap,toLabel);
- const input=el('textarea');input.rows=6;input.maxLength=state.limits.text;input.placeholder='번역할 내용을 입력하세요';input.setAttribute('aria-label','번역할 내용');
+ const input=el('textarea');input.rows=6;input.maxLength=state.limits.text;localizeInput(input,'번역할 내용','번역할 내용을 입력하세요');
  const output=el('div','translate-output');output.setAttribute('data-admin-data','');output.setAttribute('aria-live','polite');
  const translate=button('번역',null,'primary'),voice=button('음성 입력'),speak=button('읽어 주기'),copy=button('복사'),print=button('80mm 인쇄'),clear=button('지우기',()=>{input.value='';show(null);input.focus()});
  const history=el('div','translate-history');
@@ -42,12 +55,7 @@ export async function mountTranslate({host,api,isCurrent}){
  });
  copy.onclick=run(copy,'복사 중…',async()=>{await navigator.clipboard.writeText(result.output);notify('복사했습니다.')});
  print.onclick=()=>printSlip(result);
- function printSlip(item){
-  const w=window.open('','_blank','width=420,height=640');
-  if(!w){notify('인쇄 창이 차단되었습니다. 팝업을 허용해 주세요.',true);return}
-  w.document.write(slipHtml(item));w.document.close();
-  w.document.fonts.ready.then(()=>{w.focus();w.print()});
- }
+ const printSlip=item=>openSlip(slipHtml(item),notify);
  voice.onclick=async()=>{
   if(recorder){recorder.stop();return}
   const spoken=from.value;if(spoken==='auto'){notify('말할 언어를 입력 언어에서 먼저 선택해 주세요.',true);return}

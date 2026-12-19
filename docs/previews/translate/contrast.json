@@ -1,8 +1,8 @@
 [
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "white",
-  "count": 39,
+  "count": 33,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -413,97 +413,7 @@
    },
    {
     "key": "small.muted",
-    "text": "한국어 → ไทย · 19/12/2026, 20:53",
-    "foreground": "rgb(81, 75, 64)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "13px",
-    "fontWeight": "400",
-    "ratio": 8.031,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "p",
-    "text": "고수 빼 주세요",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "16px",
-    "fontWeight": "400",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "p.translate-result",
-    "text": "[STUB] ไม่ใส่ผักชี และขอเผ็ดน้อย",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "16px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "button",
-    "text": "다시 열기",
-    "foreground": "rgb(41, 36, 27)",
-    "background": [
-     247,
-     243,
-     233
-    ],
-    "fontSize": "14px",
-    "fontWeight": "500",
-    "ratio": 13.91,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "button",
-    "text": "80mm 인쇄",
-    "foreground": "rgb(41, 36, 27)",
-    "background": [
-     247,
-     243,
-     233
-    ],
-    "fontSize": "14px",
-    "fontWeight": "500",
-    "ratio": 13.91,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "button.danger",
-    "text": "삭제",
-    "foreground": "rgb(172, 32, 32)",
-    "background": [
-     247,
-     243,
-     233
-    ],
-    "fontSize": "14px",
-    "fontWeight": "500",
-    "ratio": 6.356,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "small.muted",
-    "text": "한국어 → ไทย · 19/12/2026, 20:53",
+    "text": "한국어 → ไทย · 19/12/2026, 20:59",
     "foreground": "rgb(81, 75, 64)",
     "background": [
      246,
@@ -595,7 +505,377 @@
   "view": "translate"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
+  "theme": "white",
+  "count": 24,
+  "failures": [],
+  "exceptions": [],
+  "rows": [
+   {
+    "key": "span",
+    "text": "☰",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "24px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "사이트 보기 ↗",
+    "foreground": "rgb(118, 83, 34)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.929,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "주문받기 ↗",
+    "foreground": "rgb(118, 83, 34)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.929,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "캐시어 ↗",
+    "foreground": "rgb(118, 83, 34)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.929,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(52, 65, 49)",
+    "background": [
+     247,
+     248,
+     245
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 10.121,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "0",
+    "foreground": "rgb(52, 65, 49)",
+    "background": [
+     247,
+     248,
+     245
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 10.121,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select#admin-language",
+    "text": "[select control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "화이트",
+    "foreground": "rgb(21, 17, 10)",
+    "background": [
+     179,
+     139,
+     71
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 6.002,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "블랙",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h1#title",
+    "text": "문구 인쇄",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "25px",
+    "fontWeight": "650",
+    "ratio": 14.577,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "strong.admin-notice-label",
+    "text": "오픈·마감·위생",
+    "foreground": "rgb(61, 80, 62)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "ratio": 8.06,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "오픈 · 미완료",
+    "foreground": "rgb(98, 109, 92)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 5.042,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "마감 · 미완료",
+    "foreground": "rgb(98, 109, 92)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 5.042,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "위생 · 미완료",
+    "foreground": "rgb(98, 109, 92)",
+    "background": [
+     245,
+     247,
+     242
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 5.042,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "입력한 문구를 80mm 용지에 그대로 인쇄합니다. 인쇄 기록은 이 기기의 브라우저에만 남습니다.",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.031,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "textarea",
+    "text": "[textarea control]",
+    "foreground": "rgb(32, 30, 25)",
+    "background": [
+     255,
+     255,
+     255
+    ],
+    "fontSize": "17px",
+    "fontWeight": "500",
+    "ratio": 16.651,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.primary",
+    "text": "80mm 인쇄",
+    "foreground": "rgb(33, 27, 16)",
+    "background": [
+     230,
+     213,
+     180
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 11.833,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "지우기",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "최근 인쇄",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "small.muted",
+    "text": "19/12/2026, 20:59",
+    "foreground": "rgb(81, 75, 64)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 8.031,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.translate-result",
+    "text": "ห้ามเข้า 줄 1\nห้ามเข้า 줄 2\nห้ามเข้า 줄 3\nห้ามเข้า 줄 4\nห้ามเข้า 줄 5\nห้ามเข้า 줄 6\nห้ามเข้า 줄 7",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "다시 열기",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "80mm 인쇄",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭제",
+    "foreground": "rgb(172, 32, 32)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 6.356,
+    "required": 4.5,
+    "pass": true
+   }
+  ],
+  "view": "textprint"
+ },
+ {
+  "path": "/admin?section=textprint",
   "theme": "white",
   "count": 40,
   "failures": [],
@@ -1205,7 +1485,7 @@
   "view": "today"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "white",
   "count": 106,
   "failures": [],
@@ -2805,9 +3085,9 @@
   "view": "bookings"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "white",
-  "count": 74,
+  "count": 78,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -3472,7 +3752,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "채널",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3487,7 +3767,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "주문",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3502,7 +3782,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "매출",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3517,7 +3797,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "GP 수수료",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3532,7 +3812,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "예상 입금액",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3543,6 +3823,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    },
@@ -3562,7 +3857,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "기간",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3577,7 +3872,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "결제 주문",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3592,7 +3887,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "판매액",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3603,6 +3898,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    },
@@ -3622,7 +3932,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "방식",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3637,7 +3947,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "주문",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3652,7 +3962,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "금액",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -3663,6 +3973,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    },
@@ -3693,66 +4018,6 @@
     "fontSize": "14px",
     "fontWeight": "500",
     "ratio": 13.91,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "메뉴",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "수량",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "주문 건수",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "금액",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
     "required": 4.5,
     "pass": true
    },
@@ -3798,6 +4063,81 @@
     "fontSize": "14px",
     "fontWeight": "500",
     "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "메뉴",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "수량",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "주문 건수",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "금액",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    },
@@ -3925,9 +4265,9 @@
   "view": "sales"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "white",
-  "count": 61,
+  "count": 64,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -4577,7 +4917,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "분류",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -4592,7 +4932,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "공급가액 · VAT 제외",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -4607,8 +4947,8 @@
     "pass": true
    },
    {
-    "key": "th",
-    "text": "날짜",
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
     "foreground": "rgb(37, 35, 31)",
     "background": [
      246,
@@ -4616,83 +4956,8 @@
      243
     ],
     "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "분류",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "금액 THB",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "공급처",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "부가세 영수증 여부",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "메모",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    },
@@ -4712,6 +4977,111 @@
     "pass": true
    },
    {
+    "key": "th.admin-align-left",
+    "text": "날짜",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "분류",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "금액 THB",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "공급처",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "부가세 영수증 여부",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "메모",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
+    "required": 4.5,
+    "pass": true
+   },
+   {
     "key": "h2",
     "text": "메뉴별 수익성",
     "foreground": "rgb(37, 35, 31)",
@@ -4722,111 +5092,6 @@
     ],
     "fontSize": "21px",
     "fontWeight": "500",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "메뉴",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "판매 수량",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "공급가액 · VAT 제외",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "식자재 원가 · 이론",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "원가율 %",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "메뉴당 이익",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "분류",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
     "ratio": 14.577,
     "required": 4.5,
     "pass": true
@@ -4845,14 +5110,134 @@
     "ratio": 13.91,
     "required": 4.5,
     "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "메뉴",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "판매 수량",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "공급가액 · VAT 제외",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "식자재 원가 · 이론",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "원가율 %",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "메뉴당 이익",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "분류",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
+    "required": 4.5,
+    "pass": true
    }
   ],
   "view": "profit"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "white",
-  "count": 65,
+  "count": 71,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -5292,96 +5677,6 @@
     "pass": true
    },
    {
-    "key": "th",
-    "text": "재료",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "분류",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "이론 재고",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "최소 재고",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "공급처",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "재료 설정",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
     "key": "button",
     "text": "CSV · 재고·발주",
     "foreground": "rgb(41, 36, 27)",
@@ -5397,6 +5692,111 @@
     "pass": true
    },
    {
+    "key": "th.admin-align-left",
+    "text": "재료",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "분류",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "이론 재고",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "최소 재고",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "공급처",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "재료 설정",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
+    "required": 4.5,
+    "pass": true
+   },
+   {
     "key": "summary",
     "text": "공급처",
     "foreground": "rgb(37, 35, 31)",
@@ -5412,7 +5812,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "이름",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5427,7 +5827,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "전화",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5442,7 +5842,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "담당자",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5457,6 +5857,21 @@
     "pass": true
    },
    {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
+    "required": 4.5,
+    "pass": true
+   },
+   {
     "key": "summary",
     "text": "재고 원장",
     "foreground": "rgb(37, 35, 31)",
@@ -5467,81 +5882,6 @@
     ],
     "fontSize": "16px",
     "fontWeight": "400",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "날짜",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "재료",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "수량",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "금��� THB",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "사유",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
     "ratio": 14.577,
     "required": 4.5,
     "pass": true
@@ -5573,6 +5913,96 @@
     "fontSize": "14px",
     "fontWeight": "500",
     "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "날짜",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "재료",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "수량",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "금액 THB",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "사유",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    },
@@ -5637,7 +6067,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "재료",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5652,7 +6082,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "수량",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5663,6 +6093,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    },
@@ -5682,7 +6127,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "날짜",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5697,7 +6142,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "재료",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5712,7 +6157,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "차이",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5727,7 +6172,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "금액 THB",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5738,6 +6183,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    },
@@ -5757,7 +6217,22 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "button",
+    "text": "CSV · 재고 실사",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
     "text": "날짜",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5772,7 +6247,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "재료",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5787,7 +6262,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "차이",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5802,7 +6277,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "금액 THB",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -5817,17 +6292,17 @@
     "pass": true
    },
    {
-    "key": "button",
-    "text": "CSV · 재고 실사",
-    "foreground": "rgb(41, 36, 27)",
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
     "background": [
+     246,
      247,
-     243,
-     233
+     243
     ],
     "fontSize": "14px",
-    "fontWeight": "500",
-    "ratio": 13.91,
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    }
@@ -5835,9 +6310,9 @@
   "view": "inventory"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "white",
-  "count": 58,
+  "count": 60,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -6112,7 +6587,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "직원",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6127,7 +6602,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-14",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6142,7 +6617,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-15",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6157,7 +6632,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-16",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6172,7 +6647,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-17",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6187,7 +6662,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-18",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6202,7 +6677,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-19",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6217,7 +6692,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-20",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6228,6 +6703,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    },
@@ -6277,7 +6767,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "날짜",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6292,7 +6782,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "예상 인건비",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6307,7 +6797,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "지난 4주 같은 요일 평균 매출",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6322,7 +6812,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-14",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6337,7 +6827,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6352,7 +6842,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6367,7 +6857,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-15",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6382,7 +6872,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6397,7 +6887,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6412,7 +6902,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-16",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6427,7 +6917,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6442,7 +6932,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6457,7 +6947,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-17",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6472,7 +6962,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6487,7 +6977,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6502,7 +6992,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-18",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6517,7 +7007,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6532,7 +7022,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6547,7 +7037,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-19",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6562,7 +7052,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6577,7 +7067,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6592,7 +7082,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-20",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6607,7 +7097,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6622,7 +7112,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6652,7 +7142,22 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "button",
+    "text": "CSV",
+    "foreground": "rgb(41, 36, 27)",
+    "background": [
+     247,
+     243,
+     233
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 13.91,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
     "text": "직원",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6667,7 +7172,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "날짜",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6682,7 +7187,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-center",
     "text": "상태",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -6697,17 +7202,17 @@
     "pass": true
    },
    {
-    "key": "button",
-    "text": "CSV",
-    "foreground": "rgb(41, 36, 27)",
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
     "background": [
+     246,
      247,
-     243,
-     233
+     243
     ],
     "fontSize": "14px",
-    "fontWeight": "500",
-    "ratio": 13.91,
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    }
@@ -6715,9 +7220,9 @@
   "view": "workforce"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "white",
-  "count": 30,
+  "count": 31,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -7067,81 +7572,6 @@
     "pass": true
    },
    {
-    "key": "th",
-    "text": "날짜",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "직원",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "오픈·마감·위생",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "상태",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "메모 · 이상 시 조치",
-    "foreground": "rgb(37, 35, 31)",
-    "background": [
-     246,
-     247,
-     243
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 14.577,
-    "required": 4.5,
-    "pass": true
-   },
-   {
     "key": "button",
     "text": "CSV",
     "foreground": "rgb(41, 36, 27)",
@@ -7170,14 +7600,104 @@
     "ratio": 13.91,
     "required": 4.5,
     "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "날짜",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "직원",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "오픈·마감·위생",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-center",
+    "text": "상태",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "메모 · 이상 시 조치",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
+    "required": 4.5,
+    "pass": true
    }
   ],
   "view": "checklists"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "white",
-  "count": 40,
+  "count": 41,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -7527,7 +8047,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "층",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7542,7 +8062,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "테이블 수",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7557,7 +8077,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-center",
     "text": "관리",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7572,7 +8092,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "1층",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7587,7 +8107,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7617,7 +8137,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2층",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7632,7 +8152,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7677,7 +8197,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "층",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7692,7 +8212,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "테이블",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7707,7 +8227,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "방 · 붙임 · 연결 안내",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7722,7 +8242,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "사용",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7737,7 +8257,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "진행 중 주문",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7752,7 +8272,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "배치",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7767,7 +8287,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-center",
     "text": "관리",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -7780,14 +8300,29 @@
     "ratio": 14.577,
     "required": 4.5,
     "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
+    "required": 4.5,
+    "pass": true
    }
   ],
   "view": "tables"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "white",
-  "count": 37,
+  "count": 38,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -8107,7 +8642,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "사진",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8122,7 +8657,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "직원번호",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8137,7 +8672,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "직원 이름",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8152,7 +8687,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-center",
     "text": "재직 상태",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8167,7 +8702,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "주문 계정",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8182,7 +8717,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "HR password",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8197,7 +8732,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "역할",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8212,7 +8747,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "급여 유형",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8227,7 +8762,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "급여",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8242,7 +8777,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "근무시간",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8257,7 +8792,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "입사일",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8272,7 +8807,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-center",
     "text": "관리",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8287,7 +8822,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "퇴사일",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8302,7 +8837,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "계좌번호",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8317,7 +8852,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "워크퍼밋 만료일",
     "foreground": "rgb(37, 35, 31)",
     "background": [
@@ -8328,6 +8863,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 14.577,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(37, 35, 31)",
+    "background": [
+     246,
+     247,
+     243
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 6.613,
     "required": 4.5,
     "pass": true
    },
@@ -8350,7 +8900,7 @@
   "view": "employees"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "white",
   "count": 113,
   "failures": [],
@@ -10055,9 +10605,9 @@
   "view": "manuals"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "black",
-  "count": 45,
+  "count": 39,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -10468,7 +11018,7 @@
    },
    {
     "key": "small.muted",
-    "text": "한국어 → ไทย · 19/12/2026, 20:54",
+    "text": "한국어 → ไทย · 19/12/2026, 20:59",
     "foreground": "rgb(162, 150, 129)",
     "background": [
      12,
@@ -10558,97 +11108,7 @@
    },
    {
     "key": "small.muted",
-    "text": "한국어 → ไทย · 19/12/2026, 20:53",
-    "foreground": "rgb(162, 150, 129)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "13px",
-    "fontWeight": "400",
-    "ratio": 6.722,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "p",
-    "text": "고수 빼 주세요",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "16px",
-    "fontWeight": "400",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "p.translate-result",
-    "text": "[STUB] ไม่ใส่ผักชี และขอเผ็ดน้อย",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "16px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "button",
-    "text": "다시 열기",
-    "foreground": "rgb(234, 215, 180)",
-    "background": [
-     25,
-     22,
-     16
-    ],
-    "fontSize": "14px",
-    "fontWeight": "500",
-    "ratio": 12.786,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "button",
-    "text": "80mm 인쇄",
-    "foreground": "rgb(234, 215, 180)",
-    "background": [
-     25,
-     22,
-     16
-    ],
-    "fontSize": "14px",
-    "fontWeight": "500",
-    "ratio": 12.786,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "button.danger",
-    "text": "삭제",
-    "foreground": "rgb(255, 153, 153)",
-    "background": [
-     25,
-     22,
-     16
-    ],
-    "fontSize": "14px",
-    "fontWeight": "500",
-    "ratio": 8.825,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "small.muted",
-    "text": "한국어 → ไทย · 19/12/2026, 20:53",
+    "text": "한국어 → ไทย · 19/12/2026, 20:59",
     "foreground": "rgb(162, 150, 129)",
     "background": [
      12,
@@ -10740,7 +11200,377 @@
   "view": "translate"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
+  "theme": "black",
+  "count": 24,
+  "failures": [],
+  "exceptions": [],
+  "rows": [
+   {
+    "key": "span",
+    "text": "☰",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "24px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "사이트 보기 ↗",
+    "foreground": "rgb(216, 181, 117)",
+    "background": [
+     21,
+     24,
+     17
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.214,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "주문받기 ↗",
+    "foreground": "rgb(216, 181, 117)",
+    "background": [
+     21,
+     24,
+     17
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.214,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "a",
+    "text": "캐시어 ↗",
+    "foreground": "rgb(216, 181, 117)",
+    "background": [
+     21,
+     24,
+     17
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.214,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "input",
+    "text": "[input control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span",
+    "text": "0",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "select#admin-language",
+    "text": "[select control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "화이트",
+    "foreground": "rgb(233, 216, 183)",
+    "background": [
+     23,
+     20,
+     15
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 13.093,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "블랙",
+    "foreground": "rgb(23, 18, 10)",
+    "background": [
+     197,
+     163,
+     101
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 7.807,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h1#title",
+    "text": "문구 인쇄",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "25px",
+    "fontWeight": "650",
+    "ratio": 15.504,
+    "required": 3,
+    "pass": true
+   },
+   {
+    "key": "strong.admin-notice-label",
+    "text": "오픈·마감·위생",
+    "foreground": "rgb(213, 218, 203)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "ratio": 11.688,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "오픈 · 미완료",
+    "foreground": "rgb(194, 202, 182)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.86,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "마감 · 미완료",
+    "foreground": "rgb(194, 202, 182)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.86,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "span.admin-notice-state",
+    "text": "위생 · 미완료",
+    "foreground": "rgb(194, 202, 182)",
+    "background": [
+     28,
+     31,
+     25
+    ],
+    "fontSize": "11px",
+    "fontWeight": "500",
+    "ratio": 9.86,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.muted",
+    "text": "입력한 문구를 80mm 용지에 그대로 인쇄합니다. 인쇄 기록은 이 기기의 브라우저에만 남습니다.",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.722,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "textarea",
+    "text": "[textarea control]",
+    "foreground": "rgb(238, 229, 211)",
+    "background": [
+     9,
+     9,
+     9
+    ],
+    "fontSize": "17px",
+    "fontWeight": "500",
+    "ratio": 15.914,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.primary",
+    "text": "80mm 인쇄",
+    "foreground": "rgb(8, 8, 8)",
+    "background": [
+     197,
+     163,
+     101
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.393,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "지우기",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "h2",
+    "text": "최근 인쇄",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "21px",
+    "fontWeight": "500",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "small.muted",
+    "text": "19/12/2026, 20:59",
+    "foreground": "rgb(162, 150, 129)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 6.722,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "p.translate-result",
+    "text": "ห้ามเข้า 줄 1\nห้ามเข้า 줄 2\nห้ามเข้า 줄 3\nห้ามเข้า 줄 4\nห้ามเข้า 줄 5\nห้ามเข้า 줄 6\nห้ามเข้า 줄 7",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "다시 열기",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button",
+    "text": "80mm 인쇄",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "button.danger",
+    "text": "삭제",
+    "foreground": "rgb(255, 153, 153)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 8.825,
+    "required": 4.5,
+    "pass": true
+   }
+  ],
+  "view": "textprint"
+ },
+ {
+  "path": "/admin?section=textprint",
   "theme": "black",
   "count": 40,
   "failures": [],
@@ -11350,7 +12180,7 @@
   "view": "today"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "black",
   "count": 106,
   "failures": [],
@@ -12950,9 +13780,9 @@
   "view": "bookings"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "black",
-  "count": 74,
+  "count": 78,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -13617,7 +14447,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "채널",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13632,7 +14462,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "주문",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13647,7 +14477,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "매출",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13662,7 +14492,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "GP 수수료",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13677,7 +14507,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "예상 입금액",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13688,6 +14518,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    },
@@ -13707,7 +14552,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "기간",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13722,7 +14567,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "결제 주문",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13737,7 +14582,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "판매액",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13748,6 +14593,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    },
@@ -13767,7 +14627,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "방식",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13782,7 +14642,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "주문",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13797,7 +14657,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "금액",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -13808,6 +14668,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    },
@@ -13838,66 +14713,6 @@
     "fontSize": "14px",
     "fontWeight": "500",
     "ratio": 12.786,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "메뉴",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "수량",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "주문 건수",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "금액",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
     "required": 4.5,
     "pass": true
    },
@@ -13943,6 +14758,81 @@
     "fontSize": "14px",
     "fontWeight": "500",
     "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "메뉴",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "수량",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "주문 건수",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "금액",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    },
@@ -14070,9 +14960,9 @@
   "view": "sales"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "black",
-  "count": 61,
+  "count": 64,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -14722,7 +15612,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "분류",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -14737,7 +15627,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "공급가액 · VAT 제외",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -14752,8 +15642,8 @@
     "pass": true
    },
    {
-    "key": "th",
-    "text": "날짜",
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
     "foreground": "rgb(238, 228, 208)",
     "background": [
      12,
@@ -14761,83 +15651,8 @@
      12
     ],
     "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "분류",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "금액 THB",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "공급처",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "부가세 영수증 여부",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "메모",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    },
@@ -14857,6 +15672,111 @@
     "pass": true
    },
    {
+    "key": "th.admin-align-left",
+    "text": "날짜",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "분류",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "금액 THB",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "공급처",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "부가세 영수증 여부",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "메모",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
+    "required": 4.5,
+    "pass": true
+   },
+   {
     "key": "h2",
     "text": "메뉴별 수익성",
     "foreground": "rgb(238, 228, 208)",
@@ -14867,111 +15787,6 @@
     ],
     "fontSize": "21px",
     "fontWeight": "500",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "메뉴",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "판매 수량",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "공급가액 · VAT 제외",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "식자재 원가 · 이론",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "원가율 %",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "메뉴당 이익",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "분류",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
     "ratio": 15.504,
     "required": 4.5,
     "pass": true
@@ -14990,14 +15805,134 @@
     "ratio": 12.786,
     "required": 4.5,
     "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "메뉴",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "판매 수량",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "공급가액 · VAT 제외",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "식자재 원가 · 이론",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "원가율 %",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "메뉴당 이익",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "분류",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
+    "required": 4.5,
+    "pass": true
    }
   ],
   "view": "profit"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "black",
-  "count": 65,
+  "count": 71,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -15437,96 +16372,6 @@
     "pass": true
    },
    {
-    "key": "th",
-    "text": "재료",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "분류",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "이론 재고",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "최소 재고",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "공급처",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "재료 설정",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
     "key": "button",
     "text": "CSV · 재고·발주",
     "foreground": "rgb(234, 215, 180)",
@@ -15542,6 +16387,111 @@
     "pass": true
    },
    {
+    "key": "th.admin-align-left",
+    "text": "재료",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "분류",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "이론 재고",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "최소 재고",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "공급처",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "재료 설정",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
+    "required": 4.5,
+    "pass": true
+   },
+   {
     "key": "summary",
     "text": "공급처",
     "foreground": "rgb(238, 228, 208)",
@@ -15557,7 +16507,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "이름",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15572,7 +16522,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "전화",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15587,7 +16537,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "담당자",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15602,6 +16552,21 @@
     "pass": true
    },
    {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
+    "required": 4.5,
+    "pass": true
+   },
+   {
     "key": "summary",
     "text": "재고 원장",
     "foreground": "rgb(238, 228, 208)",
@@ -15612,81 +16577,6 @@
     ],
     "fontSize": "16px",
     "fontWeight": "400",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "날짜",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "재료",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "수량",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "금액 THB",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "사유",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
     "ratio": 15.504,
     "required": 4.5,
     "pass": true
@@ -15718,6 +16608,96 @@
     "fontSize": "14px",
     "fontWeight": "500",
     "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "날짜",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "재료",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "수량",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-right",
+    "text": "금액 THB",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "사유",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    },
@@ -15782,7 +16762,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "재료",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15797,7 +16777,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "수량",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15808,6 +16788,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    },
@@ -15827,7 +16822,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "날짜",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15842,7 +16837,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "재료",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15857,7 +16852,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "차이",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15872,7 +16867,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "금액 THB",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15883,6 +16878,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    },
@@ -15902,7 +16912,22 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "button",
+    "text": "CSV · 재고 실사",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
     "text": "날짜",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15917,7 +16942,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "재료",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15932,7 +16957,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "차이",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15947,7 +16972,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "금액 THB",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -15962,17 +16987,17 @@
     "pass": true
    },
    {
-    "key": "button",
-    "text": "CSV · 재고 실사",
-    "foreground": "rgb(234, 215, 180)",
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
     "background": [
-     25,
-     22,
-     16
+     12,
+     12,
+     12
     ],
     "fontSize": "14px",
-    "fontWeight": "500",
-    "ratio": 12.786,
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    }
@@ -15980,9 +17005,9 @@
   "view": "inventory"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "black",
-  "count": 58,
+  "count": 60,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -16257,7 +17282,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "직원",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16272,7 +17297,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-14",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16287,7 +17312,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-15",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16302,7 +17327,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-16",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16317,7 +17342,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-17",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16332,7 +17357,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-18",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16347,7 +17372,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-19",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16362,7 +17387,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "2026-12-20",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16373,6 +17398,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    },
@@ -16422,7 +17462,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "날짜",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16437,7 +17477,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "예상 인건비",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16452,7 +17492,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "지난 4주 같은 요일 평균 매출",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16467,7 +17507,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-14",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16482,7 +17522,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16497,7 +17537,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16512,7 +17552,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-15",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16527,7 +17567,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16542,7 +17582,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16557,7 +17597,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-16",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16572,7 +17612,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16587,7 +17627,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16602,7 +17642,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-17",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16617,7 +17657,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16632,7 +17672,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16647,7 +17687,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-18",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16662,7 +17702,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16677,7 +17717,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16692,7 +17732,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-19",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16707,7 +17747,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16722,7 +17762,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16737,7 +17777,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2026-12-20",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16752,7 +17792,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16767,7 +17807,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0.00 ฿",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16797,7 +17837,22 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "button",
+    "text": "CSV",
+    "foreground": "rgb(234, 215, 180)",
+    "background": [
+     25,
+     22,
+     16
+    ],
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 12.786,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
     "text": "직원",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16812,7 +17867,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "날짜",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16827,7 +17882,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-center",
     "text": "상태",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -16842,17 +17897,17 @@
     "pass": true
    },
    {
-    "key": "button",
-    "text": "CSV",
-    "foreground": "rgb(234, 215, 180)",
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
     "background": [
-     25,
-     22,
-     16
+     12,
+     12,
+     12
     ],
     "fontSize": "14px",
-    "fontWeight": "500",
-    "ratio": 12.786,
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    }
@@ -16860,9 +17915,9 @@
   "view": "workforce"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "black",
-  "count": 30,
+  "count": 31,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -17212,81 +18267,6 @@
     "pass": true
    },
    {
-    "key": "th",
-    "text": "날짜",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "직원",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "오픈·마감·위생",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "상태",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
-    "key": "th",
-    "text": "메모 · 이상 시 조치",
-    "foreground": "rgb(238, 228, 208)",
-    "background": [
-     12,
-     12,
-     12
-    ],
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "ratio": 15.504,
-    "required": 4.5,
-    "pass": true
-   },
-   {
     "key": "button",
     "text": "CSV",
     "foreground": "rgb(234, 215, 180)",
@@ -17315,14 +18295,104 @@
     "ratio": 12.786,
     "required": 4.5,
     "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "날짜",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "직원",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "오픈·마감·위생",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-center",
+    "text": "상태",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "th.admin-align-left",
+    "text": "메모 · 이상 시 조치",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
+    "required": 4.5,
+    "pass": true
    }
   ],
   "view": "checklists"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "black",
-  "count": 40,
+  "count": 41,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -17672,7 +18742,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "층",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17687,7 +18757,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-right",
     "text": "테이블 수",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17702,7 +18772,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-center",
     "text": "관리",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17717,7 +18787,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "1층",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17732,7 +18802,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17762,7 +18832,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-left",
     "text": "2층",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17777,7 +18847,7 @@
     "pass": true
    },
    {
-    "key": "td",
+    "key": "td.admin-align-right",
     "text": "0",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17822,7 +18892,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "층",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17837,7 +18907,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "테이블",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17852,7 +18922,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "방 · 붙임 · 연결 안내",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17867,7 +18937,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "사용",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17882,7 +18952,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "진행 중 주문",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17897,7 +18967,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "배치",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17912,7 +18982,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-center",
     "text": "관리",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -17925,14 +18995,29 @@
     "ratio": 15.504,
     "required": 4.5,
     "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
+    "required": 4.5,
+    "pass": true
    }
   ],
   "view": "tables"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "black",
-  "count": 37,
+  "count": 38,
   "failures": [],
   "exceptions": [],
   "rows": [
@@ -18252,7 +19337,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "사진",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18267,7 +19352,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "직원번호",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18282,7 +19367,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "직원 이름",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18297,7 +19382,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-center",
     "text": "재직 상태",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18312,7 +19397,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "주문 계정",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18327,7 +19412,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "HR password",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18342,7 +19427,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "역할",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18357,7 +19442,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "급여 유형",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18372,7 +19457,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "급여",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18387,7 +19472,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "근무시간",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18402,7 +19487,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "입사일",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18417,7 +19502,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-center",
     "text": "관리",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18432,7 +19517,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "퇴사일",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18447,7 +19532,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "계좌번호",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18462,7 +19547,7 @@
     "pass": true
    },
    {
-    "key": "th",
+    "key": "th.admin-align-left",
     "text": "워크퍼밋 만료일",
     "foreground": "rgb(238, 228, 208)",
     "background": [
@@ -18473,6 +19558,21 @@
     "fontSize": "14px",
     "fontWeight": "700",
     "ratio": 15.504,
+    "required": 4.5,
+    "pass": true
+   },
+   {
+    "key": "td.admin-empty",
+    "text": "자료가 없습니다",
+    "foreground": "rgb(238, 228, 208)",
+    "background": [
+     12,
+     12,
+     12
+    ],
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "ratio": 8.879,
     "required": 4.5,
     "pass": true
    },
@@ -18495,7 +19595,7 @@
   "view": "employees"
  },
  {
-  "path": "/admin?section=translate",
+  "path": "/admin?section=textprint",
   "theme": "black",
   "count": 108,
   "failures": [],

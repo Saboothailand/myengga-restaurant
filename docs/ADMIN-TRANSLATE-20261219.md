@@ -1,6 +1,6 @@
-# 관리자 번역 · 2026-12-19
+# 관리자 번역 · 문구 인쇄 · 2026-12-19
 
-M31 ERP의 Translate 기능을 명가 관리자에 옮겼다. 새 DB·R2·Worker는 만들지 않는다. **아직 배포하지 않았다.**
+M31 ERP의 Translate와 Print(`factory/text-print`) 기능을 명가 관리자에 옮겼다. 새 DB·R2·Worker는 만들지 않는다. **아직 배포하지 않았다.**
 
 ## 기능 (관리자 → 주문 관리 → 번역)
 
@@ -10,12 +10,19 @@ M31 ERP의 Translate 기능을 명가 관리자에 옮겼다. 새 DB·R2·Worker
 - ERP의 언어쌍 관리 화면은 옮기지 않았다. 입력/번역 언어를 바로 고르는 방식으로 대신한다.
 - ERP의 회사 용어 검색(GMP 문서)은 명가와 관련이 없어 제외했다.
 
+## 문구 인쇄 (관리자 → 주문 관리 → 문구 인쇄)
+
+- 입력한 글을 80mm 용지에 그대로 인쇄한다. 용지 길이는 내용에 맞춰 늘어난다. Ctrl/⌘+Enter로도 인쇄한다.
+- 최근 100건을 다시 열기·재인쇄·삭제할 수 있다. ERP와 같이 **그 기기의 브라우저에만** 저장하며 DB와 백업에는 들어가지 않는다.
+- AI를 쓰지 않으므로 Gemini 키 없이 동작한다.
+
 ## 구조
 
 | 파일 | 역할 |
 |---|---|
 | `server/translate.mjs` | `/api/admin/translate`. 관리자 세션 필요, 10분에 60회 제한 |
 | `dist/translate-admin.mjs`, `.css` | 화면 |
+| `dist/text-print-admin.mjs` | 문구 인쇄 화면과 브라우저 기록 |
 | `dist/translate-audio.mjs`, `translate-languages.mjs`, `translate-words.mjs` | 음성 변환, 언어 목록, 관리자 문구(KO/EN/TH) |
 
 - 기록: 기존 `pos_records`의 `kind='translation'`. 마이그레이션 없음. 삭제는 소프트 삭제이며 암호화 백업에 포함된다. 백업 화면의 복원 대상에는 넣지 않았다.
@@ -33,6 +40,6 @@ M31 ERP의 Translate 기능을 명가 관리자에 옮겼다. 새 DB·R2·Worker
 
 ## 확인 범위
 
-- 로컬 브라우저: 번역, 기록, 삭제, 언어 바꾸기, 녹음→인식, 읽어 주기 호출, KO/EN/TH 문구, 390px 화면.
-- 색 대비: 관리자 10개 화면과 번역 화면을 화이트·블랙 22조합으로 다시 측정, 기준 미달 0 (`docs/previews/translate/contrast.json`).
+- 로컬 브라우저: 번역, 기록, 삭제, 언어 바꾸기, 녹음→인식, 읽어 주기 호출, KO/EN/TH 문구, 390px 화면. 문구 인쇄는 빈 입력·짧은 글·12줄 글·재인쇄·팝업 차단·삭제.
+- 색 대비: 관리자 10개 화면과 번역·문구 인쇄 화면을 화이트·블랙 24조합으로 다시 측정, 기준 미달 0 (`docs/previews/translate/contrast.json`).
 - **Gemini 응답은 로컬 대역으로 확인했다.** 실제 번역 품질, 실제 음성, 실물 마이크, 실물 80mm 출력은 확인하지 않았다.
