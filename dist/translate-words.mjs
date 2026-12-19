@@ -11,6 +11,7 @@ export const translateWords={
  "복사": {"en": "Copy", "th": "คัดลอก"},
  "복사 중…": {"en": "Copying…", "th": "กำลังคัดลอก…"},
  "복사했습니다.": {"en": "Copied.", "th": "คัดลอกแล้ว"},
+ "72mm 인쇄": {"en": "Print 72mm", "th": "พิมพ์ 72 มม."},
  "80mm 인쇄": {"en": "Print 80mm", "th": "พิมพ์ 80 มม."},
  "지우기": {"en": "Clear", "th": "ล้าง"},
  "최근 번역": {"en": "Recent translations", "th": "การแปลล่าสุด"},

@@ -34,13 +34,13 @@ export function mountTextPrint({host,storage}){
    const card=el('article','translate-item'),text=el('div');text.setAttribute('data-admin-data','');
    text.append(el('small','muted',new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',dateStyle:'short',timeStyle:'short'}).format(new Date(row.at))),el('p','translate-result',row.text));
    const actions=el('div','actions');
-   actions.append(button('다시 열기',()=>{input.value=row.text;input.scrollIntoView({block:'center'})}),button('80mm 인쇄',()=>printText(row.text)),
+   actions.append(button('다시 열기',()=>{input.value=row.text;input.scrollIntoView({block:'center'})}),button('72mm 인쇄',()=>printText(row.text)),
     button('삭제',async()=>{if(!await window.MGAdmin.confirm('이 인쇄 기록을 삭제하시겠습니까?',{danger:true}))return;if(forget(storage,row.text))notify('인쇄 기록을 삭제했습니다.');else notify('인쇄 기록을 이 기기에 저장하지 못했습니다.',true);draw()},'danger'));
    card.append(text,actions);history.append(card);
   }
  }
- const actions=el('div','actions');actions.append(button('80mm 인쇄',()=>printText(input.value),'primary'),button('지우기',()=>{input.value='';input.focus()}));
+ const actions=el('div','actions');actions.append(button('72mm 인쇄',()=>printText(input.value),'primary'),button('지우기',()=>{input.value='';input.focus()}));
  const box=el('div','translate-desk text-print-desk');
- box.append(el('p','muted','입력한 문구를 80mm 용지에 그대로 인쇄합니다. 인쇄 기록은 이 기기의 브라우저에만 남습니다.'),input,actions,history);
+ box.append(input,actions,history);
  draw();host.replaceChildren(box);
 }
