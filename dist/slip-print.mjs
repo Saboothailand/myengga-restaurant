@@ -1,3 +1,4 @@
+import {readPosPrinterConnection,openPosPrinterSlip} from './pos-printer-client.mjs?v=20261220-pos-bridge-1';
 import {printFonts} from './kitchen-ticket.mjs';
 // Browser-local raster printing: keep the selected Windows queue/port untouched.
 // A print request is not proof that the spooler or physical printer completed it.
@@ -42,6 +43,7 @@ export async function rasterizeSlip(doc){
  return {rowCount,widthMm:72};
 }
 export function openRasterSlip(html,notify){
+ const connection=readPosPrinterConnection();if(connection)return openPosPrinterSlip(html,notify,rasterizeSlip,connection);
  // One click, one native print dialog; never create a visible about:blank window.
  const frame=document.createElement('iframe');frame.title='Print preparation';frame.style.cssText='position:fixed;left:-10000px;top:0;width:80mm;height:1px;border:0';document.body.append(frame);
  let cleanupTimer;const cleanup=()=>{clearTimeout(cleanupTimer);frame.remove()};

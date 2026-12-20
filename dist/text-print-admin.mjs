@@ -1,6 +1,7 @@
-import {slipPageCss} from './slip-print.mjs';
+import {mountPosPrinterConnection} from './pos-printer-client.mjs?v=20261220-pos-bridge-1';
+import {slipPageCss} from './slip-print.mjs?v=20261220-pos-bridge-1';
 import {escapeHtml,printFontCss} from './kitchen-ticket.mjs';
-import {openSlip,localizeInput} from './translate-admin.mjs';
+import {openSlip,localizeInput} from './translate-admin.mjs?v=20261220-pos-bridge-1';
 // Like the ERP page, history stays in this browser: these are throwaway notes, not shop records.
 const key='myeongga-text-print-history',limit=100,maxLength=3000;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -43,5 +44,6 @@ export function mountTextPrint({host,storage}){
  const actions=el('div','actions');actions.append(button('인쇄하기',()=>printText(input.value),'primary'),button('지우기',()=>{input.value='';input.focus()}));
  const box=el('div','translate-desk text-print-desk');
  box.append(input,actions,history);
+ const connection=el('div','pos-print-connection');box.append(connection);mountPosPrinterConnection(connection,notify);
  draw();host.replaceChildren(box);
 }

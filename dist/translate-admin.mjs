@@ -1,4 +1,5 @@
-import {openRasterSlip,slipPageCss} from './slip-print.mjs';
+import {mountPosPrinterConnection} from './pos-printer-client.mjs?v=20261220-pos-bridge-1';
+import {openRasterSlip,slipPageCss} from './slip-print.mjs?v=20261220-pos-bridge-1';
 import {translateLanguages,languageLabel,pairCode,pairLanguages,pairLabel} from './translate-languages.mjs';
 import {playable,recordingToWav,toBase64,recordingProgress,recordingTime} from './translate-audio.mjs';
 import {escapeHtml,printFontCss} from './kitchen-ticket.mjs';
@@ -144,5 +145,6 @@ export async function mountTranslate({host,api,isCurrent}){
   const notice=el('p','translate-notice');notice.append(el('span',null,'번역을 쓰려면 관리자 사이트 설정에서 Gemini API 키를 등록해 주세요.'),' ',link);actions.after(notice);translate.disabled=voice.disabled=speak.disabled=true;
  }
  box.append(pairBar,desk,manage,manageToggle,help,history);
- show(null);draw(state.items);drawPairs();host.replaceChildren(box);
+ const connection=el('div','pos-print-connection');box.append(connection);
+ show(null);draw(state.items);drawPairs();host.replaceChildren(box);mountPosPrinterConnection(connection,notify);
 }
