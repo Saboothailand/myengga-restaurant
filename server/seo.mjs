@@ -71,7 +71,7 @@ if(kind==='menu'){
 }
 if(article)html=html.replace(/<div class="news-intro">[\s\S]*?<\/div>/,'');
 html=html.replace('<dl class="contact-messengers" data-contact-ids></dl>','<dl class="contact-messengers" data-contact-ids>'+[['kakaoId','KakaoTalk'],['lineId','LINE']].filter(([k])=>site.settings[k]).map(([k,label])=>'<div><dt>'+label+'</dt><dd>'+escape(site.settings[k])+'</dd></div>').join('')+'</dl>');
-if(kind==='contact'){const section=html.match(/<section class="visit-new section-pad"[\s\S]*?<\/section>/)?.[0]||'';html=html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,'<main class="contact-page">'+section.replace(/<h2>([\s\S]*?)<\/h2>/,'<h1>$1</h1>')+'</main>')}
+if(kind==='contact'){const section=html.match(/<section class="visit-new section-pad"[\s\S]*?<\/section>/)?.[0]||'';html=html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,'<main id="main" class="contact-page">'+section.replace(/<h2>([\s\S]*?)<\/h2>/,'<h1>$1</h1>')+'</main>')}
 if(kind==='terms'){html=html.replace(/<article lang="(ko|th|en)"(?: hidden)?>([\s\S]*?)<\/article>/g,(_,code,body)=>code===l?'<article lang="'+code+'">'+body+'</article>':'');html=html.replace('href="/ko"','href="/'+l+'"').replace(/<a href="\/ko\/privacy">[\s\S]*?<\/a>/,'<a href="/'+l+'/privacy">'+({ko:'개인정보 처리방침',th:'นโยบายความเป็นส่วนตัว',en:'Privacy Policy'})[l]+'</a>')}
 html=html.replace(/(<a[^>]*data-booking-privacy[^>]*href=")[^"]+("[^>]*>)[\s\S]*?<\/a>/g,(_,a,b)=>a+'/'+l+'/privacy'+b+({ko:'개인정보 처리방침',th:'นโยบายความเป็นส่วนตัว',en:'Privacy Policy'})[l]+'</a>');
 if(kind==='privacy'){html=html.replace(/<article data-language="(ko|th|en)"(?: hidden)?>([\s\S]*?)<\/article>/g,(_,code,body)=>code===l?'<article data-language="'+code+'">'+body+'<p>'+escape(customerPrivacy[l])+'</p></article>':'')}
