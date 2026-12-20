@@ -1,5 +1,5 @@
 {
-  "version": "20261220-signature-original-layout",
+  "version": "20261220-original-beef-photos",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "c615f02862459818016532e050ba93d7ebe0a9e74c4eea7a2941f991be9a9e94",
-  "bytes": 23443320,
+  "pdfSha256": "0235ebf41c13c32b624aea256c1c7ff91768a164c08d29c3f0afaa4941e4f571",
+  "bytes": 25185370,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -127,7 +127,7 @@
         "number": 5,
         "id": "saenggalbi-signature",
         "layout": "A",
-        "image": "/assets/menu-book-20261220-vessels/page-add-02.jpg",
+        "image": "/assets/menu-book-20261220-original-photos/page-05.jpg",
         "label": {
           "ko": "생갈비",
           "en": "Fresh Beef Short Rib",
@@ -303,7 +303,7 @@
           "en": "Fresh Beef Short Rib",
           "th": "ซี่โครงเนื้อไม่หมัก"
         },
-        "image": "/assets/menu-book-20261220-vessels/page-add-02.jpg"
+        "image": "/assets/menu-book-20261220-original-photos/page-05.jpg"
       },
       {
         "number": 6,
@@ -313,7 +313,7 @@
           "en": "Beef",
           "th": "เนื้อวัว"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg"
+        "image": "/assets/menu-book-20261220-original-photos/page-06.jpg"
       },
       {
         "number": 7,
@@ -683,14 +683,14 @@
   "publication": {
     "status": "published",
     "authorizedOn": "2026-12-20",
-    "approval": "이곳의 메뉴를 두번째 것처럼",
+    "approval": "이게 실제 사진이야 해당 메뉴 사진 바꿔주고 배포해 / 생갈비는 2번으로 통일",
     "pending": [
       "점심 시간",
       "불고기 한상 구성(공깃밥 또는 물냉면)",
       "불고기 한상 세트 가격",
       "점심특선 실제 운영 여부"
     ],
-    "source": "Page 17 matches the existing numbered menu; black cover first retained"
+    "source": "Owner-supplied original ribeye and short-rib photographs"
   },
   "signatureLayoutEdition": {
     "baseCommit": "a31c521",
@@ -725,5 +725,43 @@
     "recommendations": {
       "갈비찜": 1
     }
+  },
+  "originalPhotoEdition": {
+    "baseCommit": "d15d0e9",
+    "pages": [
+      5,
+      6
+    ],
+    "unchangedPages": 24,
+    "previews": [
+      {
+        "page": 5,
+        "sourceImage": "/assets/menu-book-20261220-vessels/page-add-02.jpg",
+        "image": "/assets/menu-book-20261220-original-photos/page-05.jpg",
+        "sha256": "aa59e75bdb80e503fa483da0fafa5674de32aa8ae00fee5a73605cf653197abc"
+      },
+      {
+        "page": 6,
+        "sourceImage": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg",
+        "image": "/assets/menu-book-20261220-original-photos/page-06.jpg",
+        "sha256": "6c708f652d77885030dd5272dd6ded02cdc7b87b332e1134baec29140043b248"
+      }
+    ],
+    "photos": [
+      {
+        "number": "1",
+        "name": "등심",
+        "attachment": 1,
+        "image": "assets/menu-originals-20261220/beef-01-original.jpg"
+      },
+      {
+        "number": "2",
+        "name": "생갈비",
+        "attachment": 2,
+        "image": "assets/menu-originals-20261220/beef-02-original.jpg"
+      }
+    ],
+    "pricesAndOrderPreserved": true,
+    "attributionRetained": true
   }
 }

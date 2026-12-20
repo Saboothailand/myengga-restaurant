@@ -190,5 +190,21 @@
     "license": "Generated image",
     "source": "Previously created Myeongga campaign 02 reference v2 artwork",
     "changes": "Reused the existing approved campaign artwork without editing or cropping. Promotional artwork, not a documentary restaurant photograph."
+  },
+  {
+    "file": "menu-originals-20261220/beef-01-original.jpg",
+    "title": "등심 · 사용자 제공 실제 사진",
+    "artist": "Sany Kang (visible original watermark)",
+    "license": "원문 저작권자 권리 유지 · 사용자 제공",
+    "source": "Owner-supplied attachment 1 · 2026-12-20",
+    "changes": "Original JPEG preserved byte-for-byte; no generation, retouching or attribution removal. Full photo contained in menu layout."
+  },
+  {
+    "file": "menu-originals-20261220/beef-02-original.jpg",
+    "title": "생갈비 · 사용자 제공 실제 사진",
+    "artist": "Sany Kang (visible original watermark)",
+    "license": "원문 저작권자 권리 유지 · 사용자 제공",
+    "source": "Owner-supplied attachment 2 · 2026-12-20",
+    "changes": "Original JPEG preserved byte-for-byte; no generation, retouching or attribution removal. Full photo contained in menu layout."
   }
 ]

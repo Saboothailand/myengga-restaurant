@@ -1,3 +1,4 @@
+import {withSignatureLayout} from './test-support/menu-layout-edition.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -13,7 +14,8 @@ test('sample additions preserve all original fifteen PDF pages, photos, page ord
  const config=await json('dist/menu-book-config.json'),release=await json('dist/menu-book-release.json'),baseline=await json('design/menu-additions-20261220/base-page-fingerprints.json'),pdf=await PDFDocument.load(await readFile('dist/downloads/Myeongga_Menu_15Pages.pdf'));
  assert.equal(pdf.getPageCount(),26);assert.equal(config.pages.length,27);assert.equal(config.pages.at(-1).booking_form,true);assert.equal(config.pages.at(-1).image_url,'/assets/menu-book-reservations-20261209.jpg');
  const order=release.collectedEdition?.pages.map(p=>p.sourcePage)||Array.from({length:26},(_,i)=>i+1),fingerprints=pageFingerprints(pdf,26);let previous=-1;
- for(let i=0;i<15;i++){const index=order.indexOf(i+1);assert.ok(index>previous);previous=index;assert.match(config.pages[index].image_url,/^\/assets\/menu-book-20261220-no-pronunciation\//);assert.deepEqual(fingerprints[index],baseline.pages[i])}
+ const oldPages=Array(26).fill(null);baseline.pages.forEach((p,i)=>{oldPages[order.indexOf(i+1)]=p});const expected=await withSignatureLayout(oldPages,release);
+ for(let i=0;i<15;i++){const index=order.indexOf(i+1);assert.ok(index>previous);previous=index;const preview=release.originalPhotoEdition?.previews.find(p=>p.page===index+1);assert.match(preview?.sourceImage||config.pages[index].image_url,/^\/assets\/menu-book-20261220-no-pronunciation\//);assert.deepEqual(fingerprints[index],expected[index])}
  for(let i=0;i<11;i++){const entry=release.additions.pages.find(p=>p.id===additions[i].id),index=config.pages.findIndex(p=>p.image_url===entry.image),p=config.pages[index];assert.equal(p.sort_order,index+1);assert.deepEqual(p.label,{ko:additions[i].ko,en:additions[i].en,th:additions[i].th});const image=await readFile('dist'+p.image_url);assert.equal(image.readUInt16BE(0),0xffd8)}
  assert.equal(release.additions.baseCommit,'b0ad020');assert.equal(release.additions.status,'published - owner confirmation placeholders retained');
 });

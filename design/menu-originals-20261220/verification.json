@@ -1,0 +1,87 @@
+{
+  "baseCommit": "d15d0e9",
+  "pages": [
+    5,
+    6
+  ],
+  "unchangedPages": 24,
+  "previews": [
+    {
+      "page": 5,
+      "sourceImage": "/assets/menu-book-20261220-vessels/page-add-02.jpg",
+      "image": "/assets/menu-book-20261220-original-photos/page-05.jpg",
+      "sha256": "aa59e75bdb80e503fa483da0fafa5674de32aa8ae00fee5a73605cf653197abc"
+    },
+    {
+      "page": 6,
+      "sourceImage": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg",
+      "image": "/assets/menu-book-20261220-original-photos/page-06.jpg",
+      "sha256": "6c708f652d77885030dd5272dd6ded02cdc7b87b332e1134baec29140043b248"
+    }
+  ],
+  "photos": [
+    {
+      "number": "1",
+      "name": "등심",
+      "attachment": 1,
+      "image": "assets/menu-originals-20261220/beef-01-original.jpg"
+    },
+    {
+      "number": "2",
+      "name": "생갈비",
+      "attachment": 2,
+      "image": "assets/menu-originals-20261220/beef-02-original.jpg"
+    }
+  ],
+  "pricesAndOrderPreserved": true,
+  "attributionRetained": true,
+  "pdfPath": "output/pdf/명가_메뉴북_실제고기사진_26쪽.pdf",
+  "pdfSha256": "0235ebf41c13c32b624aea256c1c7ff91768a164c08d29c3f0afaa4941e4f571",
+  "pdfBytes": 25185370,
+  "pdfPages": 26,
+  "onlinePages": 27,
+  "placements": [
+    {
+      "page": 6,
+      "number": "1",
+      "name": "등심",
+      "image": "assets/menu-originals-20261220/beef-01-original.jpg",
+      "sourceSha256": "cfcf13bd646f70b0e8d0a7fa25432055c646683d355ed466603dfee2d48a898f",
+      "fullPhotoContained": true,
+      "attributionClearOfBadge": true,
+      "box": {
+        "x": 91,
+        "y": 435,
+        "w": 560,
+        "h": 360
+      },
+      "photo": {
+        "x": 93,
+        "y": 456.7676470588235,
+        "w": 474,
+        "h": 316.4647058823529
+      }
+    },
+    {
+      "page": 6,
+      "number": "2",
+      "name": "생갈비",
+      "image": "assets/menu-originals-20261220/beef-02-original.jpg",
+      "sourceSha256": "136b0e3f3ea28cf773f78d37aaffc7c98b181c7607ca743202ae2faef0ec1161",
+      "fullPhotoContained": true,
+      "attributionClearOfBadge": true,
+      "box": {
+        "x": 91,
+        "y": 815,
+        "w": 560,
+        "h": 360
+      },
+      "photo": {
+        "x": 107.5,
+        "y": 817,
+        "w": 445,
+        "h": 356
+      }
+    }
+  ]
+}

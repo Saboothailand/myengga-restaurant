@@ -3,8 +3,13 @@ import assert from 'node:assert/strict';
 import {PDFDocument} from 'pdf-lib';
 import {pageFingerprints} from '../design/menu-additions-20261220/preservation.mjs';
 export async function withSignatureLayout(pages,release){
- const edition=release.signatureLayoutEdition;if(!edition)return pages;
- assert.equal(edition.page,17);assert.equal(edition.pagePdf,'design/menu-signature-layout-20261220/page-17.pdf');
- const page=await PDFDocument.load(await readFile(edition.pagePdf));assert.equal(page.getPageCount(),1);
- const expected=[...pages];expected[16]=pageFingerprints(page,1)[0];return expected;
+ const expected=[...pages],edition=release.signatureLayoutEdition;
+ if(edition){assert.equal(edition.page,17);assert.equal(edition.pagePdf,'design/menu-signature-layout-20261220/page-17.pdf');
+  const page=await PDFDocument.load(await readFile(edition.pagePdf));assert.equal(page.getPageCount(),1);expected[16]=pageFingerprints(page,1)[0];}
+ if(release.originalPhotoEdition){
+  assert.deepEqual(release.originalPhotoEdition.pages,[5,6]);assert.equal(release.originalPhotoEdition.unchangedPages,24);
+  for(const n of [5,6]){const page=await PDFDocument.load(await readFile('design/menu-originals-20261220/page-'+String(n).padStart(2,'0')+'.pdf'));assert.equal(page.getPageCount(),1);expected[n-1]=pageFingerprints(page,1)[0];}
+ }
+ return expected;
 }
+export const originalPhotoPreview=(image,release)=>release.originalPhotoEdition?.previews.find(p=>p.sourceImage===image)?.image||image;

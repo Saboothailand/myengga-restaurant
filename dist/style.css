@@ -294,3 +294,6 @@ body>main,body>section,body>footer{min-width:0;max-width:100%}
  .hero .charcoal-slide .eyebrow{margin-bottom:12px}
  .hero .charcoal-slide .hero-actions{margin-top:16px}
 }
+
+/* Owner-supplied original menu photos: show the complete plate and attribution. */
+.menu-card .photo-wrap img[src*="menu-originals-20261220/"]{object-fit:contain;object-position:center;background:#1f1e1b}

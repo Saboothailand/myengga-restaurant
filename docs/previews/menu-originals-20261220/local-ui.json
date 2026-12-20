@@ -1,0 +1,199 @@
+{
+  "base": "http://127.0.0.1:8147",
+  "cases": 6,
+  "results": [
+    {
+      "width": 1400,
+      "language": "ko",
+      "photos": [
+        {
+          "src": "/assets/menu-originals-20261220/beef-01-original.jpg",
+          "width": 340,
+          "height": 227,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/menu-originals-20261220/beef-02-original.jpg",
+          "width": 640,
+          "height": 512,
+          "fit": "contain"
+        }
+      ],
+      "bookPages": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        27
+      ],
+      "navigation": true,
+      "zoom": "200%",
+      "overflow": false,
+      "pdfChecked": false,
+      "pageErrors": [],
+      "bookingSubmitted": false
+    },
+    {
+      "width": 1400,
+      "language": "th",
+      "photos": [
+        {
+          "src": "/assets/menu-originals-20261220/beef-01-original.jpg",
+          "width": 340,
+          "height": 227,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/menu-originals-20261220/beef-02-original.jpg",
+          "width": 640,
+          "height": 512,
+          "fit": "contain"
+        }
+      ],
+      "bookPages": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        27
+      ],
+      "navigation": true,
+      "zoom": "200%",
+      "overflow": false,
+      "pdfChecked": false,
+      "pageErrors": [],
+      "bookingSubmitted": false
+    },
+    {
+      "width": 1400,
+      "language": "en",
+      "photos": [
+        {
+          "src": "/assets/menu-originals-20261220/beef-01-original.jpg",
+          "width": 340,
+          "height": 227,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/menu-originals-20261220/beef-02-original.jpg",
+          "width": 640,
+          "height": 512,
+          "fit": "contain"
+        }
+      ],
+      "bookPages": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        27
+      ],
+      "navigation": true,
+      "zoom": "200%",
+      "overflow": false,
+      "pdfChecked": false,
+      "pageErrors": [],
+      "bookingSubmitted": false
+    },
+    {
+      "width": 390,
+      "language": "ko",
+      "photos": [
+        {
+          "src": "/assets/menu-originals-20261220/beef-01-original.jpg",
+          "width": 340,
+          "height": 227,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/menu-originals-20261220/beef-02-original.jpg",
+          "width": 640,
+          "height": 512,
+          "fit": "contain"
+        }
+      ],
+      "bookPages": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        27
+      ],
+      "navigation": true,
+      "zoom": "200%",
+      "overflow": false,
+      "pdfChecked": false,
+      "pageErrors": [],
+      "bookingSubmitted": false
+    },
+    {
+      "width": 390,
+      "language": "th",
+      "photos": [
+        {
+          "src": "/assets/menu-originals-20261220/beef-01-original.jpg",
+          "width": 340,
+          "height": 227,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/menu-originals-20261220/beef-02-original.jpg",
+          "width": 640,
+          "height": 512,
+          "fit": "contain"
+        }
+      ],
+      "bookPages": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        27
+      ],
+      "navigation": true,
+      "zoom": "200%",
+      "overflow": false,
+      "pdfChecked": false,
+      "pageErrors": [],
+      "bookingSubmitted": false
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "photos": [
+        {
+          "src": "/assets/menu-originals-20261220/beef-01-original.jpg",
+          "width": 340,
+          "height": 227,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/menu-originals-20261220/beef-02-original.jpg",
+          "width": 640,
+          "height": 512,
+          "fit": "contain"
+        }
+      ],
+      "bookPages": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        27
+      ],
+      "navigation": true,
+      "zoom": "200%",
+      "overflow": false,
+      "pdfChecked": false,
+      "pageErrors": [],
+      "bookingSubmitted": false
+    }
+  ],
+  "pdfSha256": "0235ebf41c13c32b624aea256c1c7ff91768a164c08d29c3f0afaa4941e4f571"
+}

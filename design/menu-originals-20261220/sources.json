@@ -1,0 +1,54 @@
+[
+  {
+    "attachment": 1,
+    "file": "dist/assets/menu-originals-20261220/beef-01-original.jpg",
+    "sha256": "cfcf13bd646f70b0e8d0a7fa25432055c646683d355ed466603dfee2d48a898f",
+    "pixels": [
+      340,
+      227
+    ],
+    "processing": "byte-exact original; attribution retained",
+    "menu": "등심",
+    "selected": true,
+    "selection": "등심은1번, 생갈비2·3·4번 중2번으로 통일"
+  },
+  {
+    "attachment": 2,
+    "file": "dist/assets/menu-originals-20261220/beef-02-original.jpg",
+    "sha256": "136b0e3f3ea28cf773f78d37aaffc7c98b181c7607ca743202ae2faef0ec1161",
+    "pixels": [
+      640,
+      512
+    ],
+    "processing": "byte-exact original; attribution retained",
+    "menu": "생갈비",
+    "selected": true,
+    "selection": "등심은1번, 생갈비2·3·4번 중2번으로 통일"
+  },
+  {
+    "attachment": 3,
+    "file": "design/menu-originals-20261220/reference/beef-03-original.jpg",
+    "sha256": "dc00f8e78f6244428d96b415cf7f33a4168fcd7be87afe8bf156b408b1302023",
+    "pixels": [
+      340,
+      340
+    ],
+    "processing": "byte-exact original; attribution retained",
+    "menu": "생갈비",
+    "selected": false,
+    "selection": "등심은1번, 생갈비2·3·4번 중2번으로 통일"
+  },
+  {
+    "attachment": 4,
+    "file": "design/menu-originals-20261220/reference/beef-04-original.jpg",
+    "sha256": "768006929459ba4f2d94d5c303aa66ceb2eac61408469dd944d0bac26fc827dd",
+    "pixels": [
+      340,
+      255
+    ],
+    "processing": "byte-exact original; attribution retained",
+    "menu": "생갈비",
+    "selected": false,
+    "selection": "등심은1번, 생갈비2·3·4번 중2번으로 통일"
+  }
+]
