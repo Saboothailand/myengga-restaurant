@@ -1,0 +1,8 @@
+{
+  "tool": "built-in image_gen",
+  "source": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-01-hero-ai.jpg",
+  "reference": "design/menu-front-cover-20261220/selected-front-reference.jpg",
+  "generatorOutput": "exec-363905da-dcc9-4344-b368-d9b477674157.png",
+  "output": "design/menu-front-cover-20261220/hero-front-ai.jpg",
+  "prompt": "Precise grill-only edit for a restaurant's new front cover. Image 1 is the high-resolution photo edit target. Preserve its exact chef hands, black apron, scissors/tongs, THREE cooked beef steaks and their portions, mushroom, zucchini, tomatoes, smoke, dark tabletop, silver side-dish bowls, lighting, portrait composition and empty dark space at top left. Image 2 is the user's selected cover reference, use ONLY its grill design: a shiny circular broad flat stainless-steel grilling PLATE with long rounded parallel ventilation SLOTS cut into a solid plate. Replace the thin parallel-wire grate in image 1 with that slotted flat steel plate under the same food, inside the circular steel rim, matching the same view. The grilling surface must be a solid shiny steel plate interrupted by long dark slots, NOT individual wire rods or woven mesh. Keep meat resting on the steel, realistic orange ember glow visible through slots. Do not copy image 2's logo, letters, headings, borders or bottom text panel into the photograph. This output is the photograph only; vector layout is added separately. No text, maker marks, labels, logos or watermark. Do not change any food or hands, do not crop or reframe."
+}

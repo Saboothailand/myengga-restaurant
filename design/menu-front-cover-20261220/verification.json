@@ -1,0 +1,41 @@
+{
+  "baseCommit": "d6c7bc9",
+  "pdf": "output/pdf/명가_메뉴북_전면표지_26쪽.pdf",
+  "pdfSha256": "fb1004f3825b4f4b86127c58fb378119e1264436b7c8acc94a30fa6df5b660ae",
+  "pdfBytes": 22967867,
+  "pages": 26,
+  "newFrontCover": 1,
+  "preservedBlackCover": 2,
+  "unchangedOriginalPages": 25,
+  "oldOpeningReplacedWithoutDuplication": true,
+  "activeFilesUnchanged": [
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "sha256": "a179ae9da6fdf078736c27c9d3de93a5d23fd8d8b76ce5c58961c28519c4d268"
+    },
+    {
+      "file": "dist/menu-book-config.json",
+      "sha256": "98157cb996d43d369ff7002d2210ba840680196666b91636bb6596c73cb93b6d"
+    },
+    {
+      "file": "dist/menu-book-release.json",
+      "sha256": "98381bd1a40952f7bbf86129070094668b1d987ddb762ea985fe654f8f4c6fb1"
+    },
+    {
+      "file": "dist/menu.json",
+      "sha256": "a057009d2ac845f1a4b2ecadeb39fce2ea919b7cb95f0887dfb0ea8f62ae8494"
+    }
+  ],
+  "validation": {
+    "sheets": 1,
+    "brokenImages": 0,
+    "outsideSafeArea": [],
+    "heading": "숯불 위에 담은명가의 정성",
+    "sampleLabelsRemoved": true,
+    "languages": [
+      "en",
+      "ko",
+      "th"
+    ]
+  }
+}
