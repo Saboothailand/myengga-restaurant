@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-20T12:04:10.809Z",
+  "commit": "2c83d58",
+  "versionId": "d00620f6-2785-4944-b622-da11fa9bbb2c",
+  "image": {
+    "path": "/assets/hero-charcoal-20261220-ai.webp",
+    "status": 200,
+    "bytes": 134470,
+    "sha256": "a8b2b093b1e30e18499fd207ffbb2ffddebca6ffffcac9481b2d001e3b0d4623",
+    "localMatch": true
+  },
+  "pages": [
+    {
+      "path": "/ko",
+      "status": 200,
+      "initialHeroCorrect": true
+    },
+    {
+      "path": "/th",
+      "status": 200,
+      "initialHeroCorrect": true
+    },
+    {
+      "path": "/en",
+      "status": 200,
+      "initialHeroCorrect": true
+    }
+  ],
+  "remainingSlidesUnchanged": true
+}

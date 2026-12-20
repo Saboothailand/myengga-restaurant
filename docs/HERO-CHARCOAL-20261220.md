@@ -20,3 +20,11 @@
 - 실제 예약 제출, 운영 주문·급여·직원 데이터 쓰기는 하지 않았다.
 
 로컬 실행: `npm run setup:local` → `npm run db:local` → `node scripts/wrangler.mjs dev --config wrangler.local.json --ip 127.0.0.1 --port 8148`. 로컬 config의 origin도 8148로 맞춘다.
+
+## 운영 반영
+
+- 사진 교체 커밋 `2c83d58`만 `origin/main`에 push하고 기존 `m31-myengga` Worker에 배포했다.
+- 운영 Version ID: `d00620f6-2785-4944-b622-da11fa9bbb2c`.
+- `/ko`, `/th`, `/en` 초기 HTML 모두 새 첫 히어로와 charcoal 레이아웃 확인. 이미지 200/134,470 bytes, 로컬 SHA-256과 일치. 후속 2개 배너의 저장값은 반영 전과 동일하다.
+- [운영 응답·이미지 검증](previews/hero-charcoal-20261220/production-check.json), [운영 PC·모바일 브라우저 검증](previews/hero-charcoal-20261220/production-layout.json).
+- 로컬 검토 브랜치에는 배포한 사진 교체를 병합했다. 기존 미공개 메뉴북 커밋과 검토 PDF를 보존했으며 해당 메뉴북 변경은 운영에 올리지 않았다.

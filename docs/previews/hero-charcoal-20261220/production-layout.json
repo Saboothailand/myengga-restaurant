@@ -1,0 +1,44 @@
+[
+  {
+    "width": 1440,
+    "path": "/ko",
+    "image": "https://myeong-ga.com/assets/hero-charcoal-20261220-ai.webp",
+    "overflow": false,
+    "menuLink": "/ko/menu"
+  },
+  {
+    "width": 1440,
+    "path": "/th",
+    "image": "https://myeong-ga.com/assets/hero-charcoal-20261220-ai.webp",
+    "overflow": false,
+    "menuLink": "/th/menu"
+  },
+  {
+    "width": 1440,
+    "path": "/en",
+    "image": "https://myeong-ga.com/assets/hero-charcoal-20261220-ai.webp",
+    "overflow": false,
+    "menuLink": "/en/menu"
+  },
+  {
+    "width": 390,
+    "path": "/ko",
+    "image": "https://myeong-ga.com/assets/hero-charcoal-20261220-ai.webp",
+    "overflow": false,
+    "menuLink": "/ko/menu"
+  },
+  {
+    "width": 390,
+    "path": "/th",
+    "image": "https://myeong-ga.com/assets/hero-charcoal-20261220-ai.webp",
+    "overflow": false,
+    "menuLink": "/th/menu"
+  },
+  {
+    "width": 390,
+    "path": "/en",
+    "image": "https://myeong-ga.com/assets/hero-charcoal-20261220-ai.webp",
+    "overflow": false,
+    "menuLink": "/en/menu"
+  }
+]
