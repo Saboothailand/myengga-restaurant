@@ -1,0 +1,213 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "heights": [
+        50.39,
+        50.39,
+        50.39,
+        50.39,
+        50.39,
+        50.39,
+        50.39
+      ],
+      "positions": [
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        }
+      ],
+      "items": 7,
+      "navRight": 948.15625,
+      "actionsLeft": 1076.296875,
+      "scroll": 1280,
+      "headerHeight": 100
+    },
+    {
+      "width": 1440,
+      "heights": [
+        50.39,
+        50.39,
+        50.39,
+        50.39,
+        50.39,
+        50.39,
+        50.39
+      ],
+      "positions": [
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        },
+        {
+          "top": 24.296875,
+          "bottom": 74.6875
+        }
+      ],
+      "items": 7,
+      "navRight": 1028.15625,
+      "actionsLeft": 1236.296875,
+      "scroll": 1440,
+      "headerHeight": 100
+    },
+    {
+      "width": 1600,
+      "heights": [
+        53.8,
+        53.8,
+        53.8,
+        53.8,
+        53.8,
+        53.8,
+        53.8
+      ],
+      "positions": [
+        {
+          "top": 22.59375,
+          "bottom": 76.390625
+        },
+        {
+          "top": 22.59375,
+          "bottom": 76.390625
+        },
+        {
+          "top": 22.59375,
+          "bottom": 76.390625
+        },
+        {
+          "top": 22.59375,
+          "bottom": 76.390625
+        },
+        {
+          "top": 22.59375,
+          "bottom": 76.390625
+        },
+        {
+          "top": 22.59375,
+          "bottom": 76.390625
+        },
+        {
+          "top": 22.59375,
+          "bottom": 76.390625
+        }
+      ],
+      "items": 7,
+      "navRight": 1242.765625,
+      "actionsLeft": 1344.296875,
+      "scroll": 1600,
+      "headerHeight": 100
+    },
+    {
+      "cookieMenuRestored": true
+    },
+    {
+      "lang": "ko",
+      "themes": [
+        {
+          "text": "밝게",
+          "aria": "밝게"
+        },
+        {
+          "text": "어둡게",
+          "aria": "어둡게"
+        }
+      ]
+    },
+    {
+      "lang": "ko",
+      "phoneRejected": true,
+      "emailOptional": true,
+      "badEmailRejected": true,
+      "mockSubmit": true
+    },
+    {
+      "lang": "th",
+      "themes": [
+        {
+          "text": "สว่าง",
+          "aria": "สว่าง"
+        },
+        {
+          "text": "มืด",
+          "aria": "มืด"
+        }
+      ]
+    },
+    {
+      "lang": "th",
+      "phoneRejected": true,
+      "emailOptional": true,
+      "badEmailRejected": true,
+      "mockSubmit": true
+    },
+    {
+      "lang": "en",
+      "themes": [
+        {
+          "text": "White",
+          "aria": "White"
+        },
+        {
+          "text": "Black",
+          "aria": "Black"
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "phoneRejected": true,
+      "emailOptional": true,
+      "badEmailRejected": true,
+      "mockSubmit": true
+    },
+    {
+      "ownerReplacementPreserved": true
+    }
+  ],
+  "errors": [],
+  "submissions": 3
+}
