@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
+import {execFileSync} from 'node:child_process';
+import {pageFingerprints} from './design/menu-additions-20261220/preservation.mjs';
 import {PDFDocument,PDFName,PDFDict} from 'pdf-lib';
 test('the original black menu viewer ignores the shared White preference without changing other screens',async()=>{
  const html=await readFile('dist/book.html','utf8'),root=html.match(/<html\b[^>]*>/)[0],data={};for(const [,key,value] of root.matchAll(/data-([\w-]+)="([^"]*)"/g))data[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=value;
@@ -16,10 +18,10 @@ test('the white-type publication has all online previews, matching PDF, centered
  const release=JSON.parse(await readFile('dist/menu-book-release.json')),config=JSON.parse(await readFile('dist/menu-book-config.json')),pdf=await readFile('dist'+release.pdf);
  assert.equal(createHash('sha256').update(pdf).digest('hex'),release.pdfSha256);assert.equal(pdf.length,release.bytes);assert.ok(pdf.length<25*1024*1024);assert.equal(config.pages.length,27);assert.equal(release.photoNumberBadges.count,74);
  let lastOriginal=-1;for(let i=1;i<=15;i++){const expected=i===1?release.originalCoverPreview:release.previewPrefix+String(i).padStart(2,'0')+'.jpg',index=config.pages.findIndex(p=>p.image_url===expected);assert.ok(index>lastOriginal);lastOriginal=index;assert.equal(config.pages.filter(p=>p.image_url===expected).length,1);const image=await readFile('dist'+expected);assert.equal(image.readUInt16BE(0),0xffd8);assert.equal(image.readUInt16BE(image.length-2),0xffd9)}
- assert.equal(release.officialOrigin,'https://myeong-ga.com');const document=await PDFDocument.load(pdf);assert.equal(document.getPageCount(),26);const links=document.getPages()[1].node.Annots().asArray().map(ref=>document.context.lookup(ref,PDFDict).lookup(PDFName.of('A'),PDFDict).lookup(PDFName.of('URI')).decodeText());assert.ok(links.includes('https://myeong-ga.com'));assert.ok(links.includes('https://myeong-ga.com/th/menu-book'));assert.equal(release.coverQr.target,'https://myeong-ga.com/th/menu-book');assert.equal(release.coverQr.page,2);
+ assert.equal(release.officialOrigin,'https://myeong-ga.com');const document=await PDFDocument.load(pdf);assert.equal(document.getPageCount(),26);const links=document.getPages()[0].node.Annots().asArray().map(ref=>document.context.lookup(ref,PDFDict).lookup(PDFName.of('A'),PDFDict).lookup(PDFName.of('URI')).decodeText());assert.ok(links.includes('https://myeong-ga.com'));assert.ok(links.includes('https://myeong-ga.com/th/menu-book'));assert.equal(release.coverQr.target,'https://myeong-ga.com/th/menu-book');assert.equal(release.coverQr.page,1);
  assert.deepEqual(await readFile('dist'+release.originalCoverPreview),await readFile('dist/assets/menu-book-20261212-official-domain/page-01-website-qr.jpg'));
- assert.equal(config.pages[0].image_url,release.coverPreview);assert.equal(config.pages[1].image_url,release.originalCoverPreview);
- const reviewed=JSON.parse(await readFile('design/menu-front-cover-20261220/verification.json'));assert.equal(release.pdfSha256,reviewed.pdfSha256);assert.equal(release.bytes,reviewed.pdfBytes);assert.deepEqual(await readFile('dist'+release.coverPreview),await readFile('docs/previews/menu-front-cover-20261220/page-01.jpg'));
+ assert.equal(config.pages[0].image_url,release.coverPreview);assert.equal(config.pages[1].image_url,release.frontCoverEdition.preview);
+ const reviewed=JSON.parse(await readFile('design/menu-front-cover-20261220/verification.json'));const approved=execFileSync('git',['show','4f367d8:dist/downloads/Myeongga_Menu_15Pages.pdf'],{maxBuffer:40*1024*1024});assert.equal(createHash('sha256').update(approved).digest('hex'),reviewed.pdfSha256);const approvedPages=pageFingerprints(await PDFDocument.load(approved),26);assert.deepEqual(pageFingerprints(document,26),[approvedPages[1],approvedPages[0],...approvedPages.slice(2)]);assert.deepEqual(await readFile('dist'+release.frontCoverEdition.preview),await readFile('docs/previews/menu-front-cover-20261220/page-01.jpg'));
  assert.deepEqual(await readFile('dist'+release.previewPrefix+'02.jpg'),await readFile('dist/assets/menu-book-20261212-official-domain/page-02.jpg'));
  assert.equal(release.typography.pronunciationLines,false);
  assert.deepEqual(await readFile('dist'+release.previewPrefix+'02.jpg'),await readFile('dist'+release.promotionArtwork.image));

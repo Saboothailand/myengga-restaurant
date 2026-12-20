@@ -24,17 +24,6 @@
   "pages": [
     {
       "sort_order": 1,
-      "image_url": "/assets/menu-book-20261220-front-cover/page-01.jpg",
-      "label": {
-        "ko": "숯불 위에 담은 명가의 정성",
-        "en": "Crafted over charcoal, served with heritage.",
-        "th": "ความใส่ใจของมยองกาบนเตาถ่าน"
-      },
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 2,
       "image_url": "/assets/menu-book-20261220-no-pronunciation/page-01-website-qr.jpg",
       "overlays": [],
       "contact": null,
@@ -43,6 +32,17 @@
         "en": "Cover",
         "th": "ปก"
       }
+    },
+    {
+      "sort_order": 2,
+      "image_url": "/assets/menu-book-20261220-front-cover/page-01.jpg",
+      "label": {
+        "ko": "숯불 위에 담은 명가의 정성",
+        "en": "Crafted over charcoal, served with heritage.",
+        "th": "ความใส่ใจของมยองกาบนเตาถ่าน"
+      },
+      "overlays": [],
+      "contact": null
     },
     {
       "sort_order": 3,

@@ -1,0 +1,115 @@
+{
+  "base": "http://127.0.0.1:8147",
+  "checkedAt": "2026-12-20T12:24:11.558Z",
+  "cases": 6,
+  "rows": [
+    {
+      "language": "ko",
+      "width": 1400,
+      "onlinePages": 27,
+      "checkedPages": [
+        1,
+        2,
+        21,
+        22,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": true,
+      "bookingFormLast": true,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "language": "th",
+      "width": 1400,
+      "onlinePages": 27,
+      "checkedPages": [
+        1,
+        2,
+        21,
+        22,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": true,
+      "bookingFormLast": true,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "language": "en",
+      "width": 1400,
+      "onlinePages": 27,
+      "checkedPages": [
+        1,
+        2,
+        21,
+        22,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": true,
+      "bookingFormLast": true,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "language": "ko",
+      "width": 390,
+      "onlinePages": 27,
+      "checkedPages": [
+        1,
+        2,
+        21,
+        22,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": true,
+      "bookingFormLast": true,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "language": "th",
+      "width": 390,
+      "onlinePages": 27,
+      "checkedPages": [
+        1,
+        2,
+        21,
+        22,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": true,
+      "bookingFormLast": true,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "onlinePages": 27,
+      "checkedPages": [
+        1,
+        2,
+        21,
+        22,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": true,
+      "bookingFormLast": true,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    }
+  ]
+}

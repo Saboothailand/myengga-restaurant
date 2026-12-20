@@ -1,9 +1,9 @@
 {
-  "version": "20261220-charcoal-front-cover-published",
+  "version": "20261220-black-cover-first",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
-  "cover": "Charcoal photograph front cover; original black-and-gold QR cover preserved as page 2",
+  "cover": "Original black-and-gold QR cover first; charcoal photograph opening second",
   "promotion": "Latest user-supplied premium beef promotion artwork",
   "fonts": {
     "Korean": "MenuMyeongjo (menu-myeongjo.ttf)",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "fb1004f3825b4f4b86127c58fb378119e1264436b7c8acc94a30fa6df5b660ae",
-  "bytes": 22967867,
+  "pdfSha256": "548ad2e50b2e17b64f030bda0ba438db4ca45dd8a7cf15cdc1a6250dbb9d7729",
+  "bytes": 22967847,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -84,14 +84,14 @@
     }
   ],
   "officialOrigin": "https://myeong-ga.com",
-  "coverPreview": "/assets/menu-book-20261220-front-cover/page-01.jpg",
+  "coverPreview": "/assets/menu-book-20261220-no-pronunciation/page-01-website-qr.jpg",
   "coverQr": {
     "target": "https://myeong-ga.com/th/menu-book",
     "sizePt": 64,
     "quietZoneModules": 4,
     "background": "#ffffff",
     "errorCorrection": "M",
-    "page": 2
+    "page": 1
   },
   "additions": {
     "status": "published - owner confirmation placeholders retained",
@@ -100,7 +100,7 @@
     "basePdfSha256": "96e8713a89ed69a128dc6ed04d5d0f17e3c1ee1379694c96e74d9533f3b17bb8",
     "pages": [
       {
-        "number": 1,
+        "number": 2,
         "id": "charcoal-story",
         "layout": "A",
         "image": "/assets/menu-book-20261220-front-cover/page-01.jpg",
@@ -255,16 +255,6 @@
     "pages": [
       {
         "number": 1,
-        "sourcePage": 16,
-        "label": {
-          "ko": "숯불 위에 담은 명가의 정성",
-          "en": "Crafted over charcoal, served with heritage.",
-          "th": "ความใส่ใจของมยองกาบนเตาถ่าน"
-        },
-        "image": "/assets/menu-book-20261220-front-cover/page-01.jpg"
-      },
-      {
-        "number": 2,
         "sourcePage": 1,
         "label": {
           "ko": "표지",
@@ -272,6 +262,16 @@
           "th": "ปก"
         },
         "image": "/assets/menu-book-20261220-no-pronunciation/page-01-website-qr.jpg"
+      },
+      {
+        "number": 2,
+        "sourcePage": 16,
+        "label": {
+          "ko": "숯불 위에 담은 명가의 정성",
+          "en": "Crafted over charcoal, served with heritage.",
+          "th": "ความใส่ใจของมยองกาบนเตาถ่าน"
+        },
+        "image": "/assets/menu-book-20261220-front-cover/page-01.jpg"
       },
       {
         "number": 3,
@@ -642,23 +642,52 @@
     "baseCommit": "d6c7bc9",
     "reviewPdfSha256": "fb1004f3825b4f4b86127c58fb378119e1264436b7c8acc94a30fa6df5b660ae",
     "reviewPdfBytes": 22967867,
-    "frontCoverPage": 1,
-    "blackCoverPage": 2,
+    "frontCoverPage": 2,
+    "blackCoverPage": 1,
     "preview": "/assets/menu-book-20261220-front-cover/page-01.jpg",
     "previewSha256": "e3b54fc109ecd5360fb15607ffa08692808e9fcc6bdc12cb32c8c44a28c055b4",
     "unchangedOriginalPages": 25,
-    "oldOpeningReplacedWithoutDuplication": true
+    "oldOpeningReplacedWithoutDuplication": true,
+    "reviewedPagesUnchanged": 26,
+    "orderFromReviewedPdf": [
+      2,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
   },
   "publication": {
     "status": "published",
     "authorizedOn": "2026-12-20",
-    "approval": "적용 사이트 메뉴",
+    "approval": "순서를 바꿔",
     "pending": [
       "점심 시간",
       "불고기 한상 구성(공깃밥 또는 물냉면)",
       "불고기 한상 세트 가격",
       "점심특선 실제 운영 여부"
     ],
-    "source": "Latest reviewed 26-page charcoal-front-cover PDF"
+    "source": "Reviewed 26-page PDF with its first two pages exchanged"
   }
 }
