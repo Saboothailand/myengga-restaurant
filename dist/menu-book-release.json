@@ -1,5 +1,5 @@
 {
-  "version": "20261212-cover-website-qr",
+  "version": "20261220-no-pronunciation",
   "pages": 15,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -11,10 +11,10 @@
     "ThaiAndBaht": "Noto Serif Thai"
   },
   "salmon": "Natural pink correction retained",
-  "previewPrefix": "/assets/menu-book-20261212-official-domain/page-",
+  "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "0dfcb24f87efc3a19196022922450a517cea1fc9a53263ecad8baadbaec1afd2",
-  "bytes": 18217785,
+  "pdfSha256": "96e8713a89ed69a128dc6ed04d5d0f17e3c1ee1379694c96e74d9533f3b17bb8",
+  "bytes": 17679963,
   "onlinePages": 16,
   "onlineReservationPage": "Interactive booking form retained as page 16",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -37,6 +37,7 @@
     "menuNameNumberArtworkPx": 54,
     "compactMenuNameNumberArtworkPx": 46,
     "compactRows": "44 / 32 / 29 / 52px",
+    "pronunciationLines": false,
     "photoPreservation": "9 vessel edits and 4 user-supplied dish photos; user-selected premium beef promotion; other approved photo rectangles retained"
   },
   "beverageArtwork": {
@@ -83,7 +84,7 @@
     }
   ],
   "officialOrigin": "https://myeong-ga.com",
-  "coverPreview": "/assets/menu-book-20261212-official-domain/page-01-website-qr.jpg",
+  "coverPreview": "/assets/menu-book-20261220-no-pronunciation/page-01-website-qr.jpg",
   "coverQr": {
     "target": "https://myeong-ga.com/th/menu-book",
     "sizePt": 64,
