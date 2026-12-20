@@ -1,6 +1,6 @@
 {
-  "version": "20261220-no-pronunciation",
-  "pages": 15,
+  "version": "20261220-additions-sample",
+  "pages": 21,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
   "cover": "Approved black-and-gold B cover with centered website and scannable menu QR",
@@ -13,10 +13,10 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "96e8713a89ed69a128dc6ed04d5d0f17e3c1ee1379694c96e74d9533f3b17bb8",
-  "bytes": 17679963,
-  "onlinePages": 16,
-  "onlineReservationPage": "Interactive booking form retained as page 16",
+  "pdfSha256": "fe17a8732dcf409762c7b1559507ddd9c20708669d635321ac2aba588798f1ce",
+  "bytes": 22468554,
+  "onlinePages": 22,
+  "onlineReservationPage": "Existing interactive booking form retained as page 22",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
   "photoNumberBadges": {
     "count": 74,
@@ -91,5 +91,88 @@
     "quietZoneModules": 4,
     "background": "#ffffff",
     "errorCorrection": "M"
+  },
+  "additions": {
+    "status": "sample - owner confirmation pending",
+    "baseCommit": "b0ad020",
+    "basePages": 15,
+    "basePdfSha256": "96e8713a89ed69a128dc6ed04d5d0f17e3c1ee1379694c96e74d9533f3b17bb8",
+    "pages": [
+      {
+        "number": 16,
+        "id": "charcoal-story",
+        "layout": "A",
+        "image": "/assets/menu-book-additions/page-add-01.jpg",
+        "label": {
+          "ko": "숯불 위에 담은 명가의 정성",
+          "en": "Crafted over charcoal, served with heritage.",
+          "th": "ความใส่ใจของมยองกาบนเตาถ่าน"
+        }
+      },
+      {
+        "number": 17,
+        "id": "saenggalbi-signature",
+        "layout": "A",
+        "image": "/assets/menu-book-additions/page-add-02.jpg",
+        "label": {
+          "ko": "생갈비",
+          "en": "Fresh Beef Short Rib",
+          "th": "ซี่โครงเนื้อไม่หมัก"
+        }
+      },
+      {
+        "number": 18,
+        "id": "myeongga-table",
+        "layout": "A",
+        "image": "/assets/menu-book-additions/page-add-03.jpg",
+        "label": {
+          "ko": "명가에서 즐기는 순서",
+          "en": "The Myeongga Table",
+          "th": "ลำดับความอร่อยที่มยองกา"
+        }
+      },
+      {
+        "number": 19,
+        "id": "lunch-sample",
+        "layout": "dark-B",
+        "image": "/assets/menu-book-additions/page-add-04.jpg",
+        "label": {
+          "ko": "점심특선",
+          "en": "Lunch Specials",
+          "th": "เมนูพิเศษมื้อกลางวัน"
+        }
+      },
+      {
+        "number": 20,
+        "id": "signature-dishes",
+        "layout": "dark-B",
+        "image": "/assets/menu-book-additions/page-add-05.jpg",
+        "label": {
+          "ko": "명가의 요리",
+          "en": "Myeongga Specialties",
+          "th": "อาหารจานพิเศษของมยองกา"
+        }
+      },
+      {
+        "number": 21,
+        "id": "korean-spirits",
+        "layout": "dark-B",
+        "image": "/assets/menu-book-additions/page-add-06.jpg",
+        "label": {
+          "ko": "한국의 술",
+          "en": "Korean Spirits",
+          "th": "สุราเกาหลี"
+        }
+      }
+    ],
+    "pending": [
+      "점심 시간",
+      "불고기 한상 구성(공깃밥 또는 물냉면)",
+      "불고기 한상 세트 가격",
+      "점심특선 실제 운영 여부",
+      "최종 삽입 위치"
+    ],
+    "generatedImages": 7,
+    "reusedThumbnails": 11
   }
 }

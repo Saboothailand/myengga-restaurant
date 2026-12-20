@@ -1,0 +1,90 @@
+{
+  "baseCommit": "b0ad020",
+  "unchangedPages": 15,
+  "pixelChecks": [
+    {
+      "page": 1,
+      "sameRenderedPixels": true,
+      "sha256": "8e37c5cf8401265c02ccb8b8d2942304171b745c1ab5cc94cead826b97008b9e"
+    },
+    {
+      "page": 2,
+      "sameRenderedPixels": true,
+      "sha256": "85984a56e75742b9cbcae9013cb9fb91f698626be34a4ef1ba9a3a9e0d5315cc"
+    },
+    {
+      "page": 3,
+      "sameRenderedPixels": true,
+      "sha256": "b00acfc37ab3d53665ee31f46eb3280efbb4bf29f7905cab47dadfaaf859c8c4"
+    },
+    {
+      "page": 4,
+      "sameRenderedPixels": true,
+      "sha256": "49f4d3586126ef79ec8ed27624a14998e31f4942024c124ab21e86bc47b6d8da"
+    },
+    {
+      "page": 5,
+      "sameRenderedPixels": true,
+      "sha256": "ef31d84e8d92735eabca507ead8773e01b022deaa2672707b8251abae6142452"
+    },
+    {
+      "page": 6,
+      "sameRenderedPixels": true,
+      "sha256": "7adb605de9b8376ecaad25ac9fede3a7d3f6808d36dfcd97161fc8a089c7bd39"
+    },
+    {
+      "page": 7,
+      "sameRenderedPixels": true,
+      "sha256": "dd7b6797f5202290236fbff444cee81b16372384590a468242f3a6ea409f568f"
+    },
+    {
+      "page": 8,
+      "sameRenderedPixels": true,
+      "sha256": "c65e6b50e2e00f4d2a471ff1930de41ce1a4443206f544a7cf086be01256e612"
+    },
+    {
+      "page": 9,
+      "sameRenderedPixels": true,
+      "sha256": "7cdf8d4e9b4a92ecc11dae785a3a212d24e180930e6579445a53908ab05689c6"
+    },
+    {
+      "page": 10,
+      "sameRenderedPixels": true,
+      "sha256": "bfa9ff28b797e053583354dbd4752301d13f4774e69c95bd5c6e0e656e1321df"
+    },
+    {
+      "page": 11,
+      "sameRenderedPixels": true,
+      "sha256": "230a2ac0283892968bf436714139e9f75f6b6f1167d0ae8891b457964219ef0d"
+    },
+    {
+      "page": 12,
+      "sameRenderedPixels": true,
+      "sha256": "d4dec65cffd5281f6933ae0196e112d275d0f7c7b8692811b0ef4724a07f7831"
+    },
+    {
+      "page": 13,
+      "sameRenderedPixels": true,
+      "sha256": "9eec34a1b0e99fe934523b228fe78c4443e8567735518c3c077f0103992d6b04"
+    },
+    {
+      "page": 14,
+      "sameRenderedPixels": true,
+      "sha256": "69de69ea8284c9dd6ef90292361f3f1cad4c7894335c079ab2c8e2fc6977f0b7"
+    },
+    {
+      "page": 15,
+      "sameRenderedPixels": true,
+      "sha256": "e83cf69e17f4d3b1970f89855dac42b34bef5181424f898c473942ff6a3f7408"
+    }
+  ],
+  "bleedPages": 6,
+  "trimMm": [
+    210,
+    297
+  ],
+  "mediaMm": [
+    216,
+    303
+  ]
+}

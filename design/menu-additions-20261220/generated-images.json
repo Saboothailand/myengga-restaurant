@@ -1,0 +1,49 @@
+{
+  "created": "2026-12-20",
+  "mode": "built-in image_gen",
+  "usage": "Temporary AI staging photos; replace with actual restaurant photography using the same names.",
+  "files": [
+    {
+      "promptCode": "P1",
+      "file": "mb-add-01-hero-ai.jpg",
+      "generatorOutput": "exec-00f5e532-66d0-4d66-b705-0b41bf4562ca.png",
+      "usage": "Additional page 1"
+    },
+    {
+      "promptCode": "P2",
+      "file": "mb-add-02-saenggalbi-ai.jpg",
+      "generatorOutput": "exec-7d26aa8d-cb76-4495-8090-6fccb998d9d1.png",
+      "usage": "Additional page 2"
+    },
+    {
+      "promptCode": "P3",
+      "file": "mb-add-03-table-ai.jpg",
+      "generatorOutput": "exec-192c9f11-1e10-4cb1-9a24-99f6f2e27eac.png",
+      "usage": "Additional page 3"
+    },
+    {
+      "promptCode": "P4",
+      "file": "mb-add-04-lunch-ai.jpg",
+      "generatorOutput": "exec-97de094c-b1ee-4016-9d75-6f7c300d5065.png",
+      "usage": "Additional page 4"
+    },
+    {
+      "promptCode": "P5",
+      "file": "mb-add-05-dishes-ai.jpg",
+      "generatorOutput": "exec-76e2a782-a125-4652-94d7-4ecfb9eee69d.png",
+      "usage": "Additional page 5"
+    },
+    {
+      "promptCode": "P6",
+      "file": "mb-add-06-sul-ai.jpg",
+      "generatorOutput": "exec-4b1670e3-127d-4a9d-8033-f3dd3786f480.png",
+      "usage": "Additional page 6"
+    },
+    {
+      "promptCode": "P7",
+      "file": "mb-add-07-grill-hands-ai.jpg",
+      "generatorOutput": "exec-5cfdc125-4691-4401-8a53-1b4ee6cce727.png",
+      "usage": "Reserve image"
+    }
+  ]
+}

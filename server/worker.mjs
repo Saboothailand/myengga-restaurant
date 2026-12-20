@@ -50,7 +50,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  const sound=await pageAudio(req,env);if(sound)return sound;
  if(req.method==='GET'&&['/api/menu-book','/api/publishing/view/myeongga/menu-book'].includes(p)){const view=await menuBookView(env);return json(view||{error:'Not found'},view?200:404);}
  if(req.method==='GET'&&p==='/myeongga/menu-book')return Response.redirect(u.origin+'/th/menu-book',302);
- if(['GET','HEAD'].includes(req.method)&&(p==='/downloads/Myeongga_Menu_15Pages.pdf'||p.startsWith('/assets/menu-book-20'))){const view=await menuBookView(env);if(!view||(p.endsWith('.pdf')&&!view.download_pdf_url))return new Response('Not found',{status:404});}
+ if(['GET','HEAD'].includes(req.method)&&(p==='/downloads/Myeongga_Menu_15Pages.pdf'||p.startsWith('/assets/menu-book-20')||p.startsWith('/assets/menu-book-additions/page-add-'))){const view=await menuBookView(env);if(!view||(p.endsWith('.pdf')&&!view.download_pdf_url))return new Response('Not found',{status:404});}
  if(p==='/menu-book-config.json')return new Response('Not found',{status:404});
  const kitchen=await kitchenAPI(req,env);if(kitchen)return kitchen;
  if(p==='/checklists'){const r=await env.ASSETS.fetch(new Request(new URL('/checklists',req.url),req));return new Response(r.body,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex,nofollow'}})}
