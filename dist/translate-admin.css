@@ -72,3 +72,8 @@ body .layout main .translate-submit:not(:disabled):hover{background:#483014!impo
 @media(prefers-reduced-motion:reduce){.translate-icon-button.is-waiting svg{animation:none}}
 html[data-theme=white] .translation-desk .translate-icon-button[aria-pressed=true]{color:#9b2929!important;border-color:#9b2929!important}
 html[data-theme=black] .translation-desk .translate-icon-button[aria-pressed=true]{color:#ff9b93!important;border-color:#ff9b93!important}
+
+.translate-manage-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.translate-manage-heading h2{margin:0}
+body .layout main .translate-manage-heading .translate-icon-button{width:44px;height:44px;min-height:44px;max-height:44px;padding:10px}
+.translate-manage>button{justify-self:start}

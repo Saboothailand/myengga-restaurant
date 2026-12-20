@@ -84,9 +84,10 @@ export async function translateAPI(req,env,who){
  if(['add-pair','remove-pair'].includes(b.action))return changePairs(env,who,b);
  need(['translate','speak','transcribe'].includes(b.action));
  if(b.action==='transcribe'){
-  need(known(b.lang)&&typeof b.audio==='string'&&b.audio.length>0&&b.audio.length<=limits.audio&&/^[A-Za-z0-9+/]+={0,2}$/.test(b.audio));
+  const pairMode=b.pair!==undefined,[first,second]=pairLanguages(b.pair);need(pairMode?known(first)&&known(second)&&first!==second:known(b.lang),400,'언어쌍을 선택해 주세요.');
+  need(typeof b.audio==='string'&&b.audio.length>0&&b.audio.length<=limits.audio&&/^[A-Za-z0-9+/]+={0,2}$/.test(b.audio));
   await rate(env,'translate:'+who.user_id,60);
-  const name=languageName(b.lang),text=replyText(await gemini(env,textModels.map(generateContent),{contents:[{parts:[{inlineData:{mimeType:'audio/wav',data:b.audio}},{text:'Transcribe the spoken '+name+' in this audio. Return only the transcript in '+name+' script. If there is no speech, return nothing.'}]}],generationConfig:{temperature:0.1,maxOutputTokens:4096}}));
+  const name=languageName(b.lang),prompt=pairMode?'The audio contains either '+languageName(first)+' or '+languageName(second)+'. Detect which language is spoken. Transcribe in that language using its original script. Do not translate. Return only the transcript. If there is no speech, return nothing.':'Transcribe the spoken '+name+' in this audio. Return only the transcript in '+name+' script. If there is no speech, return nothing.',text=replyText(await gemini(env,textModels.map(generateContent),{contents:[{parts:[{inlineData:{mimeType:'audio/wav',data:b.audio}},{text:prompt}]}],generationConfig:{temperature:0.1,maxOutputTokens:4096}}));
   need(text,422,'음성을 인식하지 못했습니다. 다시 말씀해 주세요.');
   return json({text});
  }

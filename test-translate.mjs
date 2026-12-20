@@ -108,3 +108,11 @@ test('the three restaurant pairs support all six translation directions',()=>{
   for(const [pair,text,output,source,target] of cases){const result=await send({action:'translate',pair,text});assert.equal(result.output,output);assert.equal(result.source,source);assert.equal(result.target,target)}
  });
 });
+
+test('paired voice detects either spoken language and keeps its original script without a language selector',()=>withGemini((call,n)=>reply([{text:n===1?'မင်္ဂလာပါ':'สวัสดี'}]),async({calls,send})=>{
+ const audio=toBase64(wav(new Uint8Array(8),16000));
+ assert.deepEqual(await send({action:'transcribe',pair:'my-th',audio}),{text:'မင်္ဂလာပါ'});
+ assert.deepEqual(await send({action:'transcribe',pair:'my-th',audio}),{text:'สวัสดี'});
+ for(const call of calls){const instruction=call.body.contents[0].parts[1].text;assert.match(instruction,/Burmese/);assert.match(instruction,/Thai/);assert.match(instruction,/Do not translate/);assert.match(instruction,/Detect which language/)}
+ for(const pair of ['my-my','xx-th','my-th-ko'])await assert.rejects(()=>send({action:'transcribe',pair,audio}),e=>e.status===400);
+}));

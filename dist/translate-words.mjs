@@ -1,5 +1,8 @@
 // Admin copy for the translation desk: Korean source -> English, Thai.
 export const translateWords={
+ "번역으로 돌아가기":{"en":"Back to translation","th":"กลับไปหน้าแปลภาษา"},
+ "닫기":{"en":"Close","th":"ปิด"},
+ "음성은 선택한 언어쌍에서 자동 인식하며 녹음 종료 후 글자로 표시됩니다.":{"en":"Speech is detected automatically within the selected language pair and appears as text after recording stops.","th":"ระบบตรวจจับภาษาพูดจากคู่ภาษาที่เลือกโดยอัตโนมัติ และแสดงข้อความหลังหยุดบันทึก"},
  "마이크 연결 중…":{"en":"Connecting microphone…","th":"กำลังเชื่อมต่อไมโครโฟน…"},
  "말씀하세요. 다시 누르면 끝납니다.":{"en":"Speak now. Tap again to stop.","th":"พูดได้เลย กดอีกครั้งเพื่อหยุด"},
  "실시간 음성 입력을 사용할 수 없습니다. 다시 누르면 녹음 방식으로 입력합니다.":{"en":"Live speech is unavailable. Tap again to use audio recording.","th":"ใช้การพิมพ์ด้วยเสียงแบบสดไม่ได้ กดอีกครั้งเพื่อบันทึกเสียงแทน"},
