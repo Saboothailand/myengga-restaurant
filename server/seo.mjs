@@ -1,3 +1,4 @@
+import {optimizeImageMarkup} from '../dist/optimized-images.mjs';
 import {customerPrivacy} from '../dist/customer-copy.mjs';
 import {publicLabels} from '../dist/public-labels.mjs';
 import {businessHoursText,openingHoursSpecification} from '../dist/business-hours.mjs';
@@ -76,6 +77,7 @@ if(kind==='privacy'){html=html.replace(/<article data-language="(ko|th|en)"(?: h
 if(!html.includes('footer-hours')&&html.includes('footer-bottom'))html=html.replace('<div class="footer-bottom">','<div class="footer-hours" data-business-hours></div><div class="footer-bottom">');
 const hoursCopy=businessHoursText(site.settings.businessHours,l);html=html.replace(/(<(?:div|dd)[^>]*data-business-hours[^>]*>)[\s\S]*?(<\/(?:div|dd)>)/g,(_,a,b)=>a+'<p>'+escape(hoursCopy.hours)+'</p><p>'+escape(hoursCopy.days)+'</p>'+b);
 html=html.replace(/(src|content)="([^"]+)"/g,(all,key,url)=>{const name=url.split('/').pop().split('?')[0],replacement=site.settings.photoReplacements?.[name];return replacement?key+'="'+escape(replacement)+'"':all});
+html=optimizeImageMarkup(html);
 const canonical=base+'/'+l+(tail?'/'+tail:'');const alternates=langs.map(code=>`<link rel="alternate" hreflang="${code}" href="${base}/${code}${tail?'/'+tail:''}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${base}/th${tail?'/'+tail:''}">`;
 html=html.replace(/(<link[^>]*rel="(?:apple-touch-icon|icon)"[^>]*href=")[^"]+("[^>]*>)/g,(_,a,b)=>a+escape(customIcon|| (a.includes('apple-touch-icon')?'/apple-touch-icon.png':a.includes('32x32')?'/favicon-32.png':'/favicon.ico'))+b);
 html=html.replace('<head>','<head><base href="/">');
