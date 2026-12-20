@@ -42,10 +42,10 @@ export async function mountTranslate({host,api,isCurrent}){
  const choice=(text,active,fn)=>{const b=button(text,fn,active?'primary':'');b.setAttribute('aria-pressed',String(active));return b};
  const languageChoice=(code,active,fn)=>{const b=choice(languageLabel(code),active,fn);b.setAttribute('data-admin-data','');return b};
 
- const pairBar=el('div','actions translate-pairs'),speakIn=el('div','actions');
+ const pairBar=el('div','actions translate-pairs'),speakIn=el('div','actions'),manageToggle=button('언어쌍 관리',()=>{managing=!managing;drawPairs()});
  function drawPairs(){
   // A reopened record may use a pair that has since been removed; show it while it is in use.
-  pairBar.replaceChildren(...(pairs.includes(pair)?pairs:[...pairs,pair]).map(p=>{const b=choice(pairLabel(p),!managing&&p===pair,()=>{managing=false;selectPair(p)});b.setAttribute('data-admin-data','');return b}),choice('언어쌍 관리',managing,()=>{managing=true;drawPairs()}));
+  pairBar.replaceChildren(...(pairs.includes(pair)?pairs:[...pairs,pair]).map(p=>{const b=choice(pairLabel(p),!managing&&p===pair,()=>{managing=false;selectPair(p)});b.setAttribute('data-admin-data','');return b}));manageToggle.setAttribute('aria-expanded',String(managing));
   speakIn.replaceChildren(el('span','muted','말할 언어'),...pairLanguages(pair).map(code=>languageChoice(code,code===spoken,()=>{if(recorder)return;spoken=code;drawPairs()})));
   desk.hidden=managing;manage.hidden=!managing;if(managing)drawManage();
  }
@@ -130,12 +130,13 @@ export async function mountTranslate({host,api,isCurrent}){
 
  const desk=el('div','translate-work'),actions=el('div','actions translate-main-actions'),resultActions=el('div','actions');
  actions.append(translate,voice,clear);resultActions.append(speak,copy,print);resultBox.append(output,resultActions);
- desk.append(el('p','muted','입력한 내용은 번역을 위해 Google Gemini로 전송됩니다. 비밀번호나 급여 같은 정보는 입력하지 마세요.'),speakIn,input,actions,resultBox,history);
- const box=el('div','translate-desk');
+ const help=el('details','translate-help'),summary=el('summary',null,'번역 안내');help.append(summary,el('p','muted','입력한 내용은 번역을 위해 Google Gemini로 전송됩니다. 비밀번호나 급여 같은 정보는 입력하지 마세요.'));
+ desk.append(input,actions,speakIn,resultBox);
+ const box=el('div','translate-desk translation-desk');
  if(!state.ready){
   const link=el('a',null,'Gemini API 키 등록하기');link.href='/admin?section=settings#gemini-connection';
-  const notice=el('p','translate-notice');notice.append(el('span',null,'번역을 쓰려면 관리자 사이트 설정에서 Gemini API 키를 등록해 주세요.'),' ',link);box.append(notice);translate.disabled=voice.disabled=speak.disabled=true;
+  const notice=el('p','translate-notice');notice.append(el('span',null,'번역을 쓰려면 관리자 사이트 설정에서 Gemini API 키를 등록해 주세요.'),' ',link);actions.after(notice);translate.disabled=voice.disabled=speak.disabled=true;
  }
- box.append(pairBar,desk,manage);
+ box.append(pairBar,desk,manage,manageToggle,help,history);
  show(null);draw(state.items);drawPairs();host.replaceChildren(box);
 }
