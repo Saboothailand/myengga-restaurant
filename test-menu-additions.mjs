@@ -11,9 +11,10 @@ import {menuPhoto} from './dist/menu-photo.mjs';
 const json=async path=>JSON.parse(await readFile(path,'utf8'));
 test('sample additions preserve all original fifteen PDF pages, photos, page order and the final booking page',async()=>{
  const config=await json('dist/menu-book-config.json'),release=await json('dist/menu-book-release.json'),baseline=await json('design/menu-additions-20261220/base-page-fingerprints.json'),pdf=await PDFDocument.load(await readFile('dist/downloads/Myeongga_Menu_15Pages.pdf'));
- assert.equal(pdf.getPageCount(),26);assert.deepEqual(pageFingerprints(pdf),baseline.pages);assert.equal(config.pages.length,27);assert.equal(config.pages.at(-1).booking_form,true);assert.equal(config.pages.at(-1).image_url,'/assets/menu-book-reservations-20261209.jpg');
- for(let i=0;i<15;i++)assert.match(config.pages[i].image_url,/^\/assets\/menu-book-20261220-no-pronunciation\//);
- for(let i=0;i<11;i++){const p=config.pages[15+i];assert.equal(p.sort_order,16+i);assert.deepEqual(p.label,{ko:additions[i].ko,en:additions[i].en,th:additions[i].th});const image=await readFile('dist'+p.image_url);assert.equal(image.readUInt16BE(0),0xffd8)}
+ assert.equal(pdf.getPageCount(),26);assert.equal(config.pages.length,27);assert.equal(config.pages.at(-1).booking_form,true);assert.equal(config.pages.at(-1).image_url,'/assets/menu-book-reservations-20261209.jpg');
+ const order=release.collectedEdition?.pages.map(p=>p.sourcePage)||Array.from({length:26},(_,i)=>i+1),fingerprints=pageFingerprints(pdf,26);let previous=-1;
+ for(let i=0;i<15;i++){const index=order.indexOf(i+1);assert.ok(index>previous);previous=index;assert.match(config.pages[index].image_url,/^\/assets\/menu-book-20261220-no-pronunciation\//);assert.deepEqual(fingerprints[index],baseline.pages[i])}
+ for(let i=0;i<11;i++){const index=config.pages.findIndex(p=>p.image_url==='/assets/menu-book-additions/page-add-'+String(i+1).padStart(2,'0')+'.jpg'),p=config.pages[index];assert.equal(p.sort_order,index+1);assert.deepEqual(p.label,{ko:additions[i].ko,en:additions[i].en,th:additions[i].th});const image=await readFile('dist'+p.image_url);assert.equal(image.readUInt16BE(0),0xffd8)}
  assert.equal(release.additions.baseCommit,'b0ad020');assert.equal(release.additions.status,'sample - owner confirmation pending');
 });
 test('additional-page prices come only from the current menu and undecided lunch set values stay explicit',async()=>{

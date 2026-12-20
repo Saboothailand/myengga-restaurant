@@ -1,0 +1,7 @@
+{
+  "sourcePdf": "output/pdf/Myeongga_Complete_Menu_26Pages.pdf",
+  "sha256": "b29f890cceffc1914bc17d6b229f8800a88d8aea6042aafeaeba1138ac8c4854",
+  "renderedPages": 26,
+  "renderer": "Poppler pdftoppm",
+  "contactSheets": 4
+}

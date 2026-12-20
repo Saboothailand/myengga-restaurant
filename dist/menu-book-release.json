@@ -1,5 +1,5 @@
 {
-  "version": "20261220-crab-features-sample",
+  "version": "20261220-complete-menu-sample",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "9104278899b9f00223bb7b453105639d7b714314b37a10081f61bb4aa9194219",
-  "bytes": 24102810,
+  "pdfSha256": "b29f890cceffc1914bc17d6b229f8800a88d8aea6042aafeaeba1138ac8c4854",
+  "bytes": 24103035,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -99,7 +99,7 @@
     "basePdfSha256": "96e8713a89ed69a128dc6ed04d5d0f17e3c1ee1379694c96e74d9533f3b17bb8",
     "pages": [
       {
-        "number": 16,
+        "number": 2,
         "id": "charcoal-story",
         "layout": "A",
         "image": "/assets/menu-book-additions/page-add-01.jpg",
@@ -110,18 +110,7 @@
         }
       },
       {
-        "number": 17,
-        "id": "saenggalbi-signature",
-        "layout": "A",
-        "image": "/assets/menu-book-additions/page-add-02.jpg",
-        "label": {
-          "ko": "생갈비",
-          "en": "Fresh Beef Short Rib",
-          "th": "ซี่โครงเนื้อไม่หมัก"
-        }
-      },
-      {
-        "number": 18,
+        "number": 3,
         "id": "myeongga-table",
         "layout": "A",
         "image": "/assets/menu-book-additions/page-add-03.jpg",
@@ -132,7 +121,18 @@
         }
       },
       {
-        "number": 19,
+        "number": 5,
+        "id": "saenggalbi-signature",
+        "layout": "A",
+        "image": "/assets/menu-book-additions/page-add-02.jpg",
+        "label": {
+          "ko": "생갈비",
+          "en": "Fresh Beef Short Rib",
+          "th": "ซี่โครงเนื้อไม่หมัก"
+        }
+      },
+      {
+        "number": 10,
         "id": "lunch-set-expanded",
         "layout": "A",
         "image": "/assets/menu-book-additions/page-add-04.jpg",
@@ -143,7 +143,7 @@
         }
       },
       {
-        "number": 20,
+        "number": 11,
         "id": "lunch-menu-expanded",
         "layout": "dark-B",
         "image": "/assets/menu-book-additions/page-add-05.jpg",
@@ -154,7 +154,7 @@
         }
       },
       {
-        "number": 21,
+        "number": 17,
         "id": "signature-dishes-expanded",
         "layout": "dark-B",
         "image": "/assets/menu-book-additions/page-add-06.jpg",
@@ -165,7 +165,7 @@
         }
       },
       {
-        "number": 22,
+        "number": 20,
         "id": "seafood-dishes-expanded",
         "layout": "dark-B",
         "image": "/assets/menu-book-additions/page-add-07.jpg",
@@ -176,29 +176,7 @@
         }
       },
       {
-        "number": 23,
-        "id": "hwayo-expanded",
-        "layout": "dark-B",
-        "image": "/assets/menu-book-additions/page-add-08.jpg",
-        "label": {
-          "ko": "화요",
-          "en": "Hwayo",
-          "th": "ฮวาโย"
-        }
-      },
-      {
-        "number": 24,
-        "id": "traditional-spirits-expanded",
-        "layout": "dark-B",
-        "image": "/assets/menu-book-additions/page-add-09.jpg",
-        "label": {
-          "ko": "한국의 술",
-          "en": "Korean Spirits",
-          "th": "สุราเกาหลี"
-        }
-      },
-      {
-        "number": 25,
+        "number": 21,
         "id": "yangnyeom-gejang-feature",
         "layout": "A",
         "image": "/assets/menu-book-additions/page-add-10.jpg",
@@ -209,7 +187,7 @@
         }
       },
       {
-        "number": 26,
+        "number": 22,
         "id": "ganjang-gejang-feature",
         "layout": "A",
         "image": "/assets/menu-book-additions/page-add-11.jpg",
@@ -217,6 +195,28 @@
           "ko": "간장게장",
           "en": "Soy marinated crab",
           "th": "ปูดองซีอิ๊ว"
+        }
+      },
+      {
+        "number": 24,
+        "id": "hwayo-expanded",
+        "layout": "dark-B",
+        "image": "/assets/menu-book-additions/page-add-08.jpg",
+        "label": {
+          "ko": "화요",
+          "en": "Hwayo",
+          "th": "ฮวาโย"
+        }
+      },
+      {
+        "number": 25,
+        "id": "traditional-spirits-expanded",
+        "layout": "dark-B",
+        "image": "/assets/menu-book-additions/page-add-09.jpg",
+        "label": {
+          "ko": "한국의 술",
+          "en": "Korean Spirits",
+          "th": "สุราเกาหลี"
         }
       }
     ],
@@ -245,5 +245,274 @@
       }
     ],
     "preservedSampleCommit": "47dcba6"
+  },
+  "collectedEdition": {
+    "status": "sample - owner confirmation pending",
+    "baseCommit": "48d994c",
+    "sourcePdfSha256": "9104278899b9f00223bb7b453105639d7b714314b37a10081f61bb4aa9194219",
+    "allPagesRetained": true,
+    "originalRelativeOrderPreserved": true,
+    "pages": [
+      {
+        "number": 1,
+        "sourcePage": 1,
+        "label": {
+          "ko": "표지",
+          "en": "Cover",
+          "th": "ปก"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-01-website-qr.jpg"
+      },
+      {
+        "number": 2,
+        "sourcePage": 16,
+        "label": {
+          "ko": "숯불 위에 담은 명가의 정성",
+          "en": "Crafted over charcoal, served with heritage.",
+          "th": "ความใส่ใจของมยองกาบนเตาถ่าน"
+        },
+        "image": "/assets/menu-book-additions/page-add-01.jpg"
+      },
+      {
+        "number": 3,
+        "sourcePage": 18,
+        "label": {
+          "ko": "명가에서 즐기는 순서",
+          "en": "The Myeongga Table",
+          "th": "ลำดับความอร่อยที่มยองกา"
+        },
+        "image": "/assets/menu-book-additions/page-add-03.jpg"
+      },
+      {
+        "number": 4,
+        "sourcePage": 2,
+        "label": {
+          "ko": "프리미엄 소고기",
+          "en": "Premium Beef",
+          "th": "เนื้อพรีเมียม"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-02.jpg"
+      },
+      {
+        "number": 5,
+        "sourcePage": 17,
+        "label": {
+          "ko": "생갈비",
+          "en": "Fresh Beef Short Rib",
+          "th": "ซี่โครงเนื้อไม่หมัก"
+        },
+        "image": "/assets/menu-book-additions/page-add-02.jpg"
+      },
+      {
+        "number": 6,
+        "sourcePage": 3,
+        "label": {
+          "ko": "소고기",
+          "en": "Beef",
+          "th": "เนื้อวัว"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg"
+      },
+      {
+        "number": 7,
+        "sourcePage": 4,
+        "label": {
+          "ko": "숯불구이",
+          "en": "Korean BBQ",
+          "th": "ปิ้งย่างเกาหลี"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-04.jpg"
+      },
+      {
+        "number": 8,
+        "sourcePage": 5,
+        "label": {
+          "ko": "돼지고기",
+          "en": "Pork",
+          "th": "เนื้อหมู"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-05.jpg"
+      },
+      {
+        "number": 9,
+        "sourcePage": 6,
+        "label": {
+          "ko": "구이",
+          "en": "Grill",
+          "th": "ปิ้งย่าง"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-06.jpg"
+      },
+      {
+        "number": 10,
+        "sourcePage": 19,
+        "label": {
+          "ko": "불고기 한상",
+          "en": "Bulgogi Lunch Set",
+          "th": "ชุดบูลโกกิ"
+        },
+        "image": "/assets/menu-book-additions/page-add-04.jpg"
+      },
+      {
+        "number": 11,
+        "sourcePage": 20,
+        "label": {
+          "ko": "점심특선",
+          "en": "Lunch Specials",
+          "th": "เมนูพิเศษมื้อกลางวัน"
+        },
+        "image": "/assets/menu-book-additions/page-add-05.jpg"
+      },
+      {
+        "number": 12,
+        "sourcePage": 7,
+        "label": {
+          "ko": "탕류 1",
+          "en": "Soups 1",
+          "th": "ซุป 1"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-07.jpg"
+      },
+      {
+        "number": 13,
+        "sourcePage": 8,
+        "label": {
+          "ko": "탕류 2",
+          "en": "Soups 2",
+          "th": "ซุป 2"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-08.jpg"
+      },
+      {
+        "number": 14,
+        "sourcePage": 9,
+        "label": {
+          "ko": "찌개 · 구이",
+          "en": "Stews & Grill",
+          "th": "สตูว์และปิ้งย่าง"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-09.jpg"
+      },
+      {
+        "number": 15,
+        "sourcePage": 10,
+        "label": {
+          "ko": "면류",
+          "en": "Noodles",
+          "th": "เส้น"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-10.jpg"
+      },
+      {
+        "number": 16,
+        "sourcePage": 11,
+        "label": {
+          "ko": "밥 · 국",
+          "en": "Rice & Soup",
+          "th": "ข้าวและซุป"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-11.jpg"
+      },
+      {
+        "number": 17,
+        "sourcePage": 21,
+        "label": {
+          "ko": "명가의 요리",
+          "en": "Myeongga Specialties",
+          "th": "อาหารจานพิเศษของมยองกา"
+        },
+        "image": "/assets/menu-book-additions/page-add-06.jpg"
+      },
+      {
+        "number": 18,
+        "sourcePage": 12,
+        "label": {
+          "ko": "요리",
+          "en": "Specialties",
+          "th": "อาหารจานพิเศษ"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-12.jpg"
+      },
+      {
+        "number": 19,
+        "sourcePage": 13,
+        "label": {
+          "ko": "별미",
+          "en": "More Specialties",
+          "th": "อาหารจานพิเศษเพิ่มเติม"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-13.jpg"
+      },
+      {
+        "number": 20,
+        "sourcePage": 22,
+        "label": {
+          "ko": "명가의 해물 요리",
+          "en": "Seafood Specialties",
+          "th": "อาหารทะเลจานพิเศษ"
+        },
+        "image": "/assets/menu-book-additions/page-add-07.jpg"
+      },
+      {
+        "number": 21,
+        "sourcePage": 25,
+        "label": {
+          "ko": "양념게장",
+          "en": "Spicy marinated crab",
+          "th": "ปูดองซอสเผ็ด"
+        },
+        "image": "/assets/menu-book-additions/page-add-10.jpg"
+      },
+      {
+        "number": 22,
+        "sourcePage": 26,
+        "label": {
+          "ko": "간장게장",
+          "en": "Soy marinated crab",
+          "th": "ปูดองซีอิ๊ว"
+        },
+        "image": "/assets/menu-book-additions/page-add-11.jpg"
+      },
+      {
+        "number": 23,
+        "sourcePage": 14,
+        "label": {
+          "ko": "회 · 별미",
+          "en": "Sashimi & Specialties",
+          "th": "ซาชิมิและอาหารพิเศษ"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-14.jpg"
+      },
+      {
+        "number": 24,
+        "sourcePage": 23,
+        "label": {
+          "ko": "화요",
+          "en": "Hwayo",
+          "th": "ฮวาโย"
+        },
+        "image": "/assets/menu-book-additions/page-add-08.jpg"
+      },
+      {
+        "number": 25,
+        "sourcePage": 24,
+        "label": {
+          "ko": "한국의 술",
+          "en": "Korean Spirits",
+          "th": "สุราเกาหลี"
+        },
+        "image": "/assets/menu-book-additions/page-add-09.jpg"
+      },
+      {
+        "number": 26,
+        "sourcePage": 15,
+        "label": {
+          "ko": "음료 · 주류",
+          "en": "Beverages & Spirits",
+          "th": "เครื่องดื่มและสุรา"
+        },
+        "image": "/assets/menu-book-20261220-no-pronunciation/page-15.jpg"
+      }
+    ]
   }
 }

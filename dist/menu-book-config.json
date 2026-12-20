@@ -26,94 +26,15 @@
       "sort_order": 1,
       "image_url": "/assets/menu-book-20261220-no-pronunciation/page-01-website-qr.jpg",
       "overlays": [],
-      "contact": null
+      "contact": null,
+      "label": {
+        "ko": "표지",
+        "en": "Cover",
+        "th": "ปก"
+      }
     },
     {
       "sort_order": 2,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-02.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 3,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 4,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-04.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 5,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-05.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 6,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-06.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 7,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-07.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 8,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-08.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 9,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-09.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 10,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-10.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 11,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-11.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 12,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-12.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 13,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-13.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 14,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-14.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 15,
-      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-15.jpg",
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 16,
       "image_url": "/assets/menu-book-additions/page-add-01.jpg",
       "label": {
         "ko": "숯불 위에 담은 명가의 정성",
@@ -124,18 +45,7 @@
       "contact": null
     },
     {
-      "sort_order": 17,
-      "image_url": "/assets/menu-book-additions/page-add-02.jpg",
-      "label": {
-        "ko": "생갈비",
-        "en": "Fresh Beef Short Rib",
-        "th": "ซี่โครงเนื้อไม่หมัก"
-      },
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 18,
+      "sort_order": 3,
       "image_url": "/assets/menu-book-additions/page-add-03.jpg",
       "label": {
         "ko": "명가에서 즐기는 순서",
@@ -146,7 +56,73 @@
       "contact": null
     },
     {
-      "sort_order": 19,
+      "sort_order": 4,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-02.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "프리미엄 소고기",
+        "en": "Premium Beef",
+        "th": "เนื้อพรีเมียม"
+      }
+    },
+    {
+      "sort_order": 5,
+      "image_url": "/assets/menu-book-additions/page-add-02.jpg",
+      "label": {
+        "ko": "생갈비",
+        "en": "Fresh Beef Short Rib",
+        "th": "ซี่โครงเนื้อไม่หมัก"
+      },
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 6,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "소고기",
+        "en": "Beef",
+        "th": "เนื้อวัว"
+      }
+    },
+    {
+      "sort_order": 7,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-04.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "숯불구이",
+        "en": "Korean BBQ",
+        "th": "ปิ้งย่างเกาหลี"
+      }
+    },
+    {
+      "sort_order": 8,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-05.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "돼지고기",
+        "en": "Pork",
+        "th": "เนื้อหมู"
+      }
+    },
+    {
+      "sort_order": 9,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-06.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "구이",
+        "en": "Grill",
+        "th": "ปิ้งย่าง"
+      }
+    },
+    {
+      "sort_order": 10,
       "image_url": "/assets/menu-book-additions/page-add-04.jpg",
       "label": {
         "ko": "불고기 한상",
@@ -157,7 +133,7 @@
       "contact": null
     },
     {
-      "sort_order": 20,
+      "sort_order": 11,
       "image_url": "/assets/menu-book-additions/page-add-05.jpg",
       "label": {
         "ko": "점심특선",
@@ -168,7 +144,62 @@
       "contact": null
     },
     {
-      "sort_order": 21,
+      "sort_order": 12,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-07.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "탕류 1",
+        "en": "Soups 1",
+        "th": "ซุป 1"
+      }
+    },
+    {
+      "sort_order": 13,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-08.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "탕류 2",
+        "en": "Soups 2",
+        "th": "ซุป 2"
+      }
+    },
+    {
+      "sort_order": 14,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-09.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "찌개 · 구이",
+        "en": "Stews & Grill",
+        "th": "สตูว์และปิ้งย่าง"
+      }
+    },
+    {
+      "sort_order": 15,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-10.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "면류",
+        "en": "Noodles",
+        "th": "เส้น"
+      }
+    },
+    {
+      "sort_order": 16,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-11.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "밥 · 국",
+        "en": "Rice & Soup",
+        "th": "ข้าวและซุป"
+      }
+    },
+    {
+      "sort_order": 17,
       "image_url": "/assets/menu-book-additions/page-add-06.jpg",
       "label": {
         "ko": "명가의 요리",
@@ -179,7 +210,29 @@
       "contact": null
     },
     {
-      "sort_order": 22,
+      "sort_order": 18,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-12.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "요리",
+        "en": "Specialties",
+        "th": "อาหารจานพิเศษ"
+      }
+    },
+    {
+      "sort_order": 19,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-13.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "별미",
+        "en": "More Specialties",
+        "th": "อาหารจานพิเศษเพิ่มเติม"
+      }
+    },
+    {
+      "sort_order": 20,
       "image_url": "/assets/menu-book-additions/page-add-07.jpg",
       "label": {
         "ko": "명가의 해물 요리",
@@ -190,29 +243,7 @@
       "contact": null
     },
     {
-      "sort_order": 23,
-      "image_url": "/assets/menu-book-additions/page-add-08.jpg",
-      "label": {
-        "ko": "화요",
-        "en": "Hwayo",
-        "th": "ฮวาโย"
-      },
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 24,
-      "image_url": "/assets/menu-book-additions/page-add-09.jpg",
-      "label": {
-        "ko": "한국의 술",
-        "en": "Korean Spirits",
-        "th": "สุราเกาหลี"
-      },
-      "overlays": [],
-      "contact": null
-    },
-    {
-      "sort_order": 25,
+      "sort_order": 21,
       "image_url": "/assets/menu-book-additions/page-add-10.jpg",
       "label": {
         "ko": "양념게장",
@@ -223,7 +254,7 @@
       "contact": null
     },
     {
-      "sort_order": 26,
+      "sort_order": 22,
       "image_url": "/assets/menu-book-additions/page-add-11.jpg",
       "label": {
         "ko": "간장게장",
@@ -232,6 +263,50 @@
       },
       "overlays": [],
       "contact": null
+    },
+    {
+      "sort_order": 23,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-14.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "회 · 별미",
+        "en": "Sashimi & Specialties",
+        "th": "ซาชิมิและอาหารพิเศษ"
+      }
+    },
+    {
+      "sort_order": 24,
+      "image_url": "/assets/menu-book-additions/page-add-08.jpg",
+      "label": {
+        "ko": "화요",
+        "en": "Hwayo",
+        "th": "ฮวาโย"
+      },
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 25,
+      "image_url": "/assets/menu-book-additions/page-add-09.jpg",
+      "label": {
+        "ko": "한국의 술",
+        "en": "Korean Spirits",
+        "th": "สุราเกาหลี"
+      },
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 26,
+      "image_url": "/assets/menu-book-20261220-no-pronunciation/page-15.jpg",
+      "overlays": [],
+      "contact": null,
+      "label": {
+        "ko": "음료 · 주류",
+        "en": "Beverages & Spirits",
+        "th": "เครื่องดื่มและสุรา"
+      }
     },
     {
       "sort_order": 27,

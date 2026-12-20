@@ -1,6 +1,6 @@
 # 명가 추가 메뉴 샘플
 
-최신 버전은 기존 내용을 나눈 **9장 확장본**입니다. `node scripts/build-menu-additions.mjs --expanded`로 생성하며 인쇄 24쪽/온라인 25쪽입니다. 새 전달용 PDF는 `sample-9-pages.pdf`, `sample-9-pages-bleed.pdf` 및 `output/pdf/Myeongga_Menu_24Pages_Sample.pdf`입니다. `docs/MENU-ADDITIONS-9P-20261220.md`에 변경과 검증을 기록합니다. 아래 무옵션 명령은 앞선 6장 버전을 재생성하는 비교용입니다. 기존 6장 PDF는 보존했습니다.
+현재 전체 메뉴북은 기존 15쪽과 추가 11쪽을 관련 분류에 배치한 **26쪽 통합본**입니다(온라인 예약 포함 27쪽). `node scripts/build-menu-complete.mjs`로 만들며, 목차/검증은 `design/menu-complete-20261220/`와 `docs/MENU-COMPLETE-20261220.md`를 참조합니다. 이 폴더의 6/9/11장 PDF는 비교·보존용 개별 샘플입니다. 아래 과거 빌드 명령을 실행한 뒤 전체 통합 순서로 돌아오려면 통합 빌드를 실행합니다.
 
 제작 전 조사는 `docs/MENU-ADDITIONS-RESEARCH-20261220.md`를 먼저 읽습니다. 내용 원본은 `content.mjs`, 조판은 `dist/menu-additions-sample.css`, 생성된 편집 가능한 HTML은 `dist/menu-additions-sample.html`입니다. 사진 프롬프트·사용처는 `photo-prompts.md`와 `generated-images.json`에 있습니다.
 

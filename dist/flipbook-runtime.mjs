@@ -59,7 +59,7 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
    frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#292824;pointer-events:auto';
    node.append(frame);return node;
   }
-  const img=new Image();img.src=p.image_url;img.alt=`${labels[index]||'Page'} — ${index+1} / ${pages.length}`;img.draggable=false;img.decoding='async';
+  const img=new Image();img.src=p.image_url;img.alt=`${p.label?.[language]||labels[index]||'Page'} — ${index+1} / ${pages.length}`;img.draggable=false;img.decoding='async';
   img.onerror=()=>{if(node.querySelector('.book-page-error'))return;const error=document.createElement('div');error.className='book-page-error pb-page-overlay-hit';const label=document.createElement('p');label.textContent=t.failed;const retry=document.createElement('button');retry.textContent=t.retry;retry.type='button';retry.onclick=()=>{error.remove();img.src=p.image_url;};error.append(label,retry);node.append(error);};
   node.append(img,renderOverlays(p));return node;
  }
