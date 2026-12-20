@@ -26,3 +26,10 @@ UI 재검증: `MYEONGGA_PLAYWRIGHT_MODULE=<모듈 경로> MYEONGGA_CHROMIUM_PATH
 ## 로컬 화면 확인
 
 KO/TH/EN × 1400/390px 6조합에서 17쪽·이전/다음·200% 확대·첫두쪽/이웃페이지/마지막 예약 양식 확인을 완료했다. 가로 넘침·JS 오류 없음. 모바일 한국어 PDF 다운로드 해시 일치. 200%에서 모바일 메뉴 이름은 약21.6px, 태국어 약13.4px로 표시된다. [UI 기록](previews/menu-signature-layout-20261220/local-ui.json). 확대 변환과 이미지 디코딩이 끝난 화면을 캡처했다. 실제 예약 제출 없음. Worker dry-run/구문/공백 검사 통과.
+
+## 운영 반영 완료
+
+- 코드 `a81344c` push·배포 완료. 기존 Worker 버전 `9f5d2f72-9d3b-48f0-ad5c-20d8602a7d22`.
+- 운영 KO/TH/EN × PC/모바일6조합에서 새17쪽·넘김·200%확대·이웃페이지·예약 양식 확인 완료. 모바일 PDF 다운로드 해시 일치. [운영 UI](previews/menu-signature-layout-20261220/production-ui.json).
+- 운영27개 이미지와 PDF 모두 로컬 게시본 SHA-256과 일치. PDF23,443,320 bytes, SHA-256 `c615f02862459818016532e050ba93d7ebe0a9e74c4eea7a2941f991be9a9e94`. [자산 확인](previews/menu-signature-layout-20261220/production-assets.json).
+- 사용자 업무 자료·프린터·비밀 값·계정 변경/실제 예약 제출 없음. 보호된 영수증 보고서와 samples는 유지했다.
