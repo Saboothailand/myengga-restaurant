@@ -1,0 +1,25 @@
+/* Expansion applies only to the nine-page sample; the six-page source stays intact. */
+.expanded-sample .expanded-lunch-menu .split-copy{top:20mm}
+.expanded-sample .expanded-lunch-menu .menu-list{margin-top:5mm}
+.expanded-sample .expanded-lunch-menu .menu-row{min-height:37mm;padding:4mm 0}
+.expanded-sample .expanded-three .menu-list{margin-top:10mm}
+.expanded-sample .expanded-three .menu-row{min-height:60mm;padding:7mm 0}
+.expanded-sample .expanded-spirits .menu-list{margin-top:7mm}
+.expanded-sample .expanded-spirits .menu-row{min-height:36mm;padding:5mm 0}
+.expanded-sample .expanded-three .menu-name [lang=ko],.expanded-sample .expanded-lunch-menu .menu-name [lang=ko],.expanded-sample .expanded-spirits .menu-name [lang=ko]{font-size:15pt}
+.expanded-sample .expanded-three .price,.expanded-sample .expanded-lunch-menu .price,.expanded-sample .expanded-spirits .price{font-size:20pt}
+.expanded-sample .expanded-three .price:has(>span){font-size:18pt}
+.expanded-sample .expanded-three .round-photo,.expanded-sample .expanded-lunch-menu .round-photo{width:18mm;height:18mm}
+.expanded-sample .expanded-three .menu-row:not(.no-thumb),.expanded-sample .expanded-lunch-menu .menu-row{grid-template-columns:18mm minmax(0,1fr) 23mm;column-gap:3mm}
+.expanded-sample .expanded-seafood .dishes-photo img{object-position:85% center}
+.expanded-sample .expanded-hwayo .spirits-photo img{object-position:22% center}
+.expanded-sample .expanded-spirits .spirits-photo img{object-position:70% center}
+.lunch-feature-photo img{object-position:center 70%}
+.lunch-feature-copy{top:172mm}
+.lunch-feature-copy .set-price{font-size:10pt;line-height:1.6}
+.lunch-feature-copy .lunch-time{text-align:left;margin:2mm 0 5mm;font-size:9pt}
+.lunch-feature-copy>p[lang=ko]{font-size:12pt;line-height:1.65;margin:0 0 4mm;word-break:keep-all}
+.lunch-feature-copy>.english,.lunch-feature-copy>.thai{font-size:9pt;line-height:1.65;margin:0 0 3mm;color:var(--muted)}
+.lunch-feature-copy .list-note{margin-top:5mm}
+
+.lunch-feature-photo:after{background:linear-gradient(180deg,#0009 0%,transparent 30%,transparent 65%,#282624 100%)}

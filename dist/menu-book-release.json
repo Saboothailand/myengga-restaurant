@@ -1,6 +1,6 @@
 {
-  "version": "20261220-additions-sample",
-  "pages": 21,
+  "version": "20261220-additions-9p-sample",
+  "pages": 24,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
   "cover": "Approved black-and-gold B cover with centered website and scannable menu QR",
@@ -13,10 +13,10 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "fe17a8732dcf409762c7b1559507ddd9c20708669d635321ac2aba588798f1ce",
-  "bytes": 22468554,
-  "onlinePages": 22,
-  "onlineReservationPage": "Existing interactive booking form retained as page 22",
+  "pdfSha256": "dde8d83505c9af1a9d54b142038189daf11a54d92d9d5c6e24d905f1917fe628",
+  "bytes": 22651915,
+  "onlinePages": 25,
+  "onlineReservationPage": "Existing interactive booking form retained as page 25",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
   "photoNumberBadges": {
     "count": 74,
@@ -133,9 +133,20 @@
       },
       {
         "number": 19,
-        "id": "lunch-sample",
-        "layout": "dark-B",
+        "id": "lunch-set-expanded",
+        "layout": "A",
         "image": "/assets/menu-book-additions/page-add-04.jpg",
+        "label": {
+          "ko": "불고기 한상",
+          "en": "Bulgogi Lunch Set",
+          "th": "ชุดบูลโกกิ"
+        }
+      },
+      {
+        "number": 20,
+        "id": "lunch-menu-expanded",
+        "layout": "dark-B",
+        "image": "/assets/menu-book-additions/page-add-05.jpg",
         "label": {
           "ko": "점심특선",
           "en": "Lunch Specials",
@@ -143,10 +154,10 @@
         }
       },
       {
-        "number": 20,
-        "id": "signature-dishes",
+        "number": 21,
+        "id": "signature-dishes-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-book-additions/page-add-05.jpg",
+        "image": "/assets/menu-book-additions/page-add-06.jpg",
         "label": {
           "ko": "명가의 요리",
           "en": "Myeongga Specialties",
@@ -154,10 +165,32 @@
         }
       },
       {
-        "number": 21,
-        "id": "korean-spirits",
+        "number": 22,
+        "id": "seafood-dishes-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-book-additions/page-add-06.jpg",
+        "image": "/assets/menu-book-additions/page-add-07.jpg",
+        "label": {
+          "ko": "명가의 해물 요리",
+          "en": "Seafood Specialties",
+          "th": "อาหารทะเลจานพิเศษ"
+        }
+      },
+      {
+        "number": 23,
+        "id": "hwayo-expanded",
+        "layout": "dark-B",
+        "image": "/assets/menu-book-additions/page-add-08.jpg",
+        "label": {
+          "ko": "화요",
+          "en": "Hwayo",
+          "th": "ฮวาโย"
+        }
+      },
+      {
+        "number": 24,
+        "id": "traditional-spirits-expanded",
+        "layout": "dark-B",
+        "image": "/assets/menu-book-additions/page-add-09.jpg",
         "label": {
           "ko": "한국의 술",
           "en": "Korean Spirits",

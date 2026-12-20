@@ -1,0 +1,297 @@
+{
+  "pages": 9,
+  "fontsLoaded": true,
+  "brokenImages": [],
+  "outsideSafety": [],
+  "prices": [
+    {
+      "name": "생갈비",
+      "price": "850"
+    },
+    {
+      "name": "등심",
+      "price": "750"
+    },
+    {
+      "name": "안창살",
+      "price": "580"
+    },
+    {
+      "name": "갈비살",
+      "price": "580"
+    },
+    {
+      "name": "등심",
+      "price": "750"
+    },
+    {
+      "name": "생갈비",
+      "price": "850"
+    },
+    {
+      "name": "안창살",
+      "price": "580"
+    },
+    {
+      "name": "육회",
+      "price": "420"
+    },
+    {
+      "name": "된장찌개",
+      "price": "250"
+    },
+    {
+      "name": "물냉면",
+      "price": "300"
+    },
+    {
+      "name": "비빔냉면",
+      "price": "300"
+    },
+    {
+      "name": "갈비탕",
+      "price": "380"
+    },
+    {
+      "name": "육회비빔밥",
+      "price": "420"
+    },
+    {
+      "name": "국밥",
+      "price": "300"
+    },
+    {
+      "name": "물냉면",
+      "price": "300"
+    },
+    {
+      "name": "비빔냉면",
+      "price": "300"
+    },
+    {
+      "name": "갈비찜",
+      "price": "S 850 · L 1,600"
+    },
+    {
+      "name": "육회",
+      "price": "420"
+    },
+    {
+      "name": "구절판",
+      "price": "750"
+    },
+    {
+      "name": "간장게장",
+      "price": "700"
+    },
+    {
+      "name": "양념게장",
+      "price": "700"
+    },
+    {
+      "name": "해물탕",
+      "price": "1,300"
+    },
+    {
+      "name": "화요 17도",
+      "price": "590"
+    },
+    {
+      "name": "화요 25도",
+      "price": "890"
+    },
+    {
+      "name": "화요 41도",
+      "price": "1,500"
+    },
+    {
+      "name": "복분자",
+      "price": "800"
+    },
+    {
+      "name": "설중매",
+      "price": "600"
+    },
+    {
+      "name": "백세주",
+      "price": "450"
+    },
+    {
+      "name": "청하",
+      "price": "490"
+    },
+    {
+      "name": "막걸리",
+      "price": "300"
+    }
+  ],
+  "baseCommit": "b0ad020",
+  "basePdfSha256": "96e8713a89ed69a128dc6ed04d5d0f17e3c1ee1379694c96e74d9533f3b17bb8",
+  "pdfPages": 24,
+  "onlinePages": 25,
+  "pdfBytes": 22651915,
+  "pdfSha256": "dde8d83505c9af1a9d54b142038189daf11a54d92d9d5c6e24d905f1917fe628",
+  "generatedImages": 7,
+  "reused": [
+    {
+      "name": "갈비탕",
+      "source": "assets/soup-31-nolid-20261204.jpg",
+      "file": "mb-add-thumb-01-reused.jpg"
+    },
+    {
+      "name": "육회비빔밥",
+      "source": "assets/menu-053-v2.jpg",
+      "file": "mb-add-thumb-02-reused.jpg"
+    },
+    {
+      "name": "국밥",
+      "source": "assets/soup-35-20261204.jpg",
+      "file": "mb-add-thumb-03-reused.jpg"
+    },
+    {
+      "name": "물냉면",
+      "source": "assets/menu-vessels-20261211/menu-50.jpg",
+      "file": "mb-add-thumb-04-reused.jpg"
+    },
+    {
+      "name": "비빔냉면",
+      "source": "assets/menu-vessels-20261211/menu-51.jpg",
+      "file": "mb-add-thumb-05-reused.jpg"
+    },
+    {
+      "name": "갈비찜",
+      "source": "assets/menu-005-v2.jpg",
+      "file": "mb-add-thumb-06-reused.jpg"
+    },
+    {
+      "name": "육회",
+      "source": "assets/yukhoe-selected-v2-20261211.jpg",
+      "file": "mb-add-thumb-07-reused.jpg"
+    },
+    {
+      "name": "구절판",
+      "source": "assets/menu-069-v2.jpg",
+      "file": "mb-add-thumb-08-reused.jpg"
+    },
+    {
+      "name": "간장게장",
+      "source": "assets/ganjang-gejang-plated-v2.jpg",
+      "file": "mb-add-thumb-09-reused.jpg"
+    },
+    {
+      "name": "양념게장",
+      "source": "assets/yangnyeom-gejang-v2.jpg",
+      "file": "mb-add-thumb-10-reused.jpg"
+    },
+    {
+      "name": "해물탕",
+      "source": "assets/menu-vessels-20261211/menu-40.jpg",
+      "file": "mb-add-thumb-11-reused.jpg"
+    }
+  ],
+  "priceSources": [
+    {
+      "name": "갈비탕",
+      "price": "380"
+    },
+    {
+      "name": "육회비빔밥",
+      "price": "420"
+    },
+    {
+      "name": "국밥",
+      "price": "300"
+    },
+    {
+      "name": "물냉면",
+      "price": "300"
+    },
+    {
+      "name": "비빔냉면",
+      "price": "300"
+    },
+    {
+      "name": "갈비찜",
+      "price": "S 850 · L 1,600"
+    },
+    {
+      "name": "육회",
+      "price": "420"
+    },
+    {
+      "name": "구절판",
+      "price": "750"
+    },
+    {
+      "name": "간장게장",
+      "price": "700"
+    },
+    {
+      "name": "양념게장",
+      "price": "700"
+    },
+    {
+      "name": "해물탕",
+      "price": "1,300"
+    },
+    {
+      "name": "화요 17도",
+      "price": "590"
+    },
+    {
+      "name": "화요 25도",
+      "price": "890"
+    },
+    {
+      "name": "화요 41도",
+      "price": "1,500"
+    },
+    {
+      "name": "복분자",
+      "price": "800"
+    },
+    {
+      "name": "설중매",
+      "price": "600"
+    },
+    {
+      "name": "백세주",
+      "price": "450"
+    },
+    {
+      "name": "청하",
+      "price": "490"
+    },
+    {
+      "name": "막걸리",
+      "price": "300"
+    },
+    {
+      "name": "등심",
+      "price": "750"
+    },
+    {
+      "name": "생갈비",
+      "price": "850"
+    },
+    {
+      "name": "안창살",
+      "price": "580"
+    },
+    {
+      "name": "갈비살",
+      "price": "580"
+    },
+    {
+      "name": "된장찌개",
+      "price": "250"
+    }
+  ],
+  "pending": [
+    "점심 시간",
+    "불고기 한상 구성(공깃밥 또는 물냉면)",
+    "불고기 한상 세트 가격",
+    "점심특선 실제 운영 여부",
+    "최종 삽입 위치"
+  ]
+}

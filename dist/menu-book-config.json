@@ -10,7 +10,7 @@
     "published_at": "2026-12-05T00:00:00Z",
     "starts_at": null,
     "expires_at": null,
-    "page_count": 22,
+    "page_count": 25,
     "category_slug": "myeongga",
     "document_slug": "menu-book"
   },
@@ -149,6 +149,17 @@
       "sort_order": 19,
       "image_url": "/assets/menu-book-additions/page-add-04.jpg",
       "label": {
+        "ko": "불고기 한상",
+        "en": "Bulgogi Lunch Set",
+        "th": "ชุดบูลโกกิ"
+      },
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 20,
+      "image_url": "/assets/menu-book-additions/page-add-05.jpg",
+      "label": {
         "ko": "점심특선",
         "en": "Lunch Specials",
         "th": "เมนูพิเศษมื้อกลางวัน"
@@ -157,8 +168,8 @@
       "contact": null
     },
     {
-      "sort_order": 20,
-      "image_url": "/assets/menu-book-additions/page-add-05.jpg",
+      "sort_order": 21,
+      "image_url": "/assets/menu-book-additions/page-add-06.jpg",
       "label": {
         "ko": "명가의 요리",
         "en": "Myeongga Specialties",
@@ -168,8 +179,30 @@
       "contact": null
     },
     {
-      "sort_order": 21,
-      "image_url": "/assets/menu-book-additions/page-add-06.jpg",
+      "sort_order": 22,
+      "image_url": "/assets/menu-book-additions/page-add-07.jpg",
+      "label": {
+        "ko": "명가의 해물 요리",
+        "en": "Seafood Specialties",
+        "th": "อาหารทะเลจานพิเศษ"
+      },
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 23,
+      "image_url": "/assets/menu-book-additions/page-add-08.jpg",
+      "label": {
+        "ko": "화요",
+        "en": "Hwayo",
+        "th": "ฮวาโย"
+      },
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 24,
+      "image_url": "/assets/menu-book-additions/page-add-09.jpg",
       "label": {
         "ko": "한국의 술",
         "en": "Korean Spirits",
@@ -179,7 +212,7 @@
       "contact": null
     },
     {
-      "sort_order": 22,
+      "sort_order": 25,
       "image_url": "/assets/menu-book-reservations-20261209.jpg",
       "label": {
         "ko": "예약하기",
