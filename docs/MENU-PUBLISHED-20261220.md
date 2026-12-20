@@ -26,3 +26,5 @@
 - [UI 측정](previews/menu-published-20261220/ui-verification.json), [PC 앞표지](previews/menu-published-20261220/ko-1400-book.png), [모바일 앞표지](previews/menu-published-20261220/ko-390-book.png).
 - 사진·문구·가격·왕관의 보존 검사와 실제 캡처를 확인했다. 깨진 이미지·페이지 JS 오류 없음. 실물 인쇄·실제 휴대폰 하드웨어 검사는 하지 않았다. 예약 제출 없음.
 - Worker 배포 dry-run, JS 구문, Git 공백 검사 통과. 최종 PDF는 Cloudflare 개별 자산 제한 25MiB 이내다.
+
+다운로드 파일명도 `Myeongga_Menu_26Pages.pdf`로 맞췄다. 기존 URL은 유지하며 PDF 응답 헤더를 해당 메뉴 PDF 경로에만 적용한다. 공개 다운로드/도메인/공개 제한 관련 검사 22개와 후속 배포 dry-run을 다시 확인했다.
