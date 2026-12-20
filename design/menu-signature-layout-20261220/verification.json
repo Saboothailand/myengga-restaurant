@@ -1,0 +1,448 @@
+{
+  "baseCommit": "a31c521",
+  "page": 17,
+  "image": "/assets/menu-book-20261220-signature-layout/page-17.jpg",
+  "imageSha256": "f360919e68c1d468ae3783e1e8bcbb014223c31c57b3e9eca6271ca99a88ec98",
+  "artwork": "design/menu-signature-layout-20261220/artwork.jpg",
+  "artworkSha256": "55b3e0f13cc8963e3c847ed1b084ce8a53ec86f5e77600c9a0722dbfc4b3facc",
+  "pagePdf": "design/menu-signature-layout-20261220/page-17.pdf",
+  "style": "Existing menu-board renderer, paper, typography and number badges",
+  "unchangedOtherPages": 25,
+  "menus": [
+    {
+      "number": "5",
+      "name": "갈비찜",
+      "price": "S 850 · L 1,600",
+      "image": "assets/menu-005-v2.jpg"
+    },
+    {
+      "number": "14",
+      "name": "육회",
+      "price": "420",
+      "image": "assets/yukhoe-selected-v2-20261211.jpg"
+    },
+    {
+      "number": "75",
+      "name": "구절판",
+      "price": "750",
+      "image": "assets/menu-069-v2.jpg"
+    }
+  ],
+  "recommendations": {
+    "갈비찜": 1
+  },
+  "plan": {
+    "key": "signature-dishes-expanded",
+    "ko": "명가의 요리",
+    "en": "MYEONGGA SPECIALTIES",
+    "num": "17",
+    "titleY": 295,
+    "items": [
+      {
+        "no": "5",
+        "ko": "갈비찜",
+        "en": "Braised beef ribs in soy sauce",
+        "price": "S 850 · L 1,600",
+        "th": "ซี่โครงเนื้อตุ๋นซีอิ๊ว",
+        "image": "assets/menu-005-v2.jpg",
+        "my": "ပဲငံပြာရည်အမဲနံရိုးနှပ်",
+        "variantLabels": [
+          {
+            "ko": "소",
+            "th": "เล็ก",
+            "en": "Small",
+            "my": "အသေး"
+          },
+          {
+            "ko": "대",
+            "th": "ใหญ่",
+            "en": "Large",
+            "my": "အကြီး"
+          }
+        ]
+      },
+      {
+        "no": "14",
+        "ko": "육회",
+        "en": "Korean beef tartare",
+        "price": "420",
+        "th": "ยุกฮเว",
+        "image": "assets/yukhoe-selected-v2-20261211.jpg",
+        "my": "ကိုရီးယားအမဲသားစိမ်းသုပ်",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
+      },
+      {
+        "no": "75",
+        "ko": "구절판",
+        "en": "Nine-section platter",
+        "price": "750",
+        "th": "คูจอลพัน",
+        "image": "assets/menu-069-v2.jpg",
+        "my": "ကိုးမျိုးစားစရာဗန်း",
+        "variantLabels": [
+          {
+            "ko": "기본",
+            "th": "ปกติ",
+            "en": "Standard",
+            "my": "ပုံမှန်"
+          }
+        ]
+      }
+    ],
+    "photos": [
+      {
+        "name": "갈비찜",
+        "x": 91,
+        "y": 510,
+        "w": 685,
+        "h": 480,
+        "fit": "contain"
+      },
+      {
+        "name": "육회",
+        "x": 91,
+        "y": 1150,
+        "w": 685,
+        "h": 480,
+        "fit": "contain"
+      },
+      {
+        "name": "구절판",
+        "x": 91,
+        "y": 1790,
+        "w": 685,
+        "h": 480,
+        "fit": "contain"
+      }
+    ],
+    "rows": [
+      {
+        "name": "갈비찜",
+        "x": 824,
+        "y": 625,
+        "w": 685,
+        "priceMode": "first",
+        "variants": [
+          {
+            "amount": 1,
+            "label": "L / 대"
+          }
+        ]
+      },
+      {
+        "name": "육회",
+        "x": 824,
+        "y": 1310,
+        "w": 685
+      },
+      {
+        "name": "구절판",
+        "x": 824,
+        "y": 1950,
+        "w": 685
+      }
+    ]
+  },
+  "photos": [
+    {
+      "name": "갈비찜",
+      "path": "assets/menu-005-v2.jpg",
+      "sha256": "dad1d137a8dd3f7bf032223529f97ccae4d0913bcb08f0441fcb2a6c882554f3"
+    },
+    {
+      "name": "육회",
+      "path": "assets/yukhoe-selected-v2-20261211.jpg",
+      "sha256": "7dce69a3a4939f3ab1c9e476450662643a940cb946f9d194742aac2340486910"
+    },
+    {
+      "name": "구절판",
+      "path": "assets/menu-069-v2.jpg",
+      "sha256": "0e8f22b974c2acdb3564cdc71223208b5c74ec32b947522065631413924b3501"
+    }
+  ],
+  "warnings": [],
+  "textBounds": [
+    {
+      "text": "MYEONG GA · KOREAN TOWN",
+      "left": 629.1150054931641,
+      "right": 970.5485992431641,
+      "top": 216,
+      "bottom": 232,
+      "font": "24px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "명가의 요리",
+      "left": 405.01499938964844,
+      "right": 697.0501556396484,
+      "top": 315,
+      "bottom": 374,
+      "font": "60px MenuMyeongjo,serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "MYEONGGA SPECIALTIES",
+      "left": 739.0649871826172,
+      "right": 1197.8462371826172,
+      "top": 338,
+      "bottom": 366,
+      "font": "38px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "14",
+      "left": 712.20849609375,
+      "right": 759.79150390625,
+      "top": 1573,
+      "bottom": 1607,
+      "font": "bold 46px Arial,sans-serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "75",
+      "left": 711.20849609375,
+      "right": 760.79150390625,
+      "top": 2212.5,
+      "bottom": 2247.5,
+      "font": "bold 46px Arial,sans-serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "5",
+      "left": 724.5,
+      "right": 747.5,
+      "top": 932.5,
+      "bottom": 967.5,
+      "font": "bold 46px Arial,sans-serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "S 850",
+      "left": 1346.240005493164,
+      "right": 1474.996841430664,
+      "top": 628,
+      "bottom": 669,
+      "font": "58px \"Times New Roman\",Times,serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "฿",
+      "left": 1482.6100006103516,
+      "right": 1508.6100006103516,
+      "top": 631,
+      "bottom": 672,
+      "font": "49px \"Noto Serif Thai\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "5. ",
+      "left": 826,
+      "right": 864.5,
+      "top": 632,
+      "bottom": 669,
+      "font": "54px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "갈비찜",
+      "left": 887,
+      "right": 1023.01953125,
+      "top": 626,
+      "bottom": 675,
+      "font": "50px MenuMyeongjo,serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "Braised beef ribs in soy sauce",
+      "left": 824,
+      "right": 1251.892578125,
+      "top": 681,
+      "bottom": 715,
+      "font": "36px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "ซี่โครงเนื้อตุ๋นซีอิ๊ว",
+      "left": 825,
+      "right": 1045.3273468017578,
+      "top": 719,
+      "bottom": 761,
+      "font": "31px \"Noto Serif Thai\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "L / 대",
+      "left": 824,
+      "right": 861.453125,
+      "top": 817,
+      "bottom": 841,
+      "font": "34px \"Times New Roman\",MenuMyeongjo,serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "1,600",
+      "left": 1371.75,
+      "right": 1475.5,
+      "top": 807,
+      "bottom": 850,
+      "font": "49px \"Times New Roman\",Times,serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "฿",
+      "left": 1487.079999923706,
+      "right": 1508.079999923706,
+      "top": 810,
+      "bottom": 845,
+      "font": "41px \"Noto Serif Thai\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "420",
+      "left": 1390,
+      "right": 1475,
+      "top": 1313,
+      "bottom": 1354,
+      "font": "58px \"Times New Roman\",Times,serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "฿",
+      "left": 1482.6100006103516,
+      "right": 1508.6100006103516,
+      "top": 1316,
+      "bottom": 1357,
+      "font": "49px \"Noto Serif Thai\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "14. ",
+      "left": 830,
+      "right": 891.5,
+      "top": 1316,
+      "bottom": 1354,
+      "font": "54px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "육회",
+      "left": 913,
+      "right": 1003.509765625,
+      "top": 1311,
+      "bottom": 1360,
+      "font": "50px MenuMyeongjo,serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "Korean beef tartare",
+      "left": 824,
+      "right": 1100.826171875,
+      "top": 1366,
+      "bottom": 1393,
+      "font": "36px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "ยุกฮเว",
+      "left": 826,
+      "right": 903.9987945556641,
+      "top": 1418,
+      "bottom": 1446,
+      "font": "31px \"Noto Serif Thai\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "750",
+      "left": 1392,
+      "right": 1475,
+      "top": 1954,
+      "bottom": 1994,
+      "font": "58px \"Times New Roman\",Times,serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "฿",
+      "left": 1482.6100006103516,
+      "right": 1508.6100006103516,
+      "top": 1956,
+      "bottom": 1997,
+      "font": "49px \"Noto Serif Thai\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "75. ",
+      "left": 826,
+      "right": 891.5,
+      "top": 1956,
+      "bottom": 1994,
+      "font": "54px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "구절판",
+      "left": 914,
+      "right": 1056.01953125,
+      "top": 1951,
+      "bottom": 2000,
+      "font": "50px MenuMyeongjo,serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "Nine-section platter",
+      "left": 823,
+      "right": 1109.900390625,
+      "top": 2006,
+      "bottom": 2040,
+      "font": "36px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "คูจอลพัน",
+      "left": 826,
+      "right": 940.3477020263672,
+      "top": 2052,
+      "bottom": 2087,
+      "font": "31px \"Noto Serif Thai\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "MYEONG GA · BANGKOK",
+      "left": 91,
+      "right": 353.05078125,
+      "top": 2401,
+      "bottom": 2415,
+      "font": "22px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "PRICES IN THAI BAHT",
+      "left": 800,
+      "right": 1025.888671875,
+      "top": 2401,
+      "bottom": 2415,
+      "font": "22px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    },
+    {
+      "text": "17",
+      "left": 1482,
+      "right": 1502,
+      "top": 2401,
+      "bottom": 2415,
+      "font": "22px \"Times New Roman\",serif",
+      "color": "#ffffff"
+    }
+  ],
+  "allMenuTextWhite": true,
+  "photoNumberCount": 3,
+  "fullPageCollageRemoved": true,
+  "pdfSha256": "c615f02862459818016532e050ba93d7ebe0a9e74c4eea7a2941f991be9a9e94",
+  "pdfBytes": 23443320
+}

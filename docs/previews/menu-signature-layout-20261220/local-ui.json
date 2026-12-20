@@ -1,0 +1,139 @@
+{
+  "base": "http://127.0.0.1:8147",
+  "cases": 6,
+  "pdfSha256": "c615f02862459818016532e050ba93d7ebe0a9e74c4eea7a2941f991be9a9e94",
+  "results": [
+    {
+      "width": 1400,
+      "language": "ko",
+      "checkedPages": [
+        1,
+        2,
+        16,
+        17,
+        18,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": "200%",
+      "readability": {
+        "koreanPx": 34.7,
+        "thaiPx": 21.5
+      },
+      "pdfChecked": false,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 1400,
+      "language": "th",
+      "checkedPages": [
+        1,
+        2,
+        16,
+        17,
+        18,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": "200%",
+      "readability": {
+        "koreanPx": 34.7,
+        "thaiPx": 21.5
+      },
+      "pdfChecked": false,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 1400,
+      "language": "en",
+      "checkedPages": [
+        1,
+        2,
+        16,
+        17,
+        18,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": "200%",
+      "readability": {
+        "koreanPx": 34.7,
+        "thaiPx": 21.5
+      },
+      "pdfChecked": false,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "language": "ko",
+      "checkedPages": [
+        1,
+        2,
+        16,
+        17,
+        18,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": "200%",
+      "readability": {
+        "koreanPx": 21.6,
+        "thaiPx": 13.4
+      },
+      "pdfChecked": true,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "language": "th",
+      "checkedPages": [
+        1,
+        2,
+        16,
+        17,
+        18,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": "200%",
+      "readability": {
+        "koreanPx": 21.6,
+        "thaiPx": 13.4
+      },
+      "pdfChecked": false,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "checkedPages": [
+        1,
+        2,
+        16,
+        17,
+        18,
+        27
+      ],
+      "forwardBackward": true,
+      "zoom": "200%",
+      "readability": {
+        "koreanPx": 21.6,
+        "thaiPx": 13.4
+      },
+      "pdfChecked": false,
+      "bookingSubmitted": false,
+      "overflow": false,
+      "pageErrors": []
+    }
+  ]
+}

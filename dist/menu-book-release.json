@@ -1,5 +1,5 @@
 {
-  "version": "20261220-black-cover-first",
+  "version": "20261220-signature-original-layout",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,19 +13,21 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "548ad2e50b2e17b64f030bda0ba438db4ca45dd8a7cf15cdc1a6250dbb9d7729",
-  "bytes": 22967847,
+  "pdfSha256": "c615f02862459818016532e050ba93d7ebe0a9e74c4eea7a2941f991be9a9e94",
+  "bytes": 23443320,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
   "photoNumberBadges": {
-    "count": 74,
+    "count": 77,
     "diameterArtworkPx": 72,
     "font": "Bold sans serif",
     "maxFontArtworkPx": 46,
     "background": "#151515",
     "text": "#ffffff",
-    "alignment": "Actual glyph bounding-box center"
+    "alignment": "Actual glyph bounding-box center",
+    "baseCount": 74,
+    "additionalCount": 3
   },
   "typography": {
     "color": "#ffffff",
@@ -157,8 +159,8 @@
       {
         "number": 17,
         "id": "signature-dishes-expanded",
-        "layout": "dark-B",
-        "image": "/assets/menu-book-20261220-vessels/page-add-06.jpg",
+        "layout": "existing-menu-board",
+        "image": "/assets/menu-book-20261220-signature-layout/page-17.jpg",
         "label": {
           "ko": "명가의 요리",
           "en": "Myeongga Specialties",
@@ -421,7 +423,7 @@
           "en": "Myeongga Specialties",
           "th": "อาหารจานพิเศษของมยองกา"
         },
-        "image": "/assets/menu-book-20261220-vessels/page-add-06.jpg"
+        "image": "/assets/menu-book-20261220-signature-layout/page-17.jpg"
       },
       {
         "number": 18,
@@ -681,13 +683,47 @@
   "publication": {
     "status": "published",
     "authorizedOn": "2026-12-20",
-    "approval": "순서를 바꿔",
+    "approval": "이곳의 메뉴를 두번째 것처럼",
     "pending": [
       "점심 시간",
       "불고기 한상 구성(공깃밥 또는 물냉면)",
       "불고기 한상 세트 가격",
       "점심특선 실제 운영 여부"
     ],
-    "source": "Reviewed 26-page PDF with its first two pages exchanged"
+    "source": "Page 17 matches the existing numbered menu; black cover first retained"
+  },
+  "signatureLayoutEdition": {
+    "baseCommit": "a31c521",
+    "page": 17,
+    "image": "/assets/menu-book-20261220-signature-layout/page-17.jpg",
+    "imageSha256": "f360919e68c1d468ae3783e1e8bcbb014223c31c57b3e9eca6271ca99a88ec98",
+    "artwork": "design/menu-signature-layout-20261220/artwork.jpg",
+    "artworkSha256": "55b3e0f13cc8963e3c847ed1b084ce8a53ec86f5e77600c9a0722dbfc4b3facc",
+    "pagePdf": "design/menu-signature-layout-20261220/page-17.pdf",
+    "style": "Existing menu-board renderer, paper, typography and number badges",
+    "unchangedOtherPages": 25,
+    "menus": [
+      {
+        "number": "5",
+        "name": "갈비찜",
+        "price": "S 850 · L 1,600",
+        "image": "assets/menu-005-v2.jpg"
+      },
+      {
+        "number": "14",
+        "name": "육회",
+        "price": "420",
+        "image": "assets/yukhoe-selected-v2-20261211.jpg"
+      },
+      {
+        "number": "75",
+        "name": "구절판",
+        "price": "750",
+        "image": "assets/menu-069-v2.jpg"
+      }
+    ],
+    "recommendations": {
+      "갈비찜": 1
+    }
   }
 }
