@@ -1,0 +1,165 @@
+{
+  "tool": "built-in image_gen",
+  "images": [
+    {
+      "id": "hero",
+      "source": "dist/assets/menu-book-additions/mb-add-01-hero-ai.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-01-hero-ai.jpg",
+      "width": 1086,
+      "height": 1448,
+      "sourceSha256": "361d397a16847271c50471de713c20e5bb7abc43dc8cecc077a70c9ecefd313a",
+      "sha256": "9c0392d7136510bbb97d2e310f0aa99bceb3e73de2d0b1d77e5c698007076a17",
+      "bytes": 295203,
+      "inputPngSha256": "86b93754ec68ea02b38eecee3f94a330d98a385f08c13e77667419c9afc55f40"
+    },
+    {
+      "id": "saenggalbi",
+      "source": "dist/assets/menu-book-additions/mb-add-02-saenggalbi-ai.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-02-saenggalbi-ai.jpg",
+      "width": 1122,
+      "height": 1402,
+      "sourceSha256": "1cf29478342ba96323410fda03bfc7e1371ddf52f2312ce41590774cc873355c",
+      "sha256": "aa3094686f8777e51a9b1acde1246f86f1e79d923f0a984ef5c5ed0fdc916ca7",
+      "bytes": 374964,
+      "inputPngSha256": "aba1d66052e657f0a5df806db781e4f7e522fa5e661e9c57c4daa73e2e62bc35"
+    },
+    {
+      "id": "table",
+      "source": "dist/assets/menu-book-additions/mb-add-03-table-ai.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-03-table-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sourceSha256": "4a20d2399b9c0b65cee19ddd1f7fde4e3405a4b5fcdd97802d981c486072a9bf",
+      "sha256": "b5bc9522019856cd0d2c66ef2075fef88824110bb862a264455299a0a89580cd",
+      "bytes": 484082,
+      "inputPngSha256": "ccab195546348a84338c421ef76f8d9bfa95619b3f1395c49abf29dbad367c9e"
+    },
+    {
+      "id": "lunch",
+      "source": "dist/assets/menu-book-additions/mb-add-04-lunch-ai.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-04-lunch-ai.jpg",
+      "width": 1024,
+      "height": 1536,
+      "sourceSha256": "ba778ab08a132da57a5579dcbd782f2737d346e4a02f20ad99996d9ae8357b85",
+      "sha256": "0ec0785f2b738931aa976e2c4916238d4ac49c3a8115ca03f1247cf1f839f12c",
+      "bytes": 453579,
+      "inputPngSha256": "a21a1fa0fcc765ce37ef5b55914c6c2de8f2f0a50ced73a368fe76d23fff89a8"
+    },
+    {
+      "id": "dishes",
+      "source": "dist/assets/menu-book-additions/mb-add-05-dishes-ai.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-05-dishes-ai.jpg",
+      "width": 1024,
+      "height": 1536,
+      "sourceSha256": "2ec0d6005fa0f73ade05f35cb7a5bdd3cffb7d3a70b33378b51d20f7a8028388",
+      "sha256": "9db7c1b1159cd054f1221ca65a9cc10dc6d6b7f61bf2b05aa8e6e23da0388191",
+      "bytes": 466623,
+      "inputPngSha256": "f17ad17765ff5a04657325f942f42682b9954820f56128302baf96b5a6d96981"
+    },
+    {
+      "id": "yangnyeom",
+      "source": "dist/assets/yangnyeom-gejang-v2.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-06-yangnyeom-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sourceSha256": "700c0bd39a6eebfe63ced7877f2ab01068c463de9d606cf6cf024843826150f3",
+      "sha256": "621e1442c0658de463e5821880e20e93ab6a5d858e2a510cea5eb30759bc311a",
+      "bytes": 512511,
+      "inputPngSha256": "d653affea9228ecd880c1ded065432ffff9963cbcbd3045ff6ded02054533b69"
+    },
+    {
+      "id": "ganjang",
+      "source": "dist/assets/ganjang-gejang-plated-v2.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-07-ganjang-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "sourceSha256": "4c43c1c0f36829bd516c4b0f2459151f934be0758bc9633bba64ed9b4ea0e1e4",
+      "sha256": "bba10fc4b94d5b5e3128d5ce272c295b5d08811f9c17abf12bde2c6aed399681",
+      "bytes": 438542,
+      "inputPngSha256": "eb44660b0fba765c16b66cdfe2eaad2ffb2819a19a1deecd962e31eb643ad140"
+    }
+  ],
+  "replacements": [
+    {
+      "id": "hero",
+      "source": "dist/assets/menu-book-additions/mb-add-01-hero-ai.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-01-hero-ai.jpg",
+      "width": 1086,
+      "height": 1448,
+      "oldSha256": "361d397a16847271c50471de713c20e5bb7abc43dc8cecc077a70c9ecefd313a",
+      "newSha256": "9c0392d7136510bbb97d2e310f0aa99bceb3e73de2d0b1d77e5c698007076a17"
+    },
+    {
+      "id": "saenggalbi",
+      "source": "dist/assets/menu-book-additions/mb-add-02-saenggalbi-ai.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-02-saenggalbi-ai.jpg",
+      "width": 1122,
+      "height": 1402,
+      "oldSha256": "1cf29478342ba96323410fda03bfc7e1371ddf52f2312ce41590774cc873355c",
+      "newSha256": "aa3094686f8777e51a9b1acde1246f86f1e79d923f0a984ef5c5ed0fdc916ca7"
+    },
+    {
+      "id": "table",
+      "source": "dist/assets/menu-book-additions/mb-add-03-table-ai.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-03-table-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "oldSha256": "4a20d2399b9c0b65cee19ddd1f7fde4e3405a4b5fcdd97802d981c486072a9bf",
+      "newSha256": "b5bc9522019856cd0d2c66ef2075fef88824110bb862a264455299a0a89580cd"
+    },
+    {
+      "id": "lunch",
+      "source": "dist/assets/menu-book-additions/mb-add-04-lunch-ai.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-04-lunch-ai.jpg",
+      "width": 1024,
+      "height": 1536,
+      "oldSha256": "ba778ab08a132da57a5579dcbd782f2737d346e4a02f20ad99996d9ae8357b85",
+      "newSha256": "0ec0785f2b738931aa976e2c4916238d4ac49c3a8115ca03f1247cf1f839f12c"
+    },
+    {
+      "id": "dishes",
+      "source": "dist/assets/menu-book-additions/mb-add-05-dishes-ai.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-05-dishes-ai.jpg",
+      "width": 1024,
+      "height": 1536,
+      "oldSha256": "2ec0d6005fa0f73ade05f35cb7a5bdd3cffb7d3a70b33378b51d20f7a8028388",
+      "newSha256": "9db7c1b1159cd054f1221ca65a9cc10dc6d6b7f61bf2b05aa8e6e23da0388191"
+    },
+    {
+      "id": "yangnyeom",
+      "source": "dist/assets/yangnyeom-gejang-v2.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-06-yangnyeom-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "oldSha256": "700c0bd39a6eebfe63ced7877f2ab01068c463de9d606cf6cf024843826150f3",
+      "newSha256": "621e1442c0658de463e5821880e20e93ab6a5d858e2a510cea5eb30759bc311a"
+    },
+    {
+      "id": "ganjang",
+      "source": "dist/assets/ganjang-gejang-plated-v2.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-07-ganjang-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "oldSha256": "4c43c1c0f36829bd516c4b0f2459151f934be0758bc9633bba64ed9b4ea0e1e4",
+      "newSha256": "bba10fc4b94d5b5e3128d5ce272c295b5d08811f9c17abf12bde2c6aed399681"
+    },
+    {
+      "id": "ganjang-thumbnail",
+      "source": "dist/assets/menu-book-additions/mb-add-thumb-09-reused.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-thumb-ganjang-ai.jpg",
+      "width": 320,
+      "height": 320,
+      "oldSha256": "495dda02b66f0a54b59122413f2f3d29823bdbc484207537c73cdcfb0c6c565a",
+      "newSha256": "bfc05ca537b38eb6ce03b635daccb5e6631de7e7e063e7edee872c7fe1d52015"
+    },
+    {
+      "id": "yangnyeom-thumbnail",
+      "source": "dist/assets/menu-book-additions/mb-add-thumb-10-reused.jpg",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-thumb-yangnyeom-ai.jpg",
+      "width": 320,
+      "height": 320,
+      "oldSha256": "5fbda442d44c978387b3377d4f230dad45ac1255003e190ea95e41f4f504eb1e",
+      "newSha256": "bc093af38ea53fdcc7bb3ece2dfee058a9f485add13de55fb9498dc617241ead"
+    }
+  ]
+}

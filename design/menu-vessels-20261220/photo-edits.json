@@ -1,0 +1,94 @@
+{
+  "tool": "built-in image_gen",
+  "created": "2026-12-20",
+  "purpose": "User-reference vessel and grill edits; preserve food identity and layout. AI staging photos.",
+  "files": [
+    {
+      "id": "hero",
+      "source": "dist/assets/menu-book-additions/mb-add-01-hero-ai.jpg",
+      "input": "output/imagegen/menu-vessels-20261220/hero.png",
+      "generatorOutput": "exec-040f2422-1526-41aa-85e9-19cff5e4e2fa.png",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-01-hero-ai.jpg",
+      "references": [
+        "design/menu-vessels-20261220/references/reference-3.jpg",
+        "design/menu-vessels-20261220/references/reference-2.jpg"
+      ],
+      "prompt": "Precise object edit for a Korean restaurant menu photograph. Image 1 is the edit target, preserve its portrait composition, lighting, dark background, chef's arms/hands/scissors/tongs, and all existing grilled beef pieces, vegetables, smoke and food quantity. Image 2 is the EXACT physical grill reference only: a circular stainless steel built-in BBQ well with a broad brushed silver rim, a removable round grate of closely spaced parallel straight stainless rods, and two raised rectangular wire loop handles at opposite edges. Replace the woven-mesh grill of image 1 with this round parallel-rod grill and rim, in the same perspective under the same food. Do not use a square grill, diamond mesh, black cast-iron pan or gold grill. Keep ember glow subtle underneath. Image 3 is dishware material reference only: make the existing side-dish bowls silver stainless steel, not yellow brass, retaining the same food and positions. Keep the original tabletop and moody light. Do not copy reference photographs' scene, people or food. Photorealistic seamless localized edit, no text, logos, labels, watermarks or menu layout. Keep the full original vertical framing and do not crop hands."
+    },
+    {
+      "id": "saenggalbi",
+      "source": "dist/assets/menu-book-additions/mb-add-02-saenggalbi-ai.jpg",
+      "input": "output/imagegen/menu-vessels-20261220/saenggalbi.png",
+      "generatorOutput": "exec-996b1adc-2398-47c4-b9f8-3531142c5983.png",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-02-saenggalbi-ai.jpg",
+      "references": [
+        "design/menu-vessels-20261220/references/reference-8.jpg"
+      ],
+      "prompt": "Precise serving-vessel replacement edit for a Korean menu. Image 1 is the edit target; preserve the exact one long raw unmarinated bone-in beef short rib, its bone shape, meat quantity, moderate natural marbling, colour, salt, garlic and two green chilies, camera angle, warm low-key lighting, black background and vertical composition. Image 2 is the ONLY serving plate reference: a dark charcoal-black elongated rectangular ceramic plate, low slightly raised irregular edges and hammered/wavy textured surface, with no wooden base. Replace the wooden cutting board underneath the food in image 1 with this exact style of black rectangular ceramic plate. The meat and garnish must rest naturally on the plate, whole plate visible with a little dark tabletop margin. Do not change meat cut, add steaks or create exaggerated marbling. Do not copy a person, table clutter or bare empty plate scene from the reference. High-quality photorealistic localized edit. No text, watermark, logos, labels or menu design."
+    },
+    {
+      "id": "table",
+      "source": "dist/assets/menu-book-additions/mb-add-03-table-ai.jpg",
+      "input": "output/imagegen/menu-vessels-20261220/table.png",
+      "generatorOutput": "exec-3ca97deb-b313-41e4-8849-d3b70364fc88.png",
+      "refinements": [{"fromGeneratorOutput":"exec-ac074d1b-c591-4931-8a8e-0eb1ce7c11e2.png","prompt":"Localized cleanup of the supplied edited photograph ONLY. On the circular stainless grill's broad silver rim, near the right-hand loop handle at roughly the 2 to 3 o'clock position, there is a tiny engraved/stamped maker's text/mark. Remove that little writing/mark and make that small patch plain brushed stainless steel matching the surrounding rim. Preserve EVERYTHING else in this photo: exact round parallel-rod grill, BOTH handles, rim shape, perspective, all beef pieces, banchan, raw steak on black rectangular platter, white bowls, silver noodle bowl, all hands and cups, lighting and whole composition. Do not redesign or move any object, do not change food, do not crop. No text, logos, brand marks or watermarks anywhere. This is a tiny object-surface cleanup, not a new scene."}],
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-03-table-ai.jpg",
+      "references": [
+        "design/menu-vessels-20261220/references/reference-3.jpg",
+        "design/menu-vessels-20261220/references/reference-2.jpg",
+        "design/menu-vessels-20261220/references/reference-5.jpg",
+        "design/menu-vessels-20261220/references/reference-8.jpg"
+      ],
+      "prompt": "Precise physical dishware and grill replacement edit. Image 1 is the target overhead Korean BBQ table scene. Preserve all original foods, portions, locations, beef cubes and doneness, raw steak, yukhoe with yolk, cold noodles and toppings, stew, banchan, two hands toasting, wood table, warm moody lighting and horizontal framing. Image 2 is the exact grill object reference: circular stainless built-in grill with wide brushed silver rim, a removable round grate of parallel straight silver rods and TWO rectangular loop handles at opposite sides. Replace image 1's square woven mesh grill with this ROUND grill, same central location and camera perspective; keep beef naturally on it. Image 3 specifies silver stainless banchan bowls and white divided sauce dishes; use these for the small side dishes instead of rustic beige ceramic. Image 4 specifies the clean white round ceramic bowl with a thick rounded rim; use this for the yukhoe dish and empty individual plates, matching scale naturally. Image 5 specifies the black hammered rectangular ceramic platter; replace ONLY the wooden board beneath the raw steak with this platter. Make the existing noodle bowl silver stainless instead of brass, preserving its proper deep noodle-bowl shape and contents. Keep the hot stew's heat-safe black earthenware pot and the small white drinking cups; do not substitute a shallow plate for soup. Do not move or invent food, change the people, add words or logos. Seamless photorealistic food editorial photograph, no text or watermark."
+    },
+    {
+      "id": "lunch",
+      "source": "dist/assets/menu-book-additions/mb-add-04-lunch-ai.jpg",
+      "input": "output/imagegen/menu-vessels-20261220/lunch.png",
+      "generatorOutput": "exec-ee6760ee-06a7-4b04-a717-ad990ddef311.png",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-04-lunch-ai.jpg",
+      "references": [
+        "design/menu-vessels-20261220/references/reference-6.jpg",
+        "design/menu-vessels-20261220/references/reference-5.jpg",
+        "design/menu-vessels-20261220/references/reference-2.jpg"
+      ],
+      "prompt": "Precise tableware edit of image 1 for a Korean restaurant menu. Preserve the original vertical composition, warm window light, wooden tabletop, flowers, every food's quantity and identity: bulgogi beef and onions, rice, soybean paste stew, and four banchan. Image 2 is the specific main serving plate reference, a matte dark charcoal BLACK TRIANGULAR ceramic plate with three soft corners and a shallow hammered/wavy surface. Replace the golden round brass bulgogi plate with this black triangular plate; fit the SAME beef portion naturally, keeping all three corners visible as much as the original composition allows. Image 3 is the specific clean white round ceramic bowl reference; replace the brass rice bowl with this white bowl shape, scaled properly for rice. Image 4 is silver stainless material and small banchan bowl reference: replace all four yellow/gold banchan bowls with shallow silver stainless bowls and change brass spoon/chopsticks to silver stainless. Keep the black heat-safe stew pot and trivet unchanged. Do not change food, invent a lunch menu, move the camera or add text. Photorealistic seamless object replacement, no words, labels, logos or watermark."
+    },
+    {
+      "id": "dishes",
+      "source": "dist/assets/menu-book-additions/mb-add-05-dishes-ai.jpg",
+      "input": "output/imagegen/menu-vessels-20261220/dishes.png",
+      "generatorOutput": "exec-9678a5a3-a747-4bba-bb87-404d1287208e.png",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-05-dishes-ai.jpg",
+      "references": [
+        "design/menu-vessels-20261220/references/reference-8.jpg",
+        "design/menu-vessels-20261220/references/reference-5.jpg",
+        "design/menu-vessels-20261220/references/reference-7.jpg",
+        "design/menu-vessels-20261220/references/reference-2.jpg"
+      ],
+      "prompt": "Precise vessel-only edit of image 1, an existing vertical Korean specialty spread. Preserve its original dark warm editorial atmosphere, flowers, tabletop, camera angle, relative positions, foods, portions and food identity: braised beef short ribs with chestnuts and jujubes at top right, yukhoe beef tartare with pear and egg yolk at left, soy-marinated crab and roe at right, gujeolpan platter at bottom left, small banchan, cutlery. Image 2 is a dark black elongated RECTANGULAR ceramic platter with hammered texture: replace the galbi-jjim black serving pot/wood trivet with this platter, keeping all ribs and sauce naturally contained on the shallow platter. Image 3 is a clean white ROUND ceramic bowl with thick smooth rounded rim: replace the yukhoe's grey-black plate with that white bowl, keeping yukhoe and pear exactly. Image 4 is a matte black ROUND ceramic plate with subtle wavy scalloped edge: replace the soy crab's white plate with that black round plate, keeping the exact crab and sauce. Image 5 indicates silver stainless banchan bowls and silver cutlery; change the visible brass/gold banchan vessel and chopsticks/spoon to silver stainless. Keep the gujeolpan's existing nine-section lacquer serving platter and its contents unchanged because it is a dish-specific vessel. Do not remove or add food, rearrange the entire spread, or invent props. Photorealistic coherent replacement, no text, logos, labels, watermark or graphic layout."
+    },
+    {
+      "id": "yangnyeom",
+      "source": "dist/assets/yangnyeom-gejang-v2.jpg",
+      "input": "output/imagegen/menu-vessels-20261220/yangnyeom.png",
+      "generatorOutput": "exec-da954715-15b0-44fd-ae37-d05a6bb78326.png",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-06-yangnyeom-ai.jpg",
+      "references": [
+        "design/menu-vessels-20261220/references/reference-7.jpg"
+      ],
+      "prompt": "Precise serving-plate edit. Image 1 is the Korean spicy-marinated raw crab menu photo target. Preserve the EXACT crab pieces, red spicy sauce, sesame, scallions, quantities, moist texture, plating arrangement, perspective, warm studio light and brown-dark tabletop. Image 2 is plate reference ONLY: a matte dark charcoal-black round ceramic plate with a softly irregular wavy rim and shallow sides. Replace ONLY the plate in image 1 with that specific round plate shape, finish and subtle edge contour at the same size and perspective. Keep the whole plate centred with the same original framing and do not crop food. Do not make a triangle, a deep bowl, shiny lacquer, cast iron or wooden base. Do not modify crab parts, add toppings, change cooking state or copy the person/table clutter from the reference. One landscape photorealistic localized edit, no text, logos, label, menu page design or watermark."
+    },
+    {
+      "id": "ganjang",
+      "source": "dist/assets/ganjang-gejang-plated-v2.jpg",
+      "input": "output/imagegen/menu-vessels-20261220/ganjang.png",
+      "generatorOutput": "exec-015ee2bd-afea-4362-bca0-0cb9698e3b34.png",
+      "output": "dist/assets/menu-book-20261220-vessels/photos/mb-vessel-07-ganjang-ai.jpg",
+      "references": [
+        "design/menu-vessels-20261220/references/reference-7.jpg"
+      ],
+      "prompt": "Precise serving-plate edit. Image 1 is the Korean soy-marinated raw crab menu photo target. Preserve the EXACT crab bodies and claws, orange roe, soy marinade, scallions, chili slices, quantity, glossy translucent flesh, arrangement, camera perspective, warm light and dark brown tabletop. Image 2 is the specific plate reference ONLY: matte charcoal-black ROUND ceramic plate, shallow with a soft uneven wavy scalloped rim and a slightly mottled surface. Replace ONLY image 1's serving plate with that physical design and finish, using the same size and perspective and keeping the crab naturally inside it. Keep the whole plate visible with original landscape framing. Do not use a triangle, wooden board, brass plate, deep soup bowl or black iron pot. Do not change any food, turn it into spicy red crab, remove roe, add extra pieces or copy the person's hands/table scene from the reference. Single photorealistic localized vessel edit, no text, logos, labels, watermark or menu layout."
+    }
+  ]
+}

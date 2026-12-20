@@ -6,13 +6,15 @@ import json
 import math
 import os
 import subprocess
+import sys
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 root = Path(__file__).resolve().parents[1]
-pdf = root / "output/pdf/Myeongga_Complete_Menu_26Pages.pdf"
-work = root / "output/menu-complete"
+vessels = "--vessels" in sys.argv
+pdf = root / ("output/pdf/Myeongga_Complete_Menu_26Pages_Vessels.pdf" if vessels else "output/pdf/Myeongga_Complete_Menu_26Pages.pdf")
+work = root / ("output/menu-vessels-20261220" if vessels else "output/menu-complete")
 previews = work / "previews"
-proofs = root / "docs/previews/menu-complete-20261220"
+proofs = root / ("docs/previews/menu-vessels-20261220" if vessels else "docs/previews/menu-complete-20261220")
 cache = work / "fontcache"
 for directory in [previews, proofs, cache]:
     directory.mkdir(parents=True, exist_ok=True)
@@ -27,7 +29,7 @@ config.write_text("<fontconfig>" + "".join("<dir>" + html.escape(str(p)) + "</di
 with (work / "render.log").open("wb") as log:
     subprocess.run(["pdftoppm", "-scale-to", "1000", "-jpeg", "-jpegopt", "quality=90", str(pdf), str(previews / "page")], env={**os.environ, "FONTCONFIG_FILE": str(config)}, stdout=log, stderr=subprocess.STDOUT, check=True)
 
-pages = json.loads((root / "design/menu-complete-20261220/verification.json").read_text())["pages"]
+pages = json.loads((root / ("design/menu-vessels-20261220/verification.json" if vessels else "design/menu-complete-20261220/verification.json")).read_text())["pages"]
 assert len(pages) == 26
 assert len(list(previews.glob("page-*.jpg"))) == 26
 font_path = str(root / "dist/assets/menu-myeongjo.ttf")
@@ -38,7 +40,7 @@ def contact(selected, name, columns, width, image_height):
     cell_width = (width - margin * 2 - gap * (columns - 1)) // columns
     canvas = Image.new("RGB", (width, header + math.ceil(len(selected) / columns) * row_height + margin), "#171513")
     draw = ImageDraw.Draw(canvas)
-    draw.text((margin, 20), "명가 · 전체 메뉴북 통합본", font=heading, fill="#EDC463")
+    draw.text((margin, 20), "명가 · 기물 반영 메뉴북" if vessels else "명가 · 전체 메뉴북 통합본", font=heading, fill="#EDC463")
     caption = ImageFont.truetype(font_path, 17 if columns == 4 else 18)
     for i, page in enumerate(selected):
         tile = Image.open(previews / f"page-{page['number']:02d}.jpg").convert("RGB")
@@ -53,5 +55,8 @@ def contact(selected, name, columns, width, image_height):
 for start in range(0, 26, 9):
     contact(pages[start:start + 9], f"overview-{start+1:02d}-{min(start+9,26):02d}.jpg", 3, 1200, 500)
 contact(pages, "all-pages-overview.jpg", 4, 1320, 430)
-(proofs / "pdf-render-verification.json").write_text(json.dumps({"sourcePdf": str(pdf.relative_to(root)), "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(), "renderedPages": 26, "renderer": "Poppler pdftoppm", "contactSheets": 4}, indent=2) + "\n")
-print("Rendered all 26 PDF pages and created four contact sheets.")
+if vessels:
+    changed = json.loads((root / "design/menu-vessels-20261220/verification.json").read_text())["changedPages"]
+    contact([p for p in pages if p["number"] in changed], "changed-pages-overview.jpg", 3, 1200, 500)
+(proofs / "pdf-render-verification.json").write_text(json.dumps({"sourcePdf": str(pdf.relative_to(root)), "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(), "renderedPages": 26, "renderer": "Poppler pdftoppm", "contactSheets": 5 if vessels else 4}, indent=2) + "\n")
+print(f"Rendered all 26 PDF pages and created {5 if vessels else 4} contact sheets.")

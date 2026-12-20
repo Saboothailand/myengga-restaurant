@@ -1,0 +1,7 @@
+{
+  "sourcePdf": "output/pdf/Myeongga_Complete_Menu_26Pages_Vessels.pdf",
+  "sha256": "a179ae9da6fdf078736c27c9d3de93a5d23fd8d8b76ce5c58961c28519c4d268",
+  "renderedPages": 26,
+  "renderer": "Poppler pdftoppm",
+  "contactSheets": 5
+}

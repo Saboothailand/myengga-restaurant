@@ -1,5 +1,5 @@
 {
-  "version": "20261220-complete-menu-sample",
+  "version": "20261220-reference-vessels-sample",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "b29f890cceffc1914bc17d6b229f8800a88d8aea6042aafeaeba1138ac8c4854",
-  "bytes": 24103035,
+  "pdfSha256": "a179ae9da6fdf078736c27c9d3de93a5d23fd8d8b76ce5c58961c28519c4d268",
+  "bytes": 22817496,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -102,7 +102,7 @@
         "number": 2,
         "id": "charcoal-story",
         "layout": "A",
-        "image": "/assets/menu-book-additions/page-add-01.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-01.jpg",
         "label": {
           "ko": "숯불 위에 담은 명가의 정성",
           "en": "Crafted over charcoal, served with heritage.",
@@ -113,7 +113,7 @@
         "number": 3,
         "id": "myeongga-table",
         "layout": "A",
-        "image": "/assets/menu-book-additions/page-add-03.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-03.jpg",
         "label": {
           "ko": "명가에서 즐기는 순서",
           "en": "The Myeongga Table",
@@ -124,7 +124,7 @@
         "number": 5,
         "id": "saenggalbi-signature",
         "layout": "A",
-        "image": "/assets/menu-book-additions/page-add-02.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-02.jpg",
         "label": {
           "ko": "생갈비",
           "en": "Fresh Beef Short Rib",
@@ -135,7 +135,7 @@
         "number": 10,
         "id": "lunch-set-expanded",
         "layout": "A",
-        "image": "/assets/menu-book-additions/page-add-04.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-04.jpg",
         "label": {
           "ko": "불고기 한상",
           "en": "Bulgogi Lunch Set",
@@ -146,7 +146,7 @@
         "number": 11,
         "id": "lunch-menu-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-book-additions/page-add-05.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-05.jpg",
         "label": {
           "ko": "점심특선",
           "en": "Lunch Specials",
@@ -157,7 +157,7 @@
         "number": 17,
         "id": "signature-dishes-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-book-additions/page-add-06.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-06.jpg",
         "label": {
           "ko": "명가의 요리",
           "en": "Myeongga Specialties",
@@ -168,7 +168,7 @@
         "number": 20,
         "id": "seafood-dishes-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-book-additions/page-add-07.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-07.jpg",
         "label": {
           "ko": "명가의 해물 요리",
           "en": "Seafood Specialties",
@@ -179,7 +179,7 @@
         "number": 21,
         "id": "yangnyeom-gejang-feature",
         "layout": "A",
-        "image": "/assets/menu-book-additions/page-add-10.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-10.jpg",
         "label": {
           "ko": "양념게장",
           "en": "Spicy marinated crab",
@@ -190,7 +190,7 @@
         "number": 22,
         "id": "ganjang-gejang-feature",
         "layout": "A",
-        "image": "/assets/menu-book-additions/page-add-11.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-11.jpg",
         "label": {
           "ko": "간장게장",
           "en": "Soy marinated crab",
@@ -271,7 +271,7 @@
           "en": "Crafted over charcoal, served with heritage.",
           "th": "ความใส่ใจของมยองกาบนเตาถ่าน"
         },
-        "image": "/assets/menu-book-additions/page-add-01.jpg"
+        "image": "/assets/menu-book-20261220-vessels/page-add-01.jpg"
       },
       {
         "number": 3,
@@ -281,7 +281,7 @@
           "en": "The Myeongga Table",
           "th": "ลำดับความอร่อยที่มยองกา"
         },
-        "image": "/assets/menu-book-additions/page-add-03.jpg"
+        "image": "/assets/menu-book-20261220-vessels/page-add-03.jpg"
       },
       {
         "number": 4,
@@ -301,7 +301,7 @@
           "en": "Fresh Beef Short Rib",
           "th": "ซี่โครงเนื้อไม่หมัก"
         },
-        "image": "/assets/menu-book-additions/page-add-02.jpg"
+        "image": "/assets/menu-book-20261220-vessels/page-add-02.jpg"
       },
       {
         "number": 6,
@@ -351,7 +351,7 @@
           "en": "Bulgogi Lunch Set",
           "th": "ชุดบูลโกกิ"
         },
-        "image": "/assets/menu-book-additions/page-add-04.jpg"
+        "image": "/assets/menu-book-20261220-vessels/page-add-04.jpg"
       },
       {
         "number": 11,
@@ -361,7 +361,7 @@
           "en": "Lunch Specials",
           "th": "เมนูพิเศษมื้อกลางวัน"
         },
-        "image": "/assets/menu-book-additions/page-add-05.jpg"
+        "image": "/assets/menu-book-20261220-vessels/page-add-05.jpg"
       },
       {
         "number": 12,
@@ -421,7 +421,7 @@
           "en": "Myeongga Specialties",
           "th": "อาหารจานพิเศษของมยองกา"
         },
-        "image": "/assets/menu-book-additions/page-add-06.jpg"
+        "image": "/assets/menu-book-20261220-vessels/page-add-06.jpg"
       },
       {
         "number": 18,
@@ -451,7 +451,7 @@
           "en": "Seafood Specialties",
           "th": "อาหารทะเลจานพิเศษ"
         },
-        "image": "/assets/menu-book-additions/page-add-07.jpg"
+        "image": "/assets/menu-book-20261220-vessels/page-add-07.jpg"
       },
       {
         "number": 21,
@@ -461,7 +461,7 @@
           "en": "Spicy marinated crab",
           "th": "ปูดองซอสเผ็ด"
         },
-        "image": "/assets/menu-book-additions/page-add-10.jpg"
+        "image": "/assets/menu-book-20261220-vessels/page-add-10.jpg"
       },
       {
         "number": 22,
@@ -471,7 +471,7 @@
           "en": "Soy marinated crab",
           "th": "ปูดองซีอิ๊ว"
         },
-        "image": "/assets/menu-book-additions/page-add-11.jpg"
+        "image": "/assets/menu-book-20261220-vessels/page-add-11.jpg"
       },
       {
         "number": 23,
@@ -514,5 +514,127 @@
         "image": "/assets/menu-book-20261220-no-pronunciation/page-15.jpg"
       }
     ]
+  },
+  "vesselEdition": {
+    "status": "sample - owner confirmation pending",
+    "baseCommit": "94d1155",
+    "sourcePdfSha256": "b29f890cceffc1914bc17d6b229f8800a88d8aea6042aafeaeba1138ac8c4854",
+    "editedPhotos": 7,
+    "photoStreams": [
+      {
+        "id": "hero",
+        "oldSha256": "361d397a16847271c50471de713c20e5bb7abc43dc8cecc077a70c9ecefd313a",
+        "newSha256": "9c0392d7136510bbb97d2e310f0aa99bceb3e73de2d0b1d77e5c698007076a17"
+      },
+      {
+        "id": "saenggalbi",
+        "oldSha256": "1cf29478342ba96323410fda03bfc7e1371ddf52f2312ce41590774cc873355c",
+        "newSha256": "aa3094686f8777e51a9b1acde1246f86f1e79d923f0a984ef5c5ed0fdc916ca7"
+      },
+      {
+        "id": "table",
+        "oldSha256": "4a20d2399b9c0b65cee19ddd1f7fde4e3405a4b5fcdd97802d981c486072a9bf",
+        "newSha256": "b5bc9522019856cd0d2c66ef2075fef88824110bb862a264455299a0a89580cd"
+      },
+      {
+        "id": "lunch",
+        "oldSha256": "ba778ab08a132da57a5579dcbd782f2737d346e4a02f20ad99996d9ae8357b85",
+        "newSha256": "0ec0785f2b738931aa976e2c4916238d4ac49c3a8115ca03f1247cf1f839f12c"
+      },
+      {
+        "id": "dishes",
+        "oldSha256": "2ec0d6005fa0f73ade05f35cb7a5bdd3cffb7d3a70b33378b51d20f7a8028388",
+        "newSha256": "9db7c1b1159cd054f1221ca65a9cc10dc6d6b7f61bf2b05aa8e6e23da0388191"
+      },
+      {
+        "id": "yangnyeom",
+        "oldSha256": "700c0bd39a6eebfe63ced7877f2ab01068c463de9d606cf6cf024843826150f3",
+        "newSha256": "621e1442c0658de463e5821880e20e93ab6a5d858e2a510cea5eb30759bc311a"
+      },
+      {
+        "id": "ganjang",
+        "oldSha256": "4c43c1c0f36829bd516c4b0f2459151f934be0758bc9633bba64ed9b4ea0e1e4",
+        "newSha256": "bba10fc4b94d5b5e3128d5ce272c295b5d08811f9c17abf12bde2c6aed399681"
+      },
+      {
+        "id": "ganjang-thumbnail",
+        "oldSha256": "495dda02b66f0a54b59122413f2f3d29823bdbc484207537c73cdcfb0c6c565a",
+        "newSha256": "bfc05ca537b38eb6ce03b635daccb5e6631de7e7e063e7edee872c7fe1d52015"
+      },
+      {
+        "id": "yangnyeom-thumbnail",
+        "oldSha256": "5fbda442d44c978387b3377d4f230dad45ac1255003e190ea95e41f4f504eb1e",
+        "newSha256": "bc093af38ea53fdcc7bb3ece2dfee058a9f485add13de55fb9498dc617241ead"
+      }
+    ],
+    "changedPages": [
+      2,
+      3,
+      5,
+      10,
+      11,
+      17,
+      20,
+      21,
+      22
+    ],
+    "previews": [
+      {
+        "page": 2,
+        "source": "/assets/menu-book-additions/page-add-01.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-01.jpg",
+        "sha256": "84dd18d07e399ac6c2ea7f6b122fcdf0f94ac58dbf556f8c8436e5a29b1bfe1e"
+      },
+      {
+        "page": 3,
+        "source": "/assets/menu-book-additions/page-add-03.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-03.jpg",
+        "sha256": "65e51480880888c1b5fddde063535978baee3de20b54a51c9bbecd69bcecff6e"
+      },
+      {
+        "page": 5,
+        "source": "/assets/menu-book-additions/page-add-02.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-02.jpg",
+        "sha256": "38c7dfb53713f9cfee64cb6a93d82b4bc8a66fa215ad0c686840205788ad0f90"
+      },
+      {
+        "page": 10,
+        "source": "/assets/menu-book-additions/page-add-04.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-04.jpg",
+        "sha256": "b5eb04d8c854a44046fadc4529ba136e932ab82332d5c186812d49b2c7da968e"
+      },
+      {
+        "page": 11,
+        "source": "/assets/menu-book-additions/page-add-05.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-05.jpg",
+        "sha256": "cf0c0b67d847d1123f9b5ed500f75a477d89bcf48561dfde853a4c3d6f85fa84"
+      },
+      {
+        "page": 17,
+        "source": "/assets/menu-book-additions/page-add-06.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-06.jpg",
+        "sha256": "524b4725adc4398d35ca59cda909d0169069d3b8e16c9e2c459c3d47dee01dd2"
+      },
+      {
+        "page": 20,
+        "source": "/assets/menu-book-additions/page-add-07.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-07.jpg",
+        "sha256": "7b293dec4654395dc8bdfcd10cbf449ba333b4551cabe8dc064748334389b85c"
+      },
+      {
+        "page": 21,
+        "source": "/assets/menu-book-additions/page-add-10.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-10.jpg",
+        "sha256": "603c168e4141edbf7e58415598416db33f7467fca1b29a1be19cc0f4badb67ff"
+      },
+      {
+        "page": 22,
+        "source": "/assets/menu-book-additions/page-add-11.jpg",
+        "image": "/assets/menu-book-20261220-vessels/page-add-11.jpg",
+        "sha256": "502f97806f50fb4f753de467bf67b76b5f29bb6a2eb9d9f522e6328c378f55d4"
+      }
+    ],
+    "all26TextAndLayoutStreamsUnchanged": true,
+    "original15PagesUnchanged": true
   }
 }
