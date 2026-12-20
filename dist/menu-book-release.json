@@ -1,5 +1,5 @@
 {
-  "version": "20261220-additions-9p-sample",
+  "version": "20261220-recommendations-sample",
   "pages": 24,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "dde8d83505c9af1a9d54b142038189daf11a54d92d9d5c6e24d905f1917fe628",
-  "bytes": 22651915,
+  "pdfSha256": "d8467b69e01ce26cb2fda39d3d0c7635cc9f1318c39f36a3d86e4b335afd7cdd",
+  "bytes": 22685666,
   "onlinePages": 25,
   "onlineReservationPage": "Existing interactive booking form retained as page 25",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -205,6 +205,11 @@
       "점심특선 실제 운영 여부",
       "최종 삽입 위치"
     ],
+    "recommendations": {
+      "생갈비": 3,
+      "등심": 2,
+      "갈비찜": 1
+    },
     "generatedImages": 7,
     "reusedThumbnails": 11
   }

@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const {chromium}=await import(process.env.MYEONGGA_PLAYWRIGHT_MODULE||'playwright');
-const base='http://127.0.0.1:8147',out='docs/previews/menu-additions-9p-20261220';await fs.mkdir(out,{recursive:true});
+const base='http://127.0.0.1:8147',out=process.env.MYEONGGA_UI_OUTPUT||'docs/previews/menu-additions-9p-20261220';await fs.mkdir(out,{recursive:true});
 const release=JSON.parse(await fs.readFile('dist/menu-book-release.json','utf8')),results=[],count=release.additions.pages.length,total=release.onlinePages,lunchPage=release.additions.pages.find(p=>p.id==='lunch-menu-expanded').number;
 const browser=await chromium.launch({headless:true,...(process.env.MYEONGGA_CHROMIUM_PATH?{executablePath:process.env.MYEONGGA_CHROMIUM_PATH}:{})});
 try{
@@ -20,6 +20,7 @@ try{
   }
   await page.locator('#book-category').selectOption('15');await waitForPage(16);
   await page.screenshot({path:out+'/'+language+'-'+width+'-book.png',fullPage:true});
+  if(language==='ko'&&release.additions.recommendations){for(const n of(width===390?[17,18,21]:[17,21])){await page.locator('#book-category').selectOption(String(n-1));await waitForPage(n);await page.screenshot({path:out+'/'+language+'-'+width+'-crowns-page-'+n+'.png',fullPage:true})}await page.locator('#book-category').selectOption('15');await waitForPage(16)}
   const before=await page.locator('#page-number').textContent();await page.locator('#next').click();await page.waitForFunction(before=>document.querySelector('#page-number').textContent!==before,before);await page.waitForFunction(()=>!document.querySelector('#book-category').disabled);await page.locator('#previous').click();await waitForPage(16);
   await page.locator('#book-category').selectOption(String(lunchPage-1));await waitForPage(lunchPage);
   await page.locator('.viewer-options summary').click();await page.locator('#zoom-in').click();await page.waitForFunction(()=>document.querySelector('#zoom-value').textContent==='150%');await page.locator('#zoom-in').click();await page.waitForFunction(()=>document.querySelector('#zoom-value').textContent==='200%');await page.waitForFunction(()=>Math.abs(new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.book-flip-layer')).transform).a-2)<.001);

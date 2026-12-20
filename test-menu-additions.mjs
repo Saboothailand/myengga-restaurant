@@ -35,3 +35,10 @@ test('the expanded sample divides the existing menus into nine pages without dro
  assert.ok(pages[3].includes('불고기 한상'));assert.ok(pages[3].includes('[사장님 확인]'));assert.ok(!pages[3].includes('data-price-source='));
  const old=await PDFDocument.load(await readFile('design/menu-additions-20261220/sample-6-pages.pdf'));assert.equal(old.getPageCount(),6);
 });
+
+test('owner-approved recommendation crowns show 3 for saenggalbi, 2 for sirloin and 1 for braised ribs above the intended menu locations',async()=>{
+ const release=await json('dist/menu-book-release.json'),v=await json('design/menu-additions-20261220/expanded-verification.json'),html=await readFile('dist/menu-additions-sample.html','utf8');
+ assert.deepEqual(release.additions.recommendations,{'생갈비':3,'등심':2,'갈비찜':1});assert.equal(v.recommendations.length,4);
+ assert.deepEqual(v.recommendations.map(({menu,crowns,icons})=>({menu,crowns,icons})),[{menu:'생갈비',crowns:3,icons:3},{menu:'등심',crowns:2,icons:2},{menu:'생갈비',crowns:3,icons:3},{menu:'갈비찜',crowns:1,icons:1}]);
+ assert.match(v.recommendations[0].kind,/hero/);assert.match(v.recommendations[1].kind,/micro/);assert.match(v.recommendations[3].kind,/thumbnail/);assert.ok(html.includes('Recommended'));assert.ok(html.includes('แนะนำ'));assert.ok(!html.includes('👑'));assert.equal(v.prices.length,30);
+});

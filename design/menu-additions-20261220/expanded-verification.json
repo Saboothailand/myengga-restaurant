@@ -1,5 +1,31 @@
 {
   "pages": 9,
+  "recommendations": [
+    {
+      "menu": "생갈비",
+      "crowns": 3,
+      "icons": 3,
+      "kind": "recommendation-badge recommendation-hero"
+    },
+    {
+      "menu": "등심",
+      "crowns": 2,
+      "icons": 2,
+      "kind": "recommendation-badge recommendation-micro"
+    },
+    {
+      "menu": "생갈비",
+      "crowns": 3,
+      "icons": 3,
+      "kind": "recommendation-badge recommendation-micro"
+    },
+    {
+      "menu": "갈비찜",
+      "crowns": 1,
+      "icons": 1,
+      "kind": "recommendation-badge recommendation-thumbnail"
+    }
+  ],
   "fontsLoaded": true,
   "brokenImages": [],
   "outsideSafety": [],
@@ -129,8 +155,8 @@
   "basePdfSha256": "96e8713a89ed69a128dc6ed04d5d0f17e3c1ee1379694c96e74d9533f3b17bb8",
   "pdfPages": 24,
   "onlinePages": 25,
-  "pdfBytes": 22651915,
-  "pdfSha256": "dde8d83505c9af1a9d54b142038189daf11a54d92d9d5c6e24d905f1917fe628",
+  "pdfBytes": 22685666,
+  "pdfSha256": "d8467b69e01ce26cb2fda39d3d0c7635cc9f1318c39f36a3d86e4b335afd7cdd",
   "generatedImages": 7,
   "reused": [
     {

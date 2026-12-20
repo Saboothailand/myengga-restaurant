@@ -13,3 +13,5 @@
 로컬 실행: `npm run dev`, 주소 `http://127.0.0.1:8147/ko/menu-book#page=16` (언어 ko/th/en). UI 검사는 `node test-support/menu-additions-browser.mjs`이며 같은 Playwright 환경변수를 사용합니다. 확인은 localhost만 사용하고 외부 요청은 차단합니다. 스크린샷/검증 JSON은 `docs/previews/menu-additions-20261220/`에 남깁니다.
 
 미확정 점심 시간·구성·세트 가격과 최종 삽입 위치를 확정하기 전의 샘플입니다. push·배포하지 않습니다.
+
+추천 왕관은 `recommendations.mjs`의 배정(생갈비 3개·등심 2개·갈비찜 1개)을 `--expanded` 빌드에서 추가합니다. SVG로 표시하며 별도의 가격/상품 등급이나 운영 DB 필드는 만들지 않습니다. 적용 위치와 검수는 `docs/MENU-RECOMMENDATIONS-20261220.md`를 참조합니다.

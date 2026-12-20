@@ -1,0 +1,18 @@
+.recommendation-badge{color:#edc463;display:inline-flex;flex-direction:column;align-items:center;gap:1.1mm;line-height:1;box-sizing:border-box}
+.recommendation-crowns{display:flex;align-items:center;justify-content:center;gap:1mm;line-height:0}
+.recommendation-crowns svg{display:block;width:6mm;height:5.2mm;overflow:visible;flex:none}
+.recommendation-label{display:flex;align-items:baseline;justify-content:center;gap:1.5mm;font:7pt/1.25 MenuMyeongjo,serif;white-space:nowrap}
+.recommendation-label .english{font:7.5pt/1.25 'Times New Roman',serif}
+.recommendation-thai{font-size:6.5pt;line-height:1.4}
+.recommendation-hero{position:absolute;z-index:5;top:31mm;left:12mm;padding:3mm 4mm;border:.2mm solid #edc46388;background:#12110fe8;box-shadow:0 1mm 4mm #0003}
+.recommended-photo{position:relative;display:block;width:18mm;height:18mm}
+.recommendation-thumbnail{position:absolute;left:0;bottom:calc(100% + 1mm);gap:.65mm;width:18mm}
+.recommendation-thumbnail .recommendation-crowns svg{width:4mm;height:3.5mm}
+.recommendation-thumbnail .recommendation-label{flex-direction:column;align-items:center;gap:.5mm;font-size:6.5pt}
+.recommendation-thumbnail .recommendation-label .english{font-size:6pt}
+.recommendation-thumbnail .recommendation-thai{font-size:6pt;line-height:1.25}
+.recommendation-step-name{display:flex;flex-direction:column;align-items:flex-start;gap:.7mm}
+.recommendation-micro{line-height:0;gap:0;align-items:flex-start}
+.recommendation-micro .recommendation-crowns{gap:.5mm}
+.recommendation-micro .recommendation-crowns svg{width:2.8mm;height:2.4mm}
+.step:has(.recommendation-step-name) li{align-items:flex-end}
