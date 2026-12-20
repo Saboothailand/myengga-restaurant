@@ -26,3 +26,10 @@ Poppler로 새 PDF를 렌더해 고기 사진·원본 표기·본문·가격을 
 
 - 기존 관련 검사18개 통과. Worker dry-run 통과.
 - 로컬 KO/TH/EN × 1400/390px6조합에서1402px 보정본의 카드·원본 확대, 메뉴북5·6쪽·200%확대·넘김·다른 주요 페이지·예약 확인. 가로 넘침·JS 오류 없음. 실제 예약/주문 제출 없음. [로컬 화면 기록](previews/menu-sharpen-20261220/local-ui.json).
+
+## 운영 반영
+
+- 소스`e072abb` push, 기존 Worker Version `a090d2e2-36d8-4111-ac0d-fc8e60b1aa5f` 배포.
+- 운영 메뉴 revision13→14. 생갈비 사진 필드1개만 변경하고 기존 감사·이전 버전/다른 메뉴 정보를 보존했다. 원본 JPEG 주소도 그대로 유지한다.
+- 운영 메뉴111개·등심750/생갈비850 유지. 원본 등심/보정 생갈비·온라인27쪽·PDF 총30개 파일의 로컬 SHA-256 일치를 확인했다. [운영 자산](previews/menu-sharpen-20261220/production-assets.json).
+- 운영 KO/TH/EN × PC1400/모바일390px6조합 모두 통과. 확대 사진은1402×1122, CSS opacity1/filter none 확인. 메뉴북 넘김·200%확대·주요 페이지·모바일 PDF 다운로드 해시 일치. 가로 넘침·JS 오류 없음. [운영 화면 기록](previews/menu-sharpen-20261220/production-ui.json). 실제 예약/주문 제출 없음.

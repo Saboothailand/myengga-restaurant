@@ -153,3 +153,10 @@ npm run dev
 PDF26쪽/온라인27쪽, 검정표지1·숯불소개2·요리17·예약27 유지. 현재 PDF SHA-256 `0235ebf41c13c32b624aea256c1c7ff91768a164c08d29c3f0afaa4941e4f571`,25,185,370bytes. 재생성은 `scripts/build-menu-original-photos.mjs`가 마지막 단계이며 기존 단독 표지/요리 빌드로 덮어쓰지 않는다. 기존24쪽 보존, 원본 저작권 표기를 크롭·삭제하지 않음. 실제 사진 파일은 `dist/assets/menu-originals-20261220/`의1·2번만 게시. 3·4번은 design 참고 폴더에 보관.
 
 상세 검증·운영 증거: `docs/MENU-ORIGINAL-PHOTOS-20261220.md`. 원격 인쇄/80mm 빈 주문서 기능은 별도 조사 보고 후 승인 대기다. 이번 사진 배포에 새 인쇄 기능은 포함하지 않았다. 미추적 `docs/REMOTE-PRINT-INVESTIGATION-20261220.md`를 참고하며 승인 없이 구현/배포로 넘어가지 않는다.
+
+
+## 2026-12-20 생갈비2번 사진 선명도 후속 보정
+
+사용자가 확대하면 흐릿한2번 생갈비 사진 보정을 요청했다. built-in image_gen 편집으로640×512 원본을1402×1122 AI 보정본으로 만들고 원본은 보존했다. 구도·고기 배치·원본 표기를 비교했으며, 미세 질감은 AI 재구성임을 기록한다. 새 사진은 `dist/assets/menu-originals-20261220/beef-02-enhanced-ai.jpg`. 등심은1번 원본 유지. 메뉴북5·6쪽 반영, 다른24쪽/가격·순서 유지.
+
+소스`e072abb`, Worker `a090d2e2-36d8-4111-ac0d-fc8e60b1aa5f`, 운영 메뉴 revision13→14의 사진 한 필드만 변경. 현재 PDF SHA-256 `4e11cf1bd539d643ea9f13e45eab19a2be88e5454b814e420c1342e38084f374`,24,491,863bytes/26쪽, 온라인27쪽 유지. 보존24쪽을 한 번에 복사해 공유 리소스 중복을 막았다. 현재 재생성도 `scripts/build-menu-original-photos.mjs`를 마지막으로 실행한다. 새 미리보기는 `assets/menu-book-20261220-sharpened/`. 상세 근거·프롬프트·검증은 `docs/MENU-SAENGGALBI-SHARPEN-20261220.md`. 원격 인쇄·주문서 구현은 여전히 승인 대기다.

@@ -1,0 +1,232 @@
+{
+  "commit": "e072abb",
+  "checkedAt": "2026-12-20T14:41:47.347Z",
+  "menuItems": 111,
+  "photos": [
+    {
+      "number": "1",
+      "name": "등심",
+      "image": "assets/menu-originals-20261220/beef-01-original.jpg",
+      "price": "750"
+    },
+    {
+      "number": "2",
+      "name": "생갈비",
+      "image": "assets/menu-originals-20261220/beef-02-enhanced-ai.jpg",
+      "price": "850"
+    }
+  ],
+  "pdfSha256": "4e11cf1bd539d643ea9f13e45eab19a2be88e5454b814e420c1342e38084f374",
+  "rows": [
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-01-website-qr.jpg",
+      "status": 200,
+      "bytes": 315760,
+      "sha256": "02f598750af2c937656fe116c686ef1e9c54b0e90e5bded2c617be19737aae7b",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-front-cover/page-01.jpg",
+      "status": 200,
+      "bytes": 327685,
+      "sha256": "e3b54fc109ecd5360fb15607ffa08692808e9fcc6bdc12cb32c8c44a28c055b4",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-vessels/page-add-03.jpg",
+      "status": 200,
+      "bytes": 750034,
+      "sha256": "65e51480880888c1b5fddde063535978baee3de20b54a51c9bbecd69bcecff6e",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-02.jpg",
+      "status": 200,
+      "bytes": 297342,
+      "sha256": "148e95bbfbdd4c6bb5175b9fc10de9b267e3290a83f7b822f48afe308e204ca2",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-sharpened/page-05.jpg",
+      "status": 200,
+      "bytes": 813061,
+      "sha256": "dedd1212e18808b1a762022e16851ae7b5a855eb90a9a69527a3060e581d2722",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-sharpened/page-06.jpg",
+      "status": 200,
+      "bytes": 726355,
+      "sha256": "459f2dd023a8657bb171572aa11593239c4bb4f325b400ae1acf76f8c2da7324",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-04.jpg",
+      "status": 200,
+      "bytes": 461747,
+      "sha256": "099226de900809ab82388785655783015163969d4e3cf2a6c09a76ca97da6e06",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-05.jpg",
+      "status": 200,
+      "bytes": 458347,
+      "sha256": "71325b25a661374cec2f02c216a991fb544533fec2eb18d37edcf7235bc566d8",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-06.jpg",
+      "status": 200,
+      "bytes": 472645,
+      "sha256": "8df8c64759ace21b2fd84ca1e84d212a0736d5aaab7396908ea220518d3a7535",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-vessels/page-add-04.jpg",
+      "status": 200,
+      "bytes": 723325,
+      "sha256": "b5eb04d8c854a44046fadc4529ba136e932ab82332d5c186812d49b2c7da968e",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-vessels/page-add-05.jpg",
+      "status": 200,
+      "bytes": 679211,
+      "sha256": "cf0c0b67d847d1123f9b5ed500f75a477d89bcf48561dfde853a4c3d6f85fa84",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-07.jpg",
+      "status": 200,
+      "bytes": 401269,
+      "sha256": "534955baf7803f2c87638bbe04bd4d0a177c1390da78dcb9e0161398c6564db6",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-08.jpg",
+      "status": 200,
+      "bytes": 438465,
+      "sha256": "b5b031f893817fc0641894db34ef428a32ea44cc8242a7bffe936744d8668562",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-09.jpg",
+      "status": 200,
+      "bytes": 417214,
+      "sha256": "adad31c7e259c926c78a5a9026ba868a61f08be90783d152230afd3e3d6765fa",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-10.jpg",
+      "status": 200,
+      "bytes": 458063,
+      "sha256": "4e6c7fdf59cdc42403c02aa05c41b4225227fa172297c3755c86e1fbf000b5ad",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-11.jpg",
+      "status": 200,
+      "bytes": 380293,
+      "sha256": "681e12ede6becb3f9270a434accfeff7d024d567182643c662553e8dbb6f29f8",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-signature-layout/page-17.jpg",
+      "status": 200,
+      "bytes": 590760,
+      "sha256": "f360919e68c1d468ae3783e1e8bcbb014223c31c57b3e9eca6271ca99a88ec98",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-12.jpg",
+      "status": 200,
+      "bytes": 456509,
+      "sha256": "b1df2cc3dfb934cb7636d8c4ef1cbfa120368a3ee3106bbad0c9be528e444656",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-13.jpg",
+      "status": 200,
+      "bytes": 390698,
+      "sha256": "bb9207eb1b47886d3001dfa60918cacfcb98499c570e6fa07f53786bb5f130b5",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-vessels/page-add-07.jpg",
+      "status": 200,
+      "bytes": 615652,
+      "sha256": "7b293dec4654395dc8bdfcd10cbf449ba333b4551cabe8dc064748334389b85c",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-vessels/page-add-10.jpg",
+      "status": 200,
+      "bytes": 787541,
+      "sha256": "603c168e4141edbf7e58415598416db33f7467fca1b29a1be19cc0f4badb67ff",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-vessels/page-add-11.jpg",
+      "status": 200,
+      "bytes": 716872,
+      "sha256": "502f97806f50fb4f753de467bf67b76b5f29bb6a2eb9d9f522e6328c378f55d4",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-14.jpg",
+      "status": 200,
+      "bytes": 457574,
+      "sha256": "f62839a28b7df26418d369385b7583f7bb16245c3e3117d0450c416d5f838936",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-additions/page-add-08.jpg",
+      "status": 200,
+      "bytes": 572361,
+      "sha256": "5d8065808f7a9a9c207864acc02fbdb18a754491d36a5be55d778f6d59d67af5",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-additions/page-add-09.jpg",
+      "status": 200,
+      "bytes": 499971,
+      "sha256": "fbe84c0b6786efb4426d9bf37d8b7c9211818a54f7502730d2becaf03c57cddb",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-20261220-no-pronunciation/page-15.jpg",
+      "status": 200,
+      "bytes": 339886,
+      "sha256": "4a8e4d43cad454e48a216df6cfd67e0b36165b1849c722603cdd0681e63c8564",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-book-reservations-20261209.jpg",
+      "status": 200,
+      "bytes": 382776,
+      "sha256": "a4bc3d768df1a7747ceeac4b8b98da30638f13d3f052377cc13dde37aa6161f8",
+      "localMatch": true
+    },
+    {
+      "file": "/downloads/Myeongga_Menu_15Pages.pdf",
+      "status": 200,
+      "bytes": 24491863,
+      "sha256": "4e11cf1bd539d643ea9f13e45eab19a2be88e5454b814e420c1342e38084f374",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-originals-20261220/beef-01-original.jpg",
+      "status": 200,
+      "bytes": 53833,
+      "sha256": "cfcf13bd646f70b0e8d0a7fa25432055c646683d355ed466603dfee2d48a898f",
+      "localMatch": true
+    },
+    {
+      "file": "/assets/menu-originals-20261220/beef-02-enhanced-ai.jpg",
+      "status": 200,
+      "bytes": 650422,
+      "sha256": "3e8d39b6c8c4a77fb86f55db33fa22f238b31a3565382d04a9c167fbeedc91be",
+      "localMatch": true
+    }
+  ]
+}
