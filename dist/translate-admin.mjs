@@ -38,7 +38,7 @@ export async function mountTranslate({host,api,isCurrent}){
  const run=(b,busy,work)=>async()=>{if(b.disabled)return;b.disabled=true;b.textContent=busy;try{await work()}catch(error){notify(error.message,true)}finally{b.disabled=false;b.textContent=b.label}};
  const choice=(text,active,fn)=>{const b=button(text,fn,active?'primary':'');b.setAttribute('aria-pressed',String(active));return b};
 
- const pairBar=el('div','actions translate-pairs'),manageToggle=button('언어쌍 관리',()=>{if(!managing)cancelSpeech();managing=!managing;drawPairs()});
+ const pairBar=el('div','actions translate-pairs'),manageToggle=button('언어쌍 관리',()=>{if(!managing)cancelSpeech();managing=!managing;drawPairs()},'translate-manage-toggle');
  function drawPairs(){
   // A reopened record may use a pair that has since been removed; show it while it is in use.
   pairBar.replaceChildren(...(pairs.includes(pair)?pairs:[...pairs,pair]).map(p=>{const b=choice(pairLabel(p),!managing&&p===pair,()=>{managing=false;selectPair(p)});b.setAttribute('data-admin-data','');return b}));manageToggle.setAttribute('aria-expanded',String(managing));
@@ -51,7 +51,7 @@ export async function mountTranslate({host,api,isCurrent}){
 
  const input=el('textarea');input.rows=5;input.maxLength=state.limits.text;localizeInput(input,'번역할 내용','두 언어 중 아무 언어로 입력하면 다른 언어로 번역합니다');
  const output=el('div','translate-output');output.setAttribute('data-admin-data','');output.setAttribute('aria-live','polite');
- const translate=button('번역',null,'primary translate-submit'),voice=iconButton('음성 입력','speaker'),speak=button('읽어 주기'),copy=button('복사'),print=button('인쇄하기'),clear=iconButton('지우기','trash',()=>{cancelSpeech();input.value='';show(null);input.focus()});
+ const translate=button('번역하기',null,'primary translate-submit'),voice=iconButton('음성 입력','speaker'),speak=button('읽어 주기'),copy=button('복사'),print=button('인쇄하기'),clear=iconButton('지우기','trash',()=>{cancelSpeech();input.value='';show(null);input.focus()});
  const history=el('div','translate-history'),resultBox=el('div','translate-result-box'),voiceStatus=el('p','translate-voice-status');voiceStatus.hidden=true;voiceStatus.setAttribute('role','status');voiceStatus.setAttribute('aria-live','polite');
  const recordingMeter=el('div','translate-recording-meter'),recordingCaption=el('span','translate-recording-caption','녹음 중'),recordingClock=el('span','translate-recording-clock'),recordingBar=el('progress');recordingMeter.hidden=true;recordingMeter.setAttribute('aria-live','off');recordingClock.setAttribute('role','timer');recordingClock.setAttribute('data-admin-data','');recordingBar.max=1;recordingBar.value=0;recordingMeter.append(recordingCaption,recordingClock,recordingBar);let recordingStarted=0,recordingTick=null,previousSecond=-1;
  function stopRecordingClock(){clearInterval(recordingTick);recordingTick=null;recordingMeter.hidden=true;recordingMeter.classList.remove('is-recording')}

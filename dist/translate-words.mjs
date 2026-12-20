@@ -37,6 +37,7 @@ export const translateWords={
  "번역 안내": {"en": "About translation", "th": "เกี่ยวกับการแปล"},
  "인쇄하기": {"en": "Print", "th": "พิมพ์"},
  "번역": {"en": "Translate", "th": "แปลภาษา"},
+ "번역하기": {"en": "Translate", "th": "แปลภาษา"},
  "번역할 내용": {"en": "Text to translate", "th": "ข้อความที่ต้องการแปล"},
  "번역 중…": {"en": "Translating…", "th": "กำลังแปล…"},
  "음성 입력": {"en": "Voice input", "th": "พูดเพื่อพิมพ์"},

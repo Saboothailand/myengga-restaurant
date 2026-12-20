@@ -1,0 +1,561 @@
+{
+  "fixture": true,
+  "realTranslationCalls": 0,
+  "cases": 24,
+  "managePreservesInput": true,
+  "primarySubmissionMocked": true,
+  "results": [
+    {
+      "width": 320,
+      "language": "ko",
+      "theme": "white",
+      "primary": {
+        "width": 156,
+        "height": 68,
+        "label": "번역하기",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 73.1875,
+        "height": 44,
+        "label": "언어쌍 관리",
+        "font": "12px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 288,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "language": "ko",
+      "theme": "black",
+      "primary": {
+        "width": 156,
+        "height": 68,
+        "label": "번역하기",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 73.1875,
+        "height": 44,
+        "label": "언어쌍 관리",
+        "font": "12px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 288,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "language": "th",
+      "theme": "white",
+      "primary": {
+        "width": 156,
+        "height": 68,
+        "label": "แปลภาษา",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 86.8125,
+        "height": 44,
+        "label": "จัดการคู่ภาษา",
+        "font": "12px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 288,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "language": "th",
+      "theme": "black",
+      "primary": {
+        "width": 156,
+        "height": 68,
+        "label": "แปลภาษา",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 86.8125,
+        "height": 44,
+        "label": "จัดการคู่ภาษา",
+        "font": "12px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 288,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "language": "en",
+      "theme": "white",
+      "primary": {
+        "width": 156,
+        "height": 68,
+        "label": "Translate",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 151.8125,
+        "height": 44,
+        "label": "Manage language pairs",
+        "font": "12px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 288,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "language": "en",
+      "theme": "black",
+      "primary": {
+        "width": 156,
+        "height": 68,
+        "label": "Translate",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 151.8125,
+        "height": 44,
+        "label": "Manage language pairs",
+        "font": "12px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 288,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "language": "ko",
+      "theme": "white",
+      "primary": {
+        "width": 226,
+        "height": 68,
+        "label": "번역하기",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 81.71875,
+        "height": 44,
+        "label": "언어쌍 관리",
+        "font": "13px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 358,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "language": "ko",
+      "theme": "black",
+      "primary": {
+        "width": 226,
+        "height": 68,
+        "label": "번역하기",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 81.71875,
+        "height": 44,
+        "label": "언어쌍 관리",
+        "font": "13px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 358,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "language": "th",
+      "theme": "white",
+      "primary": {
+        "width": 226,
+        "height": 68,
+        "label": "แปลภาษา",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 96.546875,
+        "height": 44,
+        "label": "จัดการคู่ภาษา",
+        "font": "13px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 358,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "language": "th",
+      "theme": "black",
+      "primary": {
+        "width": 226,
+        "height": 68,
+        "label": "แปลภาษา",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 96.546875,
+        "height": 44,
+        "label": "จัดการคู่ภาษา",
+        "font": "13px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 358,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "theme": "white",
+      "primary": {
+        "width": 226,
+        "height": 68,
+        "label": "Translate",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 165.375,
+        "height": 44,
+        "label": "Manage language pairs",
+        "font": "13px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 358,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "theme": "black",
+      "primary": {
+        "width": 226,
+        "height": 68,
+        "label": "Translate",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 165.375,
+        "height": 44,
+        "label": "Manage language pairs",
+        "font": "13px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 358,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "language": "ko",
+      "theme": "white",
+      "primary": {
+        "width": 596,
+        "height": 68,
+        "label": "번역하기",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 81.71875,
+        "height": 44,
+        "label": "언어쌍 관리",
+        "font": "13px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 728,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "language": "ko",
+      "theme": "black",
+      "primary": {
+        "width": 596,
+        "height": 68,
+        "label": "번역하기",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 81.71875,
+        "height": 44,
+        "label": "언어쌍 관리",
+        "font": "13px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 728,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "language": "th",
+      "theme": "white",
+      "primary": {
+        "width": 596,
+        "height": 68,
+        "label": "แปลภาษา",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 96.546875,
+        "height": 44,
+        "label": "จัดการคู่ภาษา",
+        "font": "13px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 728,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "language": "th",
+      "theme": "black",
+      "primary": {
+        "width": 596,
+        "height": 68,
+        "label": "แปลภาษา",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 96.546875,
+        "height": 44,
+        "label": "จัดการคู่ภาษา",
+        "font": "13px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 728,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "language": "en",
+      "theme": "white",
+      "primary": {
+        "width": 596,
+        "height": 68,
+        "label": "Translate",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 165.375,
+        "height": 44,
+        "label": "Manage language pairs",
+        "font": "13px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 728,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "language": "en",
+      "theme": "black",
+      "primary": {
+        "width": 596,
+        "height": 68,
+        "label": "Translate",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 165.375,
+        "height": 44,
+        "label": "Manage language pairs",
+        "font": "13px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 728,
+      "overflow": false
+    },
+    {
+      "width": 1400,
+      "language": "ko",
+      "theme": "white",
+      "primary": {
+        "width": 768,
+        "height": 68,
+        "label": "번역하기",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 81.71875,
+        "height": 44,
+        "label": "언어쌍 관리",
+        "font": "13px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 900,
+      "overflow": false
+    },
+    {
+      "width": 1400,
+      "language": "ko",
+      "theme": "black",
+      "primary": {
+        "width": 768,
+        "height": 68,
+        "label": "번역하기",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 81.71875,
+        "height": 44,
+        "label": "언어쌍 관리",
+        "font": "13px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 900,
+      "overflow": false
+    },
+    {
+      "width": 1400,
+      "language": "th",
+      "theme": "white",
+      "primary": {
+        "width": 768,
+        "height": 68,
+        "label": "แปลภาษา",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 96.546875,
+        "height": 44,
+        "label": "จัดการคู่ภาษา",
+        "font": "13px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 900,
+      "overflow": false
+    },
+    {
+      "width": 1400,
+      "language": "th",
+      "theme": "black",
+      "primary": {
+        "width": 768,
+        "height": 68,
+        "label": "แปลภาษา",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 96.546875,
+        "height": 44,
+        "label": "จัดการคู่ภาษา",
+        "font": "13px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 900,
+      "overflow": false
+    },
+    {
+      "width": 1400,
+      "language": "en",
+      "theme": "white",
+      "primary": {
+        "width": 768,
+        "height": 68,
+        "label": "Translate",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 165.375,
+        "height": 44,
+        "label": "Manage language pairs",
+        "font": "13px",
+        "background": "rgb(247, 243, 233)",
+        "color": "rgb(41, 36, 27)"
+      },
+      "desk": 900,
+      "overflow": false
+    },
+    {
+      "width": 1400,
+      "language": "en",
+      "theme": "black",
+      "primary": {
+        "width": 768,
+        "height": 68,
+        "label": "Translate",
+        "font": "22px",
+        "background": "rgb(95, 63, 24)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "manage": {
+        "width": 165.375,
+        "height": 44,
+        "label": "Manage language pairs",
+        "font": "13px",
+        "background": "rgb(25, 22, 16)",
+        "color": "rgb(234, 215, 180)"
+      },
+      "desk": 900,
+      "overflow": false
+    }
+  ]
+}
