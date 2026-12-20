@@ -6,8 +6,8 @@ import {body,json,need,HttpError} from './security.mjs';
 import {geminiKey,geminiKeyFormat,geminiKeyState,saveGeminiKey} from './mail-secret.mjs';
 import {languageName,translateLanguages,pairCode,pairLanguages,direction} from '../dist/translate-languages.mjs';
 export const limits={text:3000,speak:600,audio:1500000,history:100,pairs:21};
-// Myanmar-Thai is the ERP default; Korean-Thai is added for this restaurant.
-const defaultPairs=['my-th','ko-th'],needKey='관리자 사이트 설정에서 Gemini API 키를 등록해 주세요.';
+// Restaurant defaults: each pair translates in both directions.
+const defaultPairs=['ko-my','ko-th','my-th'],needKey='관리자 사이트 설정에서 Gemini API 키를 등록해 주세요.';
 const textModels=['gemini-3.8-flash','gemini-3.5-flash-lite'],voiceModel='gemini-3.8-flash-tts';
 const known=code=>translateLanguages.some(l=>l.code===code);
 // The override exists for local browser checks only; production has no LOCAL_ADMIN.

@@ -70,10 +70,11 @@ test('80mm slip escapes text; language detection does not guess; copy has three 
  for(const source of Object.keys(translateWords))for(const language of ['en','th'])assert.ok(!/[가-힣]/.test(translateAdminText(source,language)),source);
 });
 test('pairs work both ways, cannot repeat and never run out',()=>withGemini(()=>reply([{text:'ok'}]),async({send})=>{
- assert.deepEqual((await send()).pairs,['my-th','ko-th']);
- assert.deepEqual((await send({action:'add-pair',a:'my',b:'ko'})).pairs,['my-th','ko-th','ko-my']);
+ assert.deepEqual((await send()).pairs,['ko-my','ko-th','my-th']);
+ assert.deepEqual((await send({action:'add-pair',a:'en',b:'th'})).pairs,['ko-my','ko-th','my-th','en-th']);
  await assert.rejects(()=>send({action:'add-pair',a:'ko',b:'my'}),error=>error.status===409);
  await assert.rejects(()=>send({action:'add-pair',a:'ko',b:'ko'}),error=>error.status===400);
+ await send({action:'remove-pair',a:'en',b:'th'});
  for(const [a,b] of [['th','my'],['ko','th']])await send({action:'remove-pair',a,b});
  await assert.rejects(()=>send({action:'remove-pair',a:'ko',b:'my'}),error=>error.status===400);
  assert.deepEqual((await send()).pairs,['ko-my']);
@@ -99,4 +100,11 @@ test('the Gemini key is checked, stored encrypted, kept out of backups and never
   assert.ok(keys.includes('site'));assert.ok(!keys.some(k=>k.startsWith('private-')));assert.ok(!JSON.stringify(snapshot).includes(JSON.parse(row.body).cipher));
   await saveMailKey(f.env,'re_'+'y'.repeat(20),'fixture');assert.equal(await mailKey(f.env),'re_'+'y'.repeat(20));assert.equal(await geminiKey(f.env),key);
  }finally{globalThis.fetch=original;f.close()}
+});
+
+test('the three restaurant pairs support all six translation directions',()=>{
+ const cases=[['ko-my','안녕하세요','မင်္ဂလာပါ','ko','my'],['ko-my','မင်္ဂလာပါ','안녕하세요','my','ko'],['ko-th','감사합니다','ขอบคุณ','ko','th'],['ko-th','ขอบคุณ','감사합니다','th','ko'],['my-th','ကျေးဇူးတင်ပါတယ်','สวัสดี','my','th'],['my-th','สวัสดี','ကျေးဇူးတင်ပါတယ်','th','my']];
+ return withGemini(call=>reply([{text:cases.find(c=>c[1]===call.body.contents[0].parts[0].text)[2]}]),async({send})=>{
+  for(const [pair,text,output,source,target] of cases){const result=await send({action:'translate',pair,text});assert.equal(result.output,output);assert.equal(result.source,source);assert.equal(result.target,target)}
+ });
 });

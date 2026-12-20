@@ -4,6 +4,12 @@ import {escapeHtml,printFontCss} from './kitchen-ticket.mjs';
 const path='/api/admin/translate',maxRecordingMs=30000;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const button=(text,fn,cls)=>{const b=el('button',cls,text);b.type='button';b.label=text;b.onclick=fn;return b};
+const icons={
+ speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>'
+};
+function iconLabel(b,label){b.iconLabel=label;const text=window.MGAdminLanguage?.t(label)||label;b.setAttribute('aria-label',text);b.title=text;b.innerHTML=icons[b.icon];const hint=el('span','translate-icon-label',text);b.append(hint)}
+function iconButton(label,icon,action){const b=button(label,action,'translate-icon-button');b.icon=icon;b.setAttribute('data-admin-data','');iconLabel(b,label);const update=()=>{if(b.isConnected)iconLabel(b,b.iconLabel);else document.removeEventListener('adminlanguagechange',update)};document.addEventListener('adminlanguagechange',update);return b}
 export function slipHtml(item){
  const block=(text,cls)=>`<div class="${cls}">${escapeHtml(text)}</div>`;
  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Translation</title><style>${printFontCss}
@@ -50,7 +56,7 @@ export async function mountTranslate({host,api,isCurrent}){
 
  const input=el('textarea');input.rows=5;input.maxLength=state.limits.text;localizeInput(input,'번역할 내용','두 언어 중 아무 언어로 입력하면 다른 언어로 번역합니다');
  const output=el('div','translate-output');output.setAttribute('data-admin-data','');output.setAttribute('aria-live','polite');
- const translate=button('번역',null,'primary'),voice=button('음성 입력'),speak=button('읽어 주기'),copy=button('복사'),print=button('80mm 인쇄'),clear=button('지우기',()=>{input.value='';show(null);input.focus()});
+ const translate=button('번역',null,'primary translate-submit'),voice=iconButton('음성 입력','speaker'),speak=button('읽어 주기'),copy=button('복사'),print=button('인쇄하기'),clear=iconButton('지우기','trash',()=>{input.value='';show(null);input.focus()});
  const history=el('div','translate-history'),resultBox=el('div','translate-result-box');
  function show(item){result=item;output.textContent=item?.output||'';resultBox.hidden=!item}
  translate.onclick=run(translate,'번역 중…',async()=>{
@@ -86,12 +92,12 @@ export async function mountTranslate({host,api,isCurrent}){
   const watch=setInterval(()=>{if(!isCurrent())recorder?.stop()},500);
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   recorder.onstop=async()=>{
-   clearTimeout(timer);clearInterval(watch);stopTracks();recorder=null;voice.classList.remove('danger');if(!isCurrent())return;
-   voice.disabled=true;voice.textContent='음성 인식 중…';
+   clearTimeout(timer);clearInterval(watch);stopTracks();recorder=null;voice.classList.remove('danger');voice.setAttribute('aria-pressed','false');if(!isCurrent())return;
+   voice.disabled=true;iconLabel(voice,'음성 인식 중…');
    try{const r=await post({action:'transcribe',lang,audio:toBase64(await recordingToWav(new Blob(chunks,{type:chunks[0]?.type})))});input.value=(input.value.trim()+' '+r.text).trim().slice(0,state.limits.text)}
-   catch(error){notify(error.message,true)}finally{voice.disabled=false;voice.textContent='음성 입력'}
+   catch(error){notify(error.message,true)}finally{voice.disabled=false;iconLabel(voice,'음성 입력')}
   };
-  recorder.start();voice.textContent='녹음 끝내기';voice.classList.add('danger');
+  recorder.start();iconLabel(voice,'녹음 끝내기');voice.classList.add('danger');voice.setAttribute('aria-pressed','true');
  };
  async function refresh(){const next=await api(path);if(isCurrent())draw(next.items)}
  function draw(items){
@@ -102,7 +108,7 @@ export async function mountTranslate({host,api,isCurrent}){
    const card=el('article','translate-item'),text=el('div');text.setAttribute('data-admin-data','');
    text.append(el('small','muted',languageLabel(item.source)+' → '+languageLabel(item.target)+' · '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',dateStyle:'short',timeStyle:'short'}).format(new Date(item.at))),el('p',null,item.input),el('p','translate-result',item.output));
    const actions=el('div','actions'),listen=button('읽어 주기');speakItem(listen,()=>item.output);listen.disabled=!state.ready;
-   actions.append(listen,button('다시 열기',()=>reopen(item)),button('80mm 인쇄',()=>printSlip(item)),
+   actions.append(listen,button('다시 열기',()=>reopen(item)),button('인쇄하기',()=>printSlip(item)),
     button('삭제',async()=>{if(!await window.MGAdmin.confirm('이 번역 기록을 삭제하시겠습니까?',{danger:true}))return;try{await post({action:'delete',id:item.id});notify('번역 기록을 삭제했습니다.');await refresh()}catch(error){notify(error.message,true)}},'danger'));
    card.append(text,actions);history.append(card);
   }
@@ -122,7 +128,7 @@ export async function mountTranslate({host,api,isCurrent}){
   }));
  }
 
- const desk=el('div','translate-work'),actions=el('div','actions'),resultActions=el('div','actions');
+ const desk=el('div','translate-work'),actions=el('div','actions translate-main-actions'),resultActions=el('div','actions');
  actions.append(translate,voice,clear);resultActions.append(speak,copy,print);resultBox.append(output,resultActions);
  desk.append(el('p','muted','입력한 내용은 번역을 위해 Google Gemini로 전송됩니다. 비밀번호나 급여 같은 정보는 입력하지 마세요.'),speakIn,input,actions,resultBox,history);
  const box=el('div','translate-desk');

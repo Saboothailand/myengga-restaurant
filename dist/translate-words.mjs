@@ -1,5 +1,6 @@
 // Admin copy for the translation desk: Korean source -> English, Thai.
 export const translateWords={
+ "인쇄하기": {"en": "Print", "th": "พิมพ์"},
  "번역": {"en": "Translate", "th": "แปลภาษา"},
  "번역할 내용": {"en": "Text to translate", "th": "ข้อความที่ต้องการแปล"},
  "번역 중…": {"en": "Translating…", "th": "กำลังแปล…"},
