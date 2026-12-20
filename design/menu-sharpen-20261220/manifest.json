@@ -1,0 +1,18 @@
+{
+  "tool": "built-in image_gen",
+  "mode": "faithful restoration / AI enhancement",
+  "original": "dist/assets/menu-originals-20261220/beef-02-original.jpg",
+  "originalDimensions": [
+    640,
+    512
+  ],
+  "originalSha256": "136b0e3f3ea28cf773f78d37aaffc7c98b181c7607ca743202ae2faef0ec1161",
+  "enhanced": "dist/assets/menu-originals-20261220/beef-02-enhanced-ai.jpg",
+  "enhancedSha256": "3e8d39b6c8c4a77fb86f55db33fa22f238b31a3565382d04a9c167fbeedc91be",
+  "prompt": "design/menu-sharpen-20261220/edit-prompt.txt",
+  "note": "AI-assisted restoration reconstructs fine texture; this is an edited derivative, not a new original capture. Original JPEG retained untouched. Exported to JPEG without cropping/resizing.",
+  "enhancedDimensions": [
+    1402,
+    1122
+  ]
+}

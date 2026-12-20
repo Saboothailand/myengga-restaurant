@@ -9,7 +9,7 @@ import {ORIGINAL_PHOTOS} from './menu-originals-update.mjs';
 import {pageFingerprints} from '../design/menu-additions-20261220/preservation.mjs';
 const {chromium}=await import(process.env.MYEONGGA_PLAYWRIGHT_MODULE||'playwright');
 const baseCommit='d15d0e9',source=f=>execFileSync('git',['show',baseCommit+':'+f],{maxBuffer:40*1024*1024});
-const sha=b=>createHash('sha256').update(b).digest('hex'),dir='design/menu-originals-20261220',folder='dist/assets/menu-book-20261220-original-photos';
+const enhanced=ORIGINAL_PHOTOS.some(p=>p.enhanced),sha=b=>createHash('sha256').update(b).digest('hex'),dir='design/menu-originals-20261220',folder=enhanced?'dist/assets/menu-book-20261220-sharpened':'dist/assets/menu-book-20261220-original-photos';
 const original=source('dist/downloads/Myeongga_Menu_15Pages.pdf'),base=await PDFDocument.load(original);
 const config=JSON.parse(source('dist/menu-book-config.json')),release=JSON.parse(source('dist/menu-book-release.json'));
 assert.equal(sha(original),release.pdfSha256);assert.equal(base.getPageCount(),26);
@@ -21,9 +21,9 @@ try{
  await page.evaluate(image=>{
   const sheet=document.querySelector('[data-addition="saenggalbi-signature"]');if(!sheet)throw Error('Signature sheet missing');
   document.body.replaceChildren(sheet);const photo=sheet.querySelector('.rib-photo img');photo.src='/'+image;photo.alt='생갈비 · 사장님 제공 실제 사진';
-  sheet.querySelector('.proof-tag').textContent='실제 메뉴 사진';
+  const label=image.includes('-enhanced-ai.')?'실제 사진 · 선명도 보정':'실제 메뉴 사진';sheet.querySelector('.proof-tag').textContent=label;
   sheet.querySelector('.page-foot>span:first-child').textContent='MYEONG GA · KOREAN BARBECUE';
-  sheet.querySelector('.page-foot>span:last-child').textContent='실제 메뉴 사진 · 02';
+  sheet.querySelector('.page-foot>span:last-child').textContent=label+' · 02';
  },ORIGINAL_PHOTOS[1].image);
  await page.addStyleTag({content:'.rib-photo img{object-fit:contain;object-position:center top}.rib-photo:after{display:none}'});
  await page.emulateMedia({media:'print'});await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));});
@@ -50,21 +50,24 @@ for(const [i,p]of ORIGINAL_PHOTOS.entries()){
 }
 const bodyBytes=await body.save();await fs.writeFile(dir+'/page-06.pdf',bodyBytes);
 const replacement5=await PDFDocument.load(single),replacement6=await PDFDocument.load(bodyBytes),result=await PDFDocument.create();
-for(let i=0;i<26;i++){const doc=i===4?replacement5:i===5?replacement6:base,[p]=await result.copyPages(doc,[i===4||i===5?0:i]);result.addPage(p)}
+// Copy unchanged pages together so shared photographs/fonts are not duplicated.
+const retained=await result.copyPages(base,base.getPageIndices().filter(i=>i!==4&&i!==5));
+const [five]=await result.copyPages(replacement5,[0]),[six]=await result.copyPages(replacement6,[0]);let retainedIndex=0;
+for(let i=0;i<26;i++)result.addPage(i===4?five:i===5?six:retained[retainedIndex++]);
 result.setTitle('Myeong Ga - Korean Barbecue Menu - Original Beef Photographs');result.setAuthor('Myeong Ga');
 const bytes=await result.save();assert.ok(bytes.length<25*1024*1024);const expected=pageFingerprints(base,26);expected[4]=pageFingerprints(replacement5,1)[0];expected[5]=pageFingerprints(replacement6,1)[0];assert.deepEqual(pageFingerprints(await PDFDocument.load(bytes),26),expected);
-const pdfPath='output/pdf/명가_메뉴북_실제고기사진_26쪽.pdf';await fs.writeFile(pdfPath,bytes);
+const pdfPath=enhanced?'output/pdf/명가_메뉴북_생갈비선명도보정_26쪽.pdf':'output/pdf/명가_메뉴북_실제고기사진_26쪽.pdf';await fs.writeFile(pdfPath,bytes);
 await fs.mkdir('output/menu-originals-20261220/fontcache',{recursive:true});const fontConfig=path.resolve('output/menu-originals-20261220/fontconfig.xml');
 await fs.writeFile(fontConfig,'<fontconfig><dir>/System/Library/Fonts</dir><dir>/Library/Fonts</dir><cachedir>'+path.resolve('output/menu-originals-20261220/fontcache')+'</cachedir></fontconfig>');
 const previews=[];
-for(const n of [5,6]){const oldImage=config.pages[n-1].image_url,image='/assets/menu-book-20261220-original-photos/page-'+String(n).padStart(2,'0')+'.jpg';
+for(const n of [5,6]){const oldImage=config.pages[n-1].image_url,image='/'+folder.slice(5)+'/page-'+String(n).padStart(2,'0')+'.jpg';
  execFileSync('pdftoppm',['-f',String(n),'-l',String(n),'-singlefile','-scale-to-x','1588','-scale-to-y','2246','-jpeg','-jpegopt','quality=95',pdfPath,'dist'+image.replace(/\.jpg$/,'')],{env:{...process.env,FONTCONFIG_FILE:fontConfig},maxBuffer:1024*1024});
  config.pages[n-1].image_url=image;previews.push({page:n,sourceImage:oldImage,image,sha256:sha(await fs.readFile('dist'+image))});
 }
-release.version='20261220-original-beef-photos';release.bytes=bytes.length;release.pdfSha256=sha(bytes);
+release.version=enhanced?'20261220-saenggalbi-enhanced':'20261220-original-beef-photos';release.bytes=bytes.length;release.pdfSha256=sha(bytes);
 release.collectedEdition.pages=release.collectedEdition.pages.map(p=>({...p,image:config.pages[p.number-1].image_url}));
 release.additions.pages=release.additions.pages.map(p=>({...p,image:config.pages[p.number-1].image_url}));
-release.publication={...release.publication,approval:'이게 실제 사진이야 해당 메뉴 사진 바꿔주고 배포해 / 생갈비는 2번으로 통일',source:'Owner-supplied original ribeye and short-rib photographs'};
+release.publication={...release.publication,approval:enhanced?'2번 사진을 크게 보면 선명하지 않아 보정해줘':'이게 실제 사진이야 해당 메뉴 사진 바꿔주고 배포해 / 생갈비는 2번으로 통일',source:enhanced?'Owner-supplied ribeye original and AI-enhanced short-rib original':'Owner-supplied original ribeye and short-rib photographs'};
 release.originalPhotoEdition={baseCommit,pages:[5,6],unchangedPages:24,previews,photos:ORIGINAL_PHOTOS,pricesAndOrderPreserved:true,attributionRetained:true};
 await fs.writeFile('dist/downloads/Myeongga_Menu_15Pages.pdf',bytes);await fs.writeFile('dist/menu-book-config.json',JSON.stringify(config,null,2)+'\n');await fs.writeFile('dist/menu-book-release.json',JSON.stringify(release,null,2)+'\n');
 await fs.writeFile(dir+'/verification.json',JSON.stringify({...release.originalPhotoEdition,pdfPath,pdfSha256:sha(bytes),pdfBytes:bytes.length,pdfPages:26,onlinePages:27,placements},null,2)+'\n');

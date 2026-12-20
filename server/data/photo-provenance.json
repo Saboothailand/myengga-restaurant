@@ -206,5 +206,13 @@
     "license": "원문 저작권자 권리 유지 · 사용자 제공",
     "source": "Owner-supplied attachment 2 · 2026-12-20",
     "changes": "Original JPEG preserved byte-for-byte; no generation, retouching or attribution removal. Full photo contained in menu layout."
+  },
+  {
+    "file": "menu-originals-20261220/beef-02-enhanced-ai.jpg",
+    "title": "생갈비 · 실제 사진 기반 선명도 보정본",
+    "artist": "AI enhancement of owner-supplied Sany Kang photograph",
+    "license": "원문 저작권자 권리 유지 · 사용자 요청 보정",
+    "source": "menu-originals-20261220/beef-02-original.jpg",
+    "changes": "AI-assisted detail restoration and sharpening. Original composition and attribution retained; fine texture is reconstructed, not recovered documentary evidence. Original JPEG preserved separately."
   }
 ]

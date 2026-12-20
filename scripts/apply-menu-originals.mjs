@@ -18,7 +18,7 @@ const before=await document(env,'menu'),next=patchMenuOriginals(before.body),cha
 if(process.argv.includes('--apply')&&changes.length){
  for(const {after}of changes){const response=await fetch(cfg.vars.PUBLIC_ORIGIN+'/'+after,{signal:AbortSignal.timeout(20000)});assert.equal(response.status,200);assert.deepEqual(Buffer.from(await response.arrayBuffer()),await readFile('dist/'+after),'Deployed photo must match original');}
  await mkdir('.local',{recursive:true});await writeFile('.local/menu-before-originals-'+Date.now()+'.json',JSON.stringify(before));
- await save(env,'menu',next,before.revision,'admin-menu-originals-20261220','사장님 실제 사진: 등심1번·생갈비2번 통일 · 사진 필드만 변경');
+ await save(env,'menu',next,before.revision,'admin-menu-originals-20261220','사장님 요청 메뉴 사진: '+changes.map(p=>p.name).join(',')+' · 사진 필드만 변경·원본 별도 보존');
  const actual=await document(env,'menu');assert.deepEqual(actual.body,next);
  console.log(JSON.stringify({applied:true,revision:actual.revision,images:changes.length,otherDataPreserved:true}));
 }else console.log(JSON.stringify({applied:false,revision:before.revision,changes,otherDataPreserved:true}));
