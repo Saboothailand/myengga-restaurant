@@ -19,3 +19,10 @@ Poppler 렌더에서 지정 문구가 사라진 것을 시각 확인했다. 기�
 
 - 관련 기존 검사18개와 Worker dry-run 통과.
 - 로컬 KO/TH/EN × PC1400/모바일390px6조합 통과. 사진 카드·확대, 메뉴북5·6쪽·넘김·200%확대·다른 주요 페이지와 예약 페이지 확인. 가로 넘침·JS 오류 없음. [로컬 화면 기록](previews/menu-clean-photo-20261220/local-ui.json).
+
+## 운영 반영
+
+- 소스`c3826f6` push, 기존 Worker Version `0ae1dce6-4e28-4f82-b6c1-f9b8b43e71f4` 배포.
+- 운영 메뉴 revision14→15. 생갈비 사진 필드1개만 변경하고 기존 감사·이전 버전/다른 메뉴 정보를 보존했다.
+- 메뉴111개·등심750/생갈비850 유지. 게시 사진/온라인27쪽/PDF 총30개 파일이 로컬 SHA-256과 일치한다. [운영 자산](previews/menu-clean-photo-20261220/production-assets.json).
+- 운영 KO/TH/EN × PC1400/모바일390px6조합 모두 통과. 새 사진의 카드·확대, 메뉴북 넘김/200%확대·주요 페이지·모바일 PDF 다운로드 해시 일치. 가로 넘침·JS 오류·실제 예약/주문 제출 없음. [운영 화면 기록](previews/menu-clean-photo-20261220/production-ui.json).

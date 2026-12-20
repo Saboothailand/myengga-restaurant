@@ -160,3 +160,10 @@ PDF26쪽/온라인27쪽, 검정표지1·숯불소개2·요리17·예약27 유지
 사용자가 확대하면 흐릿한2번 생갈비 사진 보정을 요청했다. built-in image_gen 편집으로640×512 원본을1402×1122 AI 보정본으로 만들고 원본은 보존했다. 구도·고기 배치·원본 표기를 비교했으며, 미세 질감은 AI 재구성임을 기록한다. 새 사진은 `dist/assets/menu-originals-20261220/beef-02-enhanced-ai.jpg`. 등심은1번 원본 유지. 메뉴북5·6쪽 반영, 다른24쪽/가격·순서 유지.
 
 소스`e072abb`, Worker `a090d2e2-36d8-4111-ac0d-fc8e60b1aa5f`, 운영 메뉴 revision13→14의 사진 한 필드만 변경. 현재 PDF SHA-256 `4e11cf1bd539d643ea9f13e45eab19a2be88e5454b814e420c1342e38084f374`,24,491,863bytes/26쪽, 온라인27쪽 유지. 보존24쪽을 한 번에 복사해 공유 리소스 중복을 막았다. 현재 재생성도 `scripts/build-menu-original-photos.mjs`를 마지막으로 실행한다. 새 미리보기는 `assets/menu-book-20261220-sharpened/`. 상세 근거·프롬프트·검증은 `docs/MENU-SAENGGALBI-SHARPEN-20261220.md`. 원격 인쇄·주문서 구현은 여전히 승인 대기다.
+
+
+## 2026-12-20 생갈비 사진 하단 문구 삭제
+
+사용자가 캡처로 지정한 생갈비2번 사진의 오른쪽 아래 문구를 built-in image_gen 편집으로 제거했다. 새 활성 사진은 `dist/assets/menu-originals-20261220/beef-02-enhanced-clean-ai.jpg`(1402×1122). 원본/이전 보정본과 출처 메타데이터는 보존하며, 사용자 요청은 사진 안의 표시 삭제다. 등심1번 사진은 유지한다. 메뉴북5·6쪽과 사이트 생갈비 사진 반영, 다른24쪽/가격/순서/예약 페이지 유지.
+
+소스`c3826f6`, Worker `0ae1dce6-4e28-4f82-b6c1-f9b8b43e71f4`, 운영 메뉴 revision14→15의 사진 한 필드만 변경. 현재 PDF SHA-256 `2877d4ec06e3125180f4e1fc9f00372f47bddc3d896ce944841a34eef7116078`,24,279,438bytes/26쪽, 온라인27쪽. 새 미리보기는 `assets/menu-book-20261220-clean-photo/`. 기존 재생성 `scripts/build-menu-original-photos.mjs`가 마지막 단계다. 상세 근거·프롬프트·검증은 `docs/MENU-CLEAN-PHOTO-20261220.md`. 원격 인쇄/주문서 구현은 승인 대기 상태 유지.
