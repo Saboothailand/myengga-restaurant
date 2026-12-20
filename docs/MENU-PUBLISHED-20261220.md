@@ -28,3 +28,13 @@
 - Worker 배포 dry-run, JS 구문, Git 공백 검사 통과. 최종 PDF는 Cloudflare 개별 자산 제한 25MiB 이내다.
 
 다운로드 파일명도 `Myeongga_Menu_26Pages.pdf`로 맞췄다. 기존 URL은 유지하며 PDF 응답 헤더를 해당 메뉴 PDF 경로에만 적용한다. 공개 다운로드/도메인/공개 제한 관련 검사 22개와 후속 배포 dry-run을 다시 확인했다.
+
+## 운영 반영 완료
+
+- 메뉴북 게시 커밋 `8f4cce2`, 다운로드 파일명 후속 `9d4eda6`을 포함해 기존 `origin/main`에 push했다.
+- 기존 `m31-myengga` Worker Version ID **`e87c50e6-cf03-494f-8416-b32ebc1eeb85`** 배포 완료. 기존 회사·도메인·D1·R2·비밀 설정을 유지한다.
+- 운영 KO/TH/EN 메뉴북 응답 200, 첫 표지 일치. 온라인 27개 이미지 전부 운영 응답과 로컬 자산 SHA-256이 일치한다.
+- 운영 PDF는 22,967,867 bytes이며 검토/Drive PDF SHA-256과 동일하다. 다운로드 응답 파일명은 `Myeongga_Menu_26Pages.pdf`다.
+- 운영 KO/TH/EN × PC/모바일 6조합의 실제 브라우저에서 새 표지·검정 표지·게장 2종·넘김·확대·마지막 예약 양식 확인 완료. 예약 제출 없음.
+- [운영 자산 검증](previews/menu-published-20261220/production-assets.json), [운영 브라우저 검증](previews/menu-published-20261220/production-ui.json).
+- 보호 중인 `docs/tableone-pos-receipt-report.md`, `samples/`, 보류 인쇄 브랜치는 변경·커밋하지 않았다. 실제 예약 제출이나 운영 업무 자료 수정은 하지 않았다.

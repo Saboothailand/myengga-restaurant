@@ -1,0 +1,220 @@
+{
+  "checkedAt": "2026-12-20T12:11:38.620Z",
+  "commit": "9d4eda6",
+  "pdf": {
+    "status": 200,
+    "bytes": 22967867,
+    "sha256": "fb1004f3825b4f4b86127c58fb378119e1264436b7c8acc94a30fa6df5b660ae",
+    "matchesReviewed": true
+  },
+  "pdfPages": 26,
+  "onlinePages": 27,
+  "pages": [
+    {
+      "path": "/ko/menu-book",
+      "status": 200,
+      "firstPreviewCorrect": true
+    },
+    {
+      "path": "/th/menu-book",
+      "status": 200,
+      "firstPreviewCorrect": true
+    },
+    {
+      "path": "/en/menu-book",
+      "status": 200,
+      "firstPreviewCorrect": true
+    }
+  ],
+  "assets": [
+    {
+      "page": 1,
+      "path": "/assets/menu-book-20261220-front-cover/page-01.jpg",
+      "bytes": 327685,
+      "sha256": "e3b54fc109ecd5360fb15607ffa08692808e9fcc6bdc12cb32c8c44a28c055b4",
+      "localMatch": true
+    },
+    {
+      "page": 2,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-01-website-qr.jpg",
+      "bytes": 315760,
+      "sha256": "02f598750af2c937656fe116c686ef1e9c54b0e90e5bded2c617be19737aae7b",
+      "localMatch": true
+    },
+    {
+      "page": 3,
+      "path": "/assets/menu-book-20261220-vessels/page-add-03.jpg",
+      "bytes": 750034,
+      "sha256": "65e51480880888c1b5fddde063535978baee3de20b54a51c9bbecd69bcecff6e",
+      "localMatch": true
+    },
+    {
+      "page": 4,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-02.jpg",
+      "bytes": 297342,
+      "sha256": "148e95bbfbdd4c6bb5175b9fc10de9b267e3290a83f7b822f48afe308e204ca2",
+      "localMatch": true
+    },
+    {
+      "page": 5,
+      "path": "/assets/menu-book-20261220-vessels/page-add-02.jpg",
+      "bytes": 696550,
+      "sha256": "38c7dfb53713f9cfee64cb6a93d82b4bc8a66fa215ad0c686840205788ad0f90",
+      "localMatch": true
+    },
+    {
+      "page": 6,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg",
+      "bytes": 404416,
+      "sha256": "1a90d8ad29ad689275c0523127d19cf34296a1053630901a3082bd4009354a59",
+      "localMatch": true
+    },
+    {
+      "page": 7,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-04.jpg",
+      "bytes": 461747,
+      "sha256": "099226de900809ab82388785655783015163969d4e3cf2a6c09a76ca97da6e06",
+      "localMatch": true
+    },
+    {
+      "page": 8,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-05.jpg",
+      "bytes": 458347,
+      "sha256": "71325b25a661374cec2f02c216a991fb544533fec2eb18d37edcf7235bc566d8",
+      "localMatch": true
+    },
+    {
+      "page": 9,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-06.jpg",
+      "bytes": 472645,
+      "sha256": "8df8c64759ace21b2fd84ca1e84d212a0736d5aaab7396908ea220518d3a7535",
+      "localMatch": true
+    },
+    {
+      "page": 10,
+      "path": "/assets/menu-book-20261220-vessels/page-add-04.jpg",
+      "bytes": 723325,
+      "sha256": "b5eb04d8c854a44046fadc4529ba136e932ab82332d5c186812d49b2c7da968e",
+      "localMatch": true
+    },
+    {
+      "page": 11,
+      "path": "/assets/menu-book-20261220-vessels/page-add-05.jpg",
+      "bytes": 679211,
+      "sha256": "cf0c0b67d847d1123f9b5ed500f75a477d89bcf48561dfde853a4c3d6f85fa84",
+      "localMatch": true
+    },
+    {
+      "page": 12,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-07.jpg",
+      "bytes": 401269,
+      "sha256": "534955baf7803f2c87638bbe04bd4d0a177c1390da78dcb9e0161398c6564db6",
+      "localMatch": true
+    },
+    {
+      "page": 13,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-08.jpg",
+      "bytes": 438465,
+      "sha256": "b5b031f893817fc0641894db34ef428a32ea44cc8242a7bffe936744d8668562",
+      "localMatch": true
+    },
+    {
+      "page": 14,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-09.jpg",
+      "bytes": 417214,
+      "sha256": "adad31c7e259c926c78a5a9026ba868a61f08be90783d152230afd3e3d6765fa",
+      "localMatch": true
+    },
+    {
+      "page": 15,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-10.jpg",
+      "bytes": 458063,
+      "sha256": "4e6c7fdf59cdc42403c02aa05c41b4225227fa172297c3755c86e1fbf000b5ad",
+      "localMatch": true
+    },
+    {
+      "page": 16,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-11.jpg",
+      "bytes": 380293,
+      "sha256": "681e12ede6becb3f9270a434accfeff7d024d567182643c662553e8dbb6f29f8",
+      "localMatch": true
+    },
+    {
+      "page": 17,
+      "path": "/assets/menu-book-20261220-vessels/page-add-06.jpg",
+      "bytes": 597182,
+      "sha256": "524b4725adc4398d35ca59cda909d0169069d3b8e16c9e2c459c3d47dee01dd2",
+      "localMatch": true
+    },
+    {
+      "page": 18,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-12.jpg",
+      "bytes": 456509,
+      "sha256": "b1df2cc3dfb934cb7636d8c4ef1cbfa120368a3ee3106bbad0c9be528e444656",
+      "localMatch": true
+    },
+    {
+      "page": 19,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-13.jpg",
+      "bytes": 390698,
+      "sha256": "bb9207eb1b47886d3001dfa60918cacfcb98499c570e6fa07f53786bb5f130b5",
+      "localMatch": true
+    },
+    {
+      "page": 20,
+      "path": "/assets/menu-book-20261220-vessels/page-add-07.jpg",
+      "bytes": 615652,
+      "sha256": "7b293dec4654395dc8bdfcd10cbf449ba333b4551cabe8dc064748334389b85c",
+      "localMatch": true
+    },
+    {
+      "page": 21,
+      "path": "/assets/menu-book-20261220-vessels/page-add-10.jpg",
+      "bytes": 787541,
+      "sha256": "603c168e4141edbf7e58415598416db33f7467fca1b29a1be19cc0f4badb67ff",
+      "localMatch": true
+    },
+    {
+      "page": 22,
+      "path": "/assets/menu-book-20261220-vessels/page-add-11.jpg",
+      "bytes": 716872,
+      "sha256": "502f97806f50fb4f753de467bf67b76b5f29bb6a2eb9d9f522e6328c378f55d4",
+      "localMatch": true
+    },
+    {
+      "page": 23,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-14.jpg",
+      "bytes": 457574,
+      "sha256": "f62839a28b7df26418d369385b7583f7bb16245c3e3117d0450c416d5f838936",
+      "localMatch": true
+    },
+    {
+      "page": 24,
+      "path": "/assets/menu-book-additions/page-add-08.jpg",
+      "bytes": 572361,
+      "sha256": "5d8065808f7a9a9c207864acc02fbdb18a754491d36a5be55d778f6d59d67af5",
+      "localMatch": true
+    },
+    {
+      "page": 25,
+      "path": "/assets/menu-book-additions/page-add-09.jpg",
+      "bytes": 499971,
+      "sha256": "fbe84c0b6786efb4426d9bf37d8b7c9211818a54f7502730d2becaf03c57cddb",
+      "localMatch": true
+    },
+    {
+      "page": 26,
+      "path": "/assets/menu-book-20261220-no-pronunciation/page-15.jpg",
+      "bytes": 339886,
+      "sha256": "4a8e4d43cad454e48a216df6cfd67e0b36165b1849c722603cdd0681e63c8564",
+      "localMatch": true
+    },
+    {
+      "page": 27,
+      "path": "/assets/menu-book-reservations-20261209.jpg",
+      "bytes": 382776,
+      "sha256": "a4bc3d768df1a7747ceeac4b8b98da30638f13d3f052377cc13dde37aa6161f8",
+      "localMatch": true
+    }
+  ]
+}
