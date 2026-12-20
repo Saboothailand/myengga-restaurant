@@ -279,3 +279,6 @@ body>main,body>section,body>footer{min-width:0;max-width:100%}
  html[lang=th] .site-header .nav-reserve.book{padding:12px 14px;font-size:12px}
  html[lang=th] .site-header .header-actions{gap:10px}
 }
+
+/* QA 5: leave consent unchanged while the mobile navigation temporarily covers it. */
+@media(max-width:1100px){body:has(.site-header>nav.open) .cookie-banner{visibility:hidden;pointer-events:none}}
