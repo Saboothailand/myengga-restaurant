@@ -269,3 +269,13 @@ body>main,body>section,body>footer{min-width:0;max-width:100%}
 
 /* Tighten only the measured desktop hero-to-story spacing. */
 @media(min-width:1101px){#story.intro.section-pad{padding-top:72px}}
+
+/* QA 1: keep Thai navigation intact on mid-size desktop displays. */
+.site-header>nav>a,.site-header .nav-menu-link{white-space:nowrap}
+@media(min-width:1101px) and (max-width:1599px){
+ html[lang=th] body .site-header{padding-inline:20px;gap:14px}
+ html[lang=th] .site-header .brand-logo{width:130px}
+ html[lang=th] .site-header>nav{gap:12px;font-size:12px}
+ html[lang=th] .site-header .nav-reserve.book{padding:12px 14px;font-size:12px}
+ html[lang=th] .site-header .header-actions{gap:10px}
+}
