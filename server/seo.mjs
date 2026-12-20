@@ -72,13 +72,14 @@ if(kind==='menu'){
 if(article)html=html.replace(/<div class="news-intro">[\s\S]*?<\/div>/,'');
 html=html.replace('<dl class="contact-messengers" data-contact-ids></dl>','<dl class="contact-messengers" data-contact-ids>'+[['kakaoId','KakaoTalk'],['lineId','LINE']].filter(([k])=>site.settings[k]).map(([k,label])=>'<div><dt>'+label+'</dt><dd>'+escape(site.settings[k])+'</dd></div>').join('')+'</dl>');
 if(kind==='contact'){const section=html.match(/<section class="visit-new section-pad"[\s\S]*?<\/section>/)?.[0]||'';html=html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,'<main class="contact-page">'+section.replace(/<h2>([\s\S]*?)<\/h2>/,'<h1>$1</h1>')+'</main>')}
-if(kind==='terms')html=html.replace(/<article lang="(ko|th|en)"(?: hidden)?>/g,(_,code)=>'<article lang="'+code+'"'+(code===l?'':' hidden')+'>');
+if(kind==='terms'){html=html.replace(/<article lang="(ko|th|en)"(?: hidden)?>([\s\S]*?)<\/article>/g,(_,code,body)=>code===l?'<article lang="'+code+'">'+body+'</article>':'');html=html.replace('href="/ko"','href="/'+l+'"').replace(/<a href="\/ko\/privacy">[\s\S]*?<\/a>/,'<a href="/'+l+'/privacy">'+({ko:'개인정보 처리방침',th:'นโยบายความเป็นส่วนตัว',en:'Privacy Policy'})[l]+'</a>')}
 html=html.replace(/(<a[^>]*data-booking-privacy[^>]*href=")[^"]+("[^>]*>)[\s\S]*?<\/a>/g,(_,a,b)=>a+'/'+l+'/privacy'+b+({ko:'개인정보 처리방침',th:'นโยบายความเป็นส่วนตัว',en:'Privacy Policy'})[l]+'</a>');
 if(kind==='privacy'){html=html.replace(/<article data-language="(ko|th|en)"(?: hidden)?>([\s\S]*?)<\/article>/g,(_,code,body)=>code===l?'<article data-language="'+code+'">'+body+'<p>'+escape(customerPrivacy[l])+'</p></article>':'')}
 if(!html.includes('footer-hours')&&html.includes('footer-bottom'))html=html.replace('<div class="footer-bottom">','<div class="footer-hours" data-business-hours></div><div class="footer-bottom">');
 const hoursCopy=businessHoursText(site.settings.businessHours,l);html=html.replace(/(<(?:div|dd)[^>]*data-business-hours[^>]*>)[\s\S]*?(<\/(?:div|dd)>)/g,(_,a,b)=>a+'<p>'+escape(hoursCopy.hours)+'</p><p>'+escape(hoursCopy.days)+'</p>'+b);
 html=html.replace(/(src|content)="([^"]+)"/g,(all,key,url)=>{const name=url.split('/').pop().split('?')[0],replacement=site.settings.photoReplacements?.[name];return replacement?key+'="'+escape(replacement)+'"':all});
 html=optimizeImageMarkup(html);
+html=html.replace(/<footer\b[\s\S]*?<\/footer>/g,footer=>footer.replace(/(<a\b[^>]*href="(?:privacy\.html|\/(?:ko|th|en)\/privacy)"[^>]*>[\s\S]*?<\/a>)/,'$1<a data-terms-link href="/'+l+'/terms">'+({ko:'이용약관',th:'เงื่อนไขการใช้งาน',en:'Terms'})[l]+'</a>'));
 const canonical=base+'/'+l+(tail?'/'+tail:'');const alternates=langs.map(code=>`<link rel="alternate" hreflang="${code}" href="${base}/${code}${tail?'/'+tail:''}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${base}/th${tail?'/'+tail:''}">`;
 html=html.replace(/(<link[^>]*rel="(?:apple-touch-icon|icon)"[^>]*href=")[^"]+("[^>]*>)/g,(_,a,b)=>a+escape(customIcon|| (a.includes('apple-touch-icon')?'/apple-touch-icon.png':a.includes('32x32')?'/favicon-32.png':'/favicon.ico'))+b);
 html=html.replace('<head>','<head><base href="/">');
