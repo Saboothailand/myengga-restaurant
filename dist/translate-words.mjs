@@ -1,5 +1,8 @@
 // Admin copy for the translation desk: Korean source -> English, Thai.
 export const translateWords={
+ "녹음 완료":{"en":"Recording complete","th":"บันทึกเสียงเสร็จแล้ว"},
+ "녹음 중":{"en":"Recording","th":"กำลังบันทึกเสียง"},
+ "녹음 진행":{"en":"Recording progress","th":"ความคืบหน้าการบันทึกเสียง"},
  "번역으로 돌아가기":{"en":"Back to translation","th":"กลับไปหน้าแปลภาษา"},
  "닫기":{"en":"Close","th":"ปิด"},
  "음성은 선택한 언어쌍에서 자동 인식하며 녹음 종료 후 글자로 표시됩니다.":{"en":"Speech is detected automatically within the selected language pair and appears as text after recording stops.","th":"ระบบตรวจจับภาษาพูดจากคู่ภาษาที่เลือกโดยอัตโนมัติ และแสดงข้อความหลังหยุดบันทึก"},

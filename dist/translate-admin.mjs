@@ -1,5 +1,5 @@
 import {translateLanguages,languageLabel,pairCode,pairLanguages,pairLabel} from './translate-languages.mjs';
-import {playable,recordingToWav,toBase64} from './translate-audio.mjs';
+import {playable,recordingToWav,toBase64,recordingProgress,recordingTime} from './translate-audio.mjs';
 import {escapeHtml,printFontCss} from './kitchen-ticket.mjs';
 const path='/api/admin/translate',maxRecordingMs=30000;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -57,7 +57,12 @@ export async function mountTranslate({host,api,isCurrent}){
  const output=el('div','translate-output');output.setAttribute('data-admin-data','');output.setAttribute('aria-live','polite');
  const translate=button('번역',null,'primary translate-submit'),voice=iconButton('음성 입력','speaker'),speak=button('읽어 주기'),copy=button('복사'),print=button('인쇄하기'),clear=iconButton('지우기','trash',()=>{cancelSpeech();input.value='';show(null);input.focus()});
  const history=el('div','translate-history'),resultBox=el('div','translate-result-box'),voiceStatus=el('p','translate-voice-status');voiceStatus.hidden=true;voiceStatus.setAttribute('role','status');voiceStatus.setAttribute('aria-live','polite');
- function voiceState(phase){const source=({connecting:'마이크 연결 중…',listening:'말씀하세요. 다시 누르면 끝납니다.',processing:'음성 인식 중…',idle:''})[phase];voiceStatus.hidden=!source;voiceStatus.textContent=window.MGAdminLanguage?.t(source)||source;voice.disabled=!state.ready||['connecting','processing'].includes(phase);voice.classList.toggle('is-waiting',voice.disabled);voice.classList.toggle('danger',phase==='listening');voice.setAttribute('aria-pressed',String(phase==='listening'));iconLabel(voice,phase==='listening'?'녹음 끝내기':source||'음성 입력')}
+ const recordingMeter=el('div','translate-recording-meter'),recordingCaption=el('span','translate-recording-caption','녹음 중'),recordingClock=el('span','translate-recording-clock'),recordingBar=el('progress');recordingMeter.hidden=true;recordingMeter.setAttribute('aria-live','off');recordingClock.setAttribute('role','timer');recordingClock.setAttribute('data-admin-data','');recordingBar.max=1;recordingBar.value=0;recordingMeter.append(recordingCaption,recordingClock,recordingBar);let recordingStarted=0,recordingTick=null,previousSecond=-1;
+ function stopRecordingClock(){clearInterval(recordingTick);recordingTick=null;recordingMeter.hidden=true;recordingMeter.classList.remove('is-recording')}
+ function finishRecordingClock(){clearInterval(recordingTick);recordingTick=null;drawRecordingClock();recordingMeter.hidden=false;recordingMeter.classList.remove('is-recording');recordingCaption.textContent=window.MGAdminLanguage?.t('녹음 완료')||'녹음 완료'}
+ function drawRecordingClock(){const p=recordingProgress(recordingStarted,performance.now(),maxRecordingMs);recordingBar.value=p.ratio;if(p.seconds!==previousSecond){recordingClock.textContent=recordingTime(p.seconds)+' / '+recordingTime(p.totalSeconds);previousSecond=p.seconds}}
+ function startRecordingClock(){stopRecordingClock();recordingStarted=performance.now();previousSecond=-1;recordingMeter.hidden=false;recordingMeter.classList.add('is-recording');recordingCaption.textContent=window.MGAdminLanguage?.t('녹음 중')||'녹음 중';recordingBar.setAttribute('aria-label',window.MGAdminLanguage?.t('녹음 진행')||'녹음 진행');drawRecordingClock();recordingTick=setInterval(drawRecordingClock,250)}
+ function voiceState(phase){if(phase==='listening')startRecordingClock();else if(phase==='processing')finishRecordingClock();else stopRecordingClock();const source=({connecting:'마이크 연결 중…',listening:'말씀하세요. 다시 누르면 끝납니다.',processing:'음성 인식 중…',idle:''})[phase];voiceStatus.hidden=!source;voiceStatus.textContent=window.MGAdminLanguage?.t(source)||source;voice.disabled=!state.ready||['connecting','processing'].includes(phase);voice.classList.toggle('is-waiting',voice.disabled);voice.classList.toggle('danger',phase==='listening');voice.setAttribute('aria-pressed',String(phase==='listening'));iconLabel(voice,phase==='listening'?'녹음 끝내기':source||'음성 입력')}
  function cancelSpeech(){speechGeneration++;if(recorder?.cancel)recorder.cancel();else if(recorder&&recorder.state!=='inactive')recorder.stop();recorder=null;input.readOnly=false;voiceState('idle')}
  function show(item){result=item;output.textContent=item?.output||'';resultBox.hidden=!item}
  translate.onclick=run(translate,'번역 중…',async()=>{
@@ -91,17 +96,17 @@ export async function mountTranslate({host,api,isCurrent}){
   if(!isCurrent()||generation!==speechGeneration){stopTracks();return}
   const chunks=[];let own;
   try{own=new MediaRecorder(stream);recorder=own}catch{stopTracks();voiceState('idle');notify('마이크를 사용할 수 없습니다. 브라우저의 마이크 권한을 확인해 주세요.',true);return}
-  const timer=setTimeout(()=>{if(own.state!=='inactive')own.stop()},maxRecordingMs);
+  let timer;
   const watch=setInterval(()=>{if((!isCurrent()||generation!==speechGeneration)&&own.state!=='inactive')own.stop()},250);
   own.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   own.onstop=async()=>{
-   clearTimeout(timer);clearInterval(watch);stopTracks();if(recorder===own)recorder=null;
+   clearTimeout(timer);clearInterval(watch);stopRecordingClock();stopTracks();if(recorder===own)recorder=null;
    if(!isCurrent()||generation!==speechGeneration)return;
    voiceState('processing');
    try{const r=await post({action:'transcribe',pair:selectedPair,audio:toBase64(await recordingToWav(new Blob(chunks,{type:chunks[0]?.type})))});if(isCurrent()&&generation===speechGeneration)input.value=(input.value.trim()+' '+r.text).trim().slice(0,state.limits.text)}
    catch(error){if(isCurrent()&&generation===speechGeneration)notify(error.message,true)}finally{if(generation===speechGeneration)voiceState('idle')}
   };
-  try{own.start();voiceState('listening')}catch{clearTimeout(timer);clearInterval(watch);stopTracks();recorder=null;voiceState('idle');notify('마이크를 사용할 수 없습니다. 브라우저의 마이크 권한을 확인해 주세요.',true)}
+  try{own.start();voiceState('listening');timer=setTimeout(()=>{if(own.state!=='inactive')own.stop()},maxRecordingMs)}catch{clearTimeout(timer);clearInterval(watch);stopTracks();recorder=null;voiceState('idle');notify('마이크를 사용할 수 없습니다. 브라우저의 마이크 권한을 확인해 주세요.',true)}
  };
  async function refresh(){const next=await api(path);if(isCurrent())draw(next.items)}
  function draw(items){
@@ -137,7 +142,7 @@ export async function mountTranslate({host,api,isCurrent}){
  const desk=el('div','translate-work'),actions=el('div','actions translate-main-actions'),resultActions=el('div','actions');
  actions.append(translate,voice,clear);resultActions.append(speak,copy,print);resultBox.append(output,resultActions);
  const help=el('details','translate-help'),summary=el('summary',null,'번역 안내');help.append(summary,el('p','muted','입력한 내용은 번역을 위해 Google Gemini로 전송됩니다. 비밀번호나 급여 같은 정보는 입력하지 마세요.'),el('p','muted','음성은 선택한 언어쌍에서 자동 인식하며 녹음 종료 후 글자로 표시됩니다.'));
- desk.append(input,actions,voiceStatus,resultBox);
+ desk.append(input,actions,recordingMeter,voiceStatus,resultBox);
  const box=el('div','translate-desk translation-desk');
  if(!state.ready){
   const link=el('a',null,'Gemini API 키 등록하기');link.href='/admin?section=settings#gemini-connection';

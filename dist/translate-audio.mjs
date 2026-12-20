@@ -22,3 +22,7 @@ export async function recordingToWav(blob){
   return wav(floatToPcm((await offline.startRendering()).getChannelData(0)),16000);
  }finally{await context.close()}
 }
+
+// Elapsed time follows a monotonic clock, not the number of timer callbacks.
+export function recordingProgress(start,now,maxMs){const duration=Math.max(0,maxMs),elapsed=Math.max(0,Math.min(duration,now-start));return {seconds:Math.floor(elapsed/1000),totalSeconds:Math.ceil(duration/1000),ratio:duration?elapsed/duration:0}}
+export const recordingTime=seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
