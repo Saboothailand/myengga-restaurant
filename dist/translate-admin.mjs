@@ -1,3 +1,4 @@
+import {createLiveSpeech,liveSpeechLocales} from './translate-speech.mjs';
 import {translateLanguages,languageLabel,pairCode,pairLanguages,pairLabel} from './translate-languages.mjs';
 import {playable,recordingToWav,toBase64} from './translate-audio.mjs';
 import {escapeHtml,printFontCss} from './kitchen-ticket.mjs';
@@ -35,29 +36,31 @@ export function openSlip(html,notify){
 export async function mountTranslate({host,api,isCurrent}){
  const notify=(message,error)=>window.MGAdmin.notify(message,error);
  const state=await api(path);if(!isCurrent())return;
- let pairs=state.pairs,pair=pairs[0],spoken=pairLanguages(pair)[0],managing=false,result=null,recorder=null,player=null;
+ let pairs=state.pairs,pair=pairs[0],spoken=pairLanguages(pair)[0],managing=false,result=null,recorder=null,player=null,speechGeneration=0,nativeUnavailable=false;
  const post=data=>api(path,{method:'POST',body:JSON.stringify(data)});
  // One request at a time: a second press must not start another paid call.
  const run=(b,busy,work)=>async()=>{if(b.disabled)return;b.disabled=true;b.textContent=busy;try{await work()}catch(error){notify(error.message,true)}finally{b.disabled=false;b.textContent=b.label}};
  const choice=(text,active,fn)=>{const b=button(text,fn,active?'primary':'');b.setAttribute('aria-pressed',String(active));return b};
  const languageChoice=(code,active,fn)=>{const b=choice(languageLabel(code),active,fn);b.setAttribute('data-admin-data','');return b};
 
- const pairBar=el('div','actions translate-pairs'),speakIn=el('div','actions'),manageToggle=button('언어쌍 관리',()=>{managing=!managing;drawPairs()});
+ const pairBar=el('div','actions translate-pairs'),speakIn=el('div','actions translate-spoken'),manageToggle=button('언어쌍 관리',()=>{if(!managing)cancelSpeech();managing=!managing;drawPairs()});
  function drawPairs(){
   // A reopened record may use a pair that has since been removed; show it while it is in use.
   pairBar.replaceChildren(...(pairs.includes(pair)?pairs:[...pairs,pair]).map(p=>{const b=choice(pairLabel(p),!managing&&p===pair,()=>{managing=false;selectPair(p)});b.setAttribute('data-admin-data','');return b}));manageToggle.setAttribute('aria-expanded',String(managing));
-  speakIn.replaceChildren(el('span','muted','말할 언어'),...pairLanguages(pair).map(code=>languageChoice(code,code===spoken,()=>{if(recorder)return;spoken=code;drawPairs()})));
+  speakIn.replaceChildren(el('span','muted','말할 언어'),...pairLanguages(pair).map(code=>languageChoice(code,code===spoken,()=>{if(recorder||voice.disabled)return;spoken=code;drawPairs()})));
   desk.hidden=managing;manage.hidden=!managing;if(managing)drawManage();
  }
- function selectPair(next){if(recorder)recorder.stop();if(next!==pair){pair=next;spoken=pairLanguages(next)[0]}drawPairs()}
+ function selectPair(next){if(next!==pair)cancelSpeech();if(next!==pair){pair=next;spoken=pairLanguages(next)[0]}drawPairs()}
 
  // Open a record in its own languages, so translating again goes the same way.
  function reopen(item){selectPair(pairCode(item.source,item.target));spoken=item.source;drawPairs();input.value=item.input;show(item);input.scrollIntoView({block:'center'})}
 
  const input=el('textarea');input.rows=5;input.maxLength=state.limits.text;localizeInput(input,'번역할 내용','두 언어 중 아무 언어로 입력하면 다른 언어로 번역합니다');
  const output=el('div','translate-output');output.setAttribute('data-admin-data','');output.setAttribute('aria-live','polite');
- const translate=button('번역',null,'primary translate-submit'),voice=iconButton('음성 입력','speaker'),speak=button('읽어 주기'),copy=button('복사'),print=button('인쇄하기'),clear=iconButton('지우기','trash',()=>{input.value='';show(null);input.focus()});
- const history=el('div','translate-history'),resultBox=el('div','translate-result-box');
+ const translate=button('번역',null,'primary translate-submit'),voice=iconButton('음성 입력','speaker'),speak=button('읽어 주기'),copy=button('복사'),print=button('인쇄하기'),clear=iconButton('지우기','trash',()=>{cancelSpeech();input.value='';show(null);input.focus()});
+ const history=el('div','translate-history'),resultBox=el('div','translate-result-box'),voiceStatus=el('p','translate-voice-status');voiceStatus.hidden=true;voiceStatus.setAttribute('role','status');voiceStatus.setAttribute('aria-live','polite');
+ function voiceState(phase){const source=({connecting:'마이크 연결 중…',listening:'말씀하세요. 다시 누르면 끝납니다.',processing:'음성 인식 중…',idle:''})[phase];voiceStatus.hidden=!source;voiceStatus.textContent=window.MGAdminLanguage?.t(source)||source;voice.disabled=!state.ready||['connecting','processing'].includes(phase);voice.classList.toggle('is-waiting',voice.disabled);voice.classList.toggle('danger',phase==='listening');voice.setAttribute('aria-pressed',String(phase==='listening'));iconLabel(voice,phase==='listening'?'녹음 끝내기':source||'음성 입력')}
+ function cancelSpeech(){speechGeneration++;if(recorder?.cancel)recorder.cancel();else if(recorder&&recorder.state!=='inactive')recorder.stop();recorder=null;input.readOnly=false;voiceState('idle')}
  function show(item){result=item;output.textContent=item?.output||'';resultBox.hidden=!item}
  translate.onclick=run(translate,'번역 중…',async()=>{
   const text=input.value.trim();if(!text)throw Error('번역할 내용을 입력해 주세요.');
@@ -82,22 +85,33 @@ export async function mountTranslate({host,api,isCurrent}){
  const printSlip=item=>openSlip(slipHtml(item),notify);
  voice.onclick=async()=>{
   if(recorder){recorder.stop();return}
-  const lang=spoken;let stream;voice.disabled=true;
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch{notify('마이크를 사용할 수 없습니다. 브라우저의 마이크 권한을 확인해 주세요.',true);return}finally{voice.disabled=false}
+  const lang=spoken,generation=++speechGeneration,Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  voiceState('connecting');
+  if(Recognition&&liveSpeechLocales[lang]&&!nativeUnavailable){
+   let own;
+   try{own=createLiveSpeech({Recognition,locale:liveSpeechLocales[lang],initial:input.value,maxLength:state.limits.text,isCurrent:()=>isCurrent()&&generation===speechGeneration,
+    onText:value=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}))},
+    onState:phase=>{if(generation!==speechGeneration)return;voiceState(phase);input.readOnly=phase!=='idle';if(phase==='idle'&&recorder===own)recorder=null},
+    onError:error=>{if(!isCurrent()||generation!==speechGeneration)return;if(error==='not-allowed')notify('마이크를 사용할 수 없습니다. 브라우저의 마이크 권한을 확인해 주세요.',true);else if(error==='no-speech')notify('음성을 인식하지 못했습니다. 다시 말씀해 주세요.',true);else {nativeUnavailable=true;notify('실시간 음성 입력을 사용할 수 없습니다. 다시 누르면 녹음 방식으로 입력합니다.',true)}}});recorder=own;own.start();return}
+   catch{nativeUnavailable=true;input.readOnly=false}
+  }
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch{voiceState('idle');notify('마이크를 사용할 수 없습니다. 브라우저의 마이크 권한을 확인해 주세요.',true);return}
   const stopTracks=()=>stream.getTracks().forEach(t=>t.stop());
-  if(!isCurrent()){stopTracks();return}
-  const chunks=[];recorder=new MediaRecorder(stream);
-  const timer=setTimeout(()=>recorder?.stop(),maxRecordingMs);
-  // Leaving the screen ends the recording and drops the audio.
-  const watch=setInterval(()=>{if(!isCurrent())recorder?.stop()},500);
-  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  recorder.onstop=async()=>{
-   clearTimeout(timer);clearInterval(watch);stopTracks();recorder=null;voice.classList.remove('danger');voice.setAttribute('aria-pressed','false');if(!isCurrent())return;
-   voice.disabled=true;iconLabel(voice,'음성 인식 중…');
-   try{const r=await post({action:'transcribe',lang,audio:toBase64(await recordingToWav(new Blob(chunks,{type:chunks[0]?.type})))});input.value=(input.value.trim()+' '+r.text).trim().slice(0,state.limits.text)}
-   catch(error){notify(error.message,true)}finally{voice.disabled=false;iconLabel(voice,'음성 입력')}
+  if(!isCurrent()||generation!==speechGeneration){stopTracks();return}
+  const chunks=[];let own;
+  try{own=new MediaRecorder(stream);recorder=own}catch{stopTracks();voiceState('idle');notify('마이크를 사용할 수 없습니다. 브라우저의 마이크 권한을 확인해 주세요.',true);return}
+  const timer=setTimeout(()=>{if(own.state!=='inactive')own.stop()},maxRecordingMs);
+  const watch=setInterval(()=>{if((!isCurrent()||generation!==speechGeneration)&&own.state!=='inactive')own.stop()},250);
+  own.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  own.onstop=async()=>{
+   clearTimeout(timer);clearInterval(watch);stopTracks();if(recorder===own)recorder=null;
+   if(!isCurrent()||generation!==speechGeneration)return;
+   voiceState('processing');
+   try{const r=await post({action:'transcribe',lang,audio:toBase64(await recordingToWav(new Blob(chunks,{type:chunks[0]?.type})))});if(isCurrent()&&generation===speechGeneration)input.value=(input.value.trim()+' '+r.text).trim().slice(0,state.limits.text)}
+   catch(error){if(isCurrent()&&generation===speechGeneration)notify(error.message,true)}finally{if(generation===speechGeneration)voiceState('idle')}
   };
-  recorder.start();iconLabel(voice,'녹음 끝내기');voice.classList.add('danger');voice.setAttribute('aria-pressed','true');
+  try{own.start();voiceState('listening')}catch{clearTimeout(timer);clearInterval(watch);stopTracks();recorder=null;voiceState('idle');notify('마이크를 사용할 수 없습니다. 브라우저의 마이크 권한을 확인해 주세요.',true)}
  };
  async function refresh(){const next=await api(path);if(isCurrent())draw(next.items)}
  function draw(items){
@@ -130,8 +144,8 @@ export async function mountTranslate({host,api,isCurrent}){
 
  const desk=el('div','translate-work'),actions=el('div','actions translate-main-actions'),resultActions=el('div','actions');
  actions.append(translate,voice,clear);resultActions.append(speak,copy,print);resultBox.append(output,resultActions);
- const help=el('details','translate-help'),summary=el('summary',null,'번역 안내');help.append(summary,el('p','muted','입력한 내용은 번역을 위해 Google Gemini로 전송됩니다. 비밀번호나 급여 같은 정보는 입력하지 마세요.'));
- desk.append(input,actions,speakIn,resultBox);
+ const help=el('details','translate-help'),summary=el('summary',null,'번역 안내');help.append(summary,el('p','muted','입력한 내용은 번역을 위해 Google Gemini로 전송됩니다. 비밀번호나 급여 같은 정보는 입력하지 마세요.'),el('p','muted','음성 입력은 브라우저 또는 Google Gemini의 음성 인식 서비스를 사용합니다.'));
+ desk.append(input,actions,voiceStatus,speakIn,resultBox);
  const box=el('div','translate-desk translation-desk');
  if(!state.ready){
   const link=el('a',null,'Gemini API 키 등록하기');link.href='/admin?section=settings#gemini-connection';

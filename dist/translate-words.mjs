@@ -1,5 +1,9 @@
 // Admin copy for the translation desk: Korean source -> English, Thai.
 export const translateWords={
+ "마이크 연결 중…":{"en":"Connecting microphone…","th":"กำลังเชื่อมต่อไมโครโฟน…"},
+ "말씀하세요. 다시 누르면 끝납니다.":{"en":"Speak now. Tap again to stop.","th":"พูดได้เลย กดอีกครั้งเพื่อหยุด"},
+ "실시간 음성 입력을 사용할 수 없습니다. 다시 누르면 녹음 방식으로 입력합니다.":{"en":"Live speech is unavailable. Tap again to use audio recording.","th":"ใช้การพิมพ์ด้วยเสียงแบบสดไม่ได้ กดอีกครั้งเพื่อบันทึกเสียงแทน"},
+ "음성 입력은 브라우저 또는 Google Gemini의 음성 인식 서비스를 사용합니다.":{"en":"Voice input uses your browser's speech recognition service or Google Gemini.","th":"การป้อนเสียงใช้บริการรู้จำเสียงของเบราว์เซอร์หรือ Google Gemini"},
  "번역 안내": {"en": "About translation", "th": "เกี่ยวกับการแปล"},
  "인쇄하기": {"en": "Print", "th": "พิมพ์"},
  "번역": {"en": "Translate", "th": "แปลภาษา"},

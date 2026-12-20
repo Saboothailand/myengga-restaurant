@@ -63,3 +63,12 @@ body:has(.text-print-desk,.translation-desk) .admin-header-actions{display:flex;
 body:has(.text-print-desk,.translation-desk) .admin-header-actions>:not([data-workspace-shortcut]){display:none!important}
 body:has(.text-print-desk,.translation-desk) .admin-header-actions>[data-workspace-shortcut]{min-height:36px;padding:6px 14px;border:1px solid var(--admin-divider);border-radius:6px;font-size:14px;line-height:22px}
 body:has(.translation-desk) [data-workspace-shortcut][href$="section=translate"],body:has(.text-print-desk) [data-workspace-shortcut][href$="section=textprint"]{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+body .layout main .translate-submit{background:#5f3f18!important;color:#fff!important;border-color:#5f3f18!important}
+body .layout main .translate-submit:not(:disabled):hover{background:#483014!important;border-color:#483014!important}
+.translate-voice-status{margin:0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.translate-icon-button.is-waiting svg{animation:translate-voice-wait .8s ease-in-out infinite alternate}
+@keyframes translate-voice-wait{to{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.translate-icon-button.is-waiting svg{animation:none}}
+html[data-theme=white] .translation-desk .translate-icon-button[aria-pressed=true]{color:#9b2929!important;border-color:#9b2929!important}
+html[data-theme=black] .translation-desk .translate-icon-button[aria-pressed=true]{color:#ff9b93!important;border-color:#ff9b93!important}
