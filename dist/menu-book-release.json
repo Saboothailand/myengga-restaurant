@@ -1,5 +1,5 @@
 {
-  "version": "20261220-saenggalbi-enhanced",
+  "version": "20261220-saenggalbi-cleaned",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "4e11cf1bd539d643ea9f13e45eab19a2be88e5454b814e420c1342e38084f374",
-  "bytes": 24491863,
+  "pdfSha256": "2877d4ec06e3125180f4e1fc9f00372f47bddc3d896ce944841a34eef7116078",
+  "bytes": 24279438,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -127,7 +127,7 @@
         "number": 5,
         "id": "saenggalbi-signature",
         "layout": "A",
-        "image": "/assets/menu-book-20261220-sharpened/page-05.jpg",
+        "image": "/assets/menu-book-20261220-clean-photo/page-05.jpg",
         "label": {
           "ko": "생갈비",
           "en": "Fresh Beef Short Rib",
@@ -303,7 +303,7 @@
           "en": "Fresh Beef Short Rib",
           "th": "ซี่โครงเนื้อไม่หมัก"
         },
-        "image": "/assets/menu-book-20261220-sharpened/page-05.jpg"
+        "image": "/assets/menu-book-20261220-clean-photo/page-05.jpg"
       },
       {
         "number": 6,
@@ -313,7 +313,7 @@
           "en": "Beef",
           "th": "เนื้อวัว"
         },
-        "image": "/assets/menu-book-20261220-sharpened/page-06.jpg"
+        "image": "/assets/menu-book-20261220-clean-photo/page-06.jpg"
       },
       {
         "number": 7,
@@ -683,14 +683,14 @@
   "publication": {
     "status": "published",
     "authorizedOn": "2026-12-20",
-    "approval": "2번 사진을 크게 보면 선명하지 않아 보정해줘",
+    "approval": "사진 오른쪽 아래 문구 삭제",
     "pending": [
       "점심 시간",
       "불고기 한상 구성(공깃밥 또는 물냉면)",
       "불고기 한상 세트 가격",
       "점심특선 실제 운영 여부"
     ],
-    "source": "Owner-supplied ribeye original and AI-enhanced short-rib original"
+    "source": "AI-enhanced short-rib photo with bottom-right text removed at owner request"
   },
   "signatureLayoutEdition": {
     "baseCommit": "a31c521",
@@ -737,14 +737,14 @@
       {
         "page": 5,
         "sourceImage": "/assets/menu-book-20261220-vessels/page-add-02.jpg",
-        "image": "/assets/menu-book-20261220-sharpened/page-05.jpg",
-        "sha256": "dedd1212e18808b1a762022e16851ae7b5a855eb90a9a69527a3060e581d2722"
+        "image": "/assets/menu-book-20261220-clean-photo/page-05.jpg",
+        "sha256": "4d3b6b99b327b0ac2dcb9fb5782a1bb16c447c5dc853afa1f6df306d801c2c6a"
       },
       {
         "page": 6,
         "sourceImage": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg",
-        "image": "/assets/menu-book-20261220-sharpened/page-06.jpg",
-        "sha256": "459f2dd023a8657bb171572aa11593239c4bb4f325b400ae1acf76f8c2da7324"
+        "image": "/assets/menu-book-20261220-clean-photo/page-06.jpg",
+        "sha256": "553b637ed11ab5950a5c19e46721120a58ccd552b1c6775fee97ff9bbff92f7d"
       }
     ],
     "photos": [
@@ -758,11 +758,13 @@
         "number": "2",
         "name": "생갈비",
         "attachment": 2,
-        "image": "assets/menu-originals-20261220/beef-02-enhanced-ai.jpg",
-        "enhanced": true
+        "image": "assets/menu-originals-20261220/beef-02-enhanced-clean-ai.jpg",
+        "enhanced": true,
+        "cleaned": true
       }
     ],
     "pricesAndOrderPreserved": true,
-    "attributionRetained": true
+    "attributionRetained": false,
+    "sourceAttributionRecorded": true
   }
 }

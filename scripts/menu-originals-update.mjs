@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 export const ORIGINAL_PHOTOS=[
  {number:'1',name:'등심',attachment:1,image:'assets/menu-originals-20261220/beef-01-original.jpg'},
- {number:'2',name:'생갈비',attachment:2,image:'assets/menu-originals-20261220/beef-02-enhanced-ai.jpg',enhanced:true},
+ {number:'2',name:'생갈비',attachment:2,image:'assets/menu-originals-20261220/beef-02-enhanced-clean-ai.jpg',enhanced:true,cleaned:true},
 ];
 export function patchMenuOriginals(menu){
  const next=structuredClone(menu),restored=structuredClone(menu);

@@ -9,14 +9,14 @@
     {
       "page": 5,
       "sourceImage": "/assets/menu-book-20261220-vessels/page-add-02.jpg",
-      "image": "/assets/menu-book-20261220-sharpened/page-05.jpg",
-      "sha256": "dedd1212e18808b1a762022e16851ae7b5a855eb90a9a69527a3060e581d2722"
+      "image": "/assets/menu-book-20261220-clean-photo/page-05.jpg",
+      "sha256": "4d3b6b99b327b0ac2dcb9fb5782a1bb16c447c5dc853afa1f6df306d801c2c6a"
     },
     {
       "page": 6,
       "sourceImage": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg",
-      "image": "/assets/menu-book-20261220-sharpened/page-06.jpg",
-      "sha256": "459f2dd023a8657bb171572aa11593239c4bb4f325b400ae1acf76f8c2da7324"
+      "image": "/assets/menu-book-20261220-clean-photo/page-06.jpg",
+      "sha256": "553b637ed11ab5950a5c19e46721120a58ccd552b1c6775fee97ff9bbff92f7d"
     }
   ],
   "photos": [
@@ -30,15 +30,17 @@
       "number": "2",
       "name": "생갈비",
       "attachment": 2,
-      "image": "assets/menu-originals-20261220/beef-02-enhanced-ai.jpg",
-      "enhanced": true
+      "image": "assets/menu-originals-20261220/beef-02-enhanced-clean-ai.jpg",
+      "enhanced": true,
+      "cleaned": true
     }
   ],
   "pricesAndOrderPreserved": true,
-  "attributionRetained": true,
-  "pdfPath": "output/pdf/명가_메뉴북_생갈비선명도보정_26쪽.pdf",
-  "pdfSha256": "4e11cf1bd539d643ea9f13e45eab19a2be88e5454b814e420c1342e38084f374",
-  "pdfBytes": 24491863,
+  "attributionRetained": false,
+  "sourceAttributionRecorded": true,
+  "pdfPath": "output/pdf/명가_메뉴북_생갈비사진문구삭제_26쪽.pdf",
+  "pdfSha256": "2877d4ec06e3125180f4e1fc9f00372f47bddc3d896ce944841a34eef7116078",
+  "pdfBytes": 24279438,
   "pdfPages": 26,
   "onlinePages": 27,
   "placements": [
@@ -49,7 +51,8 @@
       "image": "assets/menu-originals-20261220/beef-01-original.jpg",
       "sourceSha256": "cfcf13bd646f70b0e8d0a7fa25432055c646683d355ed466603dfee2d48a898f",
       "fullPhotoContained": true,
-      "attributionClearOfBadge": true,
+      "numberBadgeClearOfPhoto": true,
+      "visibleTextRemoved": false,
       "box": {
         "x": 91,
         "y": 435,
@@ -67,10 +70,11 @@
       "page": 6,
       "number": "2",
       "name": "생갈비",
-      "image": "assets/menu-originals-20261220/beef-02-enhanced-ai.jpg",
-      "sourceSha256": "3e8d39b6c8c4a77fb86f55db33fa22f238b31a3565382d04a9c167fbeedc91be",
+      "image": "assets/menu-originals-20261220/beef-02-enhanced-clean-ai.jpg",
+      "sourceSha256": "22e35dd31581638d229cfefe20d8c7d6a34787e63b2cdb9652934a49fe42db85",
       "fullPhotoContained": true,
-      "attributionClearOfBadge": true,
+      "numberBadgeClearOfPhoto": true,
+      "visibleTextRemoved": true,
       "box": {
         "x": 91,
         "y": 815,

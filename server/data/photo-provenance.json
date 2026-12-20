@@ -214,5 +214,13 @@
     "license": "원문 저작권자 권리 유지 · 사용자 요청 보정",
     "source": "menu-originals-20261220/beef-02-original.jpg",
     "changes": "AI-assisted detail restoration and sharpening. Original composition and attribution retained; fine texture is reconstructed, not recovered documentary evidence. Original JPEG preserved separately."
+  },
+  {
+    "file": "menu-originals-20261220/beef-02-enhanced-clean-ai.jpg",
+    "title": "생갈비 · 하단 문구 정리 보정본",
+    "artist": "AI edit of owner-supplied Sany Kang photograph",
+    "license": "원문 저작권자 권리 유지 · 사용자 요청 보정",
+    "source": "menu-originals-20261220/beef-02-enhanced-ai.jpg",
+    "changes": "Removed visible bottom-right text at user request with matching tabletop texture. Original and previous enhanced source files preserved; attribution recorded here."
   }
 ]

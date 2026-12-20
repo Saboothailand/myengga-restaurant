@@ -9,7 +9,7 @@ import {ORIGINAL_PHOTOS} from './menu-originals-update.mjs';
 import {pageFingerprints} from '../design/menu-additions-20261220/preservation.mjs';
 const {chromium}=await import(process.env.MYEONGGA_PLAYWRIGHT_MODULE||'playwright');
 const baseCommit='d15d0e9',source=f=>execFileSync('git',['show',baseCommit+':'+f],{maxBuffer:40*1024*1024});
-const enhanced=ORIGINAL_PHOTOS.some(p=>p.enhanced),sha=b=>createHash('sha256').update(b).digest('hex'),dir='design/menu-originals-20261220',folder=enhanced?'dist/assets/menu-book-20261220-sharpened':'dist/assets/menu-book-20261220-original-photos';
+const enhanced=ORIGINAL_PHOTOS.some(p=>p.enhanced),cleaned=ORIGINAL_PHOTOS.some(p=>p.cleaned),sha=b=>createHash('sha256').update(b).digest('hex'),dir='design/menu-originals-20261220',folder=cleaned?'dist/assets/menu-book-20261220-clean-photo':enhanced?'dist/assets/menu-book-20261220-sharpened':'dist/assets/menu-book-20261220-original-photos';
 const original=source('dist/downloads/Myeongga_Menu_15Pages.pdf'),base=await PDFDocument.load(original);
 const config=JSON.parse(source('dist/menu-book-config.json')),release=JSON.parse(source('dist/menu-book-release.json'));
 assert.equal(sha(original),release.pdfSha256);assert.equal(base.getPageCount(),26);
@@ -21,7 +21,7 @@ try{
  await page.evaluate(image=>{
   const sheet=document.querySelector('[data-addition="saenggalbi-signature"]');if(!sheet)throw Error('Signature sheet missing');
   document.body.replaceChildren(sheet);const photo=sheet.querySelector('.rib-photo img');photo.src='/'+image;photo.alt='생갈비 · 사장님 제공 실제 사진';
-  const label=image.includes('-enhanced-ai.')?'실제 사진 · 선명도 보정':'실제 메뉴 사진';sheet.querySelector('.proof-tag').textContent=label;
+  const label=image.includes('-enhanced')?'실제 사진 · 선명도 보정':'실제 메뉴 사진';sheet.querySelector('.proof-tag').textContent=label;
   sheet.querySelector('.page-foot>span:first-child').textContent='MYEONG GA · KOREAN BARBECUE';
   sheet.querySelector('.page-foot>span:last-child').textContent=label+' · 02';
  },ORIGINAL_PHOTOS[1].image);
@@ -46,7 +46,7 @@ for(const [i,p]of ORIGINAL_PHOTOS.entries()){
  const cx=ox+(box.x+box.w-40)*scale,cy=oy+(2500-box.y-box.h+40)*scale,size=46*scale;
  page6.drawCircle({x:cx,y:cy,size:36*scale,color:rgb(21/255,21/255,21/255),borderColor:rgb(1,1,1),borderWidth:3*scale});
  const text=p.number;page6.drawText(text,{x:cx-font.widthOfTextAtSize(text,size)/2,y:cy-font.heightAtSize(size,{descender:false})/2,size,font,color:rgb(1,1,1)});
- placements.push({page:6,number:p.number,name:p.name,image:p.image,sourceSha256:sha(bytes),fullPhotoContained:true,attributionClearOfBadge:true,box,photo:area});
+ placements.push({page:6,number:p.number,name:p.name,image:p.image,sourceSha256:sha(bytes),fullPhotoContained:true,numberBadgeClearOfPhoto:true,visibleTextRemoved:p.cleaned===true,box,photo:area});
 }
 const bodyBytes=await body.save();await fs.writeFile(dir+'/page-06.pdf',bodyBytes);
 const replacement5=await PDFDocument.load(single),replacement6=await PDFDocument.load(bodyBytes),result=await PDFDocument.create();
@@ -56,7 +56,7 @@ const [five]=await result.copyPages(replacement5,[0]),[six]=await result.copyPag
 for(let i=0;i<26;i++)result.addPage(i===4?five:i===5?six:retained[retainedIndex++]);
 result.setTitle('Myeong Ga - Korean Barbecue Menu - Original Beef Photographs');result.setAuthor('Myeong Ga');
 const bytes=await result.save();assert.ok(bytes.length<25*1024*1024);const expected=pageFingerprints(base,26);expected[4]=pageFingerprints(replacement5,1)[0];expected[5]=pageFingerprints(replacement6,1)[0];assert.deepEqual(pageFingerprints(await PDFDocument.load(bytes),26),expected);
-const pdfPath=enhanced?'output/pdf/명가_메뉴북_생갈비선명도보정_26쪽.pdf':'output/pdf/명가_메뉴북_실제고기사진_26쪽.pdf';await fs.writeFile(pdfPath,bytes);
+const pdfPath=cleaned?'output/pdf/명가_메뉴북_생갈비사진문구삭제_26쪽.pdf':enhanced?'output/pdf/명가_메뉴북_생갈비선명도보정_26쪽.pdf':'output/pdf/명가_메뉴북_실제고기사진_26쪽.pdf';await fs.writeFile(pdfPath,bytes);
 await fs.mkdir('output/menu-originals-20261220/fontcache',{recursive:true});const fontConfig=path.resolve('output/menu-originals-20261220/fontconfig.xml');
 await fs.writeFile(fontConfig,'<fontconfig><dir>/System/Library/Fonts</dir><dir>/Library/Fonts</dir><cachedir>'+path.resolve('output/menu-originals-20261220/fontcache')+'</cachedir></fontconfig>');
 const previews=[];
@@ -64,11 +64,11 @@ for(const n of [5,6]){const oldImage=config.pages[n-1].image_url,image='/'+folde
  execFileSync('pdftoppm',['-f',String(n),'-l',String(n),'-singlefile','-scale-to-x','1588','-scale-to-y','2246','-jpeg','-jpegopt','quality=95',pdfPath,'dist'+image.replace(/\.jpg$/,'')],{env:{...process.env,FONTCONFIG_FILE:fontConfig},maxBuffer:1024*1024});
  config.pages[n-1].image_url=image;previews.push({page:n,sourceImage:oldImage,image,sha256:sha(await fs.readFile('dist'+image))});
 }
-release.version=enhanced?'20261220-saenggalbi-enhanced':'20261220-original-beef-photos';release.bytes=bytes.length;release.pdfSha256=sha(bytes);
+release.version=cleaned?'20261220-saenggalbi-cleaned':enhanced?'20261220-saenggalbi-enhanced':'20261220-original-beef-photos';release.bytes=bytes.length;release.pdfSha256=sha(bytes);
 release.collectedEdition.pages=release.collectedEdition.pages.map(p=>({...p,image:config.pages[p.number-1].image_url}));
 release.additions.pages=release.additions.pages.map(p=>({...p,image:config.pages[p.number-1].image_url}));
-release.publication={...release.publication,approval:enhanced?'2번 사진을 크게 보면 선명하지 않아 보정해줘':'이게 실제 사진이야 해당 메뉴 사진 바꿔주고 배포해 / 생갈비는 2번으로 통일',source:enhanced?'Owner-supplied ribeye original and AI-enhanced short-rib original':'Owner-supplied original ribeye and short-rib photographs'};
-release.originalPhotoEdition={baseCommit,pages:[5,6],unchangedPages:24,previews,photos:ORIGINAL_PHOTOS,pricesAndOrderPreserved:true,attributionRetained:true};
+release.publication={...release.publication,approval:cleaned?'사진 오른쪽 아래 문구 삭제':enhanced?'2번 사진을 크게 보면 선명하지 않아 보정해줘':'이게 실제 사진이야 해당 메뉴 사진 바꿔주고 배포해 / 생갈비는 2번으로 통일',source:cleaned?'AI-enhanced short-rib photo with bottom-right text removed at owner request':enhanced?'Owner-supplied ribeye original and AI-enhanced short-rib original':'Owner-supplied original ribeye and short-rib photographs'};
+release.originalPhotoEdition={baseCommit,pages:[5,6],unchangedPages:24,previews,photos:ORIGINAL_PHOTOS,pricesAndOrderPreserved:true,attributionRetained:!cleaned,sourceAttributionRecorded:true};
 await fs.writeFile('dist/downloads/Myeongga_Menu_15Pages.pdf',bytes);await fs.writeFile('dist/menu-book-config.json',JSON.stringify(config,null,2)+'\n');await fs.writeFile('dist/menu-book-release.json',JSON.stringify(release,null,2)+'\n');
 await fs.writeFile(dir+'/verification.json',JSON.stringify({...release.originalPhotoEdition,pdfPath,pdfSha256:sha(bytes),pdfBytes:bytes.length,pdfPages:26,onlinePages:27,placements},null,2)+'\n');
 console.log(JSON.stringify({changedPages:[5,6],unchangedPages:24,pdfBytes:bytes.length,pdfSha256:sha(bytes)},null,2));

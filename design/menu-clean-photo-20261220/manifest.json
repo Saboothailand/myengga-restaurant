@@ -1,0 +1,13 @@
+{
+  "tool": "built-in image_gen",
+  "source": "dist/assets/menu-originals-20261220/beef-02-enhanced-ai.jpg",
+  "sourceSha256": "3e8d39b6c8c4a77fb86f55db33fa22f238b31a3565382d04a9c167fbeedc91be",
+  "output": "dist/assets/menu-originals-20261220/beef-02-enhanced-clean-ai.jpg",
+  "outputSha256": "22e35dd31581638d229cfefe20d8c7d6a34787e63b2cdb9652934a49fe42db85",
+  "dimensions": [
+    1402,
+    1122
+  ],
+  "prompt": "design/menu-clean-photo-20261220/edit-prompt.txt",
+  "change": "Owner requested removal of the visible bottom-right text. Original and enhanced sources preserved, source attribution retained in provenance metadata."
+}
