@@ -1,6 +1,6 @@
 {
-  "version": "20261220-recommendations-sample",
-  "pages": 24,
+  "version": "20261220-crab-features-sample",
+  "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
   "cover": "Approved black-and-gold B cover with centered website and scannable menu QR",
@@ -13,10 +13,10 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "d8467b69e01ce26cb2fda39d3d0c7635cc9f1318c39f36a3d86e4b335afd7cdd",
-  "bytes": 22685666,
-  "onlinePages": 25,
-  "onlineReservationPage": "Existing interactive booking form retained as page 25",
+  "pdfSha256": "9104278899b9f00223bb7b453105639d7b714314b37a10081f61bb4aa9194219",
+  "bytes": 24102810,
+  "onlinePages": 27,
+  "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
   "photoNumberBadges": {
     "count": 74,
@@ -196,6 +196,28 @@
           "en": "Korean Spirits",
           "th": "สุราเกาหลี"
         }
+      },
+      {
+        "number": 25,
+        "id": "yangnyeom-gejang-feature",
+        "layout": "A",
+        "image": "/assets/menu-book-additions/page-add-10.jpg",
+        "label": {
+          "ko": "양념게장",
+          "en": "Spicy marinated crab",
+          "th": "ปูดองซอสเผ็ด"
+        }
+      },
+      {
+        "number": 26,
+        "id": "ganjang-gejang-feature",
+        "layout": "A",
+        "image": "/assets/menu-book-additions/page-add-11.jpg",
+        "label": {
+          "ko": "간장게장",
+          "en": "Soy marinated crab",
+          "th": "ปูดองซีอิ๊ว"
+        }
       }
     ],
     "pending": [
@@ -211,6 +233,17 @@
       "갈비찜": 1
     },
     "generatedImages": 7,
-    "reusedThumbnails": 11
+    "reusedThumbnails": 11,
+    "reusedFeatureImages": [
+      {
+        "name": "양념게장",
+        "source": "assets/yangnyeom-gejang-v2.jpg"
+      },
+      {
+        "name": "간장게장",
+        "source": "assets/ganjang-gejang-plated-v2.jpg"
+      }
+    ],
+    "preservedSampleCommit": "47dcba6"
   }
 }

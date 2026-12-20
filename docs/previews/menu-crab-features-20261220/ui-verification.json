@@ -1,0 +1,116 @@
+{
+  "base": "http://127.0.0.1:8147",
+  "pdfSha256": "9104278899b9f00223bb7b453105639d7b714314b37a10081f61bb4aa9194219",
+  "cases": 6,
+  "pageViews": 66,
+  "results": [
+    {
+      "language": "ko",
+      "width": 1400,
+      "pageViews": 11,
+      "pageCount": 27,
+      "forwardBackward": true,
+      "zoom": "200%",
+      "pdfBytes": 24102810,
+      "pdfMatches": true,
+      "horizontalOverflow": false,
+      "readability": {
+        "renderedPageWidth": 1225,
+        "menuNamePx": 30.9,
+        "englishThaiPx": 18.5
+      },
+      "pageErrors": [],
+      "screenshot": "ko-1400-book.png"
+    },
+    {
+      "language": "th",
+      "width": 1400,
+      "pageViews": 11,
+      "pageCount": 27,
+      "forwardBackward": true,
+      "zoom": "200%",
+      "pdfBytes": 24102810,
+      "pdfMatches": true,
+      "horizontalOverflow": false,
+      "readability": {
+        "renderedPageWidth": 1225,
+        "menuNamePx": 30.9,
+        "englishThaiPx": 18.5
+      },
+      "pageErrors": [],
+      "screenshot": "th-1400-book.png"
+    },
+    {
+      "language": "en",
+      "width": 1400,
+      "pageViews": 11,
+      "pageCount": 27,
+      "forwardBackward": true,
+      "zoom": "200%",
+      "pdfBytes": 24102810,
+      "pdfMatches": true,
+      "horizontalOverflow": false,
+      "readability": {
+        "renderedPageWidth": 1225,
+        "menuNamePx": 30.9,
+        "englishThaiPx": 18.5
+      },
+      "pageErrors": [],
+      "screenshot": "en-1400-book.png"
+    },
+    {
+      "language": "ko",
+      "width": 390,
+      "pageViews": 11,
+      "pageCount": 27,
+      "forwardBackward": true,
+      "zoom": "200%",
+      "pdfBytes": 24102810,
+      "pdfMatches": true,
+      "horizontalOverflow": false,
+      "readability": {
+        "renderedPageWidth": 764,
+        "menuNamePx": 19.3,
+        "englishThaiPx": 11.6
+      },
+      "pageErrors": [],
+      "screenshot": "ko-390-book.png"
+    },
+    {
+      "language": "th",
+      "width": 390,
+      "pageViews": 11,
+      "pageCount": 27,
+      "forwardBackward": true,
+      "zoom": "200%",
+      "pdfBytes": 24102810,
+      "pdfMatches": true,
+      "horizontalOverflow": false,
+      "readability": {
+        "renderedPageWidth": 764,
+        "menuNamePx": 19.3,
+        "englishThaiPx": 11.6
+      },
+      "pageErrors": [],
+      "screenshot": "th-390-book.png"
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "pageViews": 11,
+      "pageCount": 27,
+      "forwardBackward": true,
+      "zoom": "200%",
+      "pdfBytes": 24102810,
+      "pdfMatches": true,
+      "horizontalOverflow": false,
+      "readability": {
+        "renderedPageWidth": 764,
+        "menuNamePx": 19.3,
+        "englishThaiPx": 11.6
+      },
+      "pageErrors": [],
+      "screenshot": "en-390-book.png"
+    }
+  ]
+}

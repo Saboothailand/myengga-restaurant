@@ -10,7 +10,7 @@
     "published_at": "2026-12-05T00:00:00Z",
     "starts_at": null,
     "expires_at": null,
-    "page_count": 25,
+    "page_count": 27,
     "category_slug": "myeongga",
     "document_slug": "menu-book"
   },
@@ -213,6 +213,28 @@
     },
     {
       "sort_order": 25,
+      "image_url": "/assets/menu-book-additions/page-add-10.jpg",
+      "label": {
+        "ko": "양념게장",
+        "en": "Spicy marinated crab",
+        "th": "ปูดองซอสเผ็ด"
+      },
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 26,
+      "image_url": "/assets/menu-book-additions/page-add-11.jpg",
+      "label": {
+        "ko": "간장게장",
+        "en": "Soy marinated crab",
+        "th": "ปูดองซีอิ๊ว"
+      },
+      "overlays": [],
+      "contact": null
+    },
+    {
+      "sort_order": 27,
       "image_url": "/assets/menu-book-reservations-20261209.jpg",
       "label": {
         "ko": "예약하기",

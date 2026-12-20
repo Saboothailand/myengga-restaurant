@@ -6,10 +6,10 @@ import {menuBookView} from './server/menu-book.mjs';import worker from './server
 const original=JSON.parse(await readFile('dist/menu-book-config.json'));
 function envWith(config){return {COMPANY_ID:original.company_id,APP_ORIGIN:'https://myengga.m31.app',ASSETS:{fetch:async request=>{const path=new URL(request.url).pathname;if(path==='/menu-book-config.json')return Response.json(config);try{return new Response(await readFile('dist'+path));}catch{return new Response('Not found',{status:404});}}}};}
 test('menu publication contract uses own company artwork and optional PDF',async()=>{
- const env=envWith(original);const view=await menuBookView(env);assert.equal(view.pages.length,25);assert.equal(view.pages[0].image_url,'https://myengga.m31.app'+original.pages[0].image_url);assert.equal(view.audio.pageTurnSound,'page-turn-soft-1');assert.equal(view.audio.bgMusicEnabled,false);
+ const env=envWith(original);const view=await menuBookView(env);assert.equal(view.pages.length,27);assert.equal(view.pages[0].image_url,'https://myengga.m31.app'+original.pages[0].image_url);assert.equal(view.audio.pageTurnSound,'page-turn-soft-1');assert.equal(view.audio.bgMusicEnabled,false);
  assert.equal(await menuBookView({...env,COMPANY_ID:'other-company'}),null);
  const disabled=structuredClone(original);disabled.allowPdfDownload=false;assert.equal((await menuBookView(envWith(disabled))).download_pdf_url,null);
- const api=await worker.fetch(new Request(env.APP_ORIGIN+'/api/publishing/view/myeongga/menu-book'),env);assert.equal(api.status,200);assert.equal((await api.json()).document.page_count,25);
+ const api=await worker.fetch(new Request(env.APP_ORIGIN+'/api/publishing/view/myeongga/menu-book'),env);assert.equal(api.status,200);assert.equal((await api.json()).document.page_count,27);
  assert.equal((await worker.fetch(new Request(env.APP_ORIGIN+'/downloads/Myeongga_Menu_15Pages.pdf'),envWith(disabled))).status,404);
 });
 test('private, not-started, expired and invalid-date books fail closed',async()=>{

@@ -1,0 +1,89 @@
+{
+  "baseline": "47dcba6",
+  "samplePageComparisons": [
+    {
+      "file": "dist/assets/menu-book-additions/page-add-01.jpg",
+      "identicalBytes": true,
+      "identicalPixels": true
+    },
+    {
+      "file": "dist/assets/menu-book-additions/page-add-02.jpg",
+      "identicalBytes": true,
+      "identicalPixels": true
+    },
+    {
+      "file": "dist/assets/menu-book-additions/page-add-03.jpg",
+      "identicalBytes": true,
+      "identicalPixels": true
+    },
+    {
+      "file": "dist/assets/menu-book-additions/page-add-04.jpg",
+      "identicalBytes": true,
+      "identicalPixels": true
+    },
+    {
+      "file": "dist/assets/menu-book-additions/page-add-05.jpg",
+      "identicalBytes": true,
+      "identicalPixels": true
+    },
+    {
+      "file": "dist/assets/menu-book-additions/page-add-06.jpg",
+      "identicalBytes": true,
+      "identicalPixels": true
+    },
+    {
+      "file": "dist/assets/menu-book-additions/page-add-07.jpg",
+      "identicalBytes": true,
+      "identicalPixels": true
+    },
+    {
+      "file": "dist/assets/menu-book-additions/page-add-08.jpg",
+      "identicalBytes": true,
+      "identicalPixels": true
+    },
+    {
+      "file": "dist/assets/menu-book-additions/page-add-09.jpg",
+      "identicalBytes": true,
+      "identicalPixels": true
+    }
+  ],
+  "preservedFiles": [
+    {
+      "file": "dist/menu.json",
+      "sha256": "a057009d2ac845f1a4b2ecadeb39fce2ea919b7cb95f0887dfb0ea8f62ae8494",
+      "unchanged": true
+    },
+    {
+      "file": "dist/assets/yangnyeom-gejang-v2.jpg",
+      "sha256": "700c0bd39a6eebfe63ced7877f2ab01068c463de9d606cf6cf024843826150f3",
+      "unchanged": true
+    },
+    {
+      "file": "dist/assets/ganjang-gejang-plated-v2.jpg",
+      "sha256": "4c43c1c0f36829bd516c4b0f2459151f934be0758bc9633bba64ed9b4ea0e1e4",
+      "unchanged": true
+    },
+    {
+      "file": "design/menu-additions-20261220/sample-6-pages.pdf",
+      "sha256": "a3db86953a9c3c05e4beef600fa8ac532db6c1886fbd89914b73085282a7e6b4",
+      "unchanged": true
+    },
+    {
+      "file": "design/menu-additions-20261220/sample-6-pages-bleed.pdf",
+      "sha256": "d82b811ed4dd819875f483e12b675c3b3593f441340b67369844b06a35b56978",
+      "unchanged": true
+    },
+    {
+      "file": "design/menu-additions-20261220/sample-9-pages.pdf",
+      "sha256": "e9bdccc3ffd12b071d98ce98d22fc1ce6c44ee328001434511033e5dbf79e0e7",
+      "unchanged": true
+    },
+    {
+      "file": "design/menu-additions-20261220/sample-9-pages-bleed.pdf",
+      "sha256": "b20ca645ef5c8f341321569046c6df540388ac58e03cc990d7246497ca9375e0",
+      "unchanged": true
+    }
+  ],
+  "originalPdfPagesPreserved": 15,
+  "samplePdfPagesPreserved": 9
+}

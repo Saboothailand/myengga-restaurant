@@ -15,3 +15,5 @@
 미확정 점심 시간·구성·세트 가격과 최종 삽입 위치를 확정하기 전의 샘플입니다. push·배포하지 않습니다.
 
 추천 왕관은 `recommendations.mjs`의 배정(생갈비 3개·등심 2개·갈비찜 1개)을 `--expanded` 빌드에서 추가합니다. SVG로 표시하며 별도의 가격/상품 등급이나 운영 DB 필드는 만들지 않습니다. 적용 위치와 검수는 `docs/MENU-RECOMMENDATIONS-20261220.md`를 참조합니다.
+
+게장 별도 소개는 `node scripts/build-menu-additions.mjs --crab-features`로 만듭니다. 승인된 기존 9장을 보존하고 양념게장/간장게장 2장을 뒤에 붙여 추가 샘플 11장, 합본 PDF 26쪽, 온라인 예약 포함 27쪽이 됩니다. 기존 차림표의 두 사진과 각각 700바트를 재사용하며, 새 사진 생성이나 추천 왕관 배정은 하지 않습니다. 별도 2장 PDF는 `crab-feature-pages.pdf`, 전체 추가 샘플은 `sample-11-pages.pdf`와 `sample-11-pages-bleed.pdf`입니다. 보존 근거와 검수는 `docs/MENU-CRAB-FEATURES-20261220.md`, `crab-preservation.json`, `crab-verification.json`을 참조합니다. push·배포하지 않습니다.
