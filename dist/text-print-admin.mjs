@@ -1,3 +1,4 @@
+import {slipPageCss} from './slip-print.mjs';
 import {escapeHtml,printFontCss} from './kitchen-ticket.mjs';
 import {openSlip,localizeInput} from './translate-admin.mjs';
 // Like the ERP page, history stays in this browser: these are throwaway notes, not shop records.
@@ -7,7 +8,7 @@ const button=(text,fn,cls)=>{const b=el('button',cls,text);b.type='button';b.onc
 // Paper length follows the text: no fixed height. 80mm receipt printers usually print 72mm across, so stay inside that.
 export function textSlipHtml(text){
  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Print</title><style>${printFontCss}
- @page{margin:0;size:80mm auto}*{margin:0;padding:0;box-sizing:border-box;color:#000}
+ ${slipPageCss}*{margin:0;padding:0;box-sizing:border-box;color:#000}
  body{width:72mm;margin:0 auto;padding:4mm 1mm;font-family:'Noto Sans','Noto Sans KR','Noto Sans Thai','Noto Sans Myanmar',sans-serif;font-size:13pt;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
  </style></head><body>${escapeHtml(text)}</body></html>`;
 }

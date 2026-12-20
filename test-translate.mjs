@@ -65,7 +65,7 @@ test('worker requires the administrator session and allows the microphone on the
  }finally{f.close()}
 });
 test('80mm slip escapes text; language detection does not guess; copy has three languages',()=>{
- const html=slipHtml({input:'<img src=x onerror=alert(1)>',output:'မင်္ဂလာပါ\nb'});assert.ok(!html.includes('<img'));assert.match(html,/80mm auto/);assert.match(html,/မင်္ဂလာပါ<br>b/);
+ const html=slipHtml({input:'<img src=x onerror=alert(1)>',output:'မင်္ဂလာပါ\nb'});assert.ok(!html.includes('<img'));assert.match(html,/size:auto/);assert.match(html,/မင်္ဂလာပါ<br>b/);
  assert.deepEqual(['안녕','สวัสดี','မင်္ဂလာပါ','hola'].map(detectLanguage),['ko','th','my','auto']);
  for(const source of Object.keys(translateWords))for(const language of ['en','th'])assert.ok(!/[가-힣]/.test(translateAdminText(source,language)),source);
 });

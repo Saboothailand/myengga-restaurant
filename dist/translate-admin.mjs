@@ -1,3 +1,4 @@
+import {openRasterSlip,slipPageCss} from './slip-print.mjs';
 import {translateLanguages,languageLabel,pairCode,pairLanguages,pairLabel} from './translate-languages.mjs';
 import {playable,recordingToWav,toBase64,recordingProgress,recordingTime} from './translate-audio.mjs';
 import {escapeHtml,printFontCss} from './kitchen-ticket.mjs';
@@ -14,7 +15,7 @@ function iconButton(label,icon,action){const b=button(label,action,'translate-ic
 export function slipHtml(item){
  const block=(text,cls)=>`<div class="${cls}">${escapeHtml(text)}</div>`;
  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Translation</title><style>${printFontCss}
- @page{margin:0;size:80mm auto}*{margin:0;padding:0;box-sizing:border-box;color:#000}
+ ${slipPageCss}*{margin:0;padding:0;box-sizing:border-box;color:#000}
  body{width:72mm;margin:0 auto;padding:4mm 1mm;font-family:'Noto Sans','Noto Sans KR','Noto Sans Thai','Noto Sans Myanmar',sans-serif;font-weight:700;overflow-wrap:anywhere}
  .input{font-size:11pt;line-height:1.5;border-bottom:2px solid #000;padding-bottom:3mm;margin-bottom:3mm}.output{font-size:14pt;line-height:1.6}
  </style></head><body>${block(item.input,'input')}${block(item.output,'output')}</body></html>`;
@@ -25,14 +26,8 @@ export function localizeInput(input,label,hint){
  const onLanguage=()=>{if(input.isConnected)apply();else document.removeEventListener('adminlanguagechange',onLanguage)};
  apply();document.addEventListener('adminlanguagechange',onLanguage);
 }
-export function openSlip(html,notify){
- const w=window.open('','_blank','width=420,height=640');
- if(!w){notify('인쇄 창이 차단되었습니다. 팝업을 허용해 주세요.',true);return false}
- w.document.write(html);w.document.close();
- w.onafterprint=()=>w.close();
- w.document.fonts.ready.then(()=>{w.focus();w.print()});
- return true;
-}
+export const openSlip=openRasterSlip;
+
 export async function mountTranslate({host,api,isCurrent}){
  const notify=(message,error)=>window.MGAdmin.notify(message,error);
  const state=await api(path);if(!isCurrent())return;

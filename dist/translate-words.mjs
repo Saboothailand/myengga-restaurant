@@ -1,5 +1,9 @@
 // Admin copy for the translation desk: Korean source -> English, Thai.
 export const translateWords={
+ "인쇄 글꼴을 불러오지 못했습니다. 다시 시도해 주세요.": {"en": "Print fonts could not be loaded. Please try again.", "th": "โหลดแบบอักษรสำหรับพิมพ์ไม่สำเร็จ โปรดลองอีกครั้ง"},
+ "인쇄 글꼴을 확인하지 못했습니다. 다시 시도해 주세요.": {"en": "Print fonts could not be verified. Please try again.", "th": "ตรวจสอบแบบอักษรสำหรับพิมพ์ไม่สำเร็จ โปรดลองอีกครั้ง"},
+ "인쇄 이미지를 만들 수 없습니다.": {"en": "Could not prepare the print image.", "th": "ไม่สามารถสร้างภาพสำหรับพิมพ์ได้"},
+ "인쇄 준비에 실패했습니다. 다시 시도해 주세요.": {"en": "Print preparation failed. Please try again.", "th": "เตรียมการพิมพ์ไม่สำเร็จ โปรดลองอีกครั้ง"},
  "녹음 완료":{"en":"Recording complete","th":"บันทึกเสียงเสร็จแล้ว"},
  "녹음 중":{"en":"Recording","th":"กำลังบันทึกเสียง"},
  "녹음 진행":{"en":"Recording progress","th":"ความคืบหน้าการบันทึกเสียง"},
