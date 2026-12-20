@@ -37,30 +37,24 @@ export async function rasterizeSlip(doc){
  }
  const sheet=doc.createElement('div');sheet.className='slip-raster';sheet.setAttribute('aria-label',values.map(b=>b.text).join('\n'));sheet.append(fragment);
  doc.body.replaceChildren(sheet);
- const css=doc.createElement('style');css.textContent=slipPageCss+'html{background:#fff}body{width:72mm;max-width:100%;margin:0;padding:4mm 1mm;box-sizing:border-box}.slip-raster{width:100%}@media screen{body{margin:0 auto}.slip-raster{padding-bottom:12mm}}@media print{.slip-tools{display:none!important}}';doc.head.append(css);
+ const css=doc.createElement('style');css.textContent=slipPageCss+'html{background:#fff}body{width:72mm;max-width:100%;margin:0;padding:4mm 1mm;box-sizing:border-box}.slip-raster{width:100%}@media screen{body{margin:0 auto}.slip-raster{padding-bottom:12mm}}';doc.head.append(css);
  await Promise.all(Array.from(sheet.querySelectorAll('img'),img=>img.decode()));
  return {rowCount,widthMm:72};
 }
 export function openRasterSlip(html,notify){
- const w=window.open('','_blank','width=420,height=640');
- if(!w){notify('인쇄 창이 차단되었습니다. 팝업을 허용해 주세요.',true);return false}
+ // One click, one native print dialog; never create a visible about:blank window.
  const frame=document.createElement('iframe');frame.title='Print preparation';frame.style.cssText='position:fixed;left:-10000px;top:0;width:80mm;height:1px;border:0';document.body.append(frame);
- const doc=frame.contentDocument;
- if(!doc){frame.remove();w.close();notify('인쇄 준비에 실패했습니다. 다시 시도해 주세요.',true);return false}
+ let cleanupTimer;const cleanup=()=>{clearTimeout(cleanupTimer);frame.remove()};
+ const doc=frame.contentDocument,win=frame.contentWindow;
+ if(!doc||!win){cleanup();notify('인쇄 준비에 실패했습니다. 다시 시도해 주세요.',true);return false}
  const base=document.createElement('base');base.href=window.location.href;
  doc.open();doc.write(html.replace('<head>','<head>'+base.outerHTML));doc.close();
- // Render in the opener's frame; only finished PNG rows go to the print window.
- w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Print</title></head><body></body></html>');w.document.close();
- rasterizeSlip(doc).then(async()=>{
-  if(w.closed)return;
-  const css=w.document.createElement('style');css.textContent=doc.head.lastElementChild.textContent;w.document.head.append(css);
-  w.document.body.replaceChildren(w.document.importNode(doc.querySelector('.slip-raster'),true));
-  await Promise.all(Array.from(w.document.images,img=>img.decode()));
-  if(w.closed)return;
-  // Keep the preview available for retries; cancelling a dialog is not a successful print.
-  const tools=w.document.createElement('div');tools.className='slip-tools';tools.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#fff;padding:8px;text-align:center;border-top:1px solid #aaa';
-  const retry=w.document.createElement('button');retry.textContent=window.MGAdminLanguage?.t('인쇄하기')||'인쇄하기';retry.style.cssText='padding:10px 18px';retry.onclick=()=>{w.focus();w.print()};tools.append(retry);w.document.body.append(tools);
-  w.focus();w.print();
- }).catch(error=>{notify(error.message||'인쇄 준비에 실패했습니다. 다시 시도해 주세요.',true);if(!w.closed)w.close()}).finally(()=>frame.remove());
+ rasterizeSlip(doc).then(()=>{
+  // Keep the loaded images alive through the native dialog and spool submission.
+  // afterprint also fires on cancel and cannot confirm physical printer success.
+  win.addEventListener('afterprint',()=>{clearTimeout(cleanupTimer);cleanupTimer=setTimeout(cleanup,60000)},{once:true});
+  cleanupTimer=setTimeout(cleanup,300000);
+  win.focus();win.print();
+ }).catch(error=>{cleanup();notify(error.message||'인쇄 준비에 실패했습니다. 다시 시도해 주세요.',true)});
  return true;
 }
