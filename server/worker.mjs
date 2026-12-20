@@ -1,3 +1,4 @@
+import {publishedHeroSlides} from './public-hero.mjs';
 import {publicFiscalReceipt} from './fiscal.mjs';
 import {todayReport} from './today.mjs';
 import {workforceAPI} from './workforce.mjs';
@@ -35,7 +36,7 @@ import {localizedPage,sitemap,categorySlug} from './seo.mjs';
 const publicPages=new Set(['/','/index.html','/menu.html','/events.html','/privacy.html','/book.html','/index','/menu','/events','/privacy','/book']);
 const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
 async function limited(req,env,type,max){const ip=req.headers.get('CF-Connecting-IP')||'local';await db.rate(env,type+':'+await digest(ip+'|'+day()+'|myengga'),max)}
-async function seedSite(env){return (await db.document(env,'site')).body}
+async function seedSite(env){const site=(await db.document(env,'site')).body;return {...site,hero:publishedHeroSlides(site.hero)}}
 async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  if(['GET','HEAD'].includes(req.method)&&(p==='/plan'||p.startsWith('/plan/'))){
   const target=new URL((p.slice(5)||'/')+u.search,'https://myeongga-group-2027.poweryongin.workers.dev');

@@ -2,7 +2,7 @@
   {
     "path": "/ko",
     "theme": "white",
-    "count": 110,
+    "count": 117,
     "failures": [],
     "exceptions": [],
     "rows": [
@@ -173,7 +173,7 @@
       },
       {
         "key": "button",
-        "text": "White",
+        "text": "밝게",
         "foreground": "rgb(21, 17, 10)",
         "background": [
           179,
@@ -188,7 +188,7 @@
       },
       {
         "key": "button",
-        "text": "Black",
+        "text": "어둡게",
         "foreground": "rgb(57, 44, 24)",
         "background": [
           242,
@@ -225,7 +225,7 @@
           61,
           61
         ],
-        "fontSize": "64.4px",
+        "fontSize": "74.88px",
         "fontWeight": "400",
         "ratio": 10.829,
         "required": 3,
@@ -259,6 +259,96 @@
         "fontWeight": "400",
         "ratio": 6.002,
         "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "button.slide-dot.active",
+        "text": "01",
+        "foreground": "rgb(21, 17, 10)",
+        "background": [
+          179,
+          139,
+          71
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 6.002,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "button.slide-dot",
+        "text": "02",
+        "foreground": "rgb(57, 44, 24)",
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 11.528,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "button.slide-dot",
+        "text": "03",
+        "foreground": "rgb(57, 44, 24)",
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 11.528,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "button.slide-pause",
+        "text": "Ⅱ",
+        "foreground": "rgb(57, 44, 24)",
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 11.528,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "button.hero-arrow.prev",
+        "text": "‹",
+        "foreground": "rgb(57, 44, 24)",
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "ratio": 11.528,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "key": "button.hero-arrow.next",
+        "text": "›",
+        "foreground": "rgb(57, 44, 24)",
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "ratio": 11.528,
+        "required": 3,
         "pass": true
       },
       {
@@ -450,7 +540,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -465,7 +555,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -720,7 +810,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -735,7 +825,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -840,7 +930,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -855,7 +945,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -1005,7 +1095,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -1020,7 +1110,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -1215,7 +1305,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -1230,7 +1320,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -1554,6 +1644,21 @@
       {
         "key": "a",
         "text": "개인정보 · 쿠키 정책",
+        "foreground": "rgb(118, 83, 34)",
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 6.528,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "a",
+        "text": "이용약관",
         "foreground": "rgb(118, 83, 34)",
         "background": [
           250,
@@ -19486,7 +19591,7 @@
   {
     "path": "/th",
     "theme": "white",
-    "count": 141,
+    "count": 142,
     "failures": [],
     "exceptions": [],
     "rows": [
@@ -19514,7 +19619,7 @@
           248,
           243
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 6.528,
         "required": 4.5,
@@ -19529,7 +19634,7 @@
           248,
           243
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 6.528,
         "required": 4.5,
@@ -19544,7 +19649,7 @@
           248,
           243
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 6.528,
         "required": 4.5,
@@ -19559,7 +19664,7 @@
           248,
           243
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 6.528,
         "required": 4.5,
@@ -19574,7 +19679,7 @@
           248,
           243
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 6.528,
         "required": 4.5,
@@ -19589,7 +19694,7 @@
           248,
           243
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 6.528,
         "required": 4.5,
@@ -19604,7 +19709,7 @@
           248,
           243
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 6.528,
         "required": 4.5,
@@ -19657,7 +19762,7 @@
       },
       {
         "key": "button",
-        "text": "White",
+        "text": "สว่าง",
         "foreground": "rgb(21, 17, 10)",
         "background": [
           179,
@@ -19672,7 +19777,7 @@
       },
       {
         "key": "button",
-        "text": "Black",
+        "text": "มืด",
         "foreground": "rgb(57, 44, 24)",
         "background": [
           242,
@@ -19709,7 +19814,7 @@
           61,
           61
         ],
-        "fontSize": "63px",
+        "fontSize": "64.8px",
         "fontWeight": "400",
         "ratio": 10.829,
         "required": 3,
@@ -20024,7 +20129,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -20039,7 +20144,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -20294,7 +20399,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -20309,7 +20414,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -20414,7 +20519,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -20429,7 +20534,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -20579,7 +20684,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -20594,7 +20699,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -20789,7 +20894,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -20804,7 +20909,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -21503,6 +21608,21 @@
       {
         "key": "a",
         "text": "ความเป็นส่วนตัวและคุกกี้",
+        "foreground": "rgb(118, 83, 34)",
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 6.528,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "a",
+        "text": "เงื่อนไขการใช้งาน",
         "foreground": "rgb(118, 83, 34)",
         "background": [
           250,
@@ -41070,7 +41190,7 @@
   {
     "path": "/en",
     "theme": "white",
-    "count": 110,
+    "count": 117,
     "failures": [],
     "exceptions": [],
     "rows": [
@@ -41293,7 +41413,7 @@
           61,
           61
         ],
-        "fontSize": "64.4px",
+        "fontSize": "66.24px",
         "fontWeight": "400",
         "ratio": 10.829,
         "required": 3,
@@ -41327,6 +41447,96 @@
         "fontWeight": "400",
         "ratio": 6.002,
         "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "button.slide-dot.active",
+        "text": "01",
+        "foreground": "rgb(21, 17, 10)",
+        "background": [
+          179,
+          139,
+          71
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 6.002,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "button.slide-dot",
+        "text": "02",
+        "foreground": "rgb(57, 44, 24)",
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 11.528,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "button.slide-dot",
+        "text": "03",
+        "foreground": "rgb(57, 44, 24)",
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 11.528,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "button.slide-pause",
+        "text": "Ⅱ",
+        "foreground": "rgb(57, 44, 24)",
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 11.528,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "button.hero-arrow.prev",
+        "text": "‹",
+        "foreground": "rgb(57, 44, 24)",
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "ratio": 11.528,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "key": "button.hero-arrow.next",
+        "text": "›",
+        "foreground": "rgb(57, 44, 24)",
+        "background": [
+          242,
+          236,
+          223
+        ],
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "ratio": 11.528,
+        "required": 3,
         "pass": true
       },
       {
@@ -41518,7 +41728,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -41533,7 +41743,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -41788,7 +41998,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -41803,7 +42013,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -41908,7 +42118,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -41923,7 +42133,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -42073,7 +42283,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -42088,7 +42298,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -42283,7 +42493,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 14.778,
         "required": 3,
@@ -42298,7 +42508,7 @@
           248,
           243
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 6.411,
         "required": 3,
@@ -42622,6 +42832,21 @@
       {
         "key": "a",
         "text": "Privacy & cookies",
+        "foreground": "rgb(118, 83, 34)",
+        "background": [
+          250,
+          248,
+          243
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 6.528,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "a",
+        "text": "Terms",
         "foreground": "rgb(118, 83, 34)",
         "background": [
           250,
@@ -62204,7 +62429,7 @@
   {
     "path": "/ko",
     "theme": "black",
-    "count": 101,
+    "count": 102,
     "failures": [],
     "exceptions": [
       {
@@ -62230,6 +62455,36 @@
       {
         "key": "a.button.gold",
         "text": "차림표 펼쳐보기",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-dot.active",
+        "text": "01",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-dot",
+        "text": "02",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-dot",
+        "text": "03",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-pause",
+        "text": "Ⅱ",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.hero-arrow.prev",
+        "text": "‹",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.hero-arrow.next",
+        "text": "›",
         "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
       },
       {
@@ -62406,7 +62661,7 @@
       },
       {
         "key": "button",
-        "text": "White",
+        "text": "밝게",
         "foreground": "rgb(233, 216, 183)",
         "background": [
           23,
@@ -62421,7 +62676,7 @@
       },
       {
         "key": "button",
-        "text": "Black",
+        "text": "어둡게",
         "foreground": "rgb(23, 18, 10)",
         "background": [
           197,
@@ -62623,7 +62878,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -62638,7 +62893,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -62893,7 +63148,7 @@
           11,
           9
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 19.673,
         "required": 3,
@@ -62908,7 +63163,7 @@
           11,
           9
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.245,
         "required": 3,
@@ -63013,7 +63268,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -63028,7 +63283,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -63118,7 +63373,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -63133,7 +63388,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -63328,7 +63583,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -63343,7 +63598,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -63667,6 +63922,21 @@
       {
         "key": "a",
         "text": "개인정보 · 쿠키 정책",
+        "foreground": "rgb(217, 213, 206)",
+        "background": [
+          6,
+          6,
+          6
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 13.855,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "a",
+        "text": "이용약관",
         "foreground": "rgb(217, 213, 206)",
         "background": [
           6,
@@ -73178,7 +73448,7 @@
   {
     "path": "/th",
     "theme": "black",
-    "count": 126,
+    "count": 127,
     "failures": [],
     "exceptions": [
       {
@@ -73204,6 +73474,36 @@
       {
         "key": "a.button.gold",
         "text": "เปิดดูเมนู",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-dot.active",
+        "text": "01",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-dot",
+        "text": "02",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-dot",
+        "text": "03",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-pause",
+        "text": "Ⅱ",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.hero-arrow.prev",
+        "text": "‹",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.hero-arrow.next",
+        "text": "›",
         "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
       },
       {
@@ -73252,7 +73552,7 @@
           8,
           8
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 4.5,
@@ -73267,7 +73567,7 @@
           8,
           8
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 4.5,
@@ -73282,7 +73582,7 @@
           8,
           8
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 4.5,
@@ -73297,7 +73597,7 @@
           8,
           8
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 4.5,
@@ -73312,7 +73612,7 @@
           8,
           8
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 4.5,
@@ -73327,7 +73627,7 @@
           8,
           8
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 4.5,
@@ -73342,7 +73642,7 @@
           8,
           8
         ],
-        "fontSize": "14px",
+        "fontSize": "12px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 4.5,
@@ -73380,7 +73680,7 @@
       },
       {
         "key": "button",
-        "text": "White",
+        "text": "สว่าง",
         "foreground": "rgb(233, 216, 183)",
         "background": [
           23,
@@ -73395,7 +73695,7 @@
       },
       {
         "key": "button",
-        "text": "Black",
+        "text": "มืด",
         "foreground": "rgb(23, 18, 10)",
         "background": [
           197,
@@ -73597,7 +73897,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -73612,7 +73912,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -73867,7 +74167,7 @@
           11,
           9
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 19.673,
         "required": 3,
@@ -73882,7 +74182,7 @@
           11,
           9
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.245,
         "required": 3,
@@ -73987,7 +74287,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -74002,7 +74302,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -74092,7 +74392,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -74107,7 +74407,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -74302,7 +74602,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -74317,7 +74617,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -75016,6 +75316,21 @@
       {
         "key": "a",
         "text": "ความเป็นส่วนตัวและคุกกี้",
+        "foreground": "rgb(217, 213, 206)",
+        "background": [
+          6,
+          6,
+          6
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 13.855,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "a",
+        "text": "เงื่อนไขการใช้งาน",
         "foreground": "rgb(217, 213, 206)",
         "background": [
           6,
@@ -84602,7 +84917,7 @@
   {
     "path": "/en",
     "theme": "black",
-    "count": 101,
+    "count": 102,
     "failures": [],
     "exceptions": [
       {
@@ -84628,6 +84943,36 @@
       {
         "key": "a.button.gold",
         "text": "Open the menu",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-dot.active",
+        "text": "01",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-dot",
+        "text": "02",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-dot",
+        "text": "03",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.slide-pause",
+        "text": "Ⅱ",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.hero-arrow.prev",
+        "text": "‹",
+        "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
+      },
+      {
+        "key": "button.hero-arrow.next",
+        "text": "›",
         "reason": "Existing black-theme photograph/gradient requires pixel sampling; black overlay not changed."
       },
       {
@@ -85021,7 +85366,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -85036,7 +85381,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -85291,7 +85636,7 @@
           11,
           9
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 19.673,
         "required": 3,
@@ -85306,7 +85651,7 @@
           11,
           9
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.245,
         "required": 3,
@@ -85411,7 +85756,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -85426,7 +85771,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -85516,7 +85861,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -85531,7 +85876,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -85726,7 +86071,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 20.027,
         "required": 3,
@@ -85741,7 +86086,7 @@
           8,
           8
         ],
-        "fontSize": "42px",
+        "fontSize": "43px",
         "fontWeight": "400",
         "ratio": 8.393,
         "required": 3,
@@ -86065,6 +86410,21 @@
       {
         "key": "a",
         "text": "Privacy & cookies",
+        "foreground": "rgb(217, 213, 206)",
+        "background": [
+          6,
+          6,
+          6
+        ],
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "ratio": 13.855,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "key": "a",
+        "text": "Terms",
         "foreground": "rgb(217, 213, 206)",
         "background": [
           6,

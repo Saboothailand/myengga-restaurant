@@ -1,0 +1,30 @@
+[
+  {
+    "width": 360,
+    "image": "assets/hero-charcoal-20261220-ai.webp",
+    "overflow": false,
+    "menu": "/th/menu",
+    "arrows": true
+  },
+  {
+    "width": 768,
+    "image": "assets/hero-charcoal-20261220-ai.webp",
+    "overflow": false,
+    "menu": "/th/menu",
+    "arrows": true
+  },
+  {
+    "width": 1024,
+    "image": "assets/hero-charcoal-20261220-ai.webp",
+    "overflow": false,
+    "menu": "/th/menu",
+    "arrows": true
+  },
+  {
+    "width": 1600,
+    "image": "assets/hero-charcoal-20261220-ai.webp",
+    "overflow": false,
+    "menu": "/th/menu",
+    "arrows": true
+  }
+]

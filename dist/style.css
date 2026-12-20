@@ -282,3 +282,15 @@ body>main,body>section,body>footer{min-width:0;max-width:100%}
 
 /* QA 5: leave consent unchanged while the mobile navigation temporarily covers it. */
 @media(max-width:1100px){body:has(.site-header>nav.open) .cookie-banner{visibility:hidden;pointer-events:none}}
+
+/* Selected charcoal photograph: keep the grill visible beneath the existing copy. */
+.hero .charcoal-slide .hero-img{object-position:center 76%;filter:brightness(.98)}
+.hero .charcoal-slide .hero-shade{background:linear-gradient(90deg,#080808dd 0%,#08080899 34%,#08080811 75%),linear-gradient(0deg,#080808cc,transparent 30%,#08080833)}
+@media(max-width:760px){
+ .hero .charcoal-slide .hero-img{object-position:center 65%}
+ .hero .charcoal-slide .hero-content{top:22px;transform:none}
+ .hero .charcoal-slide .hero-shade{background:linear-gradient(180deg,#080808d9 0%,#08080877 35%,transparent 68%,#080808cc 100%)}
+ .hero .charcoal-slide h1{margin-bottom:12px}
+ .hero .charcoal-slide .eyebrow{margin-bottom:12px}
+ .hero .charcoal-slide .hero-actions{margin-top:16px}
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "width": 1440,
+    "requestedTheme": "black",
+    "path": "/ko",
+    "theme": "black",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1000,
+      "bottom": 1000
+    },
+    "copy": {
+      "x": 129.59375,
+      "y": 312.431396484375,
+      "width": 686.125,
+      "height": 457.484375,
+      "bottom": 769.915771484375
+    },
+    "overflow": false,
+    "position": "50% 76%",
+    "buttons": 1
+  },
+  {
+    "width": 1440,
+    "requestedTheme": "white",
+    "path": "/ko",
+    "theme": "white",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1000,
+      "bottom": 1000
+    },
+    "copy": {
+      "x": 129.59375,
+      "y": 312.431396484375,
+      "width": 686.125,
+      "height": 457.484375,
+      "bottom": 769.915771484375
+    },
+    "overflow": false,
+    "position": "50% 76%",
+    "buttons": 1
+  },
+  {
+    "width": 1440,
+    "requestedTheme": "black",
+    "path": "/th",
+    "theme": "black",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1000,
+      "bottom": 1000
+    },
+    "copy": {
+      "x": 129.59375,
+      "y": 322.57891845703125,
+      "width": 693.5625,
+      "height": 432.734375,
+      "bottom": 755.3132934570312
+    },
+    "overflow": false,
+    "position": "50% 76%",
+    "buttons": 1
+  },
+  {
+    "width": 1440,
+    "requestedTheme": "white",
+    "path": "/th",
+    "theme": "white",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1000,
+      "bottom": 1000
+    },
+    "copy": {
+      "x": 129.59375,
+      "y": 322.57891845703125,
+      "width": 693.5625,
+      "height": 432.734375,
+      "bottom": 755.3132934570312
+    },
+    "overflow": false,
+    "position": "50% 76%",
+    "buttons": 1
+  },
+  {
+    "width": 1440,
+    "requestedTheme": "black",
+    "path": "/en",
+    "theme": "black",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1000,
+      "bottom": 1000
+    },
+    "copy": {
+      "x": 129.59375,
+      "y": 323.4117126464844,
+      "width": 834.4375,
+      "height": 430.7031555175781,
+      "bottom": 754.1148681640625
+    },
+    "overflow": false,
+    "position": "50% 76%",
+    "buttons": 1
+  },
+  {
+    "width": 1440,
+    "requestedTheme": "white",
+    "path": "/en",
+    "theme": "white",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1000,
+      "bottom": 1000
+    },
+    "copy": {
+      "x": 129.59375,
+      "y": 323.4117126464844,
+      "width": 834.4375,
+      "height": 430.7031555175781,
+      "bottom": 754.1148681640625
+    },
+    "overflow": false,
+    "position": "50% 76%",
+    "buttons": 1
+  },
+  {
+    "width": 390,
+    "requestedTheme": "black",
+    "path": "/ko",
+    "theme": "black",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 80,
+      "width": 390,
+      "height": 487.5,
+      "bottom": 567.5
+    },
+    "copy": {
+      "x": 23.390625,
+      "y": 102,
+      "width": 343.21875,
+      "height": 231.953125,
+      "bottom": 333.953125
+    },
+    "overflow": false,
+    "position": "50% 65%",
+    "buttons": 1
+  },
+  {
+    "width": 390,
+    "requestedTheme": "white",
+    "path": "/ko",
+    "theme": "white",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 80,
+      "width": 390,
+      "height": 487.5,
+      "bottom": 567.5
+    },
+    "copy": {
+      "x": 23.390625,
+      "y": 102,
+      "width": 343.21875,
+      "height": 231.953125,
+      "bottom": 333.953125
+    },
+    "overflow": false,
+    "position": "50% 65%",
+    "buttons": 1
+  },
+  {
+    "width": 390,
+    "requestedTheme": "black",
+    "path": "/th",
+    "theme": "black",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 80,
+      "width": 390,
+      "height": 487.5,
+      "bottom": 567.5
+    },
+    "copy": {
+      "x": 23.390625,
+      "y": 102,
+      "width": 343.21875,
+      "height": 233.40625,
+      "bottom": 335.40625
+    },
+    "overflow": false,
+    "position": "50% 65%",
+    "buttons": 1
+  },
+  {
+    "width": 390,
+    "requestedTheme": "white",
+    "path": "/th",
+    "theme": "white",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 80,
+      "width": 390,
+      "height": 487.5,
+      "bottom": 567.5
+    },
+    "copy": {
+      "x": 23.390625,
+      "y": 102,
+      "width": 343.21875,
+      "height": 233.40625,
+      "bottom": 335.40625
+    },
+    "overflow": false,
+    "position": "50% 65%",
+    "buttons": 1
+  },
+  {
+    "width": 390,
+    "requestedTheme": "black",
+    "path": "/en",
+    "theme": "black",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 80,
+      "width": 390,
+      "height": 487.5,
+      "bottom": 567.5
+    },
+    "copy": {
+      "x": 23.390625,
+      "y": 102,
+      "width": 343.21875,
+      "height": 271.140625,
+      "bottom": 373.140625
+    },
+    "overflow": false,
+    "position": "50% 65%",
+    "buttons": 1
+  },
+  {
+    "width": 390,
+    "requestedTheme": "white",
+    "path": "/en",
+    "theme": "white",
+    "image": "http://127.0.0.1:8148/assets/hero-charcoal-20261220-ai.webp",
+    "loaded": 1086,
+    "hero": {
+      "x": 0,
+      "y": 80,
+      "width": 390,
+      "height": 487.5,
+      "bottom": 567.5
+    },
+    "copy": {
+      "x": 23.390625,
+      "y": 102,
+      "width": 343.21875,
+      "height": 271.140625,
+      "bottom": 373.140625
+    },
+    "overflow": false,
+    "position": "50% 65%",
+    "buttons": 1
+  }
+]
