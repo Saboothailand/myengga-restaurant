@@ -15,7 +15,7 @@ test('sample additions preserve all original fifteen PDF pages, photos, page ord
  const order=release.collectedEdition?.pages.map(p=>p.sourcePage)||Array.from({length:26},(_,i)=>i+1),fingerprints=pageFingerprints(pdf,26);let previous=-1;
  for(let i=0;i<15;i++){const index=order.indexOf(i+1);assert.ok(index>previous);previous=index;assert.match(config.pages[index].image_url,/^\/assets\/menu-book-20261220-no-pronunciation\//);assert.deepEqual(fingerprints[index],baseline.pages[i])}
  for(let i=0;i<11;i++){const entry=release.additions.pages.find(p=>p.id===additions[i].id),index=config.pages.findIndex(p=>p.image_url===entry.image),p=config.pages[index];assert.equal(p.sort_order,index+1);assert.deepEqual(p.label,{ko:additions[i].ko,en:additions[i].en,th:additions[i].th});const image=await readFile('dist'+p.image_url);assert.equal(image.readUInt16BE(0),0xffd8)}
- assert.equal(release.additions.baseCommit,'b0ad020');assert.equal(release.additions.status,'sample - owner confirmation pending');
+ assert.equal(release.additions.baseCommit,'b0ad020');assert.equal(release.additions.status,'published - owner confirmation placeholders retained');
 });
 test('additional-page prices come only from the current menu and undecided lunch set values stay explicit',async()=>{
  const menu=await json('dist/menu.json'),all=menu.flatMap(c=>c.items),html=await readFile('dist/menu-additions-sample.html','utf8'),verification=await json('design/menu-additions-20261220/crab-verification.json');
