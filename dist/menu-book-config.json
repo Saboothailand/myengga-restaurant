@@ -68,7 +68,7 @@
     },
     {
       "sort_order": 5,
-      "image_url": "/assets/menu-book-20261220-clean-photo/page-05.jpg",
+      "image_url": "/assets/menu-book-grill-base/page-05.jpg",
       "label": {
         "ko": "생갈비",
         "en": "Fresh Beef Short Rib",
@@ -79,7 +79,7 @@
     },
     {
       "sort_order": 6,
-      "image_url": "/assets/menu-book-20261220-clean-photo/page-06.jpg",
+      "image_url": "/assets/menu-book-grill-base/page-06.jpg",
       "overlays": [],
       "contact": null,
       "label": {

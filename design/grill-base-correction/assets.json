@@ -1,0 +1,35 @@
+{
+  "source": "design/grill-base-correction/final-ai.png",
+  "sourceSha256": "9e2444e6b20d82124fc454a5c26fc9062a0d5234b0cc3c80eb9c28052d212f22",
+  "tool": "built-in image_gen; encoding only",
+  "records": [
+    {
+      "file": "dist/assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.jpg",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 520261,
+      "sha256": "c9ec3260ab017ff7f4a954b65a9e3d10488c90e8292d3ea0fa621a72bdf09b1b"
+    },
+    {
+      "file": "dist/assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.thumb.webp",
+      "width": 720,
+      "height": 720,
+      "bytes": 134720,
+      "sha256": "7ba062bc9df1dbdaa990424d294d23538b7ca55046605fdd12957bbb0f4c696c"
+    },
+    {
+      "file": "dist/assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai-640.webp",
+      "width": 640,
+      "height": 640,
+      "bytes": 112908,
+      "sha256": "bccdc1007b621d4c42571790c89aecb04a699fc27ad0bf364241718a452b2e8c"
+    },
+    {
+      "file": "dist/assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai-1200.webp",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 250650,
+      "sha256": "df97048a588327731d546fc9a93b82707a26fa03e111e7f843c38ad361de8a19"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "baseCommit": "8752bd0",
+  "menuPhotoChanges": [
+    {
+      "no": "2",
+      "name": "생갈비",
+      "before": "assets/menu-originals-20261220/beef-02-enhanced-clean-ai.jpg",
+      "after": "assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.jpg"
+    }
+  ],
+  "otherMenuDataPreserved": true,
+  "pdfPages": 26,
+  "onlinePages": 27,
+  "changedPdfPages": [
+    5,
+    6
+  ],
+  "unchangedPdfPages": 24,
+  "operationalSchemaChanges": false
+}

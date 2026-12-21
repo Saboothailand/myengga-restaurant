@@ -1,0 +1,62 @@
+{
+  "base": "http://127.0.0.1:8148",
+  "rows": [
+    {
+      "lang": "ko",
+      "width": 390,
+      "menuPhoto": true,
+      "price": 850,
+      "bookPages": 27,
+      "zoom200": true,
+      "pageTurn": true
+    },
+    {
+      "lang": "ko",
+      "width": 1400,
+      "menuPhoto": true,
+      "price": 850,
+      "bookPages": 27,
+      "zoom200": true,
+      "pageTurn": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "menuPhoto": true,
+      "price": 850,
+      "bookPages": 27,
+      "zoom200": true,
+      "pageTurn": true
+    },
+    {
+      "lang": "en",
+      "width": 1400,
+      "menuPhoto": true,
+      "price": 850,
+      "bookPages": 27,
+      "zoom200": true,
+      "pageTurn": true
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "menuPhoto": true,
+      "price": 850,
+      "bookPages": 27,
+      "zoom200": true,
+      "pageTurn": true
+    },
+    {
+      "lang": "th",
+      "width": 1400,
+      "menuPhoto": true,
+      "price": 850,
+      "bookPages": 27,
+      "zoom200": true,
+      "pageTurn": true
+    }
+  ],
+  "errors": [],
+  "pdfSha256": "bdd111814cb1750d3fadf7d97ada9bc77f04218d4a88d9415ae4ac5e56c163a3",
+  "operationalFormsSubmitted": false
+}

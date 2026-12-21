@@ -1,5 +1,5 @@
 {
-  "baseCommit": "d15d0e9",
+  "baseCommit": "8752bd0",
   "pages": [
     5,
     6
@@ -9,14 +9,16 @@
     {
       "page": 5,
       "sourceImage": "/assets/menu-book-20261220-vessels/page-add-02.jpg",
-      "image": "/assets/menu-book-20261220-clean-photo/page-05.jpg",
-      "sha256": "4d3b6b99b327b0ac2dcb9fb5782a1bb16c447c5dc853afa1f6df306d801c2c6a"
+      "previousImage": "/assets/menu-book-20261220-clean-photo/page-05.jpg",
+      "image": "/assets/menu-book-grill-base/page-05.jpg",
+      "sha256": "e3e986159ceb68b1695295d0ad206b13de28016a695b112882b328ed1985e01f"
     },
     {
       "page": 6,
       "sourceImage": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg",
-      "image": "/assets/menu-book-20261220-clean-photo/page-06.jpg",
-      "sha256": "553b637ed11ab5950a5c19e46721120a58ccd552b1c6775fee97ff9bbff92f7d"
+      "previousImage": "/assets/menu-book-20261220-clean-photo/page-06.jpg",
+      "image": "/assets/menu-book-grill-base/page-06.jpg",
+      "sha256": "69bd5a6a51d683160d71b2041e9bb27550226b43c2e74c1cfc6ac44fb874c7e4"
     }
   ],
   "photos": [
@@ -29,18 +31,18 @@
     {
       "number": "2",
       "name": "생갈비",
-      "attachment": 2,
-      "image": "assets/menu-originals-20261220/beef-02-enhanced-clean-ai.jpg",
+      "attachment": 3,
+      "image": "assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.jpg",
       "enhanced": true,
-      "cleaned": true
+      "grillCorrected": true
     }
   ],
   "pricesAndOrderPreserved": true,
-  "attributionRetained": false,
+  "attributionRetained": true,
   "sourceAttributionRecorded": true,
-  "pdfPath": "output/pdf/명가_메뉴북_생갈비사진문구삭제_26쪽.pdf",
-  "pdfSha256": "2877d4ec06e3125180f4e1fc9f00372f47bddc3d896ce944841a34eef7116078",
-  "pdfBytes": 24279438,
+  "pdfPath": "output/pdf/명가_메뉴북_불판바닥수정_26쪽.pdf",
+  "pdfSha256": "bdd111814cb1750d3fadf7d97ada9bc77f04218d4a88d9415ae4ac5e56c163a3",
+  "pdfBytes": 24830963,
   "pdfPages": 26,
   "onlinePages": 27,
   "placements": [
@@ -70,11 +72,11 @@
       "page": 6,
       "number": "2",
       "name": "생갈비",
-      "image": "assets/menu-originals-20261220/beef-02-enhanced-clean-ai.jpg",
-      "sourceSha256": "22e35dd31581638d229cfefe20d8c7d6a34787e63b2cdb9652934a49fe42db85",
+      "image": "assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.jpg",
+      "sourceSha256": "c9ec3260ab017ff7f4a954b65a9e3d10488c90e8292d3ea0fa621a72bdf09b1b",
       "fullPhotoContained": true,
       "numberBadgeClearOfPhoto": true,
-      "visibleTextRemoved": true,
+      "visibleTextRemoved": false,
       "box": {
         "x": 91,
         "y": 815,
@@ -82,10 +84,10 @@
         "h": 360
       },
       "photo": {
-        "x": 107.57932263814618,
+        "x": 152,
         "y": 817,
-        "w": 444.84135472370764,
-        "h": 355.99999999999994
+        "w": 356,
+        "h": 356
       }
     }
   ]

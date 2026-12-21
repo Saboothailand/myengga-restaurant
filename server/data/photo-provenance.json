@@ -222,5 +222,13 @@
     "license": "원문 저작권자 권리 유지 · 사용자 요청 보정",
     "source": "menu-originals-20261220/beef-02-enhanced-ai.jpg",
     "changes": "Removed visible bottom-right text at user request with matching tabletop texture. Original and previous enhanced source files preserved; attribution recorded here."
+  },
+  {
+    "file": "menu-originals-20261220/saenggalbi-grill-base-v2-ai.jpg",
+    "title": "생갈비 · 실물 불판 바닥 참고 보정본",
+    "artist": "AI edit of owner-supplied Sany Kang photograph",
+    "license": "원문 저작권자 권리 유지 · 사용자 요청 보정",
+    "source": "Owner raw-beef attachment 3 and installed stainless grill reference",
+    "changes": "Built-in image_gen corrected rod grate, underlying metal pan and stepped mounting rim. Existing visible attribution retained. Photo-based AI edit, not an unchanged documentary photograph."
   }
 ]
