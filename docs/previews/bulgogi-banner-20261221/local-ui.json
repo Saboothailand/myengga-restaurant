@@ -1,0 +1,85 @@
+{
+  "base": "http://127.0.0.1:8148",
+  "rows": [
+    {
+      "lang": "ko",
+      "width": 390,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "ko",
+      "width": 1400,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "en",
+      "width": 1400,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "th",
+      "width": 1400,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    }
+  ],
+  "assets": [
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 25786127,
+      "sha256": "e621d4c14fb884a7c2ab3dd070df545867b0d1e4675c1a3815cd28fecee094ad"
+    },
+    {
+      "file": "dist/assets/bulgogi-banner-20261221/banner.jpg",
+      "bytes": 575895,
+      "sha256": "0d37cf43d586472b82d74197271f8644927bbddfd80983256f0f425ed1fd72aa"
+    },
+    {
+      "file": "dist/assets/bulgogi-banner-20261221/page-10.jpg",
+      "bytes": 605850,
+      "sha256": "494547815180186d01b101b51ac12835163eee69c65d8d7f8002af7d8cb01d3f"
+    }
+  ],
+  "errors": [],
+  "pdfSha256": "e621d4c14fb884a7c2ab3dd070df545867b0d1e4675c1a3815cd28fecee094ad",
+  "operationalFormsSubmitted": false
+}

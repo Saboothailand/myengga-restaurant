@@ -1,0 +1,140 @@
+{
+  "baseCommit": "5b746e0",
+  "page": 10,
+  "pagePdf": "design/bulgogi-banner-20261221/page-10.pdf",
+  "image": "/assets/bulgogi-banner-20261221/page-10.jpg",
+  "imageSha256": "494547815180186d01b101b51ac12835163eee69c65d8d7f8002af7d8cb01d3f",
+  "banner": "/assets/bulgogi-banner-20261221/banner.jpg",
+  "bannerSha256": "0d37cf43d586472b82d74197271f8644927bbddfd80983256f0f425ed1fd72aa",
+  "unchangedOtherPages": 25,
+  "menuFieldsAndPricesUnchanged": true,
+  "pendingLunchValuesRetained": true,
+  "aiReferenceComposition": true,
+  "sourcePdfSha256": "676cf10be19c99a1b3984cebba5e0936cba39c637cc0b18bc00be34a8f0a8b00",
+  "textBounds": [
+    {
+      "value": "불고기 한상",
+      "x": 94,
+      "y": 1312,
+      "size": 74,
+      "width": 373.760009765625
+    },
+    {
+      "value": "Bulgogi Lunch Set",
+      "x": 96,
+      "y": 1373,
+      "size": 35,
+      "width": 264.42999267578125
+    },
+    {
+      "value": "ชุดบูลโกกิ",
+      "x": 96,
+      "y": 1428,
+      "size": 35,
+      "width": 141.47000122070312
+    },
+    {
+      "value": "가격",
+      "x": 1492,
+      "y": 1300,
+      "size": 32,
+      "width": 60.810001373291016
+    },
+    {
+      "value": "[사장님 확인]",
+      "x": 1492,
+      "y": 1352,
+      "size": 32,
+      "width": 185
+    },
+    {
+      "value": "점심 시간 [사장님 확인]",
+      "x": 96,
+      "y": 1535,
+      "size": 36,
+      "width": 366.5400085449219
+    },
+    {
+      "value": "불고기 + 된장찌개 + 공깃밥",
+      "x": 96,
+      "y": 1616,
+      "size": 43,
+      "width": 515.0800170898438
+    },
+    {
+      "value": "(또는 물냉면) · 구성 [사장님 확인]",
+      "x": 96,
+      "y": 1674,
+      "size": 39,
+      "width": 571.4000244140625
+    },
+    {
+      "value": "Bulgogi + soybean paste stew + rice",
+      "x": 96,
+      "y": 1750,
+      "size": 31,
+      "width": 449.9200134277344
+    },
+    {
+      "value": "(or cold noodles) · Set to be confirmed",
+      "x": 96,
+      "y": 1797,
+      "size": 31,
+      "width": 481.2300109863281
+    },
+    {
+      "value": "บูลโกกิ + ซุปเต้าเจี้ยว + ข้าว",
+      "x": 96,
+      "y": 1865,
+      "size": 31,
+      "width": 350.1700134277344
+    },
+    {
+      "value": "(หรือบะหมี่เย็น) · รอยืนยันชุดและราคา",
+      "x": 96,
+      "y": 1915,
+      "size": 31,
+      "width": 490.0199890136719
+    },
+    {
+      "value": "※ 점심특선 구성과 시간은 매장 사정에 따라 바뀔 수 있습니다.",
+      "x": 96,
+      "y": 2036,
+      "size": 29,
+      "width": 775.0700073242188
+    },
+    {
+      "value": "Lunch set details and hours may vary.",
+      "x": 96,
+      "y": 2080,
+      "size": 27,
+      "width": 408.3900146484375
+    },
+    {
+      "value": "ชุดอาหารกลางวันและเวลาอาจเปลี่ยนแปลงได้",
+      "x": 96,
+      "y": 2125,
+      "size": 28,
+      "width": 526.9099731445312
+    },
+    {
+      "value": "MYEONG GA · KOREAN BARBECUE",
+      "x": 96,
+      "y": 2210,
+      "size": 18,
+      "width": 299
+    },
+    {
+      "value": "연출 이미지 · 04",
+      "x": 1492,
+      "y": 2210,
+      "size": 18,
+      "width": 126.25
+    }
+  ],
+  "pdf": "output/pdf/명가_메뉴북_26쪽_불고기한상_배너적용_2026-12-21.pdf",
+  "pdfBytes": 25786127,
+  "pdfSha256": "e621d4c14fb884a7c2ab3dd070df545867b0d1e4675c1a3815cd28fecee094ad",
+  "pdfPages": 26,
+  "onlinePages": 27
+}
