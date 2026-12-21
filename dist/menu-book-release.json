@@ -1,5 +1,5 @@
 {
-  "version": "20261221-hero-grill-base",
+  "version": "20261221-galbijjim-oval-vessel",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "f760886c7068d9391a9f098526041623d59568f8c1faadea3bc2ab6a5926cb2b",
-  "bytes": 24834972,
+  "pdfSha256": "9c00745c60c5fac8e30747f9ad50791f47f4b2b9b41e8805410e51b78f9ef918",
+  "bytes": 25461080,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -160,7 +160,7 @@
         "number": 17,
         "id": "signature-dishes-expanded",
         "layout": "existing-menu-board",
-        "image": "/assets/menu-book-20261220-signature-layout/page-17.jpg",
+        "image": "/assets/galbijjim-vessel-20261221/page-17.jpg",
         "label": {
           "ko": "명가의 요리",
           "en": "Myeongga Specialties",
@@ -313,7 +313,7 @@
           "en": "Beef",
           "th": "เนื้อวัว"
         },
-        "image": "/assets/menu-book-grill-base/page-06.jpg"
+        "image": "/assets/galbijjim-vessel-20261221/page-06.jpg"
       },
       {
         "number": 7,
@@ -423,7 +423,7 @@
           "en": "Myeongga Specialties",
           "th": "อาหารจานพิเศษของมยองกา"
         },
-        "image": "/assets/menu-book-20261220-signature-layout/page-17.jpg"
+        "image": "/assets/galbijjim-vessel-20261221/page-17.jpg"
       },
       {
         "number": 18,
@@ -695,8 +695,8 @@
   "signatureLayoutEdition": {
     "baseCommit": "a31c521",
     "page": 17,
-    "image": "/assets/menu-book-20261220-signature-layout/page-17.jpg",
-    "imageSha256": "f360919e68c1d468ae3783e1e8bcbb014223c31c57b3e9eca6271ca99a88ec98",
+    "image": "/assets/galbijjim-vessel-20261221/page-17.jpg",
+    "imageSha256": "7dabbb7b223e1438bbf8021f6bd76acb3ed36112684dc7509530846021d81934",
     "artwork": "design/menu-signature-layout-20261220/artwork.jpg",
     "artworkSha256": "55b3e0f13cc8963e3c847ed1b084ce8a53ec86f5e77600c9a0722dbfc4b3facc",
     "pagePdf": "design/menu-signature-layout-20261220/page-17.pdf",
@@ -745,8 +745,8 @@
         "page": 6,
         "sourceImage": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg",
         "previousImage": "/assets/menu-book-20261220-clean-photo/page-06.jpg",
-        "image": "/assets/menu-book-grill-base/page-06.jpg",
-        "sha256": "69bd5a6a51d683160d71b2041e9bb27550226b43c2e74c1cfc6ac44fb874c7e4"
+        "image": "/assets/galbijjim-vessel-20261221/page-06.jpg",
+        "sha256": "01a8b8488e5e056e1da649c745e1ef56d273194d6e6c3b9684e7b3041a74925c"
       }
     ],
     "photos": [
@@ -814,6 +814,67 @@
         "height": 1448,
         "bytes": 155844,
         "sha256": "aef8d4507b79ef35a7477fe987e00b2c9bd395cf231eadf522d131e0d881f8e9"
+      }
+    ]
+  },
+  "galbijjimVesselEdition": {
+    "baseCommit": "ff65580",
+    "pages": [
+      6,
+      17
+    ],
+    "unchangedPages": 24,
+    "photo": "assets/galbijjim-vessel-20261221/galbijjim-vessel-ai.jpg",
+    "publicAlias": "assets/menu-005-v2.jpg",
+    "menuFieldsUnchanged": true,
+    "pricesAndTextUnchanged": true,
+    "sourcePdfSha256": "f760886c7068d9391a9f098526041623d59568f8c1faadea3bc2ab6a5926cb2b",
+    "previews": [
+      {
+        "page": 6,
+        "image": "/assets/galbijjim-vessel-20261221/page-06.jpg",
+        "sha256": "01a8b8488e5e056e1da649c745e1ef56d273194d6e6c3b9684e7b3041a74925c"
+      },
+      {
+        "page": 17,
+        "image": "/assets/galbijjim-vessel-20261221/page-17.jpg",
+        "sha256": "7dabbb7b223e1438bbf8021f6bd76acb3ed36112684dc7509530846021d81934"
+      }
+    ],
+    "placements": [
+      {
+        "page": 6,
+        "box": {
+          "x": 91,
+          "y": 1955,
+          "w": 560,
+          "h": 360
+        },
+        "photo": {
+          "x": 93,
+          "y": 1976.3333333333333,
+          "w": 476,
+          "h": 317.3333333333333
+        },
+        "fullPhotoContained": true,
+        "numberBadgeClearOfPhoto": true
+      },
+      {
+        "page": 17,
+        "box": {
+          "x": 91,
+          "y": 510,
+          "w": 685,
+          "h": 480
+        },
+        "photo": {
+          "x": 93,
+          "y": 549.6666666666666,
+          "w": 601,
+          "h": 400.6666666666667
+        },
+        "fullPhotoContained": true,
+        "numberBadgeClearOfPhoto": true
       }
     ]
   }

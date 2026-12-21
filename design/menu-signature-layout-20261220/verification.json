@@ -1,8 +1,8 @@
 {
   "baseCommit": "a31c521",
   "page": 17,
-  "image": "/assets/menu-book-20261220-signature-layout/page-17.jpg",
-  "imageSha256": "f360919e68c1d468ae3783e1e8bcbb014223c31c57b3e9eca6271ca99a88ec98",
+  "image": "/assets/galbijjim-vessel-20261221/page-17.jpg",
+  "imageSha256": "7dabbb7b223e1438bbf8021f6bd76acb3ed36112684dc7509530846021d81934",
   "artwork": "design/menu-signature-layout-20261220/artwork.jpg",
   "artworkSha256": "55b3e0f13cc8963e3c847ed1b084ce8a53ec86f5e77600c9a0722dbfc4b3facc",
   "pagePdf": "design/menu-signature-layout-20261220/page-17.pdf",
@@ -154,7 +154,7 @@
     {
       "name": "갈비찜",
       "path": "assets/menu-005-v2.jpg",
-      "sha256": "dad1d137a8dd3f7bf032223529f97ccae4d0913bcb08f0441fcb2a6c882554f3"
+      "sha256": "388f19856fd9928ba70d12ca4a9afa8bc6e68b102df2b3abaee8a2665b4ad9ca"
     },
     {
       "name": "육회",
@@ -443,6 +443,67 @@
   "allMenuTextWhite": true,
   "photoNumberCount": 3,
   "fullPageCollageRemoved": true,
-  "pdfSha256": "c615f02862459818016532e050ba93d7ebe0a9e74c4eea7a2941f991be9a9e94",
-  "pdfBytes": 23443320
+  "pdfSha256": "9c00745c60c5fac8e30747f9ad50791f47f4b2b9b41e8805410e51b78f9ef918",
+  "pdfBytes": 25461080,
+  "vesselPhotoOverlay": {
+    "baseCommit": "ff65580",
+    "pages": [
+      6,
+      17
+    ],
+    "unchangedPages": 24,
+    "photo": "assets/galbijjim-vessel-20261221/galbijjim-vessel-ai.jpg",
+    "publicAlias": "assets/menu-005-v2.jpg",
+    "menuFieldsUnchanged": true,
+    "pricesAndTextUnchanged": true,
+    "sourcePdfSha256": "f760886c7068d9391a9f098526041623d59568f8c1faadea3bc2ab6a5926cb2b",
+    "previews": [
+      {
+        "page": 6,
+        "image": "/assets/galbijjim-vessel-20261221/page-06.jpg",
+        "sha256": "01a8b8488e5e056e1da649c745e1ef56d273194d6e6c3b9684e7b3041a74925c"
+      },
+      {
+        "page": 17,
+        "image": "/assets/galbijjim-vessel-20261221/page-17.jpg",
+        "sha256": "7dabbb7b223e1438bbf8021f6bd76acb3ed36112684dc7509530846021d81934"
+      }
+    ],
+    "placements": [
+      {
+        "page": 6,
+        "box": {
+          "x": 91,
+          "y": 1955,
+          "w": 560,
+          "h": 360
+        },
+        "photo": {
+          "x": 93,
+          "y": 1976.3333333333333,
+          "w": 476,
+          "h": 317.3333333333333
+        },
+        "fullPhotoContained": true,
+        "numberBadgeClearOfPhoto": true
+      },
+      {
+        "page": 17,
+        "box": {
+          "x": 91,
+          "y": 510,
+          "w": 685,
+          "h": 480
+        },
+        "photo": {
+          "x": 93,
+          "y": 549.6666666666666,
+          "w": 601,
+          "h": 400.6666666666667
+        },
+        "fullPhotoContained": true,
+        "numberBadgeClearOfPhoto": true
+      }
+    ]
+  }
 }

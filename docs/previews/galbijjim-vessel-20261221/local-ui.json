@@ -1,0 +1,136 @@
+{
+  "base": "http://127.0.0.1:8148",
+  "rows": [
+    {
+      "lang": "ko",
+      "width": 390,
+      "menuPhoto": true,
+      "prices": [
+        "S 850",
+        "L 1,600"
+      ],
+      "pdfPages": [
+        6,
+        17
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    },
+    {
+      "lang": "ko",
+      "width": 1400,
+      "menuPhoto": true,
+      "prices": [
+        "S 850",
+        "L 1,600"
+      ],
+      "pdfPages": [
+        6,
+        17
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "menuPhoto": true,
+      "prices": [
+        "S 850",
+        "L 1,600"
+      ],
+      "pdfPages": [
+        6,
+        17
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    },
+    {
+      "lang": "en",
+      "width": 1400,
+      "menuPhoto": true,
+      "prices": [
+        "S 850",
+        "L 1,600"
+      ],
+      "pdfPages": [
+        6,
+        17
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "menuPhoto": true,
+      "prices": [
+        "S 850",
+        "L 1,600"
+      ],
+      "pdfPages": [
+        6,
+        17
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    },
+    {
+      "lang": "th",
+      "width": 1400,
+      "menuPhoto": true,
+      "prices": [
+        "S 850",
+        "L 1,600"
+      ],
+      "pdfPages": [
+        6,
+        17
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    }
+  ],
+  "assets": [
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 25461080,
+      "sha256": "9c00745c60c5fac8e30747f9ad50791f47f4b2b9b41e8805410e51b78f9ef918"
+    },
+    {
+      "file": "dist/assets/menu-005-v2.jpg",
+      "bytes": 624511,
+      "sha256": "388f19856fd9928ba70d12ca4a9afa8bc6e68b102df2b3abaee8a2665b4ad9ca"
+    },
+    {
+      "file": "dist/assets/menu-005-v2.thumb.webp",
+      "bytes": 91514,
+      "sha256": "b5a8670b888648c35208bea55336fc7a24598dad78cc989603ca4e61e1e13f90"
+    },
+    {
+      "file": "dist/assets/galbijjim-vessel-20261221/galbijjim-vessel-ai.jpg",
+      "bytes": 624511,
+      "sha256": "388f19856fd9928ba70d12ca4a9afa8bc6e68b102df2b3abaee8a2665b4ad9ca"
+    },
+    {
+      "file": "dist/assets/galbijjim-vessel-20261221/page-06.jpg",
+      "bytes": 731832,
+      "sha256": "01a8b8488e5e056e1da649c745e1ef56d273194d6e6c3b9684e7b3041a74925c"
+    },
+    {
+      "file": "dist/assets/galbijjim-vessel-20261221/page-17.jpg",
+      "bytes": 690372,
+      "sha256": "7dabbb7b223e1438bbf8021f6bd76acb3ed36112684dc7509530846021d81934"
+    }
+  ],
+  "errors": [],
+  "pdfSha256": "9c00745c60c5fac8e30747f9ad50791f47f4b2b9b41e8805410e51b78f9ef918",
+  "operationalFormsSubmitted": false
+}

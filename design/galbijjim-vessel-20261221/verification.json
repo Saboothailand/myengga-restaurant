@@ -1,0 +1,80 @@
+{
+  "baseCommit": "ff65580",
+  "pages": [
+    6,
+    17
+  ],
+  "unchangedPages": 24,
+  "photo": "assets/galbijjim-vessel-20261221/galbijjim-vessel-ai.jpg",
+  "publicAlias": "assets/menu-005-v2.jpg",
+  "menuFieldsUnchanged": true,
+  "pricesAndTextUnchanged": true,
+  "sourcePdfSha256": "f760886c7068d9391a9f098526041623d59568f8c1faadea3bc2ab6a5926cb2b",
+  "previews": [
+    {
+      "page": 6,
+      "image": "/assets/galbijjim-vessel-20261221/page-06.jpg",
+      "sha256": "01a8b8488e5e056e1da649c745e1ef56d273194d6e6c3b9684e7b3041a74925c"
+    },
+    {
+      "page": 17,
+      "image": "/assets/galbijjim-vessel-20261221/page-17.jpg",
+      "sha256": "7dabbb7b223e1438bbf8021f6bd76acb3ed36112684dc7509530846021d81934"
+    }
+  ],
+  "placements": [
+    {
+      "page": 6,
+      "box": {
+        "x": 91,
+        "y": 1955,
+        "w": 560,
+        "h": 360
+      },
+      "photo": {
+        "x": 93,
+        "y": 1976.3333333333333,
+        "w": 476,
+        "h": 317.3333333333333
+      },
+      "fullPhotoContained": true,
+      "numberBadgeClearOfPhoto": true
+    },
+    {
+      "page": 17,
+      "box": {
+        "x": 91,
+        "y": 510,
+        "w": 685,
+        "h": 480
+      },
+      "photo": {
+        "x": 93,
+        "y": 549.6666666666666,
+        "w": 601,
+        "h": 400.6666666666667
+      },
+      "fullPhotoContained": true,
+      "numberBadgeClearOfPhoto": true
+    }
+  ],
+  "photoAsset": {
+    "file": "dist/assets/galbijjim-vessel-20261221/galbijjim-vessel-ai.jpg",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 624511,
+    "sha256": "388f19856fd9928ba70d12ca4a9afa8bc6e68b102df2b3abaee8a2665b4ad9ca"
+  },
+  "thumbnail": {
+    "file": "dist/assets/menu-005-v2.thumb.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 91514,
+    "sha256": "b5a8670b888648c35208bea55336fc7a24598dad78cc989603ca4e61e1e13f90"
+  },
+  "pdf": "output/pdf/명가_메뉴북_26쪽_갈비찜그릇수정_2026-12-21.pdf",
+  "pdfBytes": 25461080,
+  "pdfSha256": "9c00745c60c5fac8e30747f9ad50791f47f4b2b9b41e8805410e51b78f9ef918",
+  "pdfPages": 26,
+  "onlinePages": 27
+}
