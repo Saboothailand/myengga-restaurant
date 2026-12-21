@@ -1,5 +1,5 @@
 {
-  "version": "20261221-long-oval-fuller-bulgogi",
+  "version": "20261221-bulgogi-natural-texture",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "b65bd70803f730e862b842f659705d96280f01b7aeda423b648c92130ecbe1cf",
-  "bytes": 25312441,
+  "pdfSha256": "50087e8456edfebdb3b7a843d039524ee0064c2c5eec0a1a7fb670ebe3617763",
+  "bytes": 25325021,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -138,7 +138,7 @@
         "number": 10,
         "id": "lunch-set-expanded",
         "layout": "A",
-        "image": "/assets/menu-photo-revision-20261221/page-10.jpg",
+        "image": "/assets/bulgogi-texture-20261221/page-10.jpg",
         "label": {
           "ko": "불고기 한상",
           "en": "Bulgogi Lunch Set",
@@ -149,7 +149,7 @@
         "number": 11,
         "id": "lunch-menu-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-photo-revision-20261221/page-11.jpg",
+        "image": "/assets/bulgogi-texture-20261221/page-11.jpg",
         "label": {
           "ko": "점심특선",
           "en": "Lunch Specials",
@@ -353,7 +353,7 @@
           "en": "Bulgogi Lunch Set",
           "th": "ชุดบูลโกกิ"
         },
-        "image": "/assets/menu-photo-revision-20261221/page-10.jpg"
+        "image": "/assets/bulgogi-texture-20261221/page-10.jpg"
       },
       {
         "number": 11,
@@ -363,7 +363,7 @@
           "en": "Lunch Specials",
           "th": "เมนูพิเศษมื้อกลางวัน"
         },
-        "image": "/assets/menu-photo-revision-20261221/page-11.jpg"
+        "image": "/assets/bulgogi-texture-20261221/page-11.jpg"
       },
       {
         "number": 12,
@@ -602,14 +602,14 @@
       {
         "page": 10,
         "source": "/assets/menu-book-additions/page-add-04.jpg",
-        "image": "/assets/menu-photo-revision-20261221/page-10.jpg",
-        "sha256": "2499824767b52109e5f77dd8605cb2fe554116373981a6c8d56e3f36c7814f83"
+        "image": "/assets/bulgogi-texture-20261221/page-10.jpg",
+        "sha256": "ec9fb86bfeb1978acc97c4c40db15b7cc34d4cc8b1c634473b241ce8848c1183"
       },
       {
         "page": 11,
         "source": "/assets/menu-book-additions/page-add-05.jpg",
-        "image": "/assets/menu-photo-revision-20261221/page-11.jpg",
-        "sha256": "4a99e72f117c16996b4522b85f9f08cb70ad028371dad8408ac2299adb254eff"
+        "image": "/assets/bulgogi-texture-20261221/page-11.jpg",
+        "sha256": "ab1cde159565803fb6fd98c49908c0a76000934cd75561e719dacc703653788e"
       },
       {
         "page": 17,
@@ -892,69 +892,69 @@
     "photoStreams": [
       {
         "oldSha256": "0ec0785f2b738931aa976e2c4916238d4ac49c3a8115ca03f1247cf1f839f12c",
-        "newSha256": "ecb1197ad578cc521d74383f4e52a77ec2e422805cbae326470bb5d229082850"
+        "newSha256": "8ceb502f84f736ba8c0f69cf6ebee752a707fdbe56a23b31620dea1faa2c4633"
       }
     ],
     "photos": [
       {
         "id": "bulgogi",
-        "file": "dist/assets/menu-photo-revision-20261221/bulgogi-fuller-ai.jpg",
+        "file": "dist/assets/bulgogi-texture-20261221/bulgogi-natural-ai.jpg",
         "width": 1536,
         "height": 1024,
-        "bytes": 466681,
-        "sha256": "3003c937f961579cafd3d0d713d99c19752f927567c23e9df182681601f83272"
+        "bytes": 534063,
+        "sha256": "68088cb49dc39a8fbc38534e5f797e630694318ab38911a0b15a48437a404e05"
       },
       {
         "id": "vegetable",
-        "file": "dist/assets/menu-photo-revision-20261221/vegetable-fuller-ai.jpg",
+        "file": "dist/assets/bulgogi-texture-20261221/vegetable-natural-ai.jpg",
         "width": 1536,
         "height": 1024,
-        "bytes": 458500,
-        "sha256": "18c7eeaee7cba2784472b96c9bc9e7ddeb99acd1a59bec15f16f0ba2b89aaed7"
+        "bytes": 486289,
+        "sha256": "4c1207d0b4e9f50d0a99a7ba89403229445fe82046019d5a33e9778e87dee852"
       },
       {
         "id": "lunch",
-        "file": "dist/assets/menu-photo-revision-20261221/lunch-fuller-ai.jpg",
+        "file": "dist/assets/bulgogi-texture-20261221/lunch-natural-ai.jpg",
         "width": 1024,
         "height": 1536,
-        "bytes": 394364,
-        "sha256": "ecb1197ad578cc521d74383f4e52a77ec2e422805cbae326470bb5d229082850"
+        "bytes": 406944,
+        "sha256": "8ceb502f84f736ba8c0f69cf6ebee752a707fdbe56a23b31620dea1faa2c4633"
       }
     ],
     "aliases": [
       {
         "file": "dist/assets/bulgogi-v2.jpg",
-        "sha256": "3003c937f961579cafd3d0d713d99c19752f927567c23e9df182681601f83272"
+        "sha256": "68088cb49dc39a8fbc38534e5f797e630694318ab38911a0b15a48437a404e05"
       },
       {
         "file": "dist/assets/bulgogi-v2.thumb.webp",
         "width": 720,
         "height": 480,
-        "bytes": 79880,
-        "sha256": "fbfb9efed2b4c24c6d8b36d14e1acf43943777061506a2a8a9021f332b85ab1e"
+        "bytes": 88020,
+        "sha256": "662f8a7675f05b0efa47adcb30641e54b1ca6b8dea7aeac669a400f555584fe4"
       },
       {
         "file": "dist/assets/menu-012-v2.jpg",
-        "sha256": "18c7eeaee7cba2784472b96c9bc9e7ddeb99acd1a59bec15f16f0ba2b89aaed7"
+        "sha256": "4c1207d0b4e9f50d0a99a7ba89403229445fe82046019d5a33e9778e87dee852"
       },
       {
         "file": "dist/assets/menu-012-v2.thumb.webp",
         "width": 720,
         "height": 480,
-        "bytes": 77174,
-        "sha256": "a6a7eede95787d10930a5dd941a1348970cb8ef8f80fc6a2441b85fdf0c3cbee"
+        "bytes": 75882,
+        "sha256": "7117090aba1d67a22009f99594ec9953da7cd2f3bd7e0b4fcc4572cacca042ff"
       }
     ],
     "previews": [
       {
         "page": 10,
-        "image": "/assets/menu-photo-revision-20261221/page-10.jpg",
-        "sha256": "2499824767b52109e5f77dd8605cb2fe554116373981a6c8d56e3f36c7814f83"
+        "image": "/assets/bulgogi-texture-20261221/page-10.jpg",
+        "sha256": "ec9fb86bfeb1978acc97c4c40db15b7cc34d4cc8b1c634473b241ce8848c1183"
       },
       {
         "page": 11,
-        "image": "/assets/menu-photo-revision-20261221/page-11.jpg",
-        "sha256": "4a99e72f117c16996b4522b85f9f08cb70ad028371dad8408ac2299adb254eff"
+        "image": "/assets/bulgogi-texture-20261221/page-11.jpg",
+        "sha256": "ab1cde159565803fb6fd98c49908c0a76000934cd75561e719dacc703653788e"
       }
     ],
     "placements": [
@@ -967,7 +967,8 @@
         "name": "/X66"
       }
     ],
-    "refinementSourceCommit": "201866d"
+    "refinementSourceCommit": "201866d",
+    "textureSourceCommit": "e6f6233"
   },
   "menuPhotoRevisionEdition": {
     "baseCommit": "201866d",
@@ -1104,6 +1105,95 @@
         "page": 17,
         "id": "galbijjim",
         "name": "/Image-8450180107"
+      }
+    ]
+  },
+  "bulgogiTextureEdition": {
+    "baseCommit": "e6f6233",
+    "pages": [
+      10,
+      11
+    ],
+    "unchangedPages": 24,
+    "all26TextAndLayoutStreamsUnchanged": true,
+    "menuFieldsAndPricesUnchanged": true,
+    "sourcePdfSha256": "b65bd70803f730e862b842f659705d96280f01b7aeda423b648c92130ecbe1cf",
+    "photoStreams": [
+      {
+        "oldSha256": "ecb1197ad578cc521d74383f4e52a77ec2e422805cbae326470bb5d229082850",
+        "newSha256": "8ceb502f84f736ba8c0f69cf6ebee752a707fdbe56a23b31620dea1faa2c4633"
+      }
+    ],
+    "photos": [
+      {
+        "id": "bulgogi",
+        "file": "dist/assets/bulgogi-texture-20261221/bulgogi-natural-ai.jpg",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 534063,
+        "sha256": "68088cb49dc39a8fbc38534e5f797e630694318ab38911a0b15a48437a404e05"
+      },
+      {
+        "id": "vegetable",
+        "file": "dist/assets/bulgogi-texture-20261221/vegetable-natural-ai.jpg",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 486289,
+        "sha256": "4c1207d0b4e9f50d0a99a7ba89403229445fe82046019d5a33e9778e87dee852"
+      },
+      {
+        "id": "lunch",
+        "file": "dist/assets/bulgogi-texture-20261221/lunch-natural-ai.jpg",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 406944,
+        "sha256": "8ceb502f84f736ba8c0f69cf6ebee752a707fdbe56a23b31620dea1faa2c4633"
+      }
+    ],
+    "aliases": [
+      {
+        "file": "dist/assets/bulgogi-v2.jpg",
+        "sha256": "68088cb49dc39a8fbc38534e5f797e630694318ab38911a0b15a48437a404e05"
+      },
+      {
+        "file": "dist/assets/bulgogi-v2.thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 88020,
+        "sha256": "662f8a7675f05b0efa47adcb30641e54b1ca6b8dea7aeac669a400f555584fe4"
+      },
+      {
+        "file": "dist/assets/menu-012-v2.jpg",
+        "sha256": "4c1207d0b4e9f50d0a99a7ba89403229445fe82046019d5a33e9778e87dee852"
+      },
+      {
+        "file": "dist/assets/menu-012-v2.thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 75882,
+        "sha256": "7117090aba1d67a22009f99594ec9953da7cd2f3bd7e0b4fcc4572cacca042ff"
+      }
+    ],
+    "previews": [
+      {
+        "page": 10,
+        "image": "/assets/bulgogi-texture-20261221/page-10.jpg",
+        "sha256": "ec9fb86bfeb1978acc97c4c40db15b7cc34d4cc8b1c634473b241ce8848c1183"
+      },
+      {
+        "page": 11,
+        "image": "/assets/bulgogi-texture-20261221/page-11.jpg",
+        "sha256": "ab1cde159565803fb6fd98c49908c0a76000934cd75561e719dacc703653788e"
+      }
+    ],
+    "placements": [
+      {
+        "page": 10,
+        "name": "/X66"
+      },
+      {
+        "page": 11,
+        "name": "/X66"
       }
     ]
   }

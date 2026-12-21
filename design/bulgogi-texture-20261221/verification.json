@@ -1,0 +1,94 @@
+{
+  "baseCommit": "e6f6233",
+  "pages": [
+    10,
+    11
+  ],
+  "unchangedPages": 24,
+  "all26TextAndLayoutStreamsUnchanged": true,
+  "menuFieldsAndPricesUnchanged": true,
+  "sourcePdfSha256": "b65bd70803f730e862b842f659705d96280f01b7aeda423b648c92130ecbe1cf",
+  "photoStreams": [
+    {
+      "oldSha256": "ecb1197ad578cc521d74383f4e52a77ec2e422805cbae326470bb5d229082850",
+      "newSha256": "8ceb502f84f736ba8c0f69cf6ebee752a707fdbe56a23b31620dea1faa2c4633"
+    }
+  ],
+  "photos": [
+    {
+      "id": "bulgogi",
+      "file": "dist/assets/bulgogi-texture-20261221/bulgogi-natural-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 534063,
+      "sha256": "68088cb49dc39a8fbc38534e5f797e630694318ab38911a0b15a48437a404e05"
+    },
+    {
+      "id": "vegetable",
+      "file": "dist/assets/bulgogi-texture-20261221/vegetable-natural-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 486289,
+      "sha256": "4c1207d0b4e9f50d0a99a7ba89403229445fe82046019d5a33e9778e87dee852"
+    },
+    {
+      "id": "lunch",
+      "file": "dist/assets/bulgogi-texture-20261221/lunch-natural-ai.jpg",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 406944,
+      "sha256": "8ceb502f84f736ba8c0f69cf6ebee752a707fdbe56a23b31620dea1faa2c4633"
+    }
+  ],
+  "aliases": [
+    {
+      "file": "dist/assets/bulgogi-v2.jpg",
+      "sha256": "68088cb49dc39a8fbc38534e5f797e630694318ab38911a0b15a48437a404e05"
+    },
+    {
+      "file": "dist/assets/bulgogi-v2.thumb.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 88020,
+      "sha256": "662f8a7675f05b0efa47adcb30641e54b1ca6b8dea7aeac669a400f555584fe4"
+    },
+    {
+      "file": "dist/assets/menu-012-v2.jpg",
+      "sha256": "4c1207d0b4e9f50d0a99a7ba89403229445fe82046019d5a33e9778e87dee852"
+    },
+    {
+      "file": "dist/assets/menu-012-v2.thumb.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 75882,
+      "sha256": "7117090aba1d67a22009f99594ec9953da7cd2f3bd7e0b4fcc4572cacca042ff"
+    }
+  ],
+  "previews": [
+    {
+      "page": 10,
+      "image": "/assets/bulgogi-texture-20261221/page-10.jpg",
+      "sha256": "ec9fb86bfeb1978acc97c4c40db15b7cc34d4cc8b1c634473b241ce8848c1183"
+    },
+    {
+      "page": 11,
+      "image": "/assets/bulgogi-texture-20261221/page-11.jpg",
+      "sha256": "ab1cde159565803fb6fd98c49908c0a76000934cd75561e719dacc703653788e"
+    }
+  ],
+  "placements": [
+    {
+      "page": 10,
+      "name": "/X66"
+    },
+    {
+      "page": 11,
+      "name": "/X66"
+    }
+  ],
+  "pdf": "output/pdf/명가_메뉴북_26쪽_불고기질감수정_2026-12-21.pdf",
+  "pdfBytes": 25325021,
+  "pdfSha256": "50087e8456edfebdb3b7a843d039524ee0064c2c5eec0a1a7fb670ebe3617763",
+  "pdfPages": 26,
+  "onlinePages": 27
+}
