@@ -297,3 +297,7 @@ body>main,body>section,body>footer{min-width:0;max-width:100%}
 
 /* Owner-supplied original menu photos: show the complete plate and attribution. */
 .menu-card .photo-wrap img[src*="menu-originals-20261220/"]{object-fit:contain;object-position:center;background:#1f1e1b}
+
+/* Show the complete owner-reference bulgogi pan and both flat handles. */
+.menu-card .photo-wrap img[src*="bulgogi-v2"],
+.menu-card .photo-wrap img[src*="menu-012-v2"]{object-fit:contain;object-position:center;background:#1f1e1b}

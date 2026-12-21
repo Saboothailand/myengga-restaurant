@@ -1,0 +1,94 @@
+{
+  "baseCommit": "0e3c16b",
+  "pages": [
+    10,
+    11
+  ],
+  "unchangedPages": 24,
+  "all26TextAndLayoutStreamsUnchanged": true,
+  "menuFieldsUnchanged": true,
+  "sourcePdfSha256": "9c00745c60c5fac8e30747f9ad50791f47f4b2b9b41e8805410e51b78f9ef918",
+  "photoStreams": [
+    {
+      "oldSha256": "0ec0785f2b738931aa976e2c4916238d4ac49c3a8115ca03f1247cf1f839f12c",
+      "newSha256": "d9d934dc88b12041f2b5aadb657cbf30b67dd2e6d1ea65cae23218e553d93470"
+    }
+  ],
+  "photos": [
+    {
+      "id": "bulgogi",
+      "file": "dist/assets/bulgogi-pan-20261221/bulgogi-pan-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 461135,
+      "sha256": "c2be20b269e3c5d7aabea87556b0b6c457863e8478c2b2ad1a1af2f126b0d6e4"
+    },
+    {
+      "id": "vegetable",
+      "file": "dist/assets/bulgogi-pan-20261221/vegetable-pan-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 460585,
+      "sha256": "34c0432ae775ba324b512c37939579c4acfa3e1f31394f5df6256e629823135f"
+    },
+    {
+      "id": "lunch",
+      "file": "dist/assets/bulgogi-pan-20261221/lunch-pan-ai.jpg",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 408139,
+      "sha256": "d9d934dc88b12041f2b5aadb657cbf30b67dd2e6d1ea65cae23218e553d93470"
+    }
+  ],
+  "aliases": [
+    {
+      "file": "dist/assets/bulgogi-v2.jpg",
+      "sha256": "c2be20b269e3c5d7aabea87556b0b6c457863e8478c2b2ad1a1af2f126b0d6e4"
+    },
+    {
+      "file": "dist/assets/bulgogi-v2.thumb.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 75984,
+      "sha256": "2ac72abda17413637fafda08505c66961fcb2e14410ffe889307388e5946d50c"
+    },
+    {
+      "file": "dist/assets/menu-012-v2.jpg",
+      "sha256": "34c0432ae775ba324b512c37939579c4acfa3e1f31394f5df6256e629823135f"
+    },
+    {
+      "file": "dist/assets/menu-012-v2.thumb.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 74180,
+      "sha256": "947cfafbcacfaef935b0e83172f58a37c960dccd15be77f834b84abb676b5854"
+    }
+  ],
+  "previews": [
+    {
+      "page": 10,
+      "image": "/assets/bulgogi-pan-20261221/page-10.jpg",
+      "sha256": "5f13f14361661d3253f4679d2a1dfa156973ae4c69c4ca15736fc0bdac7f00cf"
+    },
+    {
+      "page": 11,
+      "image": "/assets/bulgogi-pan-20261221/page-11.jpg",
+      "sha256": "912615fd50a28be4b9fa109196fbcd5cf4c11d2a91ff8f39004893e62a9b961e"
+    }
+  ],
+  "placements": [
+    {
+      "page": 10,
+      "name": "/X66"
+    },
+    {
+      "page": 11,
+      "name": "/X66"
+    }
+  ],
+  "pdf": "output/pdf/명가_메뉴북_26쪽_불고기판수정_2026-12-21.pdf",
+  "pdfBytes": 25415646,
+  "pdfSha256": "bcc68a093ccedf54591f90d9dff233c5eba924145a711c71bfc77d0cf85b0363",
+  "pdfPages": 26,
+  "onlinePages": 27
+}

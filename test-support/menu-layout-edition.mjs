@@ -15,6 +15,7 @@ export async function withSignatureLayout(pages,release){
   expected[1]=structuredClone(expected[1]);
   expected[1].images=expected[1].images.map(image=>({...image,sha256:release.grillEdition.photoStreams.find(p=>p.oldSha256===image.sha256)?.newSha256||image.sha256}));
  }
+ if(release.bulgogiPanEdition){assert.deepEqual(release.bulgogiPanEdition.pages,[10,11]);assert.equal(release.bulgogiPanEdition.unchangedPages,24);const changes=new Map(release.bulgogiPanEdition.photoStreams.map(p=>[p.oldSha256,p.newSha256]));for(const index of [9,10])if(expected[index])expected[index]={...expected[index],images:expected[index].images.map(i=>({...i,sha256:changes.get(i.sha256)||i.sha256}))};}
  return expected;
 }
 export const originalPhotoPreview=(image,release)=>release.originalPhotoEdition?.previews.find(p=>p.sourceImage===image)?.image||image;

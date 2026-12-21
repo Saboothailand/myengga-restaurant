@@ -1,0 +1,156 @@
+{
+  "base": "http://127.0.0.1:8148",
+  "rows": [
+    {
+      "lang": "ko",
+      "width": 390,
+      "menuPhotos": 2,
+      "prices": [
+        480,
+        520
+      ],
+      "pdfPages": [
+        10,
+        11
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "ko",
+      "width": 1400,
+      "menuPhotos": 2,
+      "prices": [
+        480,
+        520
+      ],
+      "pdfPages": [
+        10,
+        11
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "menuPhotos": 2,
+      "prices": [
+        480,
+        520
+      ],
+      "pdfPages": [
+        10,
+        11
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "en",
+      "width": 1400,
+      "menuPhotos": 2,
+      "prices": [
+        480,
+        520
+      ],
+      "pdfPages": [
+        10,
+        11
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "menuPhotos": 2,
+      "prices": [
+        480,
+        520
+      ],
+      "pdfPages": [
+        10,
+        11
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "th",
+      "width": 1400,
+      "menuPhotos": 2,
+      "prices": [
+        480,
+        520
+      ],
+      "pdfPages": [
+        10,
+        11
+      ],
+      "zoom200": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    }
+  ],
+  "assets": [
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 25415646,
+      "sha256": "bcc68a093ccedf54591f90d9dff233c5eba924145a711c71bfc77d0cf85b0363"
+    },
+    {
+      "file": "dist/assets/bulgogi-v2.jpg",
+      "bytes": 461135,
+      "sha256": "c2be20b269e3c5d7aabea87556b0b6c457863e8478c2b2ad1a1af2f126b0d6e4"
+    },
+    {
+      "file": "dist/assets/bulgogi-v2.thumb.webp",
+      "bytes": 75984,
+      "sha256": "2ac72abda17413637fafda08505c66961fcb2e14410ffe889307388e5946d50c"
+    },
+    {
+      "file": "dist/assets/menu-012-v2.jpg",
+      "bytes": 460585,
+      "sha256": "34c0432ae775ba324b512c37939579c4acfa3e1f31394f5df6256e629823135f"
+    },
+    {
+      "file": "dist/assets/menu-012-v2.thumb.webp",
+      "bytes": 74180,
+      "sha256": "947cfafbcacfaef935b0e83172f58a37c960dccd15be77f834b84abb676b5854"
+    },
+    {
+      "file": "dist/assets/bulgogi-pan-20261221/bulgogi-pan-ai.jpg",
+      "bytes": 461135,
+      "sha256": "c2be20b269e3c5d7aabea87556b0b6c457863e8478c2b2ad1a1af2f126b0d6e4"
+    },
+    {
+      "file": "dist/assets/bulgogi-pan-20261221/vegetable-pan-ai.jpg",
+      "bytes": 460585,
+      "sha256": "34c0432ae775ba324b512c37939579c4acfa3e1f31394f5df6256e629823135f"
+    },
+    {
+      "file": "dist/assets/bulgogi-pan-20261221/lunch-pan-ai.jpg",
+      "bytes": 408139,
+      "sha256": "d9d934dc88b12041f2b5aadb657cbf30b67dd2e6d1ea65cae23218e553d93470"
+    },
+    {
+      "file": "dist/assets/bulgogi-pan-20261221/page-10.jpg",
+      "bytes": 726591,
+      "sha256": "5f13f14361661d3253f4679d2a1dfa156973ae4c69c4ca15736fc0bdac7f00cf"
+    },
+    {
+      "file": "dist/assets/bulgogi-pan-20261221/page-11.jpg",
+      "bytes": 676831,
+      "sha256": "912615fd50a28be4b9fa109196fbcd5cf4c11d2a91ff8f39004893e62a9b961e"
+    }
+  ],
+  "errors": [],
+  "pdfSha256": "bcc68a093ccedf54591f90d9dff233c5eba924145a711c71bfc77d0cf85b0363",
+  "operationalFormsSubmitted": false
+}
