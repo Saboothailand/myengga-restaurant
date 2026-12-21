@@ -1,0 +1,85 @@
+{
+  "base": "http://127.0.0.1:8148",
+  "rows": [
+    {
+      "lang": "ko",
+      "width": 390,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "ko",
+      "width": 1400,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "en",
+      "width": 1400,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "th",
+      "width": 1400,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    }
+  ],
+  "assets": [
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 25777972,
+      "sha256": "f6fd79c5b29067ca40522ad8c6e1ec71c073c7b8e119a91463dfd089c0d9bc69"
+    },
+    {
+      "file": "dist/assets/bulgogi-burner-banner-20261221/banner.jpg",
+      "bytes": 562020,
+      "sha256": "b3a2277e1b013e6c446aa6655027c53c44d159fb5a55c8d9a9178a9718fa84d7"
+    },
+    {
+      "file": "dist/assets/bulgogi-burner-banner-20261221/page-10.jpg",
+      "bytes": 597257,
+      "sha256": "f6c99e5788bb7aea1f8db3e68b019350ab99905908b56b5c835efd7a694f6f05"
+    }
+  ],
+  "errors": [],
+  "pdfSha256": "f6fd79c5b29067ca40522ad8c6e1ec71c073c7b8e119a91463dfd089c0d9bc69",
+  "operationalFormsSubmitted": false
+}

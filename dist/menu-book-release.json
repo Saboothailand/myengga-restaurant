@@ -1,5 +1,5 @@
 {
-  "version": "20261221-bulgogi-table-banner",
+  "version": "20261221-bulgogi-burner-banner",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "e621d4c14fb884a7c2ab3dd070df545867b0d1e4675c1a3815cd28fecee094ad",
-  "bytes": 25786127,
+  "pdfSha256": "f6fd79c5b29067ca40522ad8c6e1ec71c073c7b8e119a91463dfd089c0d9bc69",
+  "bytes": 25777972,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -138,7 +138,7 @@
         "number": 10,
         "id": "lunch-set-expanded",
         "layout": "A",
-        "image": "/assets/bulgogi-banner-20261221/page-10.jpg",
+        "image": "/assets/bulgogi-burner-banner-20261221/page-10.jpg",
         "label": {
           "ko": "불고기 한상",
           "en": "Bulgogi Lunch Set",
@@ -353,7 +353,7 @@
           "en": "Bulgogi Lunch Set",
           "th": "ชุดบูลโกกิ"
         },
-        "image": "/assets/bulgogi-banner-20261221/page-10.jpg"
+        "image": "/assets/bulgogi-burner-banner-20261221/page-10.jpg"
       },
       {
         "number": 11,
@@ -602,8 +602,8 @@
       {
         "page": 10,
         "source": "/assets/menu-book-additions/page-add-04.jpg",
-        "image": "/assets/bulgogi-banner-20261221/page-10.jpg",
-        "sha256": "494547815180186d01b101b51ac12835163eee69c65d8d7f8002af7d8cb01d3f"
+        "image": "/assets/bulgogi-burner-banner-20261221/page-10.jpg",
+        "sha256": "f6c99e5788bb7aea1f8db3e68b019350ab99905908b56b5c835efd7a694f6f05"
       },
       {
         "page": 11,
@@ -948,8 +948,8 @@
     "previews": [
       {
         "page": 10,
-        "image": "/assets/bulgogi-banner-20261221/page-10.jpg",
-        "sha256": "494547815180186d01b101b51ac12835163eee69c65d8d7f8002af7d8cb01d3f"
+        "image": "/assets/bulgogi-burner-banner-20261221/page-10.jpg",
+        "sha256": "f6c99e5788bb7aea1f8db3e68b019350ab99905908b56b5c835efd7a694f6f05"
       },
       {
         "page": 11,
@@ -1291,18 +1291,20 @@
     ]
   },
   "bulgogiBannerEdition": {
-    "baseCommit": "5b746e0",
+    "baseCommit": "192881c",
     "page": 10,
-    "pagePdf": "design/bulgogi-banner-20261221/page-10.pdf",
-    "image": "/assets/bulgogi-banner-20261221/page-10.jpg",
-    "imageSha256": "494547815180186d01b101b51ac12835163eee69c65d8d7f8002af7d8cb01d3f",
-    "banner": "/assets/bulgogi-banner-20261221/banner.jpg",
-    "bannerSha256": "0d37cf43d586472b82d74197271f8644927bbddfd80983256f0f425ed1fd72aa",
+    "pagePdf": "design/bulgogi-burner-banner-20261221/page-10.pdf",
+    "image": "/assets/bulgogi-burner-banner-20261221/page-10.jpg",
+    "imageSha256": "f6c99e5788bb7aea1f8db3e68b019350ab99905908b56b5c835efd7a694f6f05",
+    "banner": "/assets/bulgogi-burner-banner-20261221/banner.jpg",
+    "bannerSha256": "b3a2277e1b013e6c446aa6655027c53c44d159fb5a55c8d9a9178a9718fa84d7",
     "unchangedOtherPages": 25,
     "menuFieldsAndPricesUnchanged": true,
     "pendingLunchValuesRetained": true,
     "aiReferenceComposition": true,
-    "sourcePdfSha256": "676cf10be19c99a1b3984cebba5e0936cba39c637cc0b18bc00be34a8f0a8b00",
+    "portableButaneBurner": true,
+    "burnerReference": "design/bulgogi-burner-banner-20261221/references/burner.jpg",
+    "sourcePdfSha256": "e621d4c14fb884a7c2ab3dd070df545867b0d1e4675c1a3815cd28fecee094ad",
     "textBounds": [
       {
         "value": "불고기 한상",
