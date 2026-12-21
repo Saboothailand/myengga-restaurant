@@ -1,0 +1,97 @@
+{
+  "baseCommit": "8b78f39",
+  "pages": [
+    10,
+    11
+  ],
+  "unchangedPages": 24,
+  "all26TextAndLayoutStreamsUnchanged": true,
+  "menuFieldsAndPricesUnchanged": true,
+  "originalFoodRgb": true,
+  "originalSilverPan": true,
+  "generativeFoodPixelsUsed": false,
+  "sourcePdfSha256": "50087e8456edfebdb3b7a843d039524ee0064c2c5eec0a1a7fb670ebe3617763",
+  "photoStreams": [
+    {
+      "oldSha256": "8ceb502f84f736ba8c0f69cf6ebee752a707fdbe56a23b31620dea1faa2c4633",
+      "newSha256": "0d72d53a8fb6a23449ebfa6500104235c598957a8d4c48d578a049fc18fecc0c"
+    }
+  ],
+  "photos": [
+    {
+      "id": "bulgogi",
+      "file": "dist/assets/bulgogi-real-composite-20261221/bulgogi-landscape.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 517152,
+      "sha256": "0e4a6c8105e9390dfff874c9ecf78afe6e3a3b22fc86b163deef12cecac918b7"
+    },
+    {
+      "id": "vegetable",
+      "file": "dist/assets/bulgogi-real-composite-20261221/vegetable-landscape.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 515701,
+      "sha256": "93241e34100ceb554f760c1d9360b4c7299a4d520c87ffc93dcf1ed0ff6bdaa6"
+    },
+    {
+      "id": "lunch",
+      "file": "dist/assets/bulgogi-real-composite-20261221/lunch-portrait.jpg",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 394897,
+      "sha256": "0d72d53a8fb6a23449ebfa6500104235c598957a8d4c48d578a049fc18fecc0c"
+    }
+  ],
+  "aliases": [
+    {
+      "file": "dist/assets/bulgogi-v2.jpg",
+      "sha256": "0e4a6c8105e9390dfff874c9ecf78afe6e3a3b22fc86b163deef12cecac918b7"
+    },
+    {
+      "file": "dist/assets/bulgogi-v2.thumb.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 83224,
+      "sha256": "f5b822206b82604d5318bc3f43bebff8ededa6d1a86f7ad7ab5eb16cb77278ef"
+    },
+    {
+      "file": "dist/assets/menu-012-v2.jpg",
+      "sha256": "93241e34100ceb554f760c1d9360b4c7299a4d520c87ffc93dcf1ed0ff6bdaa6"
+    },
+    {
+      "file": "dist/assets/menu-012-v2.thumb.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 84104,
+      "sha256": "af190ae671f5699ddfdfe6467f3a4ba6d4b7777e78c91104134d415753824a38"
+    }
+  ],
+  "previews": [
+    {
+      "page": 10,
+      "image": "/assets/bulgogi-real-composite-20261221/page-10.jpg",
+      "sha256": "e26fda8454b28dfe289a988c7621454778d006aed8088cc0175c9e5b792348f5"
+    },
+    {
+      "page": 11,
+      "image": "/assets/bulgogi-real-composite-20261221/page-11.jpg",
+      "sha256": "397cc64625311f813ab2279e826b692f0d9a9394698552e6a9a91948620d54a3"
+    }
+  ],
+  "placements": [
+    {
+      "page": 10,
+      "name": "/X66"
+    },
+    {
+      "page": 11,
+      "name": "/X66"
+    }
+  ],
+  "pdf": "output/pdf/명가_메뉴북_26쪽_실제고기_은색불고기판_2026-12-21.pdf",
+  "pdfBytes": 25312971,
+  "pdfSha256": "676cf10be19c99a1b3984cebba5e0936cba39c637cc0b18bc00be34a8f0a8b00",
+  "pdfPages": 26,
+  "onlinePages": 27
+}

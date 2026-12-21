@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bulgogi",
+    "sourceSha256": "8626edd12720a0dca1f2263e690957f35c865409a83836448875387213af8d84",
+    "maskSha256": "8efcf9d3480082660c64528252d1731d38ad33be9579a9b4d892be2ea95f4b28",
+    "foodRgbUnchanged": true,
+    "opaqueFoodPixelsChecked": 180122,
+    "sourceBounds": {
+      "left": 18,
+      "top": 37,
+      "right": 545,
+      "bottom": 498
+    },
+    "panSha256": "787ed1800e56dfdb449ad793e25f5a4722c369adafb4e44408ecf5c3b34c6b24",
+    "generativeFoodPixelsUsed": false,
+    "maskOnlyGenerated": true
+  },
+  {
+    "id": "vegetable",
+    "sourceSha256": "6d097a53b1c0c347fda00cccad71d15afec4a00830a477db813cd0532b506815",
+    "maskSha256": "f30c14142796d36dfdc1290c41e137f3a1f207680664cda225b0d0bc209b2f79",
+    "foodRgbUnchanged": true,
+    "opaqueFoodPixelsChecked": 284868,
+    "sourceBounds": {
+      "left": 56,
+      "top": 207,
+      "right": 715,
+      "bottom": 831
+    },
+    "panSha256": "787ed1800e56dfdb449ad793e25f5a4722c369adafb4e44408ecf5c3b34c6b24",
+    "generativeFoodPixelsUsed": false,
+    "maskOnlyGenerated": true
+  }
+]

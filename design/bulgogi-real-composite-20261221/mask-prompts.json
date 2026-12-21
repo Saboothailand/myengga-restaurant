@@ -1,0 +1,5 @@
+{
+  "mode": "built-in image_gen, masks only",
+  "prompt": "Produce a precise BLACK AND WHITE SEGMENTATION MASK of the attached photograph. Keep EXACT input framing, viewpoint, object positions and aspect ratio. Every visible cooked beef piece and vegetable, onion, green onion, mushroom and sesame seed belonging to the FOOD should be solid WHITE. Every plate pixel, hand, spoon, table, mat, background, watermark and sauce puddle outside the solid food mound should be solid BLACK. Trace the real ragged food contour carefully. Do not show a photograph. Do not invent or move any food. No gray shading, no text. White food silhouette on black background at the identical full-image coordinates. This mask will be used to cut out the ORIGINAL food pixels without regenerating them.",
+  "foodPixels": "Original uploaded JPEG RGB only; generated mask RGB is discarded."
+}
