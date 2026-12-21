@@ -1,0 +1,90 @@
+{
+  "base": "http://127.0.0.1:8148",
+  "rows": [
+    {
+      "lang": "ko",
+      "width": 390,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "ko",
+      "width": 1400,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "en",
+      "width": 1400,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    },
+    {
+      "lang": "th",
+      "width": 1400,
+      "page": 10,
+      "bannerVisible": true,
+      "zoom200": true,
+      "page11Retained": true,
+      "pageTurn": true,
+      "onlinePages": 27
+    }
+  ],
+  "assets": [
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 25690369,
+      "sha256": "d631fcc3ccf27c6b4c871da9afeb6310fa98dfc3e2bf3092d9098f9e91888f71"
+    },
+    {
+      "file": "dist/assets/bulgogi-prop-menu-20261221/banner.jpg",
+      "bytes": 557125,
+      "sha256": "0b157f2efbe814289d8fb8673c83c2a3d1bd26e6f8d4967e473cbee4b90f31a7"
+    },
+    {
+      "file": "dist/assets/bulgogi-prop-menu-20261221/page-10.jpg",
+      "bytes": 593315,
+      "sha256": "a515939e3cce664fccaa5f2386db66cbe9bd290566bf74a5e58312c759968e3d"
+    },
+    {
+      "file": "dist/assets/bulgogi-prop-menu-20261221/page-11.jpg",
+      "bytes": 511907,
+      "sha256": "4fffbf97f0e3800c19043034863ac0ce79e2a0827874eba8ff7682ffdaeb89d4"
+    }
+  ],
+  "errors": [],
+  "pdfSha256": "d631fcc3ccf27c6b4c871da9afeb6310fa98dfc3e2bf3092d9098f9e91888f71",
+  "operationalFormsSubmitted": false
+}
