@@ -1,5 +1,5 @@
 {
-  "version": "20261221-bulgogi-silver-pan",
+  "version": "20261221-long-oval-fuller-bulgogi",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "bcc68a093ccedf54591f90d9dff233c5eba924145a711c71bfc77d0cf85b0363",
-  "bytes": 25415646,
+  "pdfSha256": "b65bd70803f730e862b842f659705d96280f01b7aeda423b648c92130ecbe1cf",
+  "bytes": 25312441,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -138,7 +138,7 @@
         "number": 10,
         "id": "lunch-set-expanded",
         "layout": "A",
-        "image": "/assets/bulgogi-pan-20261221/page-10.jpg",
+        "image": "/assets/menu-photo-revision-20261221/page-10.jpg",
         "label": {
           "ko": "불고기 한상",
           "en": "Bulgogi Lunch Set",
@@ -149,7 +149,7 @@
         "number": 11,
         "id": "lunch-menu-expanded",
         "layout": "dark-B",
-        "image": "/assets/bulgogi-pan-20261221/page-11.jpg",
+        "image": "/assets/menu-photo-revision-20261221/page-11.jpg",
         "label": {
           "ko": "점심특선",
           "en": "Lunch Specials",
@@ -160,7 +160,7 @@
         "number": 17,
         "id": "signature-dishes-expanded",
         "layout": "existing-menu-board",
-        "image": "/assets/galbijjim-vessel-20261221/page-17.jpg",
+        "image": "/assets/menu-photo-revision-20261221/page-17.jpg",
         "label": {
           "ko": "명가의 요리",
           "en": "Myeongga Specialties",
@@ -313,7 +313,7 @@
           "en": "Beef",
           "th": "เนื้อวัว"
         },
-        "image": "/assets/galbijjim-vessel-20261221/page-06.jpg"
+        "image": "/assets/menu-photo-revision-20261221/page-06.jpg"
       },
       {
         "number": 7,
@@ -353,7 +353,7 @@
           "en": "Bulgogi Lunch Set",
           "th": "ชุดบูลโกกิ"
         },
-        "image": "/assets/bulgogi-pan-20261221/page-10.jpg"
+        "image": "/assets/menu-photo-revision-20261221/page-10.jpg"
       },
       {
         "number": 11,
@@ -363,7 +363,7 @@
           "en": "Lunch Specials",
           "th": "เมนูพิเศษมื้อกลางวัน"
         },
-        "image": "/assets/bulgogi-pan-20261221/page-11.jpg"
+        "image": "/assets/menu-photo-revision-20261221/page-11.jpg"
       },
       {
         "number": 12,
@@ -423,7 +423,7 @@
           "en": "Myeongga Specialties",
           "th": "อาหารจานพิเศษของมยองกา"
         },
-        "image": "/assets/galbijjim-vessel-20261221/page-17.jpg"
+        "image": "/assets/menu-photo-revision-20261221/page-17.jpg"
       },
       {
         "number": 18,
@@ -602,20 +602,20 @@
       {
         "page": 10,
         "source": "/assets/menu-book-additions/page-add-04.jpg",
-        "image": "/assets/bulgogi-pan-20261221/page-10.jpg",
-        "sha256": "5f13f14361661d3253f4679d2a1dfa156973ae4c69c4ca15736fc0bdac7f00cf"
+        "image": "/assets/menu-photo-revision-20261221/page-10.jpg",
+        "sha256": "2499824767b52109e5f77dd8605cb2fe554116373981a6c8d56e3f36c7814f83"
       },
       {
         "page": 11,
         "source": "/assets/menu-book-additions/page-add-05.jpg",
-        "image": "/assets/bulgogi-pan-20261221/page-11.jpg",
-        "sha256": "912615fd50a28be4b9fa109196fbcd5cf4c11d2a91ff8f39004893e62a9b961e"
+        "image": "/assets/menu-photo-revision-20261221/page-11.jpg",
+        "sha256": "4a99e72f117c16996b4522b85f9f08cb70ad028371dad8408ac2299adb254eff"
       },
       {
         "page": 17,
         "source": "/assets/menu-book-additions/page-add-06.jpg",
-        "image": "/assets/menu-book-20261220-vessels/page-add-06.jpg",
-        "sha256": "524b4725adc4398d35ca59cda909d0169069d3b8e16c9e2c459c3d47dee01dd2"
+        "image": "/assets/menu-photo-revision-20261221/page-17.jpg",
+        "sha256": "28461b4fde42b98acec94f5bf27c391c0c3fd5ea7f7733369365479f1ef53fd6"
       },
       {
         "page": 20,
@@ -695,8 +695,8 @@
   "signatureLayoutEdition": {
     "baseCommit": "a31c521",
     "page": 17,
-    "image": "/assets/galbijjim-vessel-20261221/page-17.jpg",
-    "imageSha256": "7dabbb7b223e1438bbf8021f6bd76acb3ed36112684dc7509530846021d81934",
+    "image": "/assets/menu-photo-revision-20261221/page-17.jpg",
+    "imageSha256": "28461b4fde42b98acec94f5bf27c391c0c3fd5ea7f7733369365479f1ef53fd6",
     "artwork": "design/menu-signature-layout-20261220/artwork.jpg",
     "artworkSha256": "55b3e0f13cc8963e3c847ed1b084ce8a53ec86f5e77600c9a0722dbfc4b3facc",
     "pagePdf": "design/menu-signature-layout-20261220/page-17.pdf",
@@ -745,8 +745,8 @@
         "page": 6,
         "sourceImage": "/assets/menu-book-20261220-no-pronunciation/page-03.jpg",
         "previousImage": "/assets/menu-book-20261220-clean-photo/page-06.jpg",
-        "image": "/assets/galbijjim-vessel-20261221/page-06.jpg",
-        "sha256": "01a8b8488e5e056e1da649c745e1ef56d273194d6e6c3b9684e7b3041a74925c"
+        "image": "/assets/menu-photo-revision-20261221/page-06.jpg",
+        "sha256": "03111aeaeba5391619ad82e7cb82b2a1b6e760b0813e122fc52ea209982d9d3c"
       }
     ],
     "photos": [
@@ -824,7 +824,7 @@
       17
     ],
     "unchangedPages": 24,
-    "photo": "assets/galbijjim-vessel-20261221/galbijjim-vessel-ai.jpg",
+    "photo": "assets/menu-photo-revision-20261221/galbijjim-long-oval-ai.jpg",
     "publicAlias": "assets/menu-005-v2.jpg",
     "menuFieldsUnchanged": true,
     "pricesAndTextUnchanged": true,
@@ -832,13 +832,13 @@
     "previews": [
       {
         "page": 6,
-        "image": "/assets/galbijjim-vessel-20261221/page-06.jpg",
-        "sha256": "01a8b8488e5e056e1da649c745e1ef56d273194d6e6c3b9684e7b3041a74925c"
+        "image": "/assets/menu-photo-revision-20261221/page-06.jpg",
+        "sha256": "03111aeaeba5391619ad82e7cb82b2a1b6e760b0813e122fc52ea209982d9d3c"
       },
       {
         "page": 17,
-        "image": "/assets/galbijjim-vessel-20261221/page-17.jpg",
-        "sha256": "7dabbb7b223e1438bbf8021f6bd76acb3ed36112684dc7509530846021d81934"
+        "image": "/assets/menu-photo-revision-20261221/page-17.jpg",
+        "sha256": "28461b4fde42b98acec94f5bf27c391c0c3fd5ea7f7733369365479f1ef53fd6"
       }
     ],
     "placements": [
@@ -876,7 +876,8 @@
         "fullPhotoContained": true,
         "numberBadgeClearOfPhoto": true
       }
-    ]
+    ],
+    "refinementSourceCommit": "201866d"
   },
   "bulgogiPanEdition": {
     "baseCommit": "0e3c16b",
@@ -891,69 +892,69 @@
     "photoStreams": [
       {
         "oldSha256": "0ec0785f2b738931aa976e2c4916238d4ac49c3a8115ca03f1247cf1f839f12c",
-        "newSha256": "d9d934dc88b12041f2b5aadb657cbf30b67dd2e6d1ea65cae23218e553d93470"
+        "newSha256": "ecb1197ad578cc521d74383f4e52a77ec2e422805cbae326470bb5d229082850"
       }
     ],
     "photos": [
       {
         "id": "bulgogi",
-        "file": "dist/assets/bulgogi-pan-20261221/bulgogi-pan-ai.jpg",
+        "file": "dist/assets/menu-photo-revision-20261221/bulgogi-fuller-ai.jpg",
         "width": 1536,
         "height": 1024,
-        "bytes": 461135,
-        "sha256": "c2be20b269e3c5d7aabea87556b0b6c457863e8478c2b2ad1a1af2f126b0d6e4"
+        "bytes": 466681,
+        "sha256": "3003c937f961579cafd3d0d713d99c19752f927567c23e9df182681601f83272"
       },
       {
         "id": "vegetable",
-        "file": "dist/assets/bulgogi-pan-20261221/vegetable-pan-ai.jpg",
+        "file": "dist/assets/menu-photo-revision-20261221/vegetable-fuller-ai.jpg",
         "width": 1536,
         "height": 1024,
-        "bytes": 460585,
-        "sha256": "34c0432ae775ba324b512c37939579c4acfa3e1f31394f5df6256e629823135f"
+        "bytes": 458500,
+        "sha256": "18c7eeaee7cba2784472b96c9bc9e7ddeb99acd1a59bec15f16f0ba2b89aaed7"
       },
       {
         "id": "lunch",
-        "file": "dist/assets/bulgogi-pan-20261221/lunch-pan-ai.jpg",
+        "file": "dist/assets/menu-photo-revision-20261221/lunch-fuller-ai.jpg",
         "width": 1024,
         "height": 1536,
-        "bytes": 408139,
-        "sha256": "d9d934dc88b12041f2b5aadb657cbf30b67dd2e6d1ea65cae23218e553d93470"
+        "bytes": 394364,
+        "sha256": "ecb1197ad578cc521d74383f4e52a77ec2e422805cbae326470bb5d229082850"
       }
     ],
     "aliases": [
       {
         "file": "dist/assets/bulgogi-v2.jpg",
-        "sha256": "c2be20b269e3c5d7aabea87556b0b6c457863e8478c2b2ad1a1af2f126b0d6e4"
+        "sha256": "3003c937f961579cafd3d0d713d99c19752f927567c23e9df182681601f83272"
       },
       {
         "file": "dist/assets/bulgogi-v2.thumb.webp",
         "width": 720,
         "height": 480,
-        "bytes": 75984,
-        "sha256": "2ac72abda17413637fafda08505c66961fcb2e14410ffe889307388e5946d50c"
+        "bytes": 79880,
+        "sha256": "fbfb9efed2b4c24c6d8b36d14e1acf43943777061506a2a8a9021f332b85ab1e"
       },
       {
         "file": "dist/assets/menu-012-v2.jpg",
-        "sha256": "34c0432ae775ba324b512c37939579c4acfa3e1f31394f5df6256e629823135f"
+        "sha256": "18c7eeaee7cba2784472b96c9bc9e7ddeb99acd1a59bec15f16f0ba2b89aaed7"
       },
       {
         "file": "dist/assets/menu-012-v2.thumb.webp",
         "width": 720,
         "height": 480,
-        "bytes": 74180,
-        "sha256": "947cfafbcacfaef935b0e83172f58a37c960dccd15be77f834b84abb676b5854"
+        "bytes": 77174,
+        "sha256": "a6a7eede95787d10930a5dd941a1348970cb8ef8f80fc6a2441b85fdf0c3cbee"
       }
     ],
     "previews": [
       {
         "page": 10,
-        "image": "/assets/bulgogi-pan-20261221/page-10.jpg",
-        "sha256": "5f13f14361661d3253f4679d2a1dfa156973ae4c69c4ca15736fc0bdac7f00cf"
+        "image": "/assets/menu-photo-revision-20261221/page-10.jpg",
+        "sha256": "2499824767b52109e5f77dd8605cb2fe554116373981a6c8d56e3f36c7814f83"
       },
       {
         "page": 11,
-        "image": "/assets/bulgogi-pan-20261221/page-11.jpg",
-        "sha256": "912615fd50a28be4b9fa109196fbcd5cf4c11d2a91ff8f39004893e62a9b961e"
+        "image": "/assets/menu-photo-revision-20261221/page-11.jpg",
+        "sha256": "4a99e72f117c16996b4522b85f9f08cb70ad028371dad8408ac2299adb254eff"
       }
     ],
     "placements": [
@@ -964,6 +965,145 @@
       {
         "page": 11,
         "name": "/X66"
+      }
+    ],
+    "refinementSourceCommit": "201866d"
+  },
+  "menuPhotoRevisionEdition": {
+    "baseCommit": "201866d",
+    "pages": [
+      6,
+      10,
+      11,
+      17
+    ],
+    "unchangedPages": 22,
+    "all26TextAndLayoutStreamsUnchanged": true,
+    "menuFieldsAndPricesUnchanged": true,
+    "sourcePdfSha256": "bcc68a093ccedf54591f90d9dff233c5eba924145a711c71bfc77d0cf85b0363",
+    "photoStreams": [
+      {
+        "id": "galbijjim",
+        "oldSha256": "388f19856fd9928ba70d12ca4a9afa8bc6e68b102df2b3abaee8a2665b4ad9ca",
+        "newSha256": "9dca95baa2b1964afd2b1ba07d743790ffc8bf5ead3abfa1c2bf5502e2ebd9b0"
+      },
+      {
+        "id": "lunch",
+        "oldSha256": "d9d934dc88b12041f2b5aadb657cbf30b67dd2e6d1ea65cae23218e553d93470",
+        "newSha256": "ecb1197ad578cc521d74383f4e52a77ec2e422805cbae326470bb5d229082850"
+      }
+    ],
+    "photos": [
+      {
+        "id": "galbijjim",
+        "file": "dist/assets/menu-photo-revision-20261221/galbijjim-long-oval-ai.jpg",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 535084,
+        "sha256": "9dca95baa2b1964afd2b1ba07d743790ffc8bf5ead3abfa1c2bf5502e2ebd9b0"
+      },
+      {
+        "id": "bulgogi",
+        "file": "dist/assets/menu-photo-revision-20261221/bulgogi-fuller-ai.jpg",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 466681,
+        "sha256": "3003c937f961579cafd3d0d713d99c19752f927567c23e9df182681601f83272"
+      },
+      {
+        "id": "vegetable",
+        "file": "dist/assets/menu-photo-revision-20261221/vegetable-fuller-ai.jpg",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 458500,
+        "sha256": "18c7eeaee7cba2784472b96c9bc9e7ddeb99acd1a59bec15f16f0ba2b89aaed7"
+      },
+      {
+        "id": "lunch",
+        "file": "dist/assets/menu-photo-revision-20261221/lunch-fuller-ai.jpg",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 394364,
+        "sha256": "ecb1197ad578cc521d74383f4e52a77ec2e422805cbae326470bb5d229082850"
+      }
+    ],
+    "aliases": [
+      {
+        "file": "dist/assets/menu-005-v2.jpg",
+        "sha256": "9dca95baa2b1964afd2b1ba07d743790ffc8bf5ead3abfa1c2bf5502e2ebd9b0"
+      },
+      {
+        "file": "dist/assets/menu-005-v2.thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 90240,
+        "sha256": "c250190da3de40eb7dbe28ef44cf5eb5be1e7f378c4bed6942d1fb8b8b81ad59"
+      },
+      {
+        "file": "dist/assets/bulgogi-v2.jpg",
+        "sha256": "3003c937f961579cafd3d0d713d99c19752f927567c23e9df182681601f83272"
+      },
+      {
+        "file": "dist/assets/bulgogi-v2.thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 79880,
+        "sha256": "fbfb9efed2b4c24c6d8b36d14e1acf43943777061506a2a8a9021f332b85ab1e"
+      },
+      {
+        "file": "dist/assets/menu-012-v2.jpg",
+        "sha256": "18c7eeaee7cba2784472b96c9bc9e7ddeb99acd1a59bec15f16f0ba2b89aaed7"
+      },
+      {
+        "file": "dist/assets/menu-012-v2.thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 77174,
+        "sha256": "a6a7eede95787d10930a5dd941a1348970cb8ef8f80fc6a2441b85fdf0c3cbee"
+      }
+    ],
+    "previews": [
+      {
+        "page": 6,
+        "image": "/assets/menu-photo-revision-20261221/page-06.jpg",
+        "sha256": "03111aeaeba5391619ad82e7cb82b2a1b6e760b0813e122fc52ea209982d9d3c"
+      },
+      {
+        "page": 10,
+        "image": "/assets/menu-photo-revision-20261221/page-10.jpg",
+        "sha256": "2499824767b52109e5f77dd8605cb2fe554116373981a6c8d56e3f36c7814f83"
+      },
+      {
+        "page": 11,
+        "image": "/assets/menu-photo-revision-20261221/page-11.jpg",
+        "sha256": "4a99e72f117c16996b4522b85f9f08cb70ad028371dad8408ac2299adb254eff"
+      },
+      {
+        "page": 17,
+        "image": "/assets/menu-photo-revision-20261221/page-17.jpg",
+        "sha256": "28461b4fde42b98acec94f5bf27c391c0c3fd5ea7f7733369365479f1ef53fd6"
+      }
+    ],
+    "placements": [
+      {
+        "page": 6,
+        "id": "galbijjim",
+        "name": "/Image-2000805986"
+      },
+      {
+        "page": 10,
+        "id": "lunch",
+        "name": "/X66"
+      },
+      {
+        "page": 11,
+        "id": "lunch",
+        "name": "/X66"
+      },
+      {
+        "page": 17,
+        "id": "galbijjim",
+        "name": "/Image-8450180107"
       }
     ]
   }

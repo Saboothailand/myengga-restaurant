@@ -300,4 +300,5 @@ body>main,body>section,body>footer{min-width:0;max-width:100%}
 
 /* Show the complete owner-reference bulgogi pan and both flat handles. */
 .menu-card .photo-wrap img[src*="bulgogi-v2"],
-.menu-card .photo-wrap img[src*="menu-012-v2"]{object-fit:contain;object-position:center;background:#1f1e1b}
+.menu-card .photo-wrap img[src*="menu-012-v2"],
+.menu-card .photo-wrap img[src*="menu-005-v2"]{object-fit:contain;object-position:center;background:#1f1e1b}

@@ -1,0 +1,143 @@
+{
+  "baseCommit": "201866d",
+  "pages": [
+    6,
+    10,
+    11,
+    17
+  ],
+  "unchangedPages": 22,
+  "all26TextAndLayoutStreamsUnchanged": true,
+  "menuFieldsAndPricesUnchanged": true,
+  "sourcePdfSha256": "bcc68a093ccedf54591f90d9dff233c5eba924145a711c71bfc77d0cf85b0363",
+  "photoStreams": [
+    {
+      "id": "galbijjim",
+      "oldSha256": "388f19856fd9928ba70d12ca4a9afa8bc6e68b102df2b3abaee8a2665b4ad9ca",
+      "newSha256": "9dca95baa2b1964afd2b1ba07d743790ffc8bf5ead3abfa1c2bf5502e2ebd9b0"
+    },
+    {
+      "id": "lunch",
+      "oldSha256": "d9d934dc88b12041f2b5aadb657cbf30b67dd2e6d1ea65cae23218e553d93470",
+      "newSha256": "ecb1197ad578cc521d74383f4e52a77ec2e422805cbae326470bb5d229082850"
+    }
+  ],
+  "photos": [
+    {
+      "id": "galbijjim",
+      "file": "dist/assets/menu-photo-revision-20261221/galbijjim-long-oval-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 535084,
+      "sha256": "9dca95baa2b1964afd2b1ba07d743790ffc8bf5ead3abfa1c2bf5502e2ebd9b0"
+    },
+    {
+      "id": "bulgogi",
+      "file": "dist/assets/menu-photo-revision-20261221/bulgogi-fuller-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 466681,
+      "sha256": "3003c937f961579cafd3d0d713d99c19752f927567c23e9df182681601f83272"
+    },
+    {
+      "id": "vegetable",
+      "file": "dist/assets/menu-photo-revision-20261221/vegetable-fuller-ai.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 458500,
+      "sha256": "18c7eeaee7cba2784472b96c9bc9e7ddeb99acd1a59bec15f16f0ba2b89aaed7"
+    },
+    {
+      "id": "lunch",
+      "file": "dist/assets/menu-photo-revision-20261221/lunch-fuller-ai.jpg",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 394364,
+      "sha256": "ecb1197ad578cc521d74383f4e52a77ec2e422805cbae326470bb5d229082850"
+    }
+  ],
+  "aliases": [
+    {
+      "file": "dist/assets/menu-005-v2.jpg",
+      "sha256": "9dca95baa2b1964afd2b1ba07d743790ffc8bf5ead3abfa1c2bf5502e2ebd9b0"
+    },
+    {
+      "file": "dist/assets/menu-005-v2.thumb.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 90240,
+      "sha256": "c250190da3de40eb7dbe28ef44cf5eb5be1e7f378c4bed6942d1fb8b8b81ad59"
+    },
+    {
+      "file": "dist/assets/bulgogi-v2.jpg",
+      "sha256": "3003c937f961579cafd3d0d713d99c19752f927567c23e9df182681601f83272"
+    },
+    {
+      "file": "dist/assets/bulgogi-v2.thumb.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 79880,
+      "sha256": "fbfb9efed2b4c24c6d8b36d14e1acf43943777061506a2a8a9021f332b85ab1e"
+    },
+    {
+      "file": "dist/assets/menu-012-v2.jpg",
+      "sha256": "18c7eeaee7cba2784472b96c9bc9e7ddeb99acd1a59bec15f16f0ba2b89aaed7"
+    },
+    {
+      "file": "dist/assets/menu-012-v2.thumb.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 77174,
+      "sha256": "a6a7eede95787d10930a5dd941a1348970cb8ef8f80fc6a2441b85fdf0c3cbee"
+    }
+  ],
+  "previews": [
+    {
+      "page": 6,
+      "image": "/assets/menu-photo-revision-20261221/page-06.jpg",
+      "sha256": "03111aeaeba5391619ad82e7cb82b2a1b6e760b0813e122fc52ea209982d9d3c"
+    },
+    {
+      "page": 10,
+      "image": "/assets/menu-photo-revision-20261221/page-10.jpg",
+      "sha256": "2499824767b52109e5f77dd8605cb2fe554116373981a6c8d56e3f36c7814f83"
+    },
+    {
+      "page": 11,
+      "image": "/assets/menu-photo-revision-20261221/page-11.jpg",
+      "sha256": "4a99e72f117c16996b4522b85f9f08cb70ad028371dad8408ac2299adb254eff"
+    },
+    {
+      "page": 17,
+      "image": "/assets/menu-photo-revision-20261221/page-17.jpg",
+      "sha256": "28461b4fde42b98acec94f5bf27c391c0c3fd5ea7f7733369365479f1ef53fd6"
+    }
+  ],
+  "placements": [
+    {
+      "page": 6,
+      "id": "galbijjim",
+      "name": "/Image-2000805986"
+    },
+    {
+      "page": 10,
+      "id": "lunch",
+      "name": "/X66"
+    },
+    {
+      "page": 11,
+      "id": "lunch",
+      "name": "/X66"
+    },
+    {
+      "page": 17,
+      "id": "galbijjim",
+      "name": "/Image-8450180107"
+    }
+  ],
+  "pdf": "output/pdf/명가_메뉴북_26쪽_타원쟁반_불고기양수정_2026-12-21.pdf",
+  "pdfBytes": 25312441,
+  "pdfSha256": "b65bd70803f730e862b842f659705d96280f01b7aeda423b648c92130ecbe1cf",
+  "pdfPages": 26,
+  "onlinePages": 27
+}

@@ -1,0 +1,25 @@
+{
+  "tool": "built-in image_gen",
+  "requests": [
+    "갈비찜 쟁반은 사진처럼 길쭉한 타원형",
+    "불고기 고기 양을 늘리기"
+  ],
+  "files": [
+    {
+      "id": "galbijjim",
+      "prompt": "Precise compositing edit. IMAGE 1 is the OWNER'S ACTUAL empty elongated oval cast-iron sizzling platter on a matching thick wooden trivet. LOCK AND PRESERVE IMAGE 1'S EXACT LONG NARROW OVAL SHAPE, actual rim, wood outline, materials and camera perspective. IMAGE 2 supplies ONLY the galbijjim FOOD, NOT its nearly round pan. Fill the actual platter in image 1 with that braised beef ribs, bones, radish, carrots, mushrooms, jujubes, glossy brown sauce and green onion, distributing the food along the platter's long axis. The result must be unmistakably an ELONGATED OVAL, not a circular skillet viewed in perspective. Maintain the actual reference's slender width and long rounded ends. Keep the full black iron rim AND full matching wooden trivet visible, no handles. Plate length should be clearly more than twice its width in its own plane. Do not let the food turn the outline round. Remove background condiment jars, toothpick jar, tissue box, empty plates/chopsticks and chairs, replacing only the background with a simple dark brown wooden restaurant table matching the menu's warm editorial light. Retain the actual pan and wood geometry from image 1. Compose a 3:2 landscape close-up with entire elongated platter centered and modest table border; extend canvas rather than stretching the platter. No text, logos, labels or watermarks. Photorealistic."
+    },
+    {
+      "id": "bulgogi",
+      "prompt": "Precise food quantity edit of this existing bulgogi menu photo. Increase the amount of cooked marinated BEEF noticeably, approximately 50–60 percent more than shown, as a realistic generous restaurant portion. Add layered succulent beef strips so the center of the pan looks FULL and plentiful, covering most currently bare silver center; keep a visible silver rim and outer broth channel. Do not merely enlarge existing pieces or enlarge the pan. Preserve the exact accepted silver domed bulgogi pan, radial triangular raised dimples, both flat rectangular wing handles, pan size, camera angle, gray stone table, lighting, steam, onions/scallions/sesame and glossy brown sauce. No new ingredients, no meat overflowing the pan, no extreme towering pile. Keep the entire pan and handles visible within the original 3:2 framing. No text, logos or watermarks. Photorealistic food editorial edit."
+    },
+    {
+      "id": "vegetable",
+      "prompt": "Precise food-quantity edit of this existing vegetable bulgogi photograph. Add noticeably MORE COOKED BEEF, about 50–60 percent more, in natural overlapping strips covering the currently bare center. Keep all existing vegetables (cabbage, onions, carrots, enoki and shiitake, green onion) visible with the same identities; do not replace them all with meat. Produce a realistic generous beef-heavy vegetable bulgogi portion, not an excessive tower. Preserve the exact accepted silver domed pan, flat rectangular wing handles, solid triangular dimples, outer broth channel, pan scale, full framing, dark tabletop, angle, steam and lighting. Fill most bare interior with beef; leave the silver rim and broth gutter visible. No overflow, no extra ingredients, no text/logo/watermark. Keep 3:2 landscape and show the entire pan."
+    },
+    {
+      "id": "lunch",
+      "prompt": "Precise quantity-only edit of this existing Korean bulgogi lunch scene. Increase ONLY the cooked marinated BEEF on the foreground silver dome pan, about 50–60 percent more, as a generous realistic mound of layered beef strips. Fill the current bare silver center so the meat portion looks noticeably more plentiful. Preserve all vegetables/garnishes, silver pan geometry, both flat wing handles, triangular dimples, outer broth gutter, pan size and location. Do not enlarge pan or ingredients. Keep the white rice bowl, black stew pot and trivet, all four stainless banchan bowls and contents, spoon/chopsticks, window, plant, warm light, wood table and positions unchanged. No overflow or unrealistic towering food. Retain portrait 2:3 composition, no text, labels, logos or watermark. Return one photorealistic finished portrait."
+    }
+  ]
+}
