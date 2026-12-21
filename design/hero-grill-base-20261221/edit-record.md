@@ -1,0 +1,11 @@
+# Hero grill correction
+
+Mode: built-in image_gen; precise-object-edit. Source output: exec-19c2be61-cd13-46ae-a4f7-666c7db27a8e.png. Saved source: `hero-base-ai.png`. References: owner's installed assembly and separate grate, plus the prior rod-grill hero.
+
+## Final prompt
+
+Use case: precise-object-edit. Asset: photographic opening hero for Myeongga Korean BBQ menu. Image 1 is the edit target. Image 2 is the owner's actual installed grill assembly; image 3 shows its removable rod grate. Replace ONLY the grill hardware in image 1 so that its entire construction, including the BASE UNDER the rods, matches image 2. Preserve the chef's hands, scissors, tongs, exact cooked beef pieces, vegetables, banchan, smoke, lighting, dark tabletop, vertical 3:4 composition and camera angle of image 1. Required hardware: broad FLAT brushed silver outer flange resting flush on table; separate smaller concentric stepped inner silver collar; circular grate of straight parallel round stainless rods with small staggered short gaps exactly like image 3; two opposite simple bent rectangular wire handles. Crucial correction: BELOW the rods must be the visible SILVER-GRAY METAL lower support pan with dark elongated ventilation cutouts as in image 2, not a black bottomless bowl, not exposed glowing embers. Match image 2's nested rings, lower sheet-metal floor, restrained ordinary steel texture, and proportions while perspective-fitting around the unchanged food. The inner tray should be recognizable through uncovered rod gaps. Do not put a slotted solid cooking plate ABOVE the rods. Keep all food unchanged. No mesh, no gold rim, no decorative grill, no added text, logos, watermark, labels. Keep editorial photorealistic quality. Output the complete single portrait photograph.
+
+## Review
+
+The selected result shows rods over a visible gray metal pan and stepped silver inner collar, with a wide flat outer flange and opposite wire handles. Hands, food and side dishes retain the requested composition. This remains an AI-edited illustration photo, labeled as such in the existing menu page. JPEG/WebP encoding is the only subsequent raster operation; PDF text/layout streams are retained unchanged.

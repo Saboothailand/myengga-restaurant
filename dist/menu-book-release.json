@@ -1,5 +1,5 @@
 {
-  "version": "saenggalbi-grill-base-v2",
+  "version": "20261221-hero-grill-base",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "bdd111814cb1750d3fadf7d97ada9bc77f04218d4a88d9415ae4ac5e56c163a3",
-  "bytes": 24830963,
+  "pdfSha256": "f760886c7068d9391a9f098526041623d59568f8c1faadea3bc2ab6a5926cb2b",
+  "bytes": 24834972,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -105,7 +105,7 @@
         "number": 2,
         "id": "charcoal-story",
         "layout": "A",
-        "image": "/assets/menu-book-20261220-front-cover/page-01.jpg",
+        "image": "/assets/hero-grill-base-20261221/menu-book-page-02.jpg",
         "label": {
           "ko": "숯불 위에 담은 명가의 정성",
           "en": "Crafted over charcoal, served with heritage.",
@@ -273,7 +273,7 @@
           "en": "Crafted over charcoal, served with heritage.",
           "th": "ความใส่ใจของมยองกาบนเตาถ่าน"
         },
-        "image": "/assets/menu-book-20261220-front-cover/page-01.jpg"
+        "image": "/assets/hero-grill-base-20261221/menu-book-page-02.jpg"
       },
       {
         "number": 3,
@@ -646,8 +646,8 @@
     "reviewPdfBytes": 22967867,
     "frontCoverPage": 2,
     "blackCoverPage": 1,
-    "preview": "/assets/menu-book-20261220-front-cover/page-01.jpg",
-    "previewSha256": "e3b54fc109ecd5360fb15607ffa08692808e9fcc6bdc12cb32c8c44a28c055b4",
+    "preview": "/assets/hero-grill-base-20261221/menu-book-page-02.jpg",
+    "previewSha256": "4f05ea3415994776ac868900a6c1b63268a35a0f9586ed4523484b4f0e444df1",
     "unchangedOriginalPages": 25,
     "oldOpeningReplacedWithoutDuplication": true,
     "reviewedPagesUnchanged": 26,
@@ -779,5 +779,42 @@
     "photo": "assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.jpg",
     "sourcePdfSha256": "2877d4ec06e3125180f4e1fc9f00372f47bddc3d896ce944841a34eef7116078",
     "status": "reviewed image applied to menu and PDF"
+  },
+  "grillEdition": {
+    "status": "reviewed hero photograph matching owner grill assembly",
+    "baseCommit": "5a03f15",
+    "pages": [
+      2
+    ],
+    "unchangedPages": 25,
+    "sourcePdfSha256": "bdd111814cb1750d3fadf7d97ada9bc77f04218d4a88d9415ae4ac5e56c163a3",
+    "photoStreams": [
+      {
+        "oldSha256": "9e52c7849a8c1fd6bcf48f9d48af10dd38aa45ba15187ef76ab9bb11adc2934a",
+        "newSha256": "f28212fb1872ea3d0836586f1cb7b076c680d27b5506d3f0f2d35792a3e598cf"
+      }
+    ],
+    "preview": "/assets/hero-grill-base-20261221/menu-book-page-02.jpg",
+    "previewSha256": "4f05ea3415994776ac868900a6c1b63268a35a0f9586ed4523484b4f0e444df1",
+    "menuAndPricesUnchanged": true,
+    "textAndLayoutStreamsUnchanged": true,
+    "images": [
+      {
+        "file": "dist/assets/hero-grill-base-20261221/hero-base-ai.jpg",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 368877,
+        "sha256": "f28212fb1872ea3d0836586f1cb7b076c680d27b5506d3f0f2d35792a3e598cf"
+      }
+    ],
+    "aliases": [
+      {
+        "file": "dist/assets/hero-charcoal-20261220-ai.webp",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 155844,
+        "sha256": "aef8d4507b79ef35a7477fe987e00b2c9bd395cf231eadf522d131e0d881f8e9"
+      }
+    ]
   }
 }

@@ -10,6 +10,11 @@ export async function withSignatureLayout(pages,release){
   assert.deepEqual(release.originalPhotoEdition.pages,[5,6]);assert.equal(release.originalPhotoEdition.unchangedPages,24);
   for(const n of [5,6]){const page=await PDFDocument.load(await readFile('design/menu-originals-20261220/page-'+String(n).padStart(2,'0')+'.pdf'));assert.equal(page.getPageCount(),1);expected[n-1]=pageFingerprints(page,1)[0];}
  }
+ if(release.grillEdition&&expected[1]){
+  assert.deepEqual(release.grillEdition.pages,[2]);assert.equal(release.grillEdition.unchangedPages,25);
+  expected[1]=structuredClone(expected[1]);
+  expected[1].images=expected[1].images.map(image=>({...image,sha256:release.grillEdition.photoStreams.find(p=>p.oldSha256===image.sha256)?.newSha256||image.sha256}));
+ }
  return expected;
 }
 export const originalPhotoPreview=(image,release)=>release.originalPhotoEdition?.previews.find(p=>p.sourceImage===image)?.image||image;

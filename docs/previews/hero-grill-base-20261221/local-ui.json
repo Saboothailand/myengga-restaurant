@@ -1,0 +1,78 @@
+{
+  "base": "http://127.0.0.1:8148",
+  "rows": [
+    {
+      "lang": "ko",
+      "width": 390,
+      "page2": true,
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    },
+    {
+      "lang": "ko",
+      "width": 1400,
+      "page2": true,
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "page2": true,
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    },
+    {
+      "lang": "en",
+      "width": 1400,
+      "page2": true,
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "page2": true,
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    },
+    {
+      "lang": "th",
+      "width": 1400,
+      "page2": true,
+      "zoom200": true,
+      "pageTurn": true,
+      "pages": 27
+    }
+  ],
+  "assets": [
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 24834972,
+      "sha256": "f760886c7068d9391a9f098526041623d59568f8c1faadea3bc2ab6a5926cb2b"
+    },
+    {
+      "file": "dist/assets/hero-charcoal-20261220-ai.webp",
+      "bytes": 155844,
+      "sha256": "aef8d4507b79ef35a7477fe987e00b2c9bd395cf231eadf522d131e0d881f8e9"
+    },
+    {
+      "file": "dist/assets/hero-grill-base-20261221/menu-book-page-02.jpg",
+      "bytes": 612568,
+      "sha256": "4f05ea3415994776ac868900a6c1b63268a35a0f9586ed4523484b4f0e444df1"
+    },
+    {
+      "file": "dist/assets/hero-grill-base-20261221/hero-base-ai.jpg",
+      "bytes": 368877,
+      "sha256": "f28212fb1872ea3d0836586f1cb7b076c680d27b5506d3f0f2d35792a3e598cf"
+    }
+  ],
+  "errors": [],
+  "pdfSha256": "f760886c7068d9391a9f098526041623d59568f8c1faadea3bc2ab6a5926cb2b",
+  "operationalFormsSubmitted": false
+}
