@@ -1,0 +1,26 @@
+{
+  "tool": "built-in image_gen",
+  "landscapePrompt": "Use case: precise-object-edit. High-resolution photographic restoration of the attached approved Myeongga bulgogi table. Output a genuinely detailed 3840x2560 landscape image, same 3:2 framing. Preserve composition, all foods and portions, all eight banchan dishes (seven round stainless bowls and one black rectangular kimchi dish), exact silver bulgogi dome pan with flat wing handles on black rectangular portable stove, knob, linen/brass cutlery/ivory cup, warm side-light and charcoal table. Improve clarity and fine natural photographic detail: distinguish thin cooked beef fibers and irregular folds, onion layers, individual sesame seeds, realistic stainless brushed grain, linen weave. Bring foreground food into crisp focus, restrained depth of field only at rear. Preserve every object position and identity. No added dishes or props; no redesign; no oversharpening halos, gritty crunchy noise, waxy/plastic meat, artificial ridges or excessive gloss. Natural appetizing color and balanced shadow detail. No text, logo, watermark or border; official branding will be composited separately. This is a resolution and clarity refinement of image1, not a new scene.",
+  "portraitPrompt": "Use case: precise-object-edit. Restore attached Myeongga table photograph at very high photographic detail. Output 2560x3840 portrait 2:3 with EXACT same composition and crop, every object position preserved. Exact silver bulgogi dome pan with flat wing handles on black portable gas stove, eight banchan dishes (seven stainless round bowls, one black kimchi dish), same warm charcoal-stone table, linen/brass cutlery/ivory cup. Improve natural resolving detail in thin irregular cooked beef fibers, onion layers, sesame seeds, brushed steel and linen weave; foreground food tack-sharp, gentle rear falloff. Keep food identities, generous portions, authentic color, hardware, lighting and placement. Do not add/remove foods, reframe, redesign or enlarge objects. Preserve dark breathing room above for menu crop. Avoid synthetic uniform beef ridges, plastic gloss, waxy denoise, crunchy noise, excessive saturation and sharpening halos. No text/logo/watermark. High quality restaurant editorial photo enhancement; matching the supplied photo, not inventing a different meal.",
+  "requestedLandscape": [
+    3840,
+    2560
+  ],
+  "actualGeneratedLandscape": [
+    1536,
+    1024
+  ],
+  "note": "Tool returned fixed-size source; AI restored detail followed by larger export. Not native 4K capture.",
+  "actualGeneratedPortrait": [
+    1024,
+    1536
+  ],
+  "exportBanner": [
+    3840,
+    3000
+  ],
+  "webMenuPreviews": [
+    3176,
+    4492
+  ]
+}
