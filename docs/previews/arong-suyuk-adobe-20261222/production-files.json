@@ -1,0 +1,50 @@
+{
+  "source": "5cd873a",
+  "files": [
+    {
+      "file": "assets/arong-suyuk-adobe-20261222/arong-suyuk.jpg",
+      "bytes": 262234,
+      "sha256": "c760bbbe5a5ff86c959fa503c393f4b22964e923e79153dba4da416431116b33"
+    },
+    {
+      "file": "assets/arong-suyuk-adobe-20261222/arong-suyuk-menu.jpg",
+      "bytes": 174981,
+      "sha256": "efffd570f88c583a36611b0e94f27fa8fab80010e1b38e12074e888b06d0c87c"
+    },
+    {
+      "file": "assets/arong-suyuk-adobe-20261222/page-09.jpg",
+      "bytes": 2846033,
+      "sha256": "9680ed97b9bd20955826afb493cdc7f7e22744edcc479d6d24ce5c64ca70cbc3"
+    },
+    {
+      "file": "assets/arong-suyuk-selected-20261211.jpg",
+      "bytes": 262234,
+      "sha256": "c760bbbe5a5ff86c959fa503c393f4b22964e923e79153dba4da416431116b33"
+    },
+    {
+      "file": "downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 25803197,
+      "sha256": "195a239cbb4424acd0e57d3ecb35da25b3d421c51654902b06bd6a423d7854a5"
+    },
+    {
+      "file": "menu-photo.mjs",
+      "bytes": 793,
+      "sha256": "24e79de32a60c4b7c25e5e02028b8effa61499476d17d27b264b75af27cab601"
+    },
+    {
+      "file": "menu.js",
+      "bytes": 12465,
+      "sha256": "d6935144552d583eced91f75bf48c989407af6fff1626966f904690c6ed4f52b"
+    },
+    {
+      "file": "menu-book-release.json",
+      "bytes": 59616,
+      "sha256": "60803b20a8f2800aa353d924c9044071d1a30911759c5b6249266c18d3e6da09"
+    }
+  ],
+  "onlinePages": 27,
+  "page9": "https://myeong-ga.com/assets/arong-suyuk-adobe-20261222/page-09.jpg",
+  "menuNumber": 22,
+  "priceTHB": 430,
+  "operationalWrites": false
+}
