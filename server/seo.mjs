@@ -1,3 +1,4 @@
+import {restaurantPageTitle} from '../dist/page-titles.mjs';
 import {publishedHeroSlides} from './public-hero.mjs';
 import {optimizeImageMarkup} from '../dist/optimized-images.mjs';
 import {customerPrivacy} from '../dist/customer-copy.mjs';
@@ -82,6 +83,7 @@ html=html.replace(/(src|content)="([^"]+)"/g,(all,key,url)=>{const name=url.spli
 html=optimizeImageMarkup(html);
 html=html.replace(/<footer\b[\s\S]*?<\/footer>/g,footer=>footer.replace(/(<a\b[^>]*href="(?:privacy\.html|\/(?:ko|th|en)\/privacy)"[^>]*>[\s\S]*?<\/a>)/,'$1<a data-terms-link href="/'+l+'/terms">'+({ko:'이용약관',th:'เงื่อนไขการใช้งาน',en:'Terms'})[l]+'</a>'));
 html=html.replace(/(<div class="footer-bottom">)/g,'$1<a data-banner-gallery-link href="/'+l+'/banner-gallery">'+({ko:'배너 갤러리',en:'Banner Gallery',th:'แกลเลอรีแบนเนอร์'})[l]+'</a>');
+title=restaurantPageTitle({language:l,kind,brand,category:category>=0?tr(menu[category].label,l,messages):'',article:article?text(article.title,l):''});
 const canonical=base+'/'+l+(tail?'/'+tail:'');const alternates=langs.map(code=>`<link rel="alternate" hreflang="${code}" href="${base}/${code}${tail?'/'+tail:''}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${base}/th${tail?'/'+tail:''}">`;
 html=html.replace(/(<link[^>]*rel="(?:apple-touch-icon|icon)"[^>]*href=")[^"]+("[^>]*>)/g,(_,a,b)=>a+escape(customIcon|| (a.includes('apple-touch-icon')?'/apple-touch-icon.png':a.includes('32x32')?'/favicon-32.png':'/favicon.ico'))+b);
 html=html.replace('<head>','<head><base href="/">');
