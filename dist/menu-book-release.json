@@ -1,5 +1,5 @@
 {
-  "version": "20261221-bulgogi-hq-menu",
+  "version": "20261222-approved-dish-photos",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "7de0971b300d62e3bc5b84f963845dfe714da79854ac4f91e6ddd2e6f6a83e0d",
-  "bytes": 26081533,
+  "pdfSha256": "18753eba4fefea4d7851e50157d51f9d05cb9e6b26f8cadebf24d9d6ea149739",
+  "bytes": 26009847,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -160,7 +160,7 @@
         "number": 17,
         "id": "signature-dishes-expanded",
         "layout": "existing-menu-board",
-        "image": "/assets/menu-photo-revision-20261221/page-17.jpg",
+        "image": "/assets/approved-menu-photos-20261222/page-17.jpg",
         "label": {
           "ko": "명가의 요리",
           "en": "Myeongga Specialties",
@@ -171,7 +171,7 @@
         "number": 20,
         "id": "seafood-dishes-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-book-20261220-vessels/page-add-07.jpg",
+        "image": "/assets/approved-menu-photos-20261222/page-20.jpg",
         "label": {
           "ko": "명가의 해물 요리",
           "en": "Seafood Specialties",
@@ -193,7 +193,7 @@
         "number": 22,
         "id": "ganjang-gejang-feature",
         "layout": "A",
-        "image": "/assets/menu-book-20261220-vessels/page-add-11.jpg",
+        "image": "/assets/approved-menu-photos-20261222/page-22.jpg",
         "label": {
           "ko": "간장게장",
           "en": "Soy marinated crab",
@@ -313,7 +313,7 @@
           "en": "Beef",
           "th": "เนื้อวัว"
         },
-        "image": "/assets/menu-photo-revision-20261221/page-06.jpg"
+        "image": "/assets/approved-menu-photos-20261222/page-06.jpg"
       },
       {
         "number": 7,
@@ -423,7 +423,7 @@
           "en": "Myeongga Specialties",
           "th": "อาหารจานพิเศษของมยองกา"
         },
-        "image": "/assets/menu-photo-revision-20261221/page-17.jpg"
+        "image": "/assets/approved-menu-photos-20261222/page-17.jpg"
       },
       {
         "number": 18,
@@ -433,7 +433,7 @@
           "en": "Specialties",
           "th": "อาหารจานพิเศษ"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-12.jpg"
+        "image": "/assets/approved-menu-photos-20261222/page-18.jpg"
       },
       {
         "number": 19,
@@ -453,7 +453,7 @@
           "en": "Seafood Specialties",
           "th": "อาหารทะเลจานพิเศษ"
         },
-        "image": "/assets/menu-book-20261220-vessels/page-add-07.jpg"
+        "image": "/assets/approved-menu-photos-20261222/page-20.jpg"
       },
       {
         "number": 21,
@@ -473,7 +473,7 @@
           "en": "Soy marinated crab",
           "th": "ปูดองซีอิ๊ว"
         },
-        "image": "/assets/menu-book-20261220-vessels/page-add-11.jpg"
+        "image": "/assets/approved-menu-photos-20261222/page-22.jpg"
       },
       {
         "number": 23,
@@ -483,7 +483,7 @@
           "en": "Sashimi & Specialties",
           "th": "ซาชิมิและอาหารพิเศษ"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-14.jpg"
+        "image": "/assets/approved-menu-photos-20261222/page-23.jpg"
       },
       {
         "number": 24,
@@ -1474,5 +1474,213 @@
       4492
     ],
     "aiDetailRestoration": true
+  },
+  "approvedDishPhotosEdition": {
+    "baseCommit": "486d976",
+    "changedPages": [
+      6,
+      17,
+      18,
+      20,
+      22,
+      23
+    ],
+    "unchangedPages": 20,
+    "menuFieldsAndPricesUnchanged": true,
+    "allExistingTextAndArtworkRetained": true,
+    "ganjangRoeReduced": true,
+    "photos": [
+      {
+        "id": "jeyuk",
+        "alias": "menu-061-v2",
+        "file": "dist/assets/approved-menu-photos-20261222/jeyuk.jpg",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 637229,
+        "sha256": "8686821ff0856cc14d260e391a15ec8c9e36fd39dfc48b353f3fb65519ae75c3",
+        "pdf": {
+          "file": "dist/assets/approved-menu-photos-20261222/jeyuk-pdf.jpg",
+          "width": 1200,
+          "height": 800,
+          "bytes": 242915,
+          "sha256": "bdd6453edee280880c7eab0a4de1db2e3717bfd3fd9e753be6b25de49645e8fa"
+        },
+        "thumbnail": {
+          "file": "dist/assets/menu-061-v2.thumb.webp",
+          "width": 720,
+          "height": 480,
+          "bytes": 97572,
+          "sha256": "4dfd863f8a6b539eada814b14c2564479d83f1b7a1cb748dfe3c5cd39d9e55e9"
+        }
+      },
+      {
+        "id": "ganjang-gejang",
+        "alias": "ganjang-gejang-plated-v2",
+        "file": "dist/assets/approved-menu-photos-20261222/ganjang-gejang.jpg",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 495201,
+        "sha256": "1134ebc97cfd75d949f7fe4893645e0afabac040e64a411714b52390454c27f3",
+        "pdf": {
+          "file": "dist/assets/approved-menu-photos-20261222/ganjang-gejang-pdf.jpg",
+          "width": 1200,
+          "height": 800,
+          "bytes": 187606,
+          "sha256": "2ae64cde8acbcf8ce651816dad06c742ac556cf4870b699c915facf837c675d4"
+        },
+        "thumbnail": {
+          "file": "dist/assets/ganjang-gejang-plated-v2.thumb.webp",
+          "width": 720,
+          "height": 480,
+          "bytes": 69888,
+          "sha256": "6fd3eac0dd3caa6cd5263f241659171d70cb2ff4ecf8ce94ba36606d99e94bdf"
+        }
+      },
+      {
+        "id": "galbijjim",
+        "alias": "menu-005-v2",
+        "file": "dist/assets/approved-menu-photos-20261222/galbijjim.jpg",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 664483,
+        "sha256": "839f26a2c996ebfc30816d3facf11981c429f82c1da7a65fbb99828158363d27",
+        "pdf": {
+          "file": "dist/assets/approved-menu-photos-20261222/galbijjim-pdf.jpg",
+          "width": 1200,
+          "height": 800,
+          "bytes": 241397,
+          "sha256": "5338f4c4a092f84d2a0f38a068b4012df2b3c73eca473a48ed63edde9fa3bb25"
+        },
+        "thumbnail": {
+          "file": "dist/assets/menu-005-v2.thumb.webp",
+          "width": 720,
+          "height": 480,
+          "bytes": 95392,
+          "sha256": "375195ab165f2bb33cc3b15243f3397fd54b728678174b7000614410a8c9be11"
+        }
+      }
+    ],
+    "previews": [
+      {
+        "page": 6,
+        "image": "/assets/approved-menu-photos-20261222/page-06.jpg",
+        "sha256": "e358ae24c32d33247f075cadc567b2432910ee4b7605361e1f2623fb10663e61"
+      },
+      {
+        "page": 17,
+        "image": "/assets/approved-menu-photos-20261222/page-17.jpg",
+        "sha256": "90accfbfa2828f46189df7ec1489a111847090a4ea47e9c532de392e9a8e024c"
+      },
+      {
+        "page": 18,
+        "image": "/assets/approved-menu-photos-20261222/page-18.jpg",
+        "sha256": "6964481e493c594c1d848774d55f343627508765953c0a45ad057ecddaaf46b5"
+      },
+      {
+        "page": 20,
+        "image": "/assets/approved-menu-photos-20261222/page-20.jpg",
+        "sha256": "17c3f944eff4936c1f45da635092bc76c3793ee1706d6d5f7a0c2cb693a37270"
+      },
+      {
+        "page": 22,
+        "image": "/assets/approved-menu-photos-20261222/page-22.jpg",
+        "sha256": "45d9b54faf21aec9218061ba24c9fb051316e70e372ebb9555f992ff457cf9d6"
+      },
+      {
+        "page": 23,
+        "image": "/assets/approved-menu-photos-20261222/page-23.jpg",
+        "sha256": "b8313226bf16907619af11101ea927e20400f369fbe9440462d543cbf310d808"
+      }
+    ],
+    "placements": [
+      {
+        "page": 6,
+        "id": "galbijjim",
+        "name": "/Image-2000805986"
+      },
+      {
+        "page": 17,
+        "id": "galbijjim",
+        "name": "/Image-8450180107"
+      },
+      {
+        "page": 20,
+        "id": "ganjang-thumbnail",
+        "name": "/X157"
+      },
+      {
+        "page": 22,
+        "id": "ganjang-feature",
+        "name": "/X218"
+      }
+    ],
+    "overlays": [
+      {
+        "page": 18,
+        "file": "dist/assets/approved-menu-photos-20261222/jeyuk-pdf.jpg",
+        "box": {
+          "x": 130,
+          "y": 326,
+          "w": 514,
+          "h": 159
+        },
+        "label": "65",
+        "fullPhotoContained": true
+      },
+      {
+        "page": 18,
+        "file": "dist/assets/approved-menu-photos-20261222/tofu-overlay.jpg",
+        "box": {
+          "x": 130,
+          "y": 501,
+          "w": 514,
+          "h": 159
+        },
+        "label": "66",
+        "fullPhotoContained": true
+      },
+      {
+        "page": 18,
+        "file": "dist/assets/approved-menu-photos-20261222/japchae-overlay.jpg",
+        "box": {
+          "x": 130,
+          "y": 676,
+          "w": 514,
+          "h": 159
+        },
+        "label": "67",
+        "fullPhotoContained": true
+      },
+      {
+        "page": 23,
+        "file": "dist/assets/approved-menu-photos-20261222/ganjang-overlay.jpg",
+        "box": {
+          "x": 489,
+          "y": 1516,
+          "w": 345,
+          "h": 226
+        },
+        "label": "86",
+        "fullPhotoContained": true
+      }
+    ],
+    "photoStreams": [
+      {
+        "id": "galbijjim",
+        "oldSha256": "9dca95baa2b1964afd2b1ba07d743790ffc8bf5ead3abfa1c2bf5502e2ebd9b0",
+        "newSha256": "5338f4c4a092f84d2a0f38a068b4012df2b3c73eca473a48ed63edde9fa3bb25"
+      },
+      {
+        "id": "ganjang-feature",
+        "oldSha256": "bba10fc4b94d5b5e3128d5ce272c295b5d08811f9c17abf12bde2c6aed399681",
+        "newSha256": "2ae64cde8acbcf8ce651816dad06c742ac556cf4870b699c915facf837c675d4"
+      },
+      {
+        "id": "ganjang-thumbnail",
+        "oldSha256": "bfc05ca537b38eb6ce03b635daccb5e6631de7e7e063e7edee872c7fe1d52015",
+        "newSha256": "51105376cdf8020f11181a027e23e700afac1faeba8487903a928193e78a59ac"
+      }
+    ],
+    "sourcePdfSha256": "7de0971b300d62e3bc5b84f963845dfe714da79854ac4f91e6ddd2e6f6a83e0d"
   }
 }

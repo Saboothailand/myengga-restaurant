@@ -1,0 +1,10 @@
+{
+  "mode": "built-in image_gen compositing",
+  "prompt": "Use case: compositing. Asset: Korean restaurant menu photo preview. Image 1 is the PRIMARY FOOD source for galbijjim, Korean soy-braised bone-in beef short ribs. Images 2 and 3 show the same actual serving vessel from two angles. Replate image 1's galbijjim into the exact elongated OVAL black cast-iron sizzling platter with low thick rounded rim, on its fitted reddish-golden oval wooden trivet from images 2 and 3. Preserve the food identity and reference composition: chunky dark brown braised short ribs with visible cut pale bone ends, natural meat grain, orange carrot chunks, existing brown vegetables and green onion segment, sparse sesame and thick brown sauce. Keep approximately the same generous serving, arrange naturally along the oval platter, no cloned/repeated meat pieces. Do not substitute grilled beef slices or spicy red pork. Replace the ceramic bowl and square board entirely with the oval iron/wood vessel. Preserve authentic coarse iron texture and visible wood grain, no handle, no round or rectangular platter. Whole platter and trivet fully visible, diagonally across a clean dark warm neutral tabletop, modest breathing room, landscape 3:2. Three-quarter overhead menu photography, natural soft directional light and realistic contact shadows; appetizing restrained glaze rather than plastic gloss. No background dishes, condiments, utensils, tissues or other props from references. No text, logo, watermark or price. Single compositing pass from supplied original photos.",
+  "referenced_image_paths": [
+    "/tmp/codex-remote-attachments/01a22689-594f-7562-bff0-960437604a5a/35156F13-9784-4808-A3B3-A04372072D0D/5-사진-5.jpg",
+    "/tmp/codex-remote-attachments/01a22689-594f-7562-bff0-960437604a5a/35156F13-9784-4808-A3B3-A04372072D0D/1-사진-1.jpg",
+    "/tmp/codex-remote-attachments/01a22689-594f-7562-bff0-960437604a5a/35156F13-9784-4808-A3B3-A04372072D0D/4-사진-4.jpg"
+  ],
+  "previewOnly": true
+}

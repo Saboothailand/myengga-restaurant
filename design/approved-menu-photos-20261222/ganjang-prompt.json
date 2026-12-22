@@ -1,0 +1,11 @@
+{
+  "mode": "built-in image_gen compositing",
+  "prompt": "Use case: compositing. Asset: photorealistic Korean menu dish preview, landscape 3:2. Use image 1 as the PRIMARY actual ganjang-gejang FOOD source and edit target; image 2 supports the same crab appearance only. Images 3 and 4 show the actual serving plate to use. Replate the soy-marinated raw crab from image 1 into that exact shallow ROUND IVORY ceramic plate: flat broad base, low near-vertical sides, thin rounded rim, warm cream satin glaze. Preserve the distinctive naturally irregular cut crab body sections, prominent exposed rich orange roe, translucent white raw flesh, brown shell segments, folded legs and large dark brown spotted claws of image 1. Keep that food's appearance and generous quantity, with only its existing thin red/green chili rings. Arrange naturally as one serving without repeating or stamping pieces. Dark brown soy marinade pooled below, realistic subtle wet highlights. Do not use any food from earlier generated previews. No invented garnish or other food. Replace black serving bowl; no black rim remains. Set whole ivory plate on clean dark warm neutral menu tabletop with realistic contact shadow and natural soft directional light. Camera three-quarter overhead, show entire plate with modest breathing space, front low wall clearly visible; food is hero. Do not bring background rice, bowls, text, branding, props, grill or utensils from any input. No text, logo, watermark. Avoid plastic gloss, orange cooked shells, repeated crab anatomy, excessive sharpening, stylization. Single compositing pass from supplied originals.",
+  "referenced_image_paths": [
+    "/tmp/codex-remote-attachments/01a22689-594f-7562-bff0-960437604a5a/C9E06F2D-5BF9-4178-A0E5-84F9F0C08DF9/1-사진-1.jpg",
+    "/tmp/codex-remote-attachments/01a22689-594f-7562-bff0-960437604a5a/C9E06F2D-5BF9-4178-A0E5-84F9F0C08DF9/2-사진-2.jpg",
+    "/tmp/codex-remote-attachments/01a22689-594f-7562-bff0-960437604a5a/12EAABE2-4BFE-4F3E-85DE-C8CE21B1F4BC/1-사진-1.jpg",
+    "/tmp/codex-remote-attachments/01a22689-594f-7562-bff0-960437604a5a/12EAABE2-4BFE-4F3E-85DE-C8CE21B1F4BC/3-사진-3.jpg"
+  ],
+  "previewOnly": true
+}

@@ -1,0 +1,8 @@
+{
+  "mode": "built-in image_gen edit",
+  "prompt": "Use case: precise-object-edit. Edit this exact ganjang-gejang photograph with ONE LOCAL CHANGE ONLY: reduce the visible yellow-orange crab roe on top of the exposed crab body sections by about 60 percent, leaving roughly 40 percent of its current amount. Especially reduce the large bright orange mound in the upper center and the broad orange areas on the front-right, left and middle-right pieces. Reveal natural moist translucent ivory raw crab flesh where roe is removed, with just small irregular orange roe patches remaining naturally inside the body. Do not remove or shrink any crab meat, legs, claws or shells. Keep exactly the same ivory round low-rim plate, wooden brown tabletop, camera angle, framing, food arrangement, soy marinade level, chili rings, lighting, shadows and photographic texture. No other changes, no repeated/stamped textures, no extra garnish, no text. Preserve image dimensions and composition.",
+  "referenced_image_paths": [
+    "/Users/kimhwan/.codex/.chatgpt-projects/g-p-6a69fe8161588191b8211fdc9ddef9ae/output/imagegen/ganjang-gejang-user-crab-preview-20261222/ganjang-gejang-user-crab-ivory-plate.png"
+  ],
+  "previewOnly": true
+}
