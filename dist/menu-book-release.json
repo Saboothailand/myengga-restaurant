@@ -1,5 +1,5 @@
 {
-  "version": "20261222-approved-dish-photos",
+  "version": "20261222-saenggalbi-owner-original",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "18753eba4fefea4d7851e50157d51f9d05cb9e6b26f8cadebf24d9d6ea149739",
-  "bytes": 26009847,
+  "pdfSha256": "6291f7f218a0708d864242e8e62b2091139e5e0479150e138ada357243db3786",
+  "bytes": 25582228,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -127,7 +127,7 @@
         "number": 5,
         "id": "saenggalbi-signature",
         "layout": "A",
-        "image": "/assets/menu-book-grill-base/page-05.jpg",
+        "image": "/assets/saenggalbi-original-20261222/page-05.jpg",
         "label": {
           "ko": "생갈비",
           "en": "Fresh Beef Short Rib",
@@ -303,7 +303,7 @@
           "en": "Fresh Beef Short Rib",
           "th": "ซี่โครงเนื้อไม่หมัก"
         },
-        "image": "/assets/menu-book-grill-base/page-05.jpg"
+        "image": "/assets/saenggalbi-original-20261222/page-05.jpg"
       },
       {
         "number": 6,
@@ -313,7 +313,7 @@
           "en": "Beef",
           "th": "เนื้อวัว"
         },
-        "image": "/assets/approved-menu-photos-20261222/page-06.jpg"
+        "image": "/assets/saenggalbi-original-20261222/page-06.jpg"
       },
       {
         "number": 7,
@@ -1682,5 +1682,38 @@
       }
     ],
     "sourcePdfSha256": "7de0971b300d62e3bc5b84f963845dfe714da79854ac4f91e6ddd2e6f6a83e0d"
+  },
+  "saenggalbiOriginalEdition": {
+    "baseCommit": "f4e33d9",
+    "pages": [
+      5,
+      6
+    ],
+    "unchangedPages": 24,
+    "ownerOriginalSha256": "136b0e3f3ea28cf773f78d37aaffc7c98b181c7607ca743202ae2faef0ec1161",
+    "originalSize": [
+      640,
+      512
+    ],
+    "websiteAliasesByteExact": [
+      "dist/assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.jpg",
+      "dist/assets/saenggalbi-v2.jpg"
+    ],
+    "watermarkRetained": true,
+    "generativeEdits": false,
+    "pricesAndNumbersUnchanged": true,
+    "previousApprovedDishPhotosRetained": true,
+    "previews": [
+      {
+        "page": 5,
+        "image": "/assets/saenggalbi-original-20261222/page-05.jpg",
+        "sha256": "2dccef114c714a9e0d583246941baf17dc2d9cb1d70b45563705ae90d8bf2836"
+      },
+      {
+        "page": 6,
+        "image": "/assets/saenggalbi-original-20261222/page-06.jpg",
+        "sha256": "ed9d4d3dc85d0f7ff60e1ea0150ffc6d984431c2e5bdd65283e62061b4448d2c"
+      }
+    ]
   }
 }

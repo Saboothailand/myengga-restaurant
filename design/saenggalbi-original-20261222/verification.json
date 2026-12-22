@@ -1,0 +1,36 @@
+{
+  "baseCommit": "f4e33d9",
+  "pages": [
+    5,
+    6
+  ],
+  "unchangedPages": 24,
+  "ownerOriginalSha256": "136b0e3f3ea28cf773f78d37aaffc7c98b181c7607ca743202ae2faef0ec1161",
+  "originalSize": [
+    640,
+    512
+  ],
+  "websiteAliasesByteExact": [
+    "dist/assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.jpg",
+    "dist/assets/saenggalbi-v2.jpg"
+  ],
+  "watermarkRetained": true,
+  "generativeEdits": false,
+  "pricesAndNumbersUnchanged": true,
+  "previousApprovedDishPhotosRetained": true,
+  "previews": [
+    {
+      "page": 5,
+      "image": "/assets/saenggalbi-original-20261222/page-05.jpg",
+      "sha256": "2dccef114c714a9e0d583246941baf17dc2d9cb1d70b45563705ae90d8bf2836"
+    },
+    {
+      "page": 6,
+      "image": "/assets/saenggalbi-original-20261222/page-06.jpg",
+      "sha256": "ed9d4d3dc85d0f7ff60e1ea0150ffc6d984431c2e5bdd65283e62061b4448d2c"
+    }
+  ],
+  "pdf": "output/pdf/Myeongga_Menu_26Pages_Saenggalbi_Original_20261222.pdf",
+  "pdfSha256": "6291f7f218a0708d864242e8e62b2091139e5e0479150e138ada357243db3786",
+  "pdfBytes": 25582228
+}
