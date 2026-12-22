@@ -1,5 +1,5 @@
 {
-  "version": "20261222-lunch-galbitang",
+  "version": "20261222-arong-fit",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "9ed1db7c6f6edbbb3fff1ca38e581b0acd235f25921ad6e3ce43083b80139dfb",
-  "bytes": 25523251,
+  "pdfSha256": "17853569768a95a6ac473e995b7ef97dd3fa2fb0a9cd269d1efee87db39dd7e7",
+  "bytes": 25768164,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -343,7 +343,7 @@
           "en": "Grill",
           "th": "ปิ้งย่าง"
         },
-        "image": "/assets/arong-suyuk-adobe-20261222/page-09.jpg"
+        "image": "/assets/menu-book-20261222-arong-fit/page-09.jpg"
       },
       {
         "number": 10,
@@ -2028,5 +2028,26 @@
     "generativeEdits": true,
     "previewSha256": "3695406aeaef9dd28ea0c606fb58095145fe4c197e5b3c3c21b02161aff2afdc",
     "preview": "/assets/menu-book-20261222-lunch-galbitang/page-11.jpg"
+  },
+  "arongFitEdition": {
+    "baseCommit": "ab30d07",
+    "changedPages": [
+      9
+    ],
+    "unchangedPages": 25,
+    "pdfSha256": "17853569768a95a6ac473e995b7ef97dd3fa2fb0a9cd269d1efee87db39dd7e7",
+    "pdfBytes": 25768164,
+    "photoSha256": "fe20c8090ff34b6c0e1d6bdd0666598a320a4401c8c805f8b4357e817614b700",
+    "photoSize": [
+      1200,
+      667
+    ],
+    "menuNumber": 22,
+    "priceTHB": 430,
+    "menuDataUnchanged": true,
+    "layout": "Complete platter landscape, centered contain fit; equal x/y scale",
+    "generativeReframing": true,
+    "preview": "/assets/menu-book-20261222-arong-fit/page-09.jpg",
+    "previewSha256": "63532a38b04bdbb80c6a07e32e0a6303003c71527a65d42e1b612339f1ef08be"
   }
 }
