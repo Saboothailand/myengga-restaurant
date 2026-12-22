@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "5f3188a",
+  "workerVersion": "7493ca22-0a42-4946-b3b7-9842014520d0",
+  "rows": [
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "sha256": "e41b66d5536d15da172bed06dc4f76569bfa97e7d163a67671176d469c07b7ff",
+      "bytes": 25512614
+    },
+    {
+      "file": "dist/assets/saenggalbi-grilling-handles-20261222/page-05.jpg",
+      "sha256": "8f626580221938ef3f13bfc663719a610ad4f9625984cef338fe90dd679b5e5a",
+      "bytes": 666451
+    },
+    {
+      "file": "dist/assets/saenggalbi-grilling-handles-20261222/grilling-scene-handles.jpg",
+      "sha256": "66d0ddb7b2491548720972a06e7d5b81d1b90b9c91b3961537fc7c3fc28e5251",
+      "bytes": 322108
+    },
+    {
+      "file": "dist/assets/saenggalbi-original-20261222/page-06.jpg",
+      "sha256": "ed9d4d3dc85d0f7ff60e1ea0150ffc6d984431c2e5bdd65283e62061b4448d2c",
+      "bytes": 719210
+    }
+  ],
+  "pdfSha256": "e41b66d5536d15da172bed06dc4f76569bfa97e7d163a67671176d469c07b7ff",
+  "changedPages": [
+    5
+  ],
+  "allTextAndLayoutUnchanged": true
+}
