@@ -1,0 +1,21 @@
+{
+  "base": "https://myeong-ga.com",
+  "rows": [
+    {
+      "file": "/assets/menu-book-20261222-lunch-galbitang/page-11.jpg",
+      "bytes": 1986589,
+      "sha256": "3695406aeaef9dd28ea0c606fb58095145fe4c197e5b3c3c21b02161aff2afdc"
+    },
+    {
+      "file": "/assets/menu-book-20261222-lunch-galbitang/poster-photo.jpg",
+      "bytes": 358098,
+      "sha256": "a538e28c010d7ec936296ac97853763f213a1175a4841b088f2928e5b6fbef51"
+    },
+    {
+      "file": "/downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 25523251,
+      "sha256": "9ed1db7c6f6edbbb3fff1ca38e581b0acd235f25921ad6e3ce43083b80139dfb"
+    }
+  ],
+  "menuBookUpdated": true
+}
