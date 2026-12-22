@@ -1,6 +1,6 @@
 {
-  "source": "dd28c0e",
-  "workerVersion": "28efc748-5fdc-4b31-a17b-6d75e496a877",
+  "source": "f9c63e8",
+  "workerVersion": "34aaf481-5b32-4dce-bf4a-073dcdb2eeb3",
   "files": [
     {
       "file": "admin.js",
@@ -24,8 +24,8 @@
     },
     {
       "file": "banner-gallery.css",
-      "bytes": 3178,
-      "sha256": "7d23006c490bcd2cb1577709973a086df96608ee7c9560bd8ff0cde0a11e106d"
+      "bytes": 3363,
+      "sha256": "8447f96a303404049d5b39cd1bd28011b7c90678dc9b0490d7dc54c79747d189"
     },
     {
       "file": "banner-gallery.mjs",

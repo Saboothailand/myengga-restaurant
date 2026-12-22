@@ -27,8 +27,8 @@ Browser evidence: `docs/previews/banner-gallery-20261222/local-ui.json`. Product
 
 ## Production deployment and verification
 
-Source `dd28c0e` deployed to existing Worker `m31-myengga`, version `28efc748-5fdc-4b31-a17b-6d75e496a877`. Eight new/changed static files were uploaded. No migration, production gallery post/upload, operational record or secret change.
+Source `f9c63e8` (gallery implementation `dd28c0e`) deployed to existing Worker `m31-myengga`, version `34aaf481-5b32-4dce-bf4a-073dcdb2eeb3`. Eight new/changed static files were uploaded. No migration, production gallery post/upload, operational record or secret change.
 
-Production Chrome pass: KO/EN/TH × 390/1400px, footer link click after essential-only cookie choice, gallery rendering, no horizontal overflow or browser page errors. Anonymous management API returns 401; public listing returns pageSize 20. Eight deployed file SHA-256 values match source. The public gallery has zero posts until the administrator adds real content. Actual production administrator uploads and actual Instagram/Threads/Facebook app posting were not exercised; the complete authoring/upload/publish/export flow passed in the isolated browser fixture and workerd environment.
+Production Chrome pass: KO/EN/TH × 390/1400px, footer link click after essential-only cookie choice, gallery rendering, heading below the fixed header, pagination below the gallery grid, no horizontal overflow or browser page errors. Anonymous management API returns 401; public listing returns pageSize 20. Eight deployed file SHA-256 values match source. The public gallery has zero posts until the administrator adds real content. Actual production administrator uploads and actual Instagram/Threads/Facebook app posting were not exercised; the complete authoring/upload/publish/export flow passed in the isolated browser fixture and workerd environment.
 
 Evidence: `docs/previews/banner-gallery-20261222/production-ui.json` and `production-files.json`.
