@@ -21,6 +21,26 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
  const downloadURL=safeURL(data.download_pdf_url,location.origin);$('download').hidden=!downloadURL;
  $('download').onclick=()=>{if(!downloadURL)return;const link=document.createElement('a');link.href=downloadURL;link.download=downloadFileName(doc.title_en);link.target='_blank';link.rel='noopener noreferrer';document.body.append(link);link.click();link.remove();};
  select.replaceChildren();pages.forEach((p,i)=>select.add(new Option(`${i+1}. ${p.label?.[language]||labels[i]||'Page '+(i+1)}`,String(i))));
+ const jpgText={ko:{save:n=>`${n}쪽 JPG 저장`,saving:'저장 준비 중…',failed:'JPG를 저장하지 못했습니다. 다시 시도해 주세요.',group:'페이지 JPG 저장'},en:{save:n=>`Save page ${n} JPG`,saving:'Preparing download…',failed:'Could not save the JPG. Please try again.',group:'Save pages as JPG'},th:{save:n=>`บันทึกหน้า ${n} JPG`,saving:'กำลังเตรียมดาวน์โหลด…',failed:'บันทึก JPG ไม่สำเร็จ โปรดลองอีกครั้ง',group:'บันทึกหน้าเป็น JPG'}}[language]||{save:n=>`Save page ${n} JPG`,saving:'Preparing download…',failed:'Could not save the JPG. Please try again.',group:'Save pages as JPG'};
+ const jpgActions=$('page-downloads'),jpgStatus=$('page-download-status'),pendingJpg=new Set();
+ jpgActions.setAttribute('aria-label',jpgText.group);
+ function updateJpg(){
+  jpgActions.replaceChildren(...visiblePages(state.index,pages.length,state.orientation==='landscape').map(index=>{
+   const button=document.createElement('button');button.type='button';button.textContent=pendingJpg.has(index)?jpgText.saving:jpgText.save(index+1);button.disabled=!book||busy()||pendingJpg.has(index);button.dataset.page=String(index+1);
+   button.onclick=async()=>{
+    if(pendingJpg.has(index))return;
+    pendingJpg.add(index);jpgStatus.textContent='';updateJpg();
+    try{
+     const url=safeURL(pages[index].image_url,location.origin);if(!url)throw Error('Invalid image URL');
+     const response=await fetch(url);if(!response.ok)throw Error('Image unavailable');
+     const blob=await response.blob();if(!blob.size||!blob.type.toLowerCase().startsWith('image/jpeg'))throw Error('Invalid JPG');
+     if(destroyed)return;
+     const objectURL=URL.createObjectURL(blob),link=document.createElement('a');link.href=objectURL;link.download=`Myeongga_Menu_Page_${String(index+1).padStart(2,'0')}.jpg`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
+    }catch{if(!destroyed)jpgStatus.textContent=jpgText.failed;}
+    finally{pendingJpg.delete(index);if(!destroyed)updateJpg();}
+   };return button;
+  }));
+ }
  const layer=document.createElement('div');layer.className='book-flip-layer';
  const shield=document.createElement('div');shield.className='book-pan-shield';shield.setAttribute('aria-hidden','true');surface.replaceChildren(layer,shield);root.classList.add('book-engine-active');
  const initial=Number(location.hash.match(/(?:^#|&)page=(\d+)/)?.[1]||1)-1;state.index=Math.max(0,Math.min(pages.length-1,initial));
@@ -45,6 +65,7 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
   sound.textContent=(audio.soundOn?'♫ ':'♩ ')+(audio.soundOn?t.sound:t.muted);sound.setAttribute('aria-pressed',String(audio.soundOn));
   const mobile=matchMedia('(max-width:639px)').matches;
   hint.textContent=t.hints[mobile?(zoomed?0:1):state.scale>=1.95?2:state.scale>=1.45?3:spread?4:5];
+  updateJpg();
   root.dataset.spread=String(spread);root.dataset.flipState=state.flipState;transform();
  }
  function setScale(value){state.scale=clampZoom(value);if(state.scale<=1.02){state.scale=1;state.pan={x:0,y:0};}update();}
