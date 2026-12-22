@@ -1,0 +1,21 @@
+{
+  "base": "https://myeong-ga.com",
+  "rows": [
+    {
+      "file": "/assets/menu-book-20261222-yangnyeom-owner/page-21.jpg",
+      "bytes": 2679350,
+      "sha256": "64ff292c2f2c47a3e3433d346d6017f0c34b663c9a2528fac947ae6bb3a1d0a2"
+    },
+    {
+      "file": "/assets/menu-book-20261222-yangnyeom-owner/poster-photo.jpg",
+      "bytes": 406279,
+      "sha256": "eeadf1f4231364180aafb4531ecd28e7ad3bcbbaffccd6018e56b46580b96f8c"
+    },
+    {
+      "file": "/downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 25691807,
+      "sha256": "30721259cc15dfdf8f6f263002cbc5bfb1e25dbd3b21eba995c4f4aef617057e"
+    }
+  ],
+  "menuBookUpdated": true
+}
