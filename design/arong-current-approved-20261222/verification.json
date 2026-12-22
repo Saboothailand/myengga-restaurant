@@ -1,0 +1,17 @@
+{
+  "baseCommit": "5244c0b",
+  "changedPhotoPage": 9,
+  "unchangedPages": 25,
+  "allTextAndPlacementStreamsUnchanged": true,
+  "pdfBytes": 25767792,
+  "pdfSha256": "d5599f78e4263be2e2c3da07582b6f697cb26daae99de16b76a820ee21266df1",
+  "photoSize": [
+    1200,
+    667
+  ],
+  "photoSha256": "62e153e92d96fb92818e07b6264ba16f2b3df283f47fa1e7bf289096207cdfc7",
+  "approvedSourceSha256": "7f6b93c3c5c4670b7369f2eaaeed92685d3a1249ef921781b545ff086316eced",
+  "sourceURL": "https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:ae22b202-3b54-444c-a33f-b1bc0275c364",
+  "additionalCrop": false,
+  "additionalGenerativeEdits": false
+}
