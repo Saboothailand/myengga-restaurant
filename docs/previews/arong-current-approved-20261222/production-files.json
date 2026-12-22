@@ -1,0 +1,21 @@
+{
+  "base": "https://myeong-ga.com",
+  "rows": [
+    {
+      "file": "/assets/menu-book-20261222-arong-approved/page-09.jpg",
+      "bytes": 2854525,
+      "sha256": "f5b0c1227eafc0ae62b697828739d34c9f651bfc4f44058f49bf9363ea7554fb"
+    },
+    {
+      "file": "/assets/arong-current-approved-20261222/arong-suyuk.jpg",
+      "bytes": 243582,
+      "sha256": "62e153e92d96fb92818e07b6264ba16f2b3df283f47fa1e7bf289096207cdfc7"
+    },
+    {
+      "file": "/downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 25767792,
+      "sha256": "d5599f78e4263be2e2c3da07582b6f697cb26daae99de16b76a820ee21266df1"
+    }
+  ],
+  "menuBookUpdated": true
+}
