@@ -1,5 +1,5 @@
 {
-  "version": "20261222-saenggalbi-grilling-poster",
+  "version": "20261222-saenggalbi-grill-handles",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "844462be4c15da9deb74005a194520e82ff579c8d02d561e7fa585ddc09a8cbc",
-  "bytes": 25537819,
+  "pdfSha256": "e41b66d5536d15da172bed06dc4f76569bfa97e7d163a67671176d469c07b7ff",
+  "bytes": 25512614,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -127,7 +127,7 @@
         "number": 5,
         "id": "saenggalbi-signature",
         "layout": "A",
-        "image": "/assets/saenggalbi-grilling-poster-20261222/page-05.jpg",
+        "image": "/assets/saenggalbi-grilling-handles-20261222/page-05.jpg",
         "label": {
           "ko": "생갈비",
           "en": "Fresh Beef Short Rib",
@@ -303,7 +303,7 @@
           "en": "Fresh Beef Short Rib",
           "th": "ซี่โครงเนื้อไม่หมัก"
         },
-        "image": "/assets/saenggalbi-grilling-poster-20261222/page-05.jpg"
+        "image": "/assets/saenggalbi-grilling-handles-20261222/page-05.jpg"
       },
       {
         "number": 6,
@@ -1733,5 +1733,26 @@
         "sha256": "006d6784a2003b0703398c46d74f45bd8bd4783e41f076d9fcf06b10667873c6"
       }
     ]
+  },
+  "saenggalbiGrillHandlesEdition": {
+    "baseCommit": "d478306",
+    "pages": [
+      5
+    ],
+    "unchangedPages": 25,
+    "all26TextAndLayoutStreamsUnchanged": true,
+    "websiteAndMenuPhotosUnchanged": true,
+    "handleGeometry": "two grate handles diametrically opposite,180degrees",
+    "localImageEdit": true,
+    "photo": "/assets/saenggalbi-grilling-handles-20261222/grilling-scene-handles.jpg",
+    "previews": [
+      {
+        "page": 5,
+        "image": "/assets/saenggalbi-grilling-handles-20261222/page-05.jpg",
+        "sha256": "8f626580221938ef3f13bfc663719a610ad4f9625984cef338fe90dd679b5e5a"
+      }
+    ],
+    "oldPhotoSha256": "c3e5d56bf769dafb6ed8e1fb367d67d609d61591f8df8562f665b762c8da71e5",
+    "newPhotoSha256": "66d0ddb7b2491548720972a06e7d5b81d1b90b9c91b3961537fc7c3fc28e5251"
   }
 }

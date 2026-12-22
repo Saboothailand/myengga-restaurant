@@ -1,0 +1,24 @@
+{
+  "baseCommit": "d478306",
+  "pages": [
+    5
+  ],
+  "unchangedPages": 25,
+  "all26TextAndLayoutStreamsUnchanged": true,
+  "websiteAndMenuPhotosUnchanged": true,
+  "handleGeometry": "two grate handles diametrically opposite,180degrees",
+  "localImageEdit": true,
+  "photo": "/assets/saenggalbi-grilling-handles-20261222/grilling-scene-handles.jpg",
+  "previews": [
+    {
+      "page": 5,
+      "image": "/assets/saenggalbi-grilling-handles-20261222/page-05.jpg",
+      "sha256": "8f626580221938ef3f13bfc663719a610ad4f9625984cef338fe90dd679b5e5a"
+    }
+  ],
+  "oldPhotoSha256": "c3e5d56bf769dafb6ed8e1fb367d67d609d61591f8df8562f665b762c8da71e5",
+  "newPhotoSha256": "66d0ddb7b2491548720972a06e7d5b81d1b90b9c91b3961537fc7c3fc28e5251",
+  "pdf": "output/pdf/Myeongga_Menu_26Pages_Grill_Handles_20261222.pdf",
+  "pdfBytes": 25512614,
+  "pdfSha256": "e41b66d5536d15da172bed06dc4f76569bfa97e7d163a67671176d469c07b7ff"
+}
