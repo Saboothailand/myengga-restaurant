@@ -11,3 +11,11 @@ Owner instruction: “이제 사이트와 메뉴에 적용해둬”. Photo-only 
 Validation: build script verifies PDF fingerprints, base PDF SHA, menu JSON equality and Cloudflare asset limit. Related menu/worker tests20 passed; deploy dry run passed. Browser and production evidence are recorded separately after execution.
 
 No DB migrations, operational settings, orders, reservations, employee records or printing jobs changed by this release.
+
+## Production verification
+
+- Source aa1c5d9 pushed to origin/main and deployed to existing Worker m31-myengga. Version 9d787be9-da62-45da-a565-5519e63eb594.
+- Local and production browser verification: KO/EN/TH ×390/1400, six cases each; all three menu photo dialogs/prices, six changed book pages,27 online pages; no page errors or horizontal overflow.
+- Production fourteen assets byte-match, including PDF26,009,847 bytes SHA-25618753eba4fefea4d7851e50157d51f9d05cb9e6b26f8cadebf24d9d6ea149739. Public menu names/numbers/prices/image fields equal local base; API commerce IDs and enrichment are server-managed and preserved.
+- Evidence: docs/previews/approved-menu-photos-20261222/{local-ui,production-ui,production-files}.json.
+- No operational forms submitted. Existing Drive PDF was not changed by this site/menu publication request.

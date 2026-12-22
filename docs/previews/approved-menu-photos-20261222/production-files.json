@@ -1,0 +1,80 @@
+{
+  "base": "https://myeong-ga.com",
+  "rows": [
+    {
+      "file": "dist/style.css",
+      "bytes": 74442,
+      "sha256": "b1de597cd962e9ff8b7a0371fc723ff094c80d4817fe599faa87fb779b7dcd74"
+    },
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "bytes": 26009847,
+      "sha256": "18753eba4fefea4d7851e50157d51f9d05cb9e6b26f8cadebf24d9d6ea149739"
+    },
+    {
+      "file": "dist/assets/menu-061-v2.jpg",
+      "bytes": 637229,
+      "sha256": "8686821ff0856cc14d260e391a15ec8c9e36fd39dfc48b353f3fb65519ae75c3"
+    },
+    {
+      "file": "dist/assets/menu-061-v2.thumb.webp",
+      "bytes": 97572,
+      "sha256": "4dfd863f8a6b539eada814b14c2564479d83f1b7a1cb748dfe3c5cd39d9e55e9"
+    },
+    {
+      "file": "dist/assets/ganjang-gejang-plated-v2.jpg",
+      "bytes": 495201,
+      "sha256": "1134ebc97cfd75d949f7fe4893645e0afabac040e64a411714b52390454c27f3"
+    },
+    {
+      "file": "dist/assets/ganjang-gejang-plated-v2.thumb.webp",
+      "bytes": 69888,
+      "sha256": "6fd3eac0dd3caa6cd5263f241659171d70cb2ff4ecf8ce94ba36606d99e94bdf"
+    },
+    {
+      "file": "dist/assets/menu-005-v2.jpg",
+      "bytes": 664483,
+      "sha256": "839f26a2c996ebfc30816d3facf11981c429f82c1da7a65fbb99828158363d27"
+    },
+    {
+      "file": "dist/assets/menu-005-v2.thumb.webp",
+      "bytes": 95392,
+      "sha256": "375195ab165f2bb33cc3b15243f3397fd54b728678174b7000614410a8c9be11"
+    },
+    {
+      "file": "dist/assets/approved-menu-photos-20261222/page-06.jpg",
+      "bytes": 729576,
+      "sha256": "e358ae24c32d33247f075cadc567b2432910ee4b7605361e1f2623fb10663e61"
+    },
+    {
+      "file": "dist/assets/approved-menu-photos-20261222/page-17.jpg",
+      "bytes": 687763,
+      "sha256": "90accfbfa2828f46189df7ec1489a111847090a4ea47e9c532de392e9a8e024c"
+    },
+    {
+      "file": "dist/assets/approved-menu-photos-20261222/page-18.jpg",
+      "bytes": 769018,
+      "sha256": "6964481e493c594c1d848774d55f343627508765953c0a45ad057ecddaaf46b5"
+    },
+    {
+      "file": "dist/assets/approved-menu-photos-20261222/page-20.jpg",
+      "bytes": 614315,
+      "sha256": "17c3f944eff4936c1f45da635092bc76c3793ee1706d6d5f7a0c2cb693a37270"
+    },
+    {
+      "file": "dist/assets/approved-menu-photos-20261222/page-22.jpg",
+      "bytes": 651183,
+      "sha256": "45d9b54faf21aec9218061ba24c9fb051316e70e372ebb9555f992ff457cf9d6"
+    },
+    {
+      "file": "dist/assets/approved-menu-photos-20261222/page-23.jpg",
+      "bytes": 790916,
+      "sha256": "b8313226bf16907619af11101ea927e20400f369fbe9440462d543cbf310d808"
+    }
+  ],
+  "pdfSha256": "18753eba4fefea4d7851e50157d51f9d05cb9e6b26f8cadebf24d9d6ea149739",
+  "workerVersion": "9d787be9-da62-45da-a565-5519e63eb594",
+  "sourceCommit": "aa1c5d9",
+  "publicMenuFieldsEqual": true,
+  "databaseWrites": false
+}
