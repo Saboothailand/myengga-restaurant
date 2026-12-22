@@ -23,4 +23,12 @@ References: [Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Web
 - `npm run deploy:check` passes. Workerd local runtime starts and unauthenticated gallery management returns 401. With an isolated local-only administrator configuration, actual R2 upload, D1 save/version history, styled HTML sanitization and public list/detail views also pass. See `docs/previews/banner-gallery-20261222/native-runtime.json`. The runtime config is ignored under `output/`, has no production routes, and is not deployed.
 - No production test posts, uploaded images, reservations, orders or other operational records are created by verification. The production gallery starts empty; the administrator adds real posts.
 
-Browser evidence: `docs/previews/banner-gallery-20261222/local-ui.json`. Deployment and production read-only verification will be recorded below.
+Browser evidence: `docs/previews/banner-gallery-20261222/local-ui.json`. Production read-only verification is recorded below.
+
+## Production deployment and verification
+
+Source `dd28c0e` deployed to existing Worker `m31-myengga`, version `28efc748-5fdc-4b31-a17b-6d75e496a877`. Eight new/changed static files were uploaded. No migration, production gallery post/upload, operational record or secret change.
+
+Production Chrome pass: KO/EN/TH × 390/1400px, footer link click after essential-only cookie choice, gallery rendering, no horizontal overflow or browser page errors. Anonymous management API returns 401; public listing returns pageSize 20. Eight deployed file SHA-256 values match source. The public gallery has zero posts until the administrator adds real content. Actual production administrator uploads and actual Instagram/Threads/Facebook app posting were not exercised; the complete authoring/upload/publish/export flow passed in the isolated browser fixture and workerd environment.
+
+Evidence: `docs/previews/banner-gallery-20261222/production-ui.json` and `production-files.json`.

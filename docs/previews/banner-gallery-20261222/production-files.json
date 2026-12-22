@@ -1,0 +1,48 @@
+{
+  "source": "dd28c0e",
+  "workerVersion": "28efc748-5fdc-4b31-a17b-6d75e496a877",
+  "files": [
+    {
+      "file": "admin.js",
+      "bytes": 41490,
+      "sha256": "fa71648824d5119705827e0dba51a633a4469fb9505229c4849f4616e14d460d"
+    },
+    {
+      "file": "admin.html",
+      "bytes": 7876,
+      "sha256": "ba5042227ac0d633d9f14a7e298e0cf8a65d1d103ceb039b85a1554d6efc7915"
+    },
+    {
+      "file": "banner-gallery-admin.css",
+      "bytes": 1409,
+      "sha256": "991687692717988948baa4ce48e7105f2abc6e9c613ff37a50a1822bcf925869"
+    },
+    {
+      "file": "banner-gallery-admin.mjs",
+      "bytes": 7868,
+      "sha256": "62b6b020531a851aeaa85f11936bc255bd39edee41e0ef787e1792be391aca46"
+    },
+    {
+      "file": "banner-gallery.css",
+      "bytes": 3178,
+      "sha256": "7d23006c490bcd2cb1577709973a086df96608ee7c9560bd8ff0cde0a11e106d"
+    },
+    {
+      "file": "banner-gallery.mjs",
+      "bytes": 2552,
+      "sha256": "834fcde161fa7c7b59dd83887fe9d1dac07b3e8da5c336ec359ae92c8e2a0173"
+    },
+    {
+      "file": "vendor/m31-gallery-editor.css",
+      "bytes": 17487,
+      "sha256": "a3ecd952a57a00377d4f42ca5fb10111b550235544de0e9b33b50917858939c1"
+    },
+    {
+      "file": "vendor/m31-gallery-editor.mjs",
+      "bytes": 707298,
+      "sha256": "322365569582be132ae177694972aa480efb64d9526678bc0b1b07c8f65e6290"
+    }
+  ],
+  "publicPosts": 0,
+  "productionWrites": false
+}
