@@ -22,9 +22,9 @@ try{
  await page.evaluate(({image,grillCorrected})=>{
   const sheet=document.querySelector('[data-addition="saenggalbi-signature"]');if(!sheet)throw Error('Signature sheet missing');
   document.body.replaceChildren(sheet);const photo=sheet.querySelector('.rib-photo img');photo.src='/'+image;photo.alt=grillCorrected?'생갈비 · 실제 사진 기반 AI 불판 보정':'생갈비 · 사장님 제공 실제 사진';
-  const label=grillCorrected?'사진 기반 · AI 불판 보정':image.includes('-enhanced')?'실제 사진 · 선명도 보정':'실제 메뉴 사진';sheet.querySelector('.proof-tag').textContent=label;
+  const label=grillCorrected?'사진 기반 · AI 불판 보정':image.includes('-enhanced')?'실제 사진 · 선명도 보정':'실제 메뉴 사진';sheet.querySelector('.proof-tag')?.remove();
   sheet.querySelector('.page-foot>span:first-child').textContent='MYEONG GA · KOREAN BARBECUE';
-  sheet.querySelector('.page-foot>span:last-child').textContent=label+' · 02';
+  sheet.querySelector('.page-foot>span:last-child').textContent='';
  },{image:ORIGINAL_PHOTOS[1].image,grillCorrected});
  await page.addStyleTag({content:'.rib-photo img{object-fit:contain;object-position:center top}.rib-photo:after{display:none}'+(grillCorrected?'.rib-photo{height:166mm}':'')});
  await page.emulateMedia({media:'print'});await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));});

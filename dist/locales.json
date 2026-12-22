@@ -180,9 +180,9 @@
     "en": "SCROLL TO DISCOVER"
   },
   "실제 음식 참고 사진": {
-    "ko": "메뉴 참고용 연출 이미지",
-    "th": "ภาพจำลองเพื่อประกอบเมนู",
-    "en": "Styled menu illustration"
+    "ko": "메뉴 사진",
+    "en": "Menu photos",
+    "th": "ภาพเมนู"
   },
   "THE MYEONGGA STORY": {
     "ko": "명가의 이야기",
@@ -260,9 +260,9 @@
     "en": "THAI BAHT · ฿"
   },
   "사진은 실제 음식 참고 이미지이며 명가의 상차림과 다를 수 있습니다. 모든 가격은 태국 바트(฿)입니다.": {
-    "ko": "첨부 메뉴 사진을 참고해 생성한 연출 이미지로 실제 상차림과 다를 수 있습니다. 가격은 태국 바트(฿)입니다.",
-    "th": "ภาพสร้างขึ้นโดยอ้างอิงจากเมนู อาหารจริงอาจแตกต่างกัน ราคาเป็นเงินบาท (฿)",
-    "en": "AI-styled images based on the supplied menu photos. Actual presentation may differ. Prices are in Thai baht (฿)."
+    "ko": "모든 가격은 태국 바트(฿)입니다.",
+    "en": "All prices are in Thai baht (฿).",
+    "th": "ราคาทั้งหมดเป็นเงินบาท (฿)"
   },
   "CRAFTED BY FIRE. SHARED WITH HEART.": {
     "ko": "불로 완성하고, 마음으로 나누다",
@@ -375,9 +375,9 @@
     "en": "Table setting"
   },
   "사진을 선택하면 크게 볼 수 있습니다. 실제 음식 참고 사진으로 구성한 갤러리입니다.": {
-    "ko": "사진을 선택하면 크게 볼 수 있습니다. 메뉴 사진을 참고한 연출 이미지입니다.",
-    "th": "เลือกภาพเพื่อดูขนาดใหญ่ เป็นภาพที่สร้างโดยอ้างอิงจากเมนู",
-    "en": "Select a photo to enlarge it. Styled images based on the supplied menu references."
+    "ko": "사진을 선택하면 크게 볼 수 있습니다.",
+    "en": "Select a photo to enlarge it.",
+    "th": "เลือกภาพเพื่อดูขนาดใหญ่"
   },
   "A SEAT FOR YOUR SPECIAL MOMENTS": {
     "ko": "소중한 만남을 위한 자리",
@@ -470,9 +470,9 @@
     "en": "Got it"
   },
   "실제 음식 참고 이미지이며 명가 촬영 사진이 아닙니다. 웹 화면에 맞게 축소·잘라 표시했습니다. 각 사진의 원래 라이선스가 유지됩니다.": {
-    "ko": "제공해 주신 메뉴 사진의 재료·담음새를 참고해 AI로 생성한 메뉴 연출 이미지입니다. 실제 매장 촬영본이 아니며 실제 상차림과 다를 수 있습니다.",
-    "th": "ภาพจำลองเมนูสร้างด้วย AI โดยอ้างอิงวัตถุดิบและการจัดจานจากภาพเมนูที่ให้มา ไม่ใช่ภาพถ่ายที่ร้าน และอาจต่างจากอาหารจริง",
-    "en": "AI-styled menu images based on the ingredients and plating in your supplied menu photos. They are not restaurant photographs; actual presentation may differ."
+    "ko": "",
+    "en": "",
+    "th": ""
   },
   "이전": {
     "ko": "이전",
@@ -485,9 +485,9 @@
     "en": "Next"
   },
   "실제 음식 참고 사진 · 명가의 상차림과 다를 수 있습니다.": {
-    "ko": "메뉴 사진을 참고한 연출 이미지 · 실제 상차림과 다를 수 있습니다.",
-    "th": "ภาพจำลองจากเมนู · อาหารจริงอาจแตกต่างกัน",
-    "en": "Styled menu image · Actual presentation may differ."
+    "ko": "",
+    "en": "",
+    "th": ""
   },
   "본문 바로가기": {
     "ko": "본문 바로가기",

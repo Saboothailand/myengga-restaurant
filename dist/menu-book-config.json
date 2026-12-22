@@ -35,7 +35,7 @@
     },
     {
       "sort_order": 2,
-      "image_url": "/assets/hero-grill-base-20261221/menu-book-page-02.jpg",
+      "image_url": "/assets/menu-label-cleanup-20261222/page-02.jpg",
       "label": {
         "ko": "숯불 위에 담은 명가의 정성",
         "en": "Crafted over charcoal, served with heritage.",
@@ -46,7 +46,7 @@
     },
     {
       "sort_order": 3,
-      "image_url": "/assets/menu-book-20261220-vessels/page-add-03.jpg",
+      "image_url": "/assets/menu-label-cleanup-20261222/page-03.jpg",
       "label": {
         "ko": "명가에서 즐기는 순서",
         "en": "The Myeongga Table",
@@ -68,7 +68,7 @@
     },
     {
       "sort_order": 5,
-      "image_url": "/assets/saenggalbi-grilling-handles-20261222/page-05.jpg",
+      "image_url": "/assets/menu-label-cleanup-20261222/page-05.jpg",
       "label": {
         "ko": "생갈비",
         "en": "Fresh Beef Short Rib",
@@ -123,7 +123,7 @@
     },
     {
       "sort_order": 10,
-      "image_url": "/assets/bulgogi-hq-menu-20261221/page-10.jpg",
+      "image_url": "/assets/menu-label-cleanup-20261222/page-10.jpg",
       "label": {
         "ko": "불고기 한상",
         "en": "Bulgogi Lunch Set",
@@ -134,7 +134,7 @@
     },
     {
       "sort_order": 11,
-      "image_url": "/assets/bulgogi-hq-menu-20261221/page-11.jpg",
+      "image_url": "/assets/menu-label-cleanup-20261222/page-11.jpg",
       "label": {
         "ko": "점심특선",
         "en": "Lunch Specials",
@@ -233,7 +233,7 @@
     },
     {
       "sort_order": 20,
-      "image_url": "/assets/approved-menu-photos-20261222/page-20.jpg",
+      "image_url": "/assets/menu-label-cleanup-20261222/page-20.jpg",
       "label": {
         "ko": "명가의 해물 요리",
         "en": "Seafood Specialties",
@@ -244,7 +244,7 @@
     },
     {
       "sort_order": 21,
-      "image_url": "/assets/menu-book-20261220-vessels/page-add-10.jpg",
+      "image_url": "/assets/menu-label-cleanup-20261222/page-21.jpg",
       "label": {
         "ko": "양념게장",
         "en": "Spicy marinated crab",
@@ -255,7 +255,7 @@
     },
     {
       "sort_order": 22,
-      "image_url": "/assets/approved-menu-photos-20261222/page-22.jpg",
+      "image_url": "/assets/menu-label-cleanup-20261222/page-22.jpg",
       "label": {
         "ko": "간장게장",
         "en": "Soy marinated crab",
@@ -277,7 +277,7 @@
     },
     {
       "sort_order": 24,
-      "image_url": "/assets/menu-book-additions/page-add-08.jpg",
+      "image_url": "/assets/menu-label-cleanup-20261222/page-24.jpg",
       "label": {
         "ko": "화요",
         "en": "Hwayo",
@@ -288,7 +288,7 @@
     },
     {
       "sort_order": 25,
-      "image_url": "/assets/menu-book-additions/page-add-09.jpg",
+      "image_url": "/assets/menu-label-cleanup-20261222/page-25.jpg",
       "label": {
         "ko": "한국의 술",
         "en": "Korean Spirits",

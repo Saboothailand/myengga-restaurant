@@ -1,0 +1,346 @@
+{
+  "sourceCommit": "9b96594",
+  "changes": [
+    {
+      "page": 2,
+      "removedTextOperators": 6,
+      "labels": [
+        {
+          "page": 2,
+          "text": "연출 이미지",
+          "box": {
+            "xMin": 526.253888,
+            "yMin": 799.144815,
+            "xMax": 561.248177,
+            "yMax": 807.003335
+          },
+          "brandFooter": false
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "removedTextOperators": 53,
+      "labels": [
+        {
+          "page": 3,
+          "text": "추가 메뉴 샘플",
+          "box": {
+            "xMin": 512.683576,
+            "yMin": 43.144847,
+            "xMax": 560.693184,
+            "yMax": 51.003367
+          },
+          "brandFooter": false
+        },
+        {
+          "page": 3,
+          "text": "MYEONG GA · ADDITIONAL MENU SAMPLE",
+          "box": {
+            "xMin": 34.007811,
+            "yMin": 799.264402,
+            "xMax": 176.609012,
+            "yMax": 807.013586
+          },
+          "brandFooter": true
+        },
+        {
+          "page": 3,
+          "text": "연출 이미지 · 03",
+          "box": {
+            "xMin": 513.433576,
+            "yMin": 799.144815,
+            "xMax": 561.254296,
+            "yMax": 807.013586
+          },
+          "brandFooter": false
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "removedTextOperators": 23,
+      "labels": [
+        {
+          "page": 5,
+          "text": "AI 연출 이미지",
+          "box": {
+            "xMin": 511.453104,
+            "yMin": 43.144847,
+            "xMax": 560.692391,
+            "yMax": 51.003367
+          },
+          "brandFooter": false
+        },
+        {
+          "page": 5,
+          "text": "AI 연출 이미지 · 02",
+          "box": {
+            "xMin": 504.292951,
+            "yMin": 799.144815,
+            "xMax": 561.246617,
+            "yMax": 807.013586
+          },
+          "brandFooter": false
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "removedTextOperators": 45,
+      "labels": [
+        {
+          "page": 11,
+          "text": "MYEONG GA · ADDITIONAL MENU SAMPLE",
+          "box": {
+            "xMin": 34.007811,
+            "yMin": 799.264402,
+            "xMax": 176.609012,
+            "yMax": 807.013586
+          },
+          "brandFooter": true
+        },
+        {
+          "page": 11,
+          "text": "연출 이미지 · 05",
+          "box": {
+            "xMin": 513.433576,
+            "yMin": 799.144815,
+            "xMax": 561.254296,
+            "yMax": 807.013586
+          },
+          "brandFooter": false
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "removedTextOperators": 45,
+      "labels": [
+        {
+          "page": 20,
+          "text": "MYEONG GA · ADDITIONAL MENU SAMPLE",
+          "box": {
+            "xMin": 34.007811,
+            "yMin": 799.264402,
+            "xMax": 176.609012,
+            "yMax": 807.013586
+          },
+          "brandFooter": true
+        },
+        {
+          "page": 20,
+          "text": "연출 이미지 · 07",
+          "box": {
+            "xMin": 513.433576,
+            "yMin": 799.144815,
+            "xMax": 561.254296,
+            "yMax": 807.013586
+          },
+          "brandFooter": false
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "removedTextOperators": 56,
+      "labels": [
+        {
+          "page": 21,
+          "text": "추가 메뉴 샘플",
+          "box": {
+            "xMin": 512.683576,
+            "yMin": 43.144847,
+            "xMax": 560.693184,
+            "yMax": 51.003367
+          },
+          "brandFooter": false
+        },
+        {
+          "page": 21,
+          "text": "MYEONG GA · ADDITIONAL MENU SAMPLE",
+          "box": {
+            "xMin": 34.007811,
+            "yMin": 799.264402,
+            "xMax": 176.609012,
+            "yMax": 807.013586
+          },
+          "brandFooter": true
+        },
+        {
+          "page": 21,
+          "text": "기존 메뉴 이미지 · 10",
+          "box": {
+            "xMin": 498.386702,
+            "yMin": 799.144815,
+            "xMax": 561.254754,
+            "yMax": 807.013586
+          },
+          "brandFooter": false
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "removedTextOperators": 56,
+      "labels": [
+        {
+          "page": 22,
+          "text": "추가 메뉴 샘플",
+          "box": {
+            "xMin": 512.683576,
+            "yMin": 43.144847,
+            "xMax": 560.693184,
+            "yMax": 51.003367
+          },
+          "brandFooter": false
+        },
+        {
+          "page": 22,
+          "text": "MYEONG GA · ADDITIONAL MENU SAMPLE",
+          "box": {
+            "xMin": 34.007811,
+            "yMin": 799.264402,
+            "xMax": 176.609012,
+            "yMax": 807.013586
+          },
+          "brandFooter": true
+        },
+        {
+          "page": 22,
+          "text": "기존 메뉴 이미지 · 11",
+          "box": {
+            "xMin": 498.644514,
+            "yMin": 799.144815,
+            "xMax": 561.252889,
+            "yMax": 807.013586
+          },
+          "brandFooter": false
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "removedTextOperators": 145,
+      "labels": [
+        {
+          "page": 24,
+          "text": "상표 없는 연출 사진 · 화요 개별 병 사진 준비 중",
+          "box": {
+            "xMin": 290.54296,
+            "yMin": 672.394821,
+            "xMax": 433.226103,
+            "yMax": 680.253341
+          },
+          "brandFooter": false
+        },
+        {
+          "page": 24,
+          "text": "Unlabelled still life · Hwayo bottle photos pending",
+          "box": {
+            "xMin": 290.54296,
+            "yMin": 683.64482,
+            "xMax": 444.193914,
+            "yMax": 691.50334
+          },
+          "brandFooter": false
+        },
+        {
+          "page": 24,
+          "text": "ภาพจัดฉากไม่มีฉลาก · รอภาพขวดฮวาโย",
+          "box": {
+            "xMin": 290.54296,
+            "yMin": 693.811629,
+            "xMax": 408.352713,
+            "yMax": 704.979638
+          },
+          "brandFooter": false
+        },
+        {
+          "page": 24,
+          "text": "MYEONG GA · ADDITIONAL MENU SAMPLE",
+          "box": {
+            "xMin": 34.007811,
+            "yMin": 799.264402,
+            "xMax": 176.609012,
+            "yMax": 807.013586
+          },
+          "brandFooter": true
+        },
+        {
+          "page": 24,
+          "text": "연출 이미지 · 08",
+          "box": {
+            "xMin": 513.433576,
+            "yMin": 799.144815,
+            "xMax": 561.254296,
+            "yMax": 807.013586
+          },
+          "brandFooter": false
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "removedTextOperators": 92,
+      "labels": [
+        {
+          "page": 25,
+          "text": "상표 없는 연출 사진",
+          "box": {
+            "xMin": 290.54296,
+            "yMin": 663.394821,
+            "xMax": 350.028452,
+            "yMax": 671.253341
+          },
+          "brandFooter": false
+        },
+        {
+          "page": 25,
+          "text": "Unlabelled still life",
+          "box": {
+            "xMin": 290.54296,
+            "yMin": 675.394821,
+            "xMax": 346.844063,
+            "yMax": 683.253341
+          },
+          "brandFooter": false
+        },
+        {
+          "page": 25,
+          "text": "ภาพจัดฉากไม่มีฉลาก",
+          "box": {
+            "xMin": 290.54296,
+            "yMin": 685.561629,
+            "xMax": 352.428761,
+            "yMax": 696.729638
+          },
+          "brandFooter": false
+        },
+        {
+          "page": 25,
+          "text": "MYEONG GA · ADDITIONAL MENU SAMPLE",
+          "box": {
+            "xMin": 34.007811,
+            "yMin": 799.264402,
+            "xMax": 176.609012,
+            "yMax": 807.013586
+          },
+          "brandFooter": true
+        },
+        {
+          "page": 25,
+          "text": "연출 이미지 · 09",
+          "box": {
+            "xMin": 513.433576,
+            "yMin": 799.144815,
+            "xMax": 561.254296,
+            "yMax": 807.013586
+          },
+          "brandFooter": false
+        }
+      ]
+    }
+  ],
+  "bakedArtworkFooterPage": 10
+}
