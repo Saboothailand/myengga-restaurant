@@ -1,5 +1,5 @@
 {
-  "version": "20261222-yangnyeom-owner",
+  "version": "20261222-lunch-galbitang",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "30721259cc15dfdf8f6f263002cbc5bfb1e25dbd3b21eba995c4f4aef617057e",
-  "bytes": 25691807,
+  "pdfSha256": "9ed1db7c6f6edbbb3fff1ca38e581b0acd235f25921ad6e3ce43083b80139dfb",
+  "bytes": 25523251,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -149,7 +149,7 @@
         "number": 11,
         "id": "lunch-menu-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-label-cleanup-20261222/page-11.jpg",
+        "image": "/assets/menu-book-20261222-lunch-galbitang/page-11.jpg",
         "label": {
           "ko": "점심특선",
           "en": "Lunch Specials",
@@ -363,7 +363,7 @@
           "en": "Lunch Specials",
           "th": "เมนูพิเศษมื้อกลางวัน"
         },
-        "image": "/assets/menu-label-cleanup-20261222/page-11.jpg"
+        "image": "/assets/menu-book-20261222-lunch-galbitang/page-11.jpg"
       },
       {
         "number": 12,
@@ -2005,5 +2005,28 @@
     "generativeEdits": false,
     "previewSha256": "64ff292c2f2c47a3e3433d346d6017f0c34b663c9a2528fac947ae6bb3a1d0a2",
     "preview": "/assets/menu-book-20261222-yangnyeom-owner/page-21.jpg"
+  },
+  "lunchGalbitangPhotoEdition": {
+    "baseCommit": "32c7b01",
+    "changedPages": [
+      11
+    ],
+    "unchangedPages": 25,
+    "sourcePdfSha256": "30721259cc15dfdf8f6f263002cbc5bfb1e25dbd3b21eba995c4f4aef617057e",
+    "pdfSha256": "9ed1db7c6f6edbbb3fff1ca38e581b0acd235f25921ad6e3ce43083b80139dfb",
+    "pdfBytes": 25523251,
+    "photoSha256": "a538e28c010d7ec936296ac97853763f213a1175a4841b088f2928e5b6fbef51",
+    "originalSha256": "2e7ab58e834b31383a2d8cc9113cdf95f008bb4019b14212f7c9cb923323d03f",
+    "menuNamesPricesAndTextUnchanged": true,
+    "photoGeometry": {
+      "width": 1024,
+      "height": 3214,
+      "stretched": false
+    },
+    "generatedBackdrop": true,
+    "foodReference": "soup-31-nolid-20261204.jpg",
+    "generativeEdits": true,
+    "previewSha256": "3695406aeaef9dd28ea0c606fb58095145fe4c197e5b3c3c21b02161aff2afdc",
+    "preview": "/assets/menu-book-20261222-lunch-galbitang/page-11.jpg"
   }
 }

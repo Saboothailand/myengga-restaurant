@@ -1,0 +1,21 @@
+{
+  "baseCommit": "32c7b01",
+  "changedPages": [
+    11
+  ],
+  "unchangedPages": 25,
+  "sourcePdfSha256": "30721259cc15dfdf8f6f263002cbc5bfb1e25dbd3b21eba995c4f4aef617057e",
+  "pdfSha256": "9ed1db7c6f6edbbb3fff1ca38e581b0acd235f25921ad6e3ce43083b80139dfb",
+  "pdfBytes": 25523251,
+  "photoSha256": "a538e28c010d7ec936296ac97853763f213a1175a4841b088f2928e5b6fbef51",
+  "originalSha256": "2e7ab58e834b31383a2d8cc9113cdf95f008bb4019b14212f7c9cb923323d03f",
+  "menuNamesPricesAndTextUnchanged": true,
+  "photoGeometry": {
+    "width": 1024,
+    "height": 3214,
+    "stretched": false
+  },
+  "generatedBackdrop": true,
+  "foodReference": "soup-31-nolid-20261204.jpg",
+  "generativeEdits": true
+}
