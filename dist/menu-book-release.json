@@ -1,5 +1,5 @@
 {
-  "version": "20261222-saenggalbi-owner-original",
+  "version": "20261222-saenggalbi-grilling-poster",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "6291f7f218a0708d864242e8e62b2091139e5e0479150e138ada357243db3786",
-  "bytes": 25582228,
+  "pdfSha256": "844462be4c15da9deb74005a194520e82ff579c8d02d561e7fa585ddc09a8cbc",
+  "bytes": 25537819,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -127,7 +127,7 @@
         "number": 5,
         "id": "saenggalbi-signature",
         "layout": "A",
-        "image": "/assets/saenggalbi-original-20261222/page-05.jpg",
+        "image": "/assets/saenggalbi-grilling-poster-20261222/page-05.jpg",
         "label": {
           "ko": "생갈비",
           "en": "Fresh Beef Short Rib",
@@ -303,7 +303,7 @@
           "en": "Fresh Beef Short Rib",
           "th": "ซี่โครงเนื้อไม่หมัก"
         },
-        "image": "/assets/saenggalbi-original-20261222/page-05.jpg"
+        "image": "/assets/saenggalbi-grilling-poster-20261222/page-05.jpg"
       },
       {
         "number": 6,
@@ -1713,6 +1713,24 @@
         "page": 6,
         "image": "/assets/saenggalbi-original-20261222/page-06.jpg",
         "sha256": "ed9d4d3dc85d0f7ff60e1ea0150ffc6d984431c2e5bdd65283e62061b4448d2c"
+      }
+    ]
+  },
+  "saenggalbiGrillingPosterEdition": {
+    "baseCommit": "73e4c19",
+    "pages": [
+      5
+    ],
+    "unchangedPages": 25,
+    "menuAndWebsitePhotosUnchanged": true,
+    "page6OriginalPhotoRetained": true,
+    "aiStagedPhoto": true,
+    "photo": "/assets/saenggalbi-grilling-poster-20261222/grilling-scene.jpg",
+    "previews": [
+      {
+        "page": 5,
+        "image": "/assets/saenggalbi-grilling-poster-20261222/page-05.jpg",
+        "sha256": "006d6784a2003b0703398c46d74f45bd8bd4783e41f076d9fcf06b10667873c6"
       }
     ]
   }
