@@ -1,0 +1,29 @@
+{
+  "baseCommit": "dd1ba3c",
+  "changedPages": [
+    21
+  ],
+  "unchangedPages": 25,
+  "sourcePdfSha256": "195a239cbb4424acd0e57d3ecb35da25b3d421c51654902b06bd6a423d7854a5",
+  "pdfSha256": "30721259cc15dfdf8f6f263002cbc5bfb1e25dbd3b21eba995c4f4aef617057e",
+  "pdfBytes": 25691807,
+  "photoSha256": "eeadf1f4231364180aafb4531ecd28e7ad3bcbbaffccd6018e56b46580b96f8c",
+  "originalSha256": "62780bc96e45057c1e46ca6fbbbd035b6f00fb20306889bbe554dc6c7e9b232f",
+  "menuNamesPricesAndTextUnchanged": true,
+  "photoGeometry": {
+    "width": 1536,
+    "height": 1300,
+    "stretched": false
+  },
+  "adobeCrop": {
+    "source": [
+      2880,
+      3840
+    ],
+    "x": 0,
+    "y": 739,
+    "width": 2880,
+    "height": 2438
+  },
+  "generativeEdits": false
+}
