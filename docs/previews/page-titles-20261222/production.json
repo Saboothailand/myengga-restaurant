@@ -1,0 +1,135 @@
+{
+  "base": "https://myeong-ga.com",
+  "source": "560f395",
+  "metadata": [
+    {
+      "path": "/ko",
+      "title": "명가 | 방콕 코리아타운 숯불구이·한식당"
+    },
+    {
+      "path": "/ko/menu",
+      "title": "메뉴·가격 | 명가 방콕 한식당"
+    },
+    {
+      "path": "/ko/magazine",
+      "title": "이야기·소식 | 명가 방콕 한식당"
+    },
+    {
+      "path": "/ko/menu-book",
+      "title": "메뉴북 | 명가 방콕 한식당"
+    },
+    {
+      "path": "/ko/banner-gallery",
+      "title": "메뉴·홍보 갤러리 | 명가 방콕 한식당"
+    },
+    {
+      "path": "/ko/contact",
+      "title": "위치·예약 안내 | 명가 방콕 한식당"
+    },
+    {
+      "path": "/ko/privacy",
+      "title": "개인정보·쿠키 정책 | 명가 방콕 한식당"
+    },
+    {
+      "path": "/ko/terms",
+      "title": "사이트·예약 이용 안내 | 명가 방콕 한식당"
+    },
+    {
+      "path": "/en",
+      "title": "Myeongga | Korean BBQ Restaurant in Bangkok Koreatown"
+    },
+    {
+      "path": "/en/menu",
+      "title": "Menu &amp; Prices | Myeongga Korean Restaurant in Bangkok"
+    },
+    {
+      "path": "/en/magazine",
+      "title": "Stories &amp; News | Myeongga Korean Restaurant in Bangkok"
+    },
+    {
+      "path": "/en/menu-book",
+      "title": "Menu Book | Myeongga Korean Restaurant in Bangkok"
+    },
+    {
+      "path": "/en/banner-gallery",
+      "title": "Menu &amp; Promotional Gallery | Myeongga Korean Restaurant in Bangkok"
+    },
+    {
+      "path": "/en/contact",
+      "title": "Location &amp; Reservations | Myeongga Korean Restaurant in Bangkok"
+    },
+    {
+      "path": "/en/privacy",
+      "title": "Privacy &amp; Cookies | Myeongga Korean Restaurant in Bangkok"
+    },
+    {
+      "path": "/en/terms",
+      "title": "Website &amp; Reservation Terms | Myeongga Korean Restaurant in Bangkok"
+    },
+    {
+      "path": "/th",
+      "title": "มยองกา | ร้านอาหารเกาหลีและปิ้งย่าง โคเรียนทาวน์ กรุงเทพฯ"
+    },
+    {
+      "path": "/th/menu",
+      "title": "เมนูและราคา | มยองกา ร้านอาหารเกาหลี กรุงเทพฯ"
+    },
+    {
+      "path": "/th/magazine",
+      "title": "เรื่องราวและข่าวสาร | มยองกา ร้านอาหารเกาหลี กรุงเทพฯ"
+    },
+    {
+      "path": "/th/menu-book",
+      "title": "หนังสือเมนู | มยองกา ร้านอาหารเกาหลี กรุงเทพฯ"
+    },
+    {
+      "path": "/th/banner-gallery",
+      "title": "แกลเลอรีเมนูและสื่อประชาสัมพันธ์ | มยองกา ร้านอาหารเกาหลี กรุงเทพฯ"
+    },
+    {
+      "path": "/th/contact",
+      "title": "ที่ตั้งและการจอง | มยองกา ร้านอาหารเกาหลี กรุงเทพฯ"
+    },
+    {
+      "path": "/th/privacy",
+      "title": "ความเป็นส่วนตัวและคุกกี้ | มยองกา ร้านอาหารเกาหลี กรุงเทพฯ"
+    },
+    {
+      "path": "/th/terms",
+      "title": "เงื่อนไขเว็บไซต์และการจอง | มยองกา ร้านอาหารเกาหลี กรุงเทพฯ"
+    }
+  ],
+  "browser": [
+    {
+      "path": "/ko",
+      "title": "명가 | 방콕 코리아타운 숯불구이·한식당",
+      "heading": "반가운 만남,\n정성으로 이어온 명가."
+    },
+    {
+      "path": "/ko/banner-gallery",
+      "title": "메뉴·홍보 갤러리 | 명가 방콕 한식당",
+      "heading": "명가 메뉴·홍보 갤러리"
+    },
+    {
+      "path": "/en",
+      "title": "Myeongga | Korean BBQ Restaurant in Bangkok Koreatown",
+      "heading": "A warm welcome.\nA table prepared with care."
+    },
+    {
+      "path": "/en/banner-gallery",
+      "title": "Menu & Promotional Gallery | Myeongga Korean Restaurant in Bangkok",
+      "heading": "Myeongga Menu & Promotional Gallery"
+    },
+    {
+      "path": "/th",
+      "title": "มยองกา | ร้านอาหารเกาหลีและปิ้งย่าง โคเรียนทาวน์ กรุงเทพฯ",
+      "heading": "มยองกา ร้านอาหารเกาหลี\nโคเรียนทาวน์ สุขุมวิท 12"
+    },
+    {
+      "path": "/th/banner-gallery",
+      "title": "แกลเลอรีเมนูและสื่อประชาสัมพันธ์ | มยองกา ร้านอาหารเกาหลี กรุงเทพฯ",
+      "heading": "แกลเลอรีเมนูและสื่อประชาสัมพันธ์มยองกา"
+    }
+  ],
+  "operationalWrites": false
+}
