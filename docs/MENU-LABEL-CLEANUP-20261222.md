@@ -9,3 +9,7 @@ Owner requested removal of “AI 연출 이미지” and similar wording everywh
 - Historical design/provenance records remain accurate. Operational server/config/migrations unchanged. No forms submitted.
 
 Validation: text-position audit, image/fingerprint preservation assertions, all6 changed builders syntax validation, language JS syntax, local3 languages ×2 widths browser check6 cases and Worker dry run passed. Source9b96594; selected final PDF and page paths are in design/menu-label-cleanup-20261222/verification.json.
+
+## Production verification
+
+Source173c79d deployed to existing Workerf995961c-eddc-404b-9771-78a7f228ac02. Production KO/EN/TH ×390/1400 home/menu/book checks passed six cases; no page errors or matching production-label wording in visible website text. Fifteen deployed files byte-match including PDF25,627,212bytes SHA-2560960bdbd0079bdf3d5a8e0e7dcc207d9a478e6ad306d94867f35298f5e2bb4cb, all10 new menu page images, dictionaries and both public print templates. Online27 pages retained. Evidence: docs/previews/menu-label-cleanup-20261222/{local-ui,production-ui,production-files}.json. No operational forms submitted.

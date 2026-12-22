@@ -1,0 +1,84 @@
+{
+  "sourceCommit": "173c79d",
+  "workerVersion": "f995961c-eddc-404b-9771-78a7f228ac02",
+  "rows": [
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "sha256": "0960bdbd0079bdf3d5a8e0e7dcc207d9a478e6ad306d94867f35298f5e2bb4cb",
+      "bytes": 25627212
+    },
+    {
+      "file": "dist/i18n.js",
+      "sha256": "3bc77c10061022315fc93f637dfee84c9768d943a6b131f17c8848fb6c60419d",
+      "bytes": 70433
+    },
+    {
+      "file": "dist/locales.json",
+      "sha256": "c46cf6e4f7e13f82be634774387ba5228c2abd30f1454440ddd952ae070c2cb9",
+      "bytes": 77591
+    },
+    {
+      "file": "dist/menu-additions-sample.html",
+      "sha256": "b20e7df773c1c1b199feda59db66aa591fa50de2753a2c7130d94d0e75ec6276",
+      "bytes": 26251
+    },
+    {
+      "file": "dist/menu-vessels-sample.html",
+      "sha256": "28c0ad02ec816a6d249fc3afa8f47bba0c574dd7002e9f0ee3cb9bfa13cfd571",
+      "bytes": 26481
+    },
+    {
+      "file": "dist/assets/menu-label-cleanup-20261222/page-02.jpg",
+      "sha256": "26f7081ec04bd9d9a728c6f9b29b4e29c4e0499fc047604d6b536e19827096e5",
+      "bytes": 611044
+    },
+    {
+      "file": "dist/assets/menu-label-cleanup-20261222/page-03.jpg",
+      "sha256": "9e0ca5cc72674c0ed956b864e75d2b231541dd97e20749f797f70f78dc0b1b8e",
+      "bytes": 745914
+    },
+    {
+      "file": "dist/assets/menu-label-cleanup-20261222/page-05.jpg",
+      "sha256": "dbdcf520e116b92693fd73dff421af78432d1f37d2bc8959dace4d8998addcf0",
+      "bytes": 662458
+    },
+    {
+      "file": "dist/assets/menu-label-cleanup-20261222/page-10.jpg",
+      "sha256": "c66193deecc3ac33ff69fba6bf40528232c44da72f96201321f050399c2f8cfc",
+      "bytes": 1944256
+    },
+    {
+      "file": "dist/assets/menu-label-cleanup-20261222/page-11.jpg",
+      "sha256": "5052326ce877f10d6cebba5d5db57288b7d98d8f0b60782484d0f7ec1b48737c",
+      "bytes": 604872
+    },
+    {
+      "file": "dist/assets/menu-label-cleanup-20261222/page-20.jpg",
+      "sha256": "f361e9d4d8fac98a342bd17e51216207156a6f79d6e68fc52d84acb2a84e6792",
+      "bytes": 611521
+    },
+    {
+      "file": "dist/assets/menu-label-cleanup-20261222/page-21.jpg",
+      "sha256": "76d41b903bcc31049d1e31ec34830023df1d31c8b4a2d4f2662f7e3b479b2af6",
+      "bytes": 782156
+    },
+    {
+      "file": "dist/assets/menu-label-cleanup-20261222/page-22.jpg",
+      "sha256": "c9e3014be3d0cd3760160bb17a469685dfbb5ae203e39a0546ad9c2efb7e25c5",
+      "bytes": 645800
+    },
+    {
+      "file": "dist/assets/menu-label-cleanup-20261222/page-24.jpg",
+      "sha256": "ec1eacba641a93a8546c6589eca6828fe4d2e81e59cec079140b0e5d9ff86aef",
+      "bytes": 440009
+    },
+    {
+      "file": "dist/assets/menu-label-cleanup-20261222/page-25.jpg",
+      "sha256": "30a9348cd90237b9f7d91ace00f57c60abc48c62dff6069b3d65aeb126855a2e",
+      "bytes": 385061
+    }
+  ],
+  "pdfSha256": "0960bdbd0079bdf3d5a8e0e7dcc207d9a478e6ad306d94867f35298f5e2bb4cb",
+  "allPhotographsUnchanged": true,
+  "menuFieldsUnchanged": true
+}
