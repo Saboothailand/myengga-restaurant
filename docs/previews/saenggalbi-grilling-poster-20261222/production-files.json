@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "fcc87b9",
+  "workerVersion": "92641adf-df31-489c-bd70-6b0ef1a9c74e",
+  "rows": [
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "sha256": "844462be4c15da9deb74005a194520e82ff579c8d02d561e7fa585ddc09a8cbc",
+      "bytes": 25537819
+    },
+    {
+      "file": "dist/assets/saenggalbi-grilling-poster-20261222/page-05.jpg",
+      "sha256": "006d6784a2003b0703398c46d74f45bd8bd4783e41f076d9fcf06b10667873c6",
+      "bytes": 696029
+    },
+    {
+      "file": "dist/assets/saenggalbi-grilling-poster-20261222/grilling-scene.jpg",
+      "sha256": "c3e5d56bf769dafb6ed8e1fb367d67d609d61591f8df8562f665b762c8da71e5",
+      "bytes": 347308
+    },
+    {
+      "file": "dist/assets/saenggalbi-original-20261222/page-06.jpg",
+      "sha256": "ed9d4d3dc85d0f7ff60e1ea0150ffc6d984431c2e5bdd65283e62061b4448d2c",
+      "bytes": 719210
+    },
+    {
+      "file": "dist/assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.jpg",
+      "sha256": "136b0e3f3ea28cf773f78d37aaffc7c98b181c7607ca743202ae2faef0ec1161",
+      "bytes": 124184
+    },
+    {
+      "file": "dist/assets/saenggalbi-v2.jpg",
+      "sha256": "136b0e3f3ea28cf773f78d37aaffc7c98b181c7607ca743202ae2faef0ec1161",
+      "bytes": 124184
+    }
+  ],
+  "pdfSha256": "844462be4c15da9deb74005a194520e82ff579c8d02d561e7fa585ddc09a8cbc",
+  "page5Only": true,
+  "originalMenuPhotoRetained": true
+}

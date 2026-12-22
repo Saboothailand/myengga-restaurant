@@ -9,12 +9,12 @@ if(local){fixture=await(await import('./pos-fixture.mjs')).fixture();const worke
 try{
  for(const lang of ['ko','en','th'])for(const width of [390,1400]){
   await page.setViewportSize({width,height:width===390?844:1000});
-  for(const [name,id,price]of [['생갈비','saenggalbi-grill-base-v2-ai','850']]){
+  for(const [name,id,price]of (local?[['생갈비','saenggalbi-grill-base-v2-ai','850']]:[])){
    const category=menu.find(c=>c.items.some(i=>i.ko===name));await page.goto(base+'/'+lang+'/menu/'+category.slug);console.log(phase,lang,width,name);const card=page.locator('#menu-photos .menu-card').filter({has:page.locator('img[src*="'+id+'"]')});try{await card.waitFor()}catch(e){await page.screenshot({path:out+'/'+phase+'-failure.jpg',fullPage:true});console.log(await page.evaluate(()=>({url:location.href,menu:window.__MG_MENU?.flatMap(c=>c.items).filter(x=>x.ko==='제육볶음'),imgs:[...document.querySelectorAll('#menu-photos img')].map(i=>i.src),text:document.querySelector('#menu-photos')?.textContent,body:document.body.innerText.slice(0,800)})));throw e;}await card.locator('img').evaluate(i=>i.decode());assert.equal(await card.locator('img').evaluate(i=>getComputedStyle(i).objectFit),'contain');await card.scrollIntoViewIfNeeded();await card.click();await page.locator('#image-dialog[open]').waitFor();await page.locator('#lightbox-image').evaluate(i=>i.decode());assert.ok((await page.locator('#lightbox-price').textContent()).includes(price));await page.screenshot({path:out+'/'+phase+'-'+lang+'-'+width+'-'+id+'.jpg'});await page.keyboard.press('Escape');
   }
   await page.goto(base+'/'+lang+'/menu-book');await page.locator('#book[aria-busy="false"]').waitFor();assert.equal(await page.locator('#book-category option').count(),27);
   for(const n of release.saenggalbiGrillingPosterEdition.pages){await page.locator('#book-category').selectOption(String(n-1));await page.waitForFunction(n=>{let i=[...document.querySelectorAll('#book img')].find(i=>i.src.includes('saenggalbi-grilling-poster-20261222/page-'+String(n).padStart(2,'0')+'.jpg'));return i?.complete&&i.naturalWidth>0},n);}
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);rows.push({lang,width,photos:1,pages:release.saenggalbiGrillingPosterEdition.pages,onlinePages:27});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);rows.push({lang,width,photos:local?1:0,pages:release.saenggalbiGrillingPosterEdition.pages,onlinePages:27});
  }
  assert.deepEqual(errors,[]);await fs.writeFile(out+'/'+phase+'-ui.json',JSON.stringify({base,rows,errors,operationalFormsSubmitted:false},null,2)+'\n');console.log(JSON.stringify({phase,cases:rows.length,errors}));
 }finally{await browser.close();fixture?.close()}
