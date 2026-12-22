@@ -1,0 +1,43 @@
+{
+  "changedPages": [
+    9
+  ],
+  "unchangedPages": 25,
+  "sourcePdfSha256": "0960bdbd0079bdf3d5a8e0e7dcc207d9a478e6ad306d94867f35298f5e2bb4cb",
+  "pdfSha256": "195a239cbb4424acd0e57d3ecb35da25b3d421c51654902b06bd6a423d7854a5",
+  "pdfBytes": 25803197,
+  "photoSha256": "c760bbbe5a5ff86c959fa503c393f4b22964e923e79153dba4da416431116b33",
+  "originalSha256": "02c051ecedda7cee573f0ab7760ac5f26c4f24d4b2dbf043ee75666b965afeb6",
+  "adobePNGHash": "53f2693492adc5740d8a591aed5c7190e3665dc4d5319ebec767020b17336512",
+  "photoSize": [
+    960,
+    1280
+  ],
+  "websitePhotoFullyContained": true,
+  "menuPhotoCrop": {
+    "x": 0,
+    "y": 503,
+    "width": 960,
+    "height": 530,
+    "sourceWidth": 960,
+    "sourceHeight": 1280
+  },
+  "menuPhotoSha256": "efffd570f88c583a36611b0e94f27fa8fab80010e1b38e12074e888b06d0c87c",
+  "menuNumber": 22,
+  "menuName": "아롱사태 수육",
+  "priceTHB": 430,
+  "menuDataUnchanged": true,
+  "edits": [
+    "Adobe Auto Tone",
+    "Adobe Lightroom Sharpening - Medium",
+    "Adobe resize-only JPEG export at original 960×1280",
+    "Adobe menu-layout crop: x=0,y=503,w=960,h=530"
+  ],
+  "generativeEdits": false,
+  "preview": {
+    "page": 9,
+    "image": "/assets/arong-suyuk-adobe-20261222/page-09.jpg",
+    "sha256": "9680ed97b9bd20955826afb493cdc7f7e22744edcc479d6d24ce5c64ca70cbc3",
+    "renderer": "Adobe Acrobat PDF to JPEG"
+  }
+}
