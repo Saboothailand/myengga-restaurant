@@ -1,0 +1,9 @@
+{
+  "base": "http://127.0.0.1:8148",
+  "errors": [],
+  "adminUploadAndPublishTested": true,
+  "originalRatioAndDownloadVerified": true,
+  "pagination20Verified": true,
+  "nativeShareMocked": true,
+  "productionWrites": false
+}

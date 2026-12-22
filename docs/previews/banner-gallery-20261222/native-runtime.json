@@ -1,0 +1,9 @@
+{
+  "runtime": "Cloudflare workerd local",
+  "upload": true,
+  "save": true,
+  "styledHTMLSanitized": true,
+  "publicList": true,
+  "publicDetail": true,
+  "productionWrites": false
+}

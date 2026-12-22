@@ -10,7 +10,8 @@
     "deploy:check": "node scripts/wrangler.mjs deploy --dry-run --config wrangler.json",
     "deploy": "node scripts/wrangler.mjs deploy --config wrangler.json",
     "cloudflare:login": "node scripts/wrangler.mjs login",
-    "build:recipe-pdf": "node scripts/build-recipe-pdf.mjs"
+    "build:recipe-pdf": "node scripts/build-recipe-pdf.mjs",
+    "build:gallery-editor": "node scripts/build-gallery-editor.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

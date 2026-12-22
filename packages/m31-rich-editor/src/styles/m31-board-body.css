@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&family=Noto+Sans+KR:wght@400;600&family=Noto+Sans+Thai:wght@400;600&family=Playfair+Display:wght@400;600&family=Sarabun:wght@400;600&display=swap');
+
+.m31-board-body {
+  font-family: 'DM Sans', 'Noto Sans KR', 'Noto Sans Thai', Sarabun, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: inherit;
+  word-wrap: break-word;
+}
+
+.m31-board-body h1,
+.m31-board-body h2,
+.m31-board-body h3,
+.m31-board-body h4,
+.m31-board-body h5,
+.m31-board-body h6 {
+  font-family: 'Playfair Display', 'Noto Sans KR', Georgia, serif;
+  line-height: 1.25;
+  margin: 1.25em 0 0.5em;
+  font-weight: 600;
+}
+
+.m31-board-body h1 { font-size: 1.75rem; }
+.m31-board-body h2 { font-size: 1.5rem; }
+.m31-board-body h3 { font-size: 1.25rem; }
+.m31-board-body h4 { font-size: 1.1rem; }
+.m31-board-body h5 { font-size: 1rem; }
+.m31-board-body h6 { font-size: 0.95rem; }
+
+.m31-board-body p {
+  margin: 0 0 0.85em;
+}
+
+/* Enter twice in M31RichEditor → empty <p> or <p><br></p>; margin-collapse hides gap without min-height. */
+.m31-board-body p:empty,
+.m31-board-body p:has(> br:only-child),
+.m31-board-body p:has(> br.m31-br:only-child),
+.m31-board-body p:has(> br.lh-br:only-child) {
+  min-height: 0.85em;
+}
+
+/* Shift+Enter soft breaks — match Loopahaven banner copy spacing on all board/rich bodies. */
+.m31-board-body br.m31-br,
+.m31-board-body br.lh-br {
+  display: block;
+  margin-top: 0.65em;
+}
+
+.m31-board-body ul,
+.m31-board-body ol {
+  margin: 0 0 0.85em 1.25em;
+  padding: 0;
+}
+
+.m31-board-body li {
+  margin: 0.25em 0;
+}
+
+.m31-board-body blockquote {
+  margin: 0.85em 0;
+  padding: 0.5em 1em;
+  border-left: 3px solid rgba(0, 0, 0, 0.15);
+  opacity: 0.95;
+}
+
+.m31-board-body table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 0.85em 0;
+  font-size: 0.95em;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.m31-board-body th,
+.m31-board-body td {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 6px 10px;
+  vertical-align: top;
+}
+
+.m31-board-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Product / board rich HTML — Word-style image blocks (editor + storefront) */
+.m31-board-body .image-wrapper {
+  position: relative;
+  display: block;
+  max-width: var(--img-max, 100%);
+  margin: 0.85em 0;
+  page-break-inside: avoid;
+}
+
+.m31-board-body .image-wrapper[data-width-percent='25'],
+.m31-board-body .image-wrapper:has(> img[data-width-percent='25']) {
+  width: 25%;
+  max-width: 25%;
+}
+
+.m31-board-body .image-wrapper[data-width-percent='50'],
+.m31-board-body .image-wrapper:has(> img[data-width-percent='50']) {
+  width: 50%;
+  max-width: 50%;
+}
+
+.m31-board-body .image-wrapper[data-width-percent='75'],
+.m31-board-body .image-wrapper:has(> img[data-width-percent='75']) {
+  width: 75%;
+  max-width: 75%;
+}
+
+.m31-board-body .image-wrapper[data-width-percent='100'],
+.m31-board-body .image-wrapper:has(> img[data-width-percent='100']) {
+  width: 100%;
+  max-width: 100%;
+}
+
+.m31-board-body .image-wrapper[data-align='left'] {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.m31-board-body .image-wrapper[data-align='center'] {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.m31-board-body .image-wrapper[data-align='right'] {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.m31-board-body .image-wrapper[data-layout='wrap-left'] {
+  float: left;
+  clear: left;
+  margin: 0.35em 1em 0.65em 0;
+  width: auto;
+  max-width: var(--img-max, 50%);
+}
+
+.m31-board-body .image-wrapper[data-layout='wrap-right'] {
+  float: right;
+  clear: right;
+  margin: 0.35em 0 0.65em 1em;
+  width: auto;
+  max-width: var(--img-max, 50%);
+}
+
+.m31-board-body .image-wrapper[data-layout='break-text'] {
+  clear: both;
+}
+
+.m31-board-body .image-wrapper img,
+.m31-board-body .image-wrapper .resizable-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 4px;
+}
+
+.m31-board-body .image-wrapper::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.m31-board-body img[style*='float: left'],
+.m31-board-body img[style*='float:left'] {
+  margin: 0 1em 0.5em 0;
+}
+
+.m31-board-body img[style*='float: right'],
+.m31-board-body img[style*='float:right'] {
+  margin: 0 0 0.5em 1em;
+}
+
+.m31-board-body iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+.m31-board-body .m31-video-responsive {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 1rem 0;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.m31-board-body .m31-video-responsive iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.m31-board-body a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.m31-board-lang-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.m31-board-lang-tabs button {
+  font-size: 12px;
+  font-weight: 650;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--m31-admin-row-line, #e2e8f0);
+  background: var(--m31-admin-surface, #fff);
+  cursor: pointer;
+}
+
+.m31-board-lang-tabs button.is-active {
+  border-color: var(--m31-admin-accent, #2563eb);
+  color: var(--m31-admin-accent, #2563eb);
+}
+
+.m31-board-tinymce-wrap {
+  width: 100%;
+  min-height: 320px;
+}
+
+.m31-hybrid-rich-editor__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.m31-hybrid-rich-editor__switch {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--m31-admin-accent, #2563eb);
+  background: var(--m31-admin-surface, #fff);
+  color: var(--m31-admin-accent, #2563eb);
+  cursor: pointer;
+}
+
+.m31-hybrid-rich-editor__switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.m31-hybrid-rich-editor__hint {
+  font-size: 0.8125rem;
+  color: var(--m31-admin-muted, #64748b);
+  margin: 0 0 0.5rem;
+}
+
+.m31-hybrid-rich-editor__preview {
+  border: 1px solid var(--m31-admin-row-line, #e2e8f0);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 0.75rem;
+  max-height: 360px;
+  overflow: auto;
+}
