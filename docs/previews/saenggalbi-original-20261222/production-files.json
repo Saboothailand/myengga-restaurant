@@ -1,0 +1,44 @@
+{
+  "sourceCommit": "836e288",
+  "workerVersion": "b349c9b0-3e64-49bb-bc63-e27636848d36",
+  "rows": [
+    {
+      "file": "dist/assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.jpg",
+      "sha256": "136b0e3f3ea28cf773f78d37aaffc7c98b181c7607ca743202ae2faef0ec1161",
+      "bytes": 124184
+    },
+    {
+      "file": "dist/assets/saenggalbi-v2.jpg",
+      "sha256": "136b0e3f3ea28cf773f78d37aaffc7c98b181c7607ca743202ae2faef0ec1161",
+      "bytes": 124184
+    },
+    {
+      "file": "dist/assets/menu-originals-20261220/saenggalbi-grill-base-v2-ai.thumb.webp",
+      "sha256": "e0f3d219888aad4c1cf8f4eb9ef3b25b5320cc58ae145e12d885be0b6cb667ea",
+      "bytes": 67164
+    },
+    {
+      "file": "dist/assets/saenggalbi-v2.thumb.webp",
+      "sha256": "e0f3d219888aad4c1cf8f4eb9ef3b25b5320cc58ae145e12d885be0b6cb667ea",
+      "bytes": 67164
+    },
+    {
+      "file": "dist/downloads/Myeongga_Menu_15Pages.pdf",
+      "sha256": "6291f7f218a0708d864242e8e62b2091139e5e0479150e138ada357243db3786",
+      "bytes": 25582228
+    },
+    {
+      "file": "dist/assets/saenggalbi-original-20261222/page-05.jpg",
+      "sha256": "2dccef114c714a9e0d583246941baf17dc2d9cb1d70b45563705ae90d8bf2836",
+      "bytes": 587811
+    },
+    {
+      "file": "dist/assets/saenggalbi-original-20261222/page-06.jpg",
+      "sha256": "ed9d4d3dc85d0f7ff60e1ea0150ffc6d984431c2e5bdd65283e62061b4448d2c",
+      "bytes": 719210
+    }
+  ],
+  "sourcePhotoByteExact": true,
+  "pdfSha256": "6291f7f218a0708d864242e8e62b2091139e5e0479150e138ada357243db3786",
+  "operationalDataModified": false
+}

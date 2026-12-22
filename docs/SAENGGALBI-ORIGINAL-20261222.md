@@ -10,3 +10,7 @@ Owner supplied the selected black rectangular plate photograph again and request
 - No other grilling story pages modified; the explicit saenggalbi image no longer shows a different grill or cut from the selected plate photograph.
 
 Script verifies source PDF hash,24 unchanged pages, menu JSON equality,850 price, three crowns and Cloudflare25MiB limit. Preview metadata and PDF SHA are in design/saenggalbi-original-20261222/verification.json. Prior approved photo browser validation is separate from this correction's evidence.
+
+## Published verification
+
+Source836e288 deployed to existing Worker, version b349c9b0-3e64-49bb-bc63-e27636848d36. Local and production KO/EN/TH ×390/1400 browser cases all passed. Seven production assets byte-match; website photo aliases exactly equal the attached original. PDF25,582,228bytes SHA-2566291f7f218a0708d864242e8e62b2091139e5e0479150e138ada357243db3786. Online27 pages retained. Evidence: docs/previews/saenggalbi-original-20261222/{local-ui,production-ui,production-files}.json. No forms or operational records written.
