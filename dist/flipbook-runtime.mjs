@@ -77,7 +77,7 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
    const frame=document.createElement('iframe');frame.className='book-reservation-frame pb-page-overlay-hit';
    frame.title=({ko:'방문 예약하기',th:'จองโต๊ะ',en:'Reserve a Table'})[language]||'Reserve a Table';
    frame.src='/'+(['ko','th','en'].includes(language)?language:'th')+'?reserve=1&reservation_embed=1';
-   frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#292824;pointer-events:auto';
+   frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#080808;pointer-events:auto';
    node.append(frame);return node;
   }
   const img=new Image();img.src=p.image_url;img.alt=`${p.label?.[language]||labels[index]||'Page'} — ${index+1} / ${pages.length}`;img.draggable=false;img.decoding='async';

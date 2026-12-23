@@ -1,0 +1,350 @@
+{
+  "baseCommit": "9bfb15e",
+  "sourceSha256": "d5599f78e4263be2e2c3da07582b6f697cb26daae99de16b76a820ee21266df1",
+  "rasterBackgrounds": [
+    {
+      "page": 6,
+      "ref": 179,
+      "sha256": "1ea932f5a6ea6f70b28d24eb75d16f6265e8976f84d9eb1654e521f946cb9817",
+      "bytes": 466375
+    },
+    {
+      "page": 7,
+      "ref": 191,
+      "sha256": "faa73e7a3188954836efea0df3ce25e57a6c640146dc931290b53976b3457541",
+      "bytes": 547200
+    },
+    {
+      "page": 8,
+      "ref": 194,
+      "sha256": "22e7f1b182466a2c6338db7473766d7155e06d785187e2b3782f3337b9ba4c9d",
+      "bytes": 538656
+    },
+    {
+      "page": 9,
+      "ref": 197,
+      "sha256": "08e5202b0fe909f7a75e854a53752ffd97971585a6e59c08efadeadb8edc0d04",
+      "bytes": 574557
+    },
+    {
+      "page": 10,
+      "ref": 199,
+      "sha256": "357f56ed497a4f0b1f6d2a953bc18208be934c22ac766737f718b491924b2ed4",
+      "bytes": 854305
+    },
+    {
+      "page": 12,
+      "ref": 251,
+      "sha256": "dc1786f889abb63bad8c9fa133ef4d8a02300289309d9b562cb11886f5f2ca4f",
+      "bytes": 466756
+    },
+    {
+      "page": 13,
+      "ref": 254,
+      "sha256": "eeeadef02d5303aeb3b23b47705811e609d8dae5a022d8f819bdcd539a6cdec8",
+      "bytes": 505010
+    },
+    {
+      "page": 14,
+      "ref": 257,
+      "sha256": "796db6bba21a554a65d823fdf4be79b25233610c3eef4bbbf7f439074d4815fd",
+      "bytes": 482362
+    },
+    {
+      "page": 15,
+      "ref": 260,
+      "sha256": "65d7700580e8cb195f9d4b52cdfac53429f8a88683623ab208e46488b188190c",
+      "bytes": 536351
+    },
+    {
+      "page": 16,
+      "ref": 263,
+      "sha256": "a1a3a5620a0682865d8938c59c0d4c3c8b72a9edf495396c44375d815d4a4cbe",
+      "bytes": 451721
+    },
+    {
+      "page": 17,
+      "ref": 265,
+      "sha256": "0a19bf9570e6aec0edc4179fa7f23623cd6bb1a3639b307cf904b65b6e8bd3ee",
+      "bytes": 471741
+    },
+    {
+      "page": 18,
+      "ref": 275,
+      "sha256": "3dce6422746a0ef927b209452367750033a757b592f50ed018efb73b5b7048f6",
+      "bytes": 538199
+    },
+    {
+      "page": 19,
+      "ref": 281,
+      "sha256": "d9329257d1690104bd95ac654ca30eb104ae8d19622e8b48cf70a47ba2b75427",
+      "bytes": 454636
+    },
+    {
+      "page": 23,
+      "ref": 373,
+      "sha256": "192c670a4ddb5fd734e12d1c30fd2406b0d56c2b46a2375fbbddead3596f70b5",
+      "bytes": 533369
+    },
+    {
+      "page": 26,
+      "ref": 413,
+      "sha256": "a262b088d10f35b5a7ef9345fde02be82565ecd7910506f16fd0531388e87933",
+      "bytes": 395937
+    },
+    {
+      "page": 4,
+      "ref": 100,
+      "sha256": "7d259cce2e27d1c861210ffe308b198c13a939b3eecd0b5067223f7d404764b4",
+      "bytes": 289200
+    }
+  ],
+  "vectorFillEdits": [
+    {
+      "ref": "50 0 R",
+      "count": 3
+    },
+    {
+      "ref": "95 0 R",
+      "count": 3
+    },
+    {
+      "ref": "97 0 R",
+      "count": 1
+    },
+    {
+      "ref": "159 0 R",
+      "count": 4
+    },
+    {
+      "ref": "165 0 R",
+      "count": 1
+    },
+    {
+      "ref": "167 0 R",
+      "count": 4
+    },
+    {
+      "ref": "169 0 R",
+      "count": 4
+    },
+    {
+      "ref": "171 0 R",
+      "count": 2
+    },
+    {
+      "ref": "173 0 R",
+      "count": 2
+    },
+    {
+      "ref": "187 0 R",
+      "count": 1
+    },
+    {
+      "ref": "193 0 R",
+      "count": 1
+    },
+    {
+      "ref": "196 0 R",
+      "count": 1
+    },
+    {
+      "ref": "426 0 R",
+      "count": 2
+    },
+    {
+      "ref": "431 0 R",
+      "count": 2
+    },
+    {
+      "ref": "424 0 R",
+      "count": 1
+    },
+    {
+      "ref": "248 0 R",
+      "count": 3
+    },
+    {
+      "ref": "250 0 R",
+      "count": 1
+    },
+    {
+      "ref": "253 0 R",
+      "count": 1
+    },
+    {
+      "ref": "256 0 R",
+      "count": 1
+    },
+    {
+      "ref": "259 0 R",
+      "count": 1
+    },
+    {
+      "ref": "262 0 R",
+      "count": 1
+    },
+    {
+      "ref": "267 0 R",
+      "count": 1
+    },
+    {
+      "ref": "269 0 R",
+      "count": 2
+    },
+    {
+      "ref": "272 0 R",
+      "count": 1
+    },
+    {
+      "ref": "274 0 R",
+      "count": 7
+    },
+    {
+      "ref": "280 0 R",
+      "count": 1
+    },
+    {
+      "ref": "311 0 R",
+      "count": 3
+    },
+    {
+      "ref": "355 0 R",
+      "count": 3
+    },
+    {
+      "ref": "367 0 R",
+      "count": 3
+    },
+    {
+      "ref": "370 0 R",
+      "count": 1
+    },
+    {
+      "ref": "372 0 R",
+      "count": 2
+    },
+    {
+      "ref": "393 0 R",
+      "count": 3
+    },
+    {
+      "ref": "410 0 R",
+      "count": 3
+    },
+    {
+      "ref": "412 0 R",
+      "count": 1
+    }
+  ],
+  "gradientEdits": 36,
+  "photoLayouts": [
+    {
+      "number": 23,
+      "source": "assets/menu-024-v2.jpg",
+      "box": {
+        "x": 91,
+        "y": 835,
+        "w": 685,
+        "h": 380
+      },
+      "mode": "cover with equal x/y scale",
+      "image": [
+        1536,
+        1024
+      ],
+      "imageSha256": "e9b4b73c0906e18c843fd4c06a0ff54776dca25d9e463295b8252b60d737a399",
+      "sourcePixelsChanged": false
+    },
+    {
+      "number": 26,
+      "source": "assets/menu-vessels-20261211/menu-26.jpg",
+      "box": {
+        "x": 91,
+        "y": 1235,
+        "w": 685,
+        "h": 380
+      },
+      "mode": "cover with equal x/y scale",
+      "image": [
+        1536,
+        1024
+      ],
+      "imageSha256": "5b718295ddf24ce38991278edaa1165cb5f48be86bbd3f390dad0e7a30546dbe",
+      "sourcePixelsChanged": false
+    },
+    {
+      "number": 24,
+      "source": "assets/menu-025-v2.jpg",
+      "box": {
+        "x": 824,
+        "y": 1545,
+        "w": 334,
+        "h": 222.66666666666666
+      },
+      "mode": "natural aspect ratio, width fills frame",
+      "image": [
+        1536,
+        1024
+      ],
+      "imageSha256": "cb268d61fa74c7cd779b3c8d3665c8ca99e4d3d69c92bec66bc7033416b46349",
+      "sourcePixelsChanged": false
+    },
+    {
+      "number": 27,
+      "source": "assets/menu-vessels-20261211/menu-27.jpg",
+      "box": {
+        "x": 1176,
+        "y": 1545,
+        "w": 334,
+        "h": 222.66666666666666
+      },
+      "mode": "natural aspect ratio, width fills frame",
+      "image": [
+        1536,
+        1024
+      ],
+      "imageSha256": "c2bc2a2343bdaa4da51dc00a1fb626cb02d03c70999de803bbba5d08f0632202",
+      "sourcePixelsChanged": false
+    },
+    {
+      "number": 28,
+      "source": "assets/menu-029-v2.jpg",
+      "box": {
+        "x": 824,
+        "y": 1785.6666666666667,
+        "w": 334,
+        "h": 222.66666666666666
+      },
+      "mode": "natural aspect ratio, width fills frame",
+      "image": [
+        1536,
+        1024
+      ],
+      "imageSha256": "c1d15b64b08eb75651aef616e7e1d03cb65ea33e48df001e36002a55dc9afd12",
+      "sourcePixelsChanged": false
+    },
+    {
+      "number": 29,
+      "source": "assets/menu-030-v2.jpg",
+      "box": {
+        "x": 1176,
+        "y": 1785.6666666666667,
+        "w": 334,
+        "h": 222.66666666666666
+      },
+      "mode": "natural aspect ratio, width fills frame",
+      "image": [
+        1536,
+        1024
+      ],
+      "imageSha256": "1277b9f08fc0f8171e4fe1b0e1467dd2364b4a3560f0edff1e5e5146f6255c61",
+      "sourcePixelsChanged": false
+    }
+  ],
+  "pdfBytes": 18822319,
+  "pdfSha256": "1cbf4aa8f44514dd79d12ec322de59f7e540d6e2a28ae3b92e8df131f881d136",
+  "pdfPages": 26,
+  "approvedArongPhotoUnchanged": true,
+  "menuDataUnchanged": true
+}

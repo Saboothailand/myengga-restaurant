@@ -1,0 +1,812 @@
+[
+  {
+    "page": 6,
+    "ref": 179,
+    "name": "/FormXob.e99b9dad4fa3f8a0d75ed38b8895bcc8",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-06.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-06.png",
+    "selectedPixels": 2901792,
+    "protectedPhotoBoxes": [
+      {
+        "name": "등심",
+        "x": 91,
+        "y": 435,
+        "w": 560,
+        "h": 360
+      },
+      {
+        "name": "생갈비",
+        "x": 91,
+        "y": 815,
+        "w": 560,
+        "h": 360
+      },
+      {
+        "name": "양념갈비",
+        "x": 91,
+        "y": 1195,
+        "w": 560,
+        "h": 360
+      },
+      {
+        "name": "안창살",
+        "x": 91,
+        "y": 1575,
+        "w": 560,
+        "h": 360
+      },
+      {
+        "name": "갈비찜",
+        "x": 91,
+        "y": 1955,
+        "w": 560,
+        "h": 360
+      }
+    ],
+    "sourceSha256": "3cf80ca2de40f7add09021a1a5e4b1f381a3eb17a54924236de8925264edf462"
+  },
+  {
+    "page": 7,
+    "ref": 191,
+    "name": "/FormXob.23b52d4b5658e2ee6fbaab20e49d9bd6",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-07.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-07.png",
+    "selectedPixels": 2527390,
+    "protectedPhotoBoxes": [
+      {
+        "name": "L.A. 갈비",
+        "x": 91,
+        "y": 435,
+        "w": 685,
+        "h": 310
+      },
+      {
+        "name": "우설",
+        "x": 91,
+        "y": 765,
+        "w": 685,
+        "h": 310
+      },
+      {
+        "name": "갈비살",
+        "x": 91,
+        "y": 1095,
+        "w": 685,
+        "h": 310
+      },
+      {
+        "name": "차돌박이",
+        "x": 91,
+        "y": 1425,
+        "w": 685,
+        "h": 310
+      },
+      {
+        "name": "떡갈비",
+        "x": 824,
+        "y": 1550,
+        "w": 685,
+        "h": 360
+      },
+      {
+        "name": "육회",
+        "x": 824,
+        "y": 1930,
+        "w": 685,
+        "h": 360
+      }
+    ],
+    "sourceSha256": "92716446e74c2b409bc887afb563765099c9c38554cc3fa83205c5ab0dd79604"
+  },
+  {
+    "page": 8,
+    "ref": 194,
+    "name": "/FormXob.78b2e6d751edf5d273086ddf9803f851",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-08.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-08.png",
+    "selectedPixels": 2540706,
+    "protectedPhotoBoxes": [
+      {
+        "name": "삼겹살",
+        "x": 91,
+        "y": 435,
+        "w": 685,
+        "h": 390
+      },
+      {
+        "name": "고추장삼겹살",
+        "x": 91,
+        "y": 845,
+        "w": 685,
+        "h": 390
+      },
+      {
+        "name": "목살",
+        "x": 91,
+        "y": 1255,
+        "w": 685,
+        "h": 390
+      },
+      {
+        "name": "항정살",
+        "x": 824,
+        "y": 1393,
+        "w": 334,
+        "h": 404
+      },
+      {
+        "name": "돼지생갈비",
+        "x": 1176,
+        "y": 1393,
+        "w": 334,
+        "h": 404
+      },
+      {
+        "name": "보쌈",
+        "x": 824,
+        "y": 1815,
+        "w": 334,
+        "h": 404
+      },
+      {
+        "name": "돼지갈비",
+        "x": 1176,
+        "y": 1815,
+        "w": 334,
+        "h": 404
+      }
+    ],
+    "sourceSha256": "1ac7060b66326fc61516586381bac2387040ffd885d0f41e8438098038712446"
+  },
+  {
+    "page": 9,
+    "ref": 197,
+    "name": "/FormXob.3126bca15130524d97f1279233479c8d",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-09.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-09.png",
+    "selectedPixels": 2586460,
+    "protectedPhotoBoxes": [
+      {
+        "name": "아롱사태 수육",
+        "x": 91,
+        "y": 435,
+        "w": 685,
+        "h": 380
+      },
+      {
+        "name": "오리주물럭",
+        "x": 91,
+        "y": 835,
+        "w": 685,
+        "h": 380
+      },
+      {
+        "name": "새우구이",
+        "x": 91,
+        "y": 1235,
+        "w": 685,
+        "h": 380
+      },
+      {
+        "name": "닭주물럭",
+        "x": 824,
+        "y": 1545,
+        "w": 334,
+        "h": 380
+      },
+      {
+        "name": "시사모구이",
+        "x": 1176,
+        "y": 1545,
+        "w": 334,
+        "h": 380
+      },
+      {
+        "name": "오징어구이",
+        "x": 824,
+        "y": 1943,
+        "w": 334,
+        "h": 380
+      },
+      {
+        "name": "오징어숙회",
+        "x": 1176,
+        "y": 1943,
+        "w": 334,
+        "h": 380
+      }
+    ],
+    "sourceSha256": "6fc2266d2416e639aff1d5158c0f9499bd6d8b6e91dbc6883da3e1e31b822431"
+  },
+  {
+    "page": 10,
+    "ref": 199,
+    "name": "/Image-7098480789",
+    "width": 2382,
+    "height": 3369,
+    "file": "design/menu-deep-black-20261222/input/page-10.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-10.png",
+    "selectedPixels": 3127798,
+    "protectedPhotoBoxes": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 1600,
+        "h": 1500
+      }
+    ],
+    "sourceSha256": "6ef01042c9e7e92e3e16467e58cb3a7de27ec4a2d664a3b08f18c24a79283201"
+  },
+  {
+    "page": 12,
+    "ref": 251,
+    "name": "/FormXob.03ef2b1f7b53bf4614f75eb77edf2a10",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-12.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-12.png",
+    "selectedPixels": 2412502,
+    "protectedPhotoBoxes": [
+      {
+        "name": "삼계탕",
+        "x": 91,
+        "y": 295,
+        "w": 696,
+        "h": 380
+      },
+      {
+        "name": "갈비탕",
+        "x": 813,
+        "y": 295,
+        "w": 696,
+        "h": 380
+      },
+      {
+        "name": "꼬리곰탕",
+        "x": 824,
+        "y": 842,
+        "w": 685,
+        "h": 347
+      },
+      {
+        "name": "설렁탕",
+        "x": 824,
+        "y": 1208,
+        "w": 685,
+        "h": 347
+      },
+      {
+        "name": "육개장",
+        "x": 824,
+        "y": 1574,
+        "w": 685,
+        "h": 347
+      },
+      {
+        "name": "국밥",
+        "x": 824,
+        "y": 1940,
+        "w": 685,
+        "h": 347
+      }
+    ],
+    "sourceSha256": "f233b6a4fd4a7f3ade11231ecaf32db0809d59dd1c76cbd7443dfec04461be5a"
+  },
+  {
+    "page": 13,
+    "ref": 254,
+    "name": "/FormXob.e6b21e53f07b417cb2fe2bfc1bc2f2e7",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-13.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-13.png",
+    "selectedPixels": 2378344,
+    "protectedPhotoBoxes": [
+      {
+        "name": "닭개장",
+        "x": 91,
+        "y": 295,
+        "w": 696,
+        "h": 380
+      },
+      {
+        "name": "우거지탕",
+        "x": 813,
+        "y": 295,
+        "w": 696,
+        "h": 380
+      },
+      {
+        "name": "콩나물김치국",
+        "x": 91,
+        "y": 1315,
+        "w": 685,
+        "h": 310
+      },
+      {
+        "name": "황태찌개",
+        "x": 91,
+        "y": 1645,
+        "w": 685,
+        "h": 310
+      },
+      {
+        "name": "해물탕",
+        "x": 91,
+        "y": 1975,
+        "w": 685,
+        "h": 310
+      },
+      {
+        "name": "감자탕",
+        "x": 824,
+        "y": 842,
+        "w": 685,
+        "h": 500
+      }
+    ],
+    "sourceSha256": "5b11e273d1141629704eaa086c47d5f0172556ddf403c2de6c08581cb37af1f4"
+  },
+  {
+    "page": 14,
+    "ref": 257,
+    "name": "/FormXob.64d803b507efdf59623392c4ae82e4d2",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-14.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-14.png",
+    "selectedPixels": 2669617,
+    "protectedPhotoBoxes": [
+      {
+        "name": "된장찌개",
+        "x": 91,
+        "y": 435,
+        "w": 696,
+        "h": 340
+      },
+      {
+        "name": "순두부찌개",
+        "x": 813,
+        "y": 435,
+        "w": 696,
+        "h": 340
+      },
+      {
+        "name": "부대찌개",
+        "x": 91,
+        "y": 1905,
+        "w": 685,
+        "h": 400
+      },
+      {
+        "name": "김치찌개",
+        "x": 824,
+        "y": 805,
+        "w": 685,
+        "h": 340
+      },
+      {
+        "name": "생선구이",
+        "x": 824,
+        "y": 1165,
+        "w": 685,
+        "h": 340
+      }
+    ],
+    "sourceSha256": "b5630c6bf9568225896d11ac00884f612e3d24579713fa2b8879c4fb44bb9a3d"
+  },
+  {
+    "page": 15,
+    "ref": 260,
+    "name": "/FormXob.16515219addde80450052df148b9b194",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-15.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-15.png",
+    "selectedPixels": 2401867,
+    "protectedPhotoBoxes": [
+      {
+        "name": "물냉면",
+        "x": 91,
+        "y": 295,
+        "w": 696,
+        "h": 380
+      },
+      {
+        "name": "비빔냉면",
+        "x": 813,
+        "y": 295,
+        "w": 696,
+        "h": 380
+      },
+      {
+        "name": "회냉면",
+        "x": 824,
+        "y": 842,
+        "w": 685,
+        "h": 347
+      },
+      {
+        "name": "칡냉면",
+        "x": 824,
+        "y": 1208,
+        "w": 685,
+        "h": 347
+      },
+      {
+        "name": "잔치국수",
+        "x": 824,
+        "y": 1574,
+        "w": 685,
+        "h": 347
+      },
+      {
+        "name": "콩국수",
+        "x": 824,
+        "y": 1940,
+        "w": 685,
+        "h": 347
+      }
+    ],
+    "sourceSha256": "e926b1917909e77e1611ac34d8189bcb31060982ab1115555e3497b30e3ac3c1"
+  },
+  {
+    "page": 16,
+    "ref": 263,
+    "name": "/FormXob.8a05461e724ab6dbe24c92a9190403fe",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-16.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-16.png",
+    "selectedPixels": 3279644,
+    "protectedPhotoBoxes": [
+      {
+        "name": "알밥",
+        "x": 91,
+        "y": 435,
+        "w": 350,
+        "h": 215
+      },
+      {
+        "name": "육회비빔밥",
+        "x": 91,
+        "y": 670,
+        "w": 350,
+        "h": 215
+      },
+      {
+        "name": "비빔밥",
+        "x": 91,
+        "y": 905,
+        "w": 350,
+        "h": 215
+      },
+      {
+        "name": "돌솥비빔밥",
+        "x": 91,
+        "y": 1140,
+        "w": 350,
+        "h": 215
+      },
+      {
+        "name": "불고기비빔밥",
+        "x": 91,
+        "y": 1375,
+        "w": 350,
+        "h": 215
+      },
+      {
+        "name": "김치돌솥비빔밥",
+        "x": 91,
+        "y": 1610,
+        "w": 350,
+        "h": 215
+      },
+      {
+        "name": "오징어비빔밥",
+        "x": 91,
+        "y": 1845,
+        "w": 350,
+        "h": 215
+      },
+      {
+        "name": "미역국",
+        "x": 91,
+        "y": 2080,
+        "w": 350,
+        "h": 215
+      }
+    ],
+    "sourceSha256": "207240216f858939605e45f3d5c40fb34724468cec6bf1416fe818efa7d0dcf3"
+  },
+  {
+    "page": 17,
+    "ref": 265,
+    "name": "/Image-7098480789",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-17.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-17.png",
+    "selectedPixels": 2944370,
+    "protectedPhotoBoxes": [
+      {
+        "name": "갈비찜",
+        "x": 91,
+        "y": 510,
+        "w": 685,
+        "h": 480,
+        "fit": "contain"
+      },
+      {
+        "name": "육회",
+        "x": 91,
+        "y": 1150,
+        "w": 685,
+        "h": 480,
+        "fit": "contain"
+      },
+      {
+        "name": "구절판",
+        "x": 91,
+        "y": 1790,
+        "w": 685,
+        "h": 480,
+        "fit": "contain"
+      }
+    ],
+    "sourceSha256": "55b3e0f13cc8963e3c847ed1b084ce8a53ec86f5e77600c9a0722dbfc4b3facc"
+  },
+  {
+    "page": 18,
+    "ref": 275,
+    "name": "/FormXob.f8eec4a6dd9efca5e30408c6b9237d02",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-18.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-18.png",
+    "selectedPixels": 2703705,
+    "protectedPhotoBoxes": [
+      {
+        "name": "두부김치",
+        "x": 91,
+        "y": 435,
+        "w": 685,
+        "h": 330
+      },
+      {
+        "name": "잡채",
+        "x": 91,
+        "y": 785,
+        "w": 685,
+        "h": 330
+      },
+      {
+        "name": "파전",
+        "x": 824,
+        "y": 435,
+        "w": 685,
+        "h": 430
+      },
+      {
+        "name": "낙지볶음",
+        "x": 824,
+        "y": 1680,
+        "w": 685,
+        "h": 350
+      },
+      {
+        "name": "녹두전",
+        "x": 824,
+        "y": 2050,
+        "w": 334,
+        "h": 270
+      },
+      {
+        "name": "김치전",
+        "x": 1176,
+        "y": 2050,
+        "w": 334,
+        "h": 270
+      },
+      {
+        "x": 157.21844293272864,
+        "y": 435.595938001069,
+        "w": 621.6175359032502,
+        "h": 680.1175841795831
+      }
+    ],
+    "sourceSha256": "74e9ba89fa529fe2f34db6a3e13c180800e3f48e82608277e41015bec3fd6275"
+  },
+  {
+    "page": 19,
+    "ref": 281,
+    "name": "/FormXob.f361f9d4178d32eb4922ceb2bcfc25a4",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-19.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-19.png",
+    "selectedPixels": 2765216,
+    "protectedPhotoBoxes": [
+      {
+        "name": "떡만두국",
+        "x": 91,
+        "y": 435,
+        "w": 685,
+        "h": 285
+      },
+      {
+        "name": "떡라면",
+        "x": 91,
+        "y": 740,
+        "w": 685,
+        "h": 285
+      },
+      {
+        "name": "김밥",
+        "x": 91,
+        "y": 1045,
+        "w": 685,
+        "h": 285
+      },
+      {
+        "name": "떡볶이",
+        "x": 91,
+        "y": 1350,
+        "w": 685,
+        "h": 285
+      },
+      {
+        "name": "구절판",
+        "x": 824,
+        "y": 435,
+        "w": 685,
+        "h": 500
+      }
+    ],
+    "sourceSha256": "6ea71b6f8e41afbd98bfc845db264f20658c27170d54806bfd1f7159d119d9ce"
+  },
+  {
+    "page": 23,
+    "ref": 373,
+    "name": "/FormXob.fdc6abc2246fafc8fe5f9a4fedc71515",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-23.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-23.png",
+    "selectedPixels": 2132551,
+    "protectedPhotoBoxes": [
+      {
+        "name": "활어회 (대)",
+        "x": 91,
+        "y": 295,
+        "w": 1418,
+        "h": 430
+      },
+      {
+        "name": "활어회 (중)",
+        "x": 91,
+        "y": 895,
+        "w": 685,
+        "h": 350
+      },
+      {
+        "name": "연어장",
+        "x": 91,
+        "y": 1265,
+        "w": 685,
+        "h": 350
+      },
+      {
+        "name": "간장새우",
+        "x": 91,
+        "y": 1635,
+        "w": 685,
+        "h": 350
+      },
+      {
+        "name": "양념게장",
+        "x": 91,
+        "y": 2025,
+        "w": 460,
+        "h": 300
+      },
+      {
+        "name": "간장게장",
+        "x": 570,
+        "y": 2025,
+        "w": 460,
+        "h": 300
+      },
+      {
+        "name": "보리비빔밥",
+        "x": 1049,
+        "y": 2025,
+        "w": 460,
+        "h": 300
+      }
+    ],
+    "sourceSha256": "b9a5d35a47ab56e8651301fe205bcba2a24b3ba6c99e4e87f83f12c261cf6d57"
+  },
+  {
+    "page": 26,
+    "ref": 413,
+    "name": "/FormXob.86a36310d28cecf53bd642a9ef25a5fe",
+    "width": 1600,
+    "height": 2500,
+    "file": "design/menu-deep-black-20261222/input/page-26.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-26.png",
+    "selectedPixels": 3700022,
+    "protectedPhotoBoxes": [
+      {
+        "name": "소주",
+        "x": 91,
+        "y": 496,
+        "w": 280,
+        "h": 188,
+        "fit": "contain",
+        "sourceBox": {
+          "x": 91,
+          "y": 435,
+          "w": 460,
+          "h": 310
+        }
+      },
+      {
+        "name": "맥주",
+        "x": 390,
+        "y": 496,
+        "w": 280,
+        "h": 188,
+        "fit": "contain",
+        "sourceBox": {
+          "x": 570,
+          "y": 435,
+          "w": 460,
+          "h": 310
+        }
+      },
+      {
+        "name": "막걸리",
+        "x": 689,
+        "y": 496,
+        "w": 280,
+        "h": 188,
+        "fit": "contain",
+        "sourceBox": {
+          "x": 1049,
+          "y": 435,
+          "w": 460,
+          "h": 310
+        }
+      }
+    ],
+    "sourceSha256": "c7db1318f3a24e6d49e2a675bf56f0d6b5cc6634a60f04eeeb2c995512c518e0"
+  },
+  {
+    "page": 4,
+    "ref": 100,
+    "name": "/FormXob.32fbbebbf949bcacef637c7ef17bec16",
+    "width": 927,
+    "height": 1280,
+    "file": "design/menu-deep-black-20261222/input/page-04.jpg",
+    "maskFile": "design/menu-deep-black-20261222/masks/page-04.png",
+    "selectedPixels": 631954,
+    "protectedPhotoBoxes": [
+      {
+        "x": 0,
+        "y": 580,
+        "w": 1600,
+        "h": 1110
+      }
+    ],
+    "sourceSha256": "148e95bbfbdd4c6bb5175b9fc10de9b267e3290a83f7b822f48afe308e204ca2"
+  }
+]

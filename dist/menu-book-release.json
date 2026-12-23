@@ -1,5 +1,5 @@
 {
-  "version": "20261222-arong-current-approved",
+  "version": "20261222-deep-black-and-filled-photos",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "d5599f78e4263be2e2c3da07582b6f697cb26daae99de16b76a820ee21266df1",
-  "bytes": 25767792,
+  "pdfSha256": "1cbf4aa8f44514dd79d12ec322de59f7e540d6e2a28ae3b92e8df131f881d136",
+  "bytes": 18822319,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -105,7 +105,7 @@
         "number": 2,
         "id": "charcoal-story",
         "layout": "A",
-        "image": "/assets/menu-label-cleanup-20261222/page-02.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-02.jpg",
         "label": {
           "ko": "숯불 위에 담은 명가의 정성",
           "en": "Crafted over charcoal, served with heritage.",
@@ -116,7 +116,7 @@
         "number": 3,
         "id": "myeongga-table",
         "layout": "A",
-        "image": "/assets/menu-label-cleanup-20261222/page-03.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-03.jpg",
         "label": {
           "ko": "명가에서 즐기는 순서",
           "en": "The Myeongga Table",
@@ -127,7 +127,7 @@
         "number": 5,
         "id": "saenggalbi-signature",
         "layout": "A",
-        "image": "/assets/menu-label-cleanup-20261222/page-05.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-05.jpg",
         "label": {
           "ko": "생갈비",
           "en": "Fresh Beef Short Rib",
@@ -138,7 +138,7 @@
         "number": 10,
         "id": "lunch-set-expanded",
         "layout": "A",
-        "image": "/assets/menu-label-cleanup-20261222/page-10.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-10.jpg",
         "label": {
           "ko": "불고기 한상",
           "en": "Bulgogi Lunch Set",
@@ -149,7 +149,7 @@
         "number": 11,
         "id": "lunch-menu-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-book-20261222-lunch-galbitang/page-11.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-11.jpg",
         "label": {
           "ko": "점심특선",
           "en": "Lunch Specials",
@@ -160,7 +160,7 @@
         "number": 17,
         "id": "signature-dishes-expanded",
         "layout": "existing-menu-board",
-        "image": "/assets/approved-menu-photos-20261222/page-17.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-17.jpg",
         "label": {
           "ko": "명가의 요리",
           "en": "Myeongga Specialties",
@@ -171,7 +171,7 @@
         "number": 20,
         "id": "seafood-dishes-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-label-cleanup-20261222/page-20.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-20.jpg",
         "label": {
           "ko": "명가의 해물 요리",
           "en": "Seafood Specialties",
@@ -182,7 +182,7 @@
         "number": 21,
         "id": "yangnyeom-gejang-feature",
         "layout": "A",
-        "image": "/assets/menu-book-20261222-yangnyeom-owner/page-21.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-21.jpg",
         "label": {
           "ko": "양념게장",
           "en": "Spicy marinated crab",
@@ -193,7 +193,7 @@
         "number": 22,
         "id": "ganjang-gejang-feature",
         "layout": "A",
-        "image": "/assets/menu-label-cleanup-20261222/page-22.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-22.jpg",
         "label": {
           "ko": "간장게장",
           "en": "Soy marinated crab",
@@ -204,7 +204,7 @@
         "number": 24,
         "id": "hwayo-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-label-cleanup-20261222/page-24.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-24.jpg",
         "label": {
           "ko": "화요",
           "en": "Hwayo",
@@ -215,7 +215,7 @@
         "number": 25,
         "id": "traditional-spirits-expanded",
         "layout": "dark-B",
-        "image": "/assets/menu-label-cleanup-20261222/page-25.jpg",
+        "image": "/assets/menu-book-20261222-deep-black/page-25.jpg",
         "label": {
           "ko": "한국의 술",
           "en": "Korean Spirits",
@@ -273,7 +273,7 @@
           "en": "Crafted over charcoal, served with heritage.",
           "th": "ความใส่ใจของมยองกาบนเตาถ่าน"
         },
-        "image": "/assets/menu-label-cleanup-20261222/page-02.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-02.jpg"
       },
       {
         "number": 3,
@@ -283,7 +283,7 @@
           "en": "The Myeongga Table",
           "th": "ลำดับความอร่อยที่มยองกา"
         },
-        "image": "/assets/menu-label-cleanup-20261222/page-03.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-03.jpg"
       },
       {
         "number": 4,
@@ -293,7 +293,7 @@
           "en": "Premium Beef",
           "th": "เนื้อพรีเมียม"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-02.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-04.jpg"
       },
       {
         "number": 5,
@@ -303,7 +303,7 @@
           "en": "Fresh Beef Short Rib",
           "th": "ซี่โครงเนื้อไม่หมัก"
         },
-        "image": "/assets/menu-label-cleanup-20261222/page-05.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-05.jpg"
       },
       {
         "number": 6,
@@ -313,7 +313,7 @@
           "en": "Beef",
           "th": "เนื้อวัว"
         },
-        "image": "/assets/saenggalbi-original-20261222/page-06.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-06.jpg"
       },
       {
         "number": 7,
@@ -323,7 +323,7 @@
           "en": "Korean BBQ",
           "th": "ปิ้งย่างเกาหลี"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-04.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-07.jpg"
       },
       {
         "number": 8,
@@ -333,7 +333,7 @@
           "en": "Pork",
           "th": "เนื้อหมู"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-05.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-08.jpg"
       },
       {
         "number": 9,
@@ -343,7 +343,7 @@
           "en": "Grill",
           "th": "ปิ้งย่าง"
         },
-        "image": "/assets/menu-book-20261222-arong-approved/page-09.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-09.jpg"
       },
       {
         "number": 10,
@@ -353,7 +353,7 @@
           "en": "Bulgogi Lunch Set",
           "th": "ชุดบูลโกกิ"
         },
-        "image": "/assets/menu-label-cleanup-20261222/page-10.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-10.jpg"
       },
       {
         "number": 11,
@@ -363,7 +363,7 @@
           "en": "Lunch Specials",
           "th": "เมนูพิเศษมื้อกลางวัน"
         },
-        "image": "/assets/menu-book-20261222-lunch-galbitang/page-11.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-11.jpg"
       },
       {
         "number": 12,
@@ -373,7 +373,7 @@
           "en": "Soups 1",
           "th": "ซุป 1"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-07.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-12.jpg"
       },
       {
         "number": 13,
@@ -383,7 +383,7 @@
           "en": "Soups 2",
           "th": "ซุป 2"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-08.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-13.jpg"
       },
       {
         "number": 14,
@@ -393,7 +393,7 @@
           "en": "Stews & Grill",
           "th": "สตูว์และปิ้งย่าง"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-09.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-14.jpg"
       },
       {
         "number": 15,
@@ -403,7 +403,7 @@
           "en": "Noodles",
           "th": "เส้น"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-10.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-15.jpg"
       },
       {
         "number": 16,
@@ -413,7 +413,7 @@
           "en": "Rice & Soup",
           "th": "ข้าวและซุป"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-11.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-16.jpg"
       },
       {
         "number": 17,
@@ -423,7 +423,7 @@
           "en": "Myeongga Specialties",
           "th": "อาหารจานพิเศษของมยองกา"
         },
-        "image": "/assets/approved-menu-photos-20261222/page-17.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-17.jpg"
       },
       {
         "number": 18,
@@ -433,7 +433,7 @@
           "en": "Specialties",
           "th": "อาหารจานพิเศษ"
         },
-        "image": "/assets/approved-menu-photos-20261222/page-18.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-18.jpg"
       },
       {
         "number": 19,
@@ -443,7 +443,7 @@
           "en": "More Specialties",
           "th": "อาหารจานพิเศษเพิ่มเติม"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-13.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-19.jpg"
       },
       {
         "number": 20,
@@ -453,7 +453,7 @@
           "en": "Seafood Specialties",
           "th": "อาหารทะเลจานพิเศษ"
         },
-        "image": "/assets/menu-label-cleanup-20261222/page-20.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-20.jpg"
       },
       {
         "number": 21,
@@ -463,7 +463,7 @@
           "en": "Spicy marinated crab",
           "th": "ปูดองซอสเผ็ด"
         },
-        "image": "/assets/menu-book-20261222-yangnyeom-owner/page-21.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-21.jpg"
       },
       {
         "number": 22,
@@ -473,7 +473,7 @@
           "en": "Soy marinated crab",
           "th": "ปูดองซีอิ๊ว"
         },
-        "image": "/assets/menu-label-cleanup-20261222/page-22.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-22.jpg"
       },
       {
         "number": 23,
@@ -483,7 +483,7 @@
           "en": "Sashimi & Specialties",
           "th": "ซาชิมิและอาหารพิเศษ"
         },
-        "image": "/assets/approved-menu-photos-20261222/page-23.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-23.jpg"
       },
       {
         "number": 24,
@@ -493,7 +493,7 @@
           "en": "Hwayo",
           "th": "ฮวาโย"
         },
-        "image": "/assets/menu-label-cleanup-20261222/page-24.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-24.jpg"
       },
       {
         "number": 25,
@@ -503,7 +503,7 @@
           "en": "Korean Spirits",
           "th": "สุราเกาหลี"
         },
-        "image": "/assets/menu-label-cleanup-20261222/page-25.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-25.jpg"
       },
       {
         "number": 26,
@@ -513,7 +513,7 @@
           "en": "Beverages & Spirits",
           "th": "เครื่องดื่มและสุรา"
         },
-        "image": "/assets/menu-book-20261220-no-pronunciation/page-15.jpg"
+        "image": "/assets/menu-book-20261222-deep-black/page-26.jpg"
       }
     ]
   },
@@ -2068,5 +2068,520 @@
     "additionalGenerativeEdits": false,
     "preview": "/assets/menu-book-20261222-arong-approved/page-09.jpg",
     "previewSha256": "f5b0c1227eafc0ae62b697828739d34c9f651bfc4f44058f49bf9363ea7554fb"
+  },
+  "deepBlackEdition": {
+    "baseCommit": "9bfb15e",
+    "sourceSha256": "d5599f78e4263be2e2c3da07582b6f697cb26daae99de16b76a820ee21266df1",
+    "rasterBackgrounds": [
+      {
+        "page": 6,
+        "ref": 179,
+        "sha256": "1ea932f5a6ea6f70b28d24eb75d16f6265e8976f84d9eb1654e521f946cb9817",
+        "bytes": 466375
+      },
+      {
+        "page": 7,
+        "ref": 191,
+        "sha256": "faa73e7a3188954836efea0df3ce25e57a6c640146dc931290b53976b3457541",
+        "bytes": 547200
+      },
+      {
+        "page": 8,
+        "ref": 194,
+        "sha256": "22e7f1b182466a2c6338db7473766d7155e06d785187e2b3782f3337b9ba4c9d",
+        "bytes": 538656
+      },
+      {
+        "page": 9,
+        "ref": 197,
+        "sha256": "08e5202b0fe909f7a75e854a53752ffd97971585a6e59c08efadeadb8edc0d04",
+        "bytes": 574557
+      },
+      {
+        "page": 10,
+        "ref": 199,
+        "sha256": "357f56ed497a4f0b1f6d2a953bc18208be934c22ac766737f718b491924b2ed4",
+        "bytes": 854305
+      },
+      {
+        "page": 12,
+        "ref": 251,
+        "sha256": "dc1786f889abb63bad8c9fa133ef4d8a02300289309d9b562cb11886f5f2ca4f",
+        "bytes": 466756
+      },
+      {
+        "page": 13,
+        "ref": 254,
+        "sha256": "eeeadef02d5303aeb3b23b47705811e609d8dae5a022d8f819bdcd539a6cdec8",
+        "bytes": 505010
+      },
+      {
+        "page": 14,
+        "ref": 257,
+        "sha256": "796db6bba21a554a65d823fdf4be79b25233610c3eef4bbbf7f439074d4815fd",
+        "bytes": 482362
+      },
+      {
+        "page": 15,
+        "ref": 260,
+        "sha256": "65d7700580e8cb195f9d4b52cdfac53429f8a88683623ab208e46488b188190c",
+        "bytes": 536351
+      },
+      {
+        "page": 16,
+        "ref": 263,
+        "sha256": "a1a3a5620a0682865d8938c59c0d4c3c8b72a9edf495396c44375d815d4a4cbe",
+        "bytes": 451721
+      },
+      {
+        "page": 17,
+        "ref": 265,
+        "sha256": "0a19bf9570e6aec0edc4179fa7f23623cd6bb1a3639b307cf904b65b6e8bd3ee",
+        "bytes": 471741
+      },
+      {
+        "page": 18,
+        "ref": 275,
+        "sha256": "3dce6422746a0ef927b209452367750033a757b592f50ed018efb73b5b7048f6",
+        "bytes": 538199
+      },
+      {
+        "page": 19,
+        "ref": 281,
+        "sha256": "d9329257d1690104bd95ac654ca30eb104ae8d19622e8b48cf70a47ba2b75427",
+        "bytes": 454636
+      },
+      {
+        "page": 23,
+        "ref": 373,
+        "sha256": "192c670a4ddb5fd734e12d1c30fd2406b0d56c2b46a2375fbbddead3596f70b5",
+        "bytes": 533369
+      },
+      {
+        "page": 26,
+        "ref": 413,
+        "sha256": "a262b088d10f35b5a7ef9345fde02be82565ecd7910506f16fd0531388e87933",
+        "bytes": 395937
+      },
+      {
+        "page": 4,
+        "ref": 100,
+        "sha256": "7d259cce2e27d1c861210ffe308b198c13a939b3eecd0b5067223f7d404764b4",
+        "bytes": 289200
+      }
+    ],
+    "vectorFillEdits": [
+      {
+        "ref": "50 0 R",
+        "count": 3
+      },
+      {
+        "ref": "95 0 R",
+        "count": 3
+      },
+      {
+        "ref": "97 0 R",
+        "count": 1
+      },
+      {
+        "ref": "159 0 R",
+        "count": 4
+      },
+      {
+        "ref": "165 0 R",
+        "count": 1
+      },
+      {
+        "ref": "167 0 R",
+        "count": 4
+      },
+      {
+        "ref": "169 0 R",
+        "count": 4
+      },
+      {
+        "ref": "171 0 R",
+        "count": 2
+      },
+      {
+        "ref": "173 0 R",
+        "count": 2
+      },
+      {
+        "ref": "187 0 R",
+        "count": 1
+      },
+      {
+        "ref": "193 0 R",
+        "count": 1
+      },
+      {
+        "ref": "196 0 R",
+        "count": 1
+      },
+      {
+        "ref": "426 0 R",
+        "count": 2
+      },
+      {
+        "ref": "431 0 R",
+        "count": 2
+      },
+      {
+        "ref": "424 0 R",
+        "count": 1
+      },
+      {
+        "ref": "248 0 R",
+        "count": 3
+      },
+      {
+        "ref": "250 0 R",
+        "count": 1
+      },
+      {
+        "ref": "253 0 R",
+        "count": 1
+      },
+      {
+        "ref": "256 0 R",
+        "count": 1
+      },
+      {
+        "ref": "259 0 R",
+        "count": 1
+      },
+      {
+        "ref": "262 0 R",
+        "count": 1
+      },
+      {
+        "ref": "267 0 R",
+        "count": 1
+      },
+      {
+        "ref": "269 0 R",
+        "count": 2
+      },
+      {
+        "ref": "272 0 R",
+        "count": 1
+      },
+      {
+        "ref": "274 0 R",
+        "count": 7
+      },
+      {
+        "ref": "280 0 R",
+        "count": 1
+      },
+      {
+        "ref": "311 0 R",
+        "count": 3
+      },
+      {
+        "ref": "355 0 R",
+        "count": 3
+      },
+      {
+        "ref": "367 0 R",
+        "count": 3
+      },
+      {
+        "ref": "370 0 R",
+        "count": 1
+      },
+      {
+        "ref": "372 0 R",
+        "count": 2
+      },
+      {
+        "ref": "393 0 R",
+        "count": 3
+      },
+      {
+        "ref": "410 0 R",
+        "count": 3
+      },
+      {
+        "ref": "412 0 R",
+        "count": 1
+      }
+    ],
+    "gradientEdits": 36,
+    "photoLayouts": [
+      {
+        "number": 23,
+        "source": "assets/menu-024-v2.jpg",
+        "box": {
+          "x": 91,
+          "y": 835,
+          "w": 685,
+          "h": 380
+        },
+        "mode": "cover with equal x/y scale",
+        "image": [
+          1536,
+          1024
+        ],
+        "imageSha256": "e9b4b73c0906e18c843fd4c06a0ff54776dca25d9e463295b8252b60d737a399",
+        "sourcePixelsChanged": false
+      },
+      {
+        "number": 26,
+        "source": "assets/menu-vessels-20261211/menu-26.jpg",
+        "box": {
+          "x": 91,
+          "y": 1235,
+          "w": 685,
+          "h": 380
+        },
+        "mode": "cover with equal x/y scale",
+        "image": [
+          1536,
+          1024
+        ],
+        "imageSha256": "5b718295ddf24ce38991278edaa1165cb5f48be86bbd3f390dad0e7a30546dbe",
+        "sourcePixelsChanged": false
+      },
+      {
+        "number": 24,
+        "source": "assets/menu-025-v2.jpg",
+        "box": {
+          "x": 824,
+          "y": 1545,
+          "w": 334,
+          "h": 222.66666666666666
+        },
+        "mode": "natural aspect ratio, width fills frame",
+        "image": [
+          1536,
+          1024
+        ],
+        "imageSha256": "cb268d61fa74c7cd779b3c8d3665c8ca99e4d3d69c92bec66bc7033416b46349",
+        "sourcePixelsChanged": false
+      },
+      {
+        "number": 27,
+        "source": "assets/menu-vessels-20261211/menu-27.jpg",
+        "box": {
+          "x": 1176,
+          "y": 1545,
+          "w": 334,
+          "h": 222.66666666666666
+        },
+        "mode": "natural aspect ratio, width fills frame",
+        "image": [
+          1536,
+          1024
+        ],
+        "imageSha256": "c2bc2a2343bdaa4da51dc00a1fb626cb02d03c70999de803bbba5d08f0632202",
+        "sourcePixelsChanged": false
+      },
+      {
+        "number": 28,
+        "source": "assets/menu-029-v2.jpg",
+        "box": {
+          "x": 824,
+          "y": 1785.6666666666667,
+          "w": 334,
+          "h": 222.66666666666666
+        },
+        "mode": "natural aspect ratio, width fills frame",
+        "image": [
+          1536,
+          1024
+        ],
+        "imageSha256": "c1d15b64b08eb75651aef616e7e1d03cb65ea33e48df001e36002a55dc9afd12",
+        "sourcePixelsChanged": false
+      },
+      {
+        "number": 29,
+        "source": "assets/menu-030-v2.jpg",
+        "box": {
+          "x": 1176,
+          "y": 1785.6666666666667,
+          "w": 334,
+          "h": 222.66666666666666
+        },
+        "mode": "natural aspect ratio, width fills frame",
+        "image": [
+          1536,
+          1024
+        ],
+        "imageSha256": "1277b9f08fc0f8171e4fe1b0e1467dd2364b4a3560f0edff1e5e5146f6255c61",
+        "sourcePixelsChanged": false
+      }
+    ],
+    "pdfBytes": 18822319,
+    "pdfSha256": "1cbf4aa8f44514dd79d12ec322de59f7e540d6e2a28ae3b92e8df131f881d136",
+    "pdfPages": 26,
+    "approvedArongPhotoUnchanged": true,
+    "menuDataUnchanged": true,
+    "changedPages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "previews": [
+      {
+        "page": 2,
+        "image": "/assets/menu-book-20261222-deep-black/page-02.jpg",
+        "sha256": "18fffc989029f4eb3cab5029c0d676f9aaf31bb4d154622f6ddef7f37455ae8a"
+      },
+      {
+        "page": 3,
+        "image": "/assets/menu-book-20261222-deep-black/page-03.jpg",
+        "sha256": "503d74f673455738f98f698fef37be0a03847d187804b435e15bab81d20c10af"
+      },
+      {
+        "page": 4,
+        "image": "/assets/menu-book-20261222-deep-black/page-04.jpg",
+        "sha256": "b1edfbe48f49e04ef4fe8846457c8ee4255b27899ce4b4c6d57a44c1cfb65221"
+      },
+      {
+        "page": 5,
+        "image": "/assets/menu-book-20261222-deep-black/page-05.jpg",
+        "sha256": "498e5200e26420f83b0914e6f5f69a5982aba3d77c1c44ce512efc34c70dfe22"
+      },
+      {
+        "page": 6,
+        "image": "/assets/menu-book-20261222-deep-black/page-06.jpg",
+        "sha256": "ddcc8216d63527d899928af9f97c7fd5aeb1d76e93e3a867b43a35d96bd2d94a"
+      },
+      {
+        "page": 7,
+        "image": "/assets/menu-book-20261222-deep-black/page-07.jpg",
+        "sha256": "d519f0917312e38e834d5831663e6e41a73d30b51b6e0fe021dd411d0f966ba8"
+      },
+      {
+        "page": 8,
+        "image": "/assets/menu-book-20261222-deep-black/page-08.jpg",
+        "sha256": "7f8c5f75592cea5af250fa4fb252e9321f1d12c62d76ef8e109c2d5d8a12d551"
+      },
+      {
+        "page": 9,
+        "image": "/assets/menu-book-20261222-deep-black/page-09.jpg",
+        "sha256": "e94eade0c4ab48fbdabdeb7c12ddc3acb019c384ffba18a9bfb60a1a0e616ee9"
+      },
+      {
+        "page": 10,
+        "image": "/assets/menu-book-20261222-deep-black/page-10.jpg",
+        "sha256": "d47973a1285818d06625ee57f5ed42926942c3174eb0a3cee07a720c29ef0563"
+      },
+      {
+        "page": 11,
+        "image": "/assets/menu-book-20261222-deep-black/page-11.jpg",
+        "sha256": "0866acfe75b2bfedf23c9b7d2418b8ea83ae7dc88ad50799d9a8a4f881230684"
+      },
+      {
+        "page": 12,
+        "image": "/assets/menu-book-20261222-deep-black/page-12.jpg",
+        "sha256": "0cbd4413d27ff19ef1778b441f26a5eb405bce66a235f56d4d236193ac71098b"
+      },
+      {
+        "page": 13,
+        "image": "/assets/menu-book-20261222-deep-black/page-13.jpg",
+        "sha256": "c2fb254c7944f0ae4bb4b3a9b623d88de8657fb5261c0d7854872bed433dccf6"
+      },
+      {
+        "page": 14,
+        "image": "/assets/menu-book-20261222-deep-black/page-14.jpg",
+        "sha256": "c544e68ef6be5673121489ff79eada564e3900a88532c3aa58e969741d61556d"
+      },
+      {
+        "page": 15,
+        "image": "/assets/menu-book-20261222-deep-black/page-15.jpg",
+        "sha256": "e5b520482b30941985107d179e7696880f0731983a922675905b2add4c118c50"
+      },
+      {
+        "page": 16,
+        "image": "/assets/menu-book-20261222-deep-black/page-16.jpg",
+        "sha256": "082a2bb2953739ea040f022b3d718bbf2b5edd4f8239ad56d0f12d3dd1628282"
+      },
+      {
+        "page": 17,
+        "image": "/assets/menu-book-20261222-deep-black/page-17.jpg",
+        "sha256": "d243ac639ed7f69606a4bb101be02299e310036e1c5527ed5decb69b43bed364"
+      },
+      {
+        "page": 18,
+        "image": "/assets/menu-book-20261222-deep-black/page-18.jpg",
+        "sha256": "16e1442ffedb29f0ddb2c9dbc3e23a431f9ccd04e541c6159a971f40fec5725a"
+      },
+      {
+        "page": 19,
+        "image": "/assets/menu-book-20261222-deep-black/page-19.jpg",
+        "sha256": "e140be74045752044c3d69c782e579b002ce53b9aa546a441224b84a7a3d6a62"
+      },
+      {
+        "page": 20,
+        "image": "/assets/menu-book-20261222-deep-black/page-20.jpg",
+        "sha256": "f563fb32e713e03f5ca678ccf096acc25240135442bf0ad4f2b1e51e51696f13"
+      },
+      {
+        "page": 21,
+        "image": "/assets/menu-book-20261222-deep-black/page-21.jpg",
+        "sha256": "c47fe397f41508b88cf7c901992dd12e09bdf53c0d47d3615078e6a83cf0efd3"
+      },
+      {
+        "page": 22,
+        "image": "/assets/menu-book-20261222-deep-black/page-22.jpg",
+        "sha256": "4b79f73e99c35a459a32277d920fecc1fd3c8ae13ce52a956526444a1b0587c4"
+      },
+      {
+        "page": 23,
+        "image": "/assets/menu-book-20261222-deep-black/page-23.jpg",
+        "sha256": "a17d99fbad9b193a90a54290ccc3fd4596490317079ad340df111acdebc09556"
+      },
+      {
+        "page": 24,
+        "image": "/assets/menu-book-20261222-deep-black/page-24.jpg",
+        "sha256": "50a5bca4dee80a349fa2ef5096e461410a5b616466edde54a179ca6fc0122111"
+      },
+      {
+        "page": 25,
+        "image": "/assets/menu-book-20261222-deep-black/page-25.jpg",
+        "sha256": "a9b7ebc0bd88cc3be3a90b1ab9c2d8d875464c0e972214402c831d1f563845f5"
+      },
+      {
+        "page": 26,
+        "image": "/assets/menu-book-20261222-deep-black/page-26.jpg",
+        "sha256": "52c544c636f55540b772918abc1f19e7a4ab84ae8b9b3ce1a76467159744bb30"
+      },
+      {
+        "page": 27,
+        "image": "/assets/menu-book-20261222-deep-black/page-27.jpg",
+        "sha256": "1e4b4363ccaebb8aeb7679eb52283b7b588c8133f75816f74abc5bdd21322c03"
+      }
+    ],
+    "preservedCoverPage": 1,
+    "backgroundEditing": "Masked Adobe gamma 0.6 for raster backgrounds; equivalent dark vector fills and gradients; photo pixels protected",
+    "previewRenderer": "Native PDF renderer for consistent deeper blacks",
+    "configMetadataUnchanged": true,
+    "reservationPageOverlayPreserved": true
   }
 }

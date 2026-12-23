@@ -1,7 +1,7 @@
 // Restrained charcoal paper and a geometric deboss pattern, shared by the menu and cover.
-export const menuPaperColor='#282624';
+export const menuPaperColor='#0b0b0b';
 export function paintMenuPaper(c,width,height){
- c.save();const paper=c.createLinearGradient(0,0,width,height);paper.addColorStop(0,'#302e2b');paper.addColorStop(.48,menuPaperColor);paper.addColorStop(1,'#211e1c');c.fillStyle=paper;c.fillRect(0,0,width,height);
+ c.save();const paper=c.createLinearGradient(0,0,width,height);paper.addColorStop(0,'#101010');paper.addColorStop(.48,menuPaperColor);paper.addColorStop(1,'#050505');c.fillStyle=paper;c.fillRect(0,0,width,height);
  const r=57,stepX=r*1.5,stepY=Math.sqrt(3)*r;
  for(let col=-1;col<width/stepX+1;col++)for(let row=-1;row<height/stepY+1;row++){
   const x=col*stepX,y=row*stepY+(col%2?stepY/2:0),edge=Math.min(x,width-x,y,height-y),strength=edge<260?.13:.028;

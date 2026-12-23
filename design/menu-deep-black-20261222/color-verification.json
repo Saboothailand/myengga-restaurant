@@ -1,0 +1,114 @@
+[
+  {
+    "page": 6,
+    "backgroundBefore": 38.46892699066027,
+    "backgroundAfter": 10.878108661714514,
+    "protectedPhotoMeanDelta": 2.8455967734787304,
+    "whiteTextMeanDelta": 2.839367457344979
+  },
+  {
+    "page": 7,
+    "backgroundBefore": 39.304918926191114,
+    "backgroundAfter": 11.392870626627285,
+    "protectedPhotoMeanDelta": 2.325857344294601,
+    "whiteTextMeanDelta": 2.964470555322429
+  },
+  {
+    "page": 8,
+    "backgroundBefore": 38.88420825443872,
+    "backgroundAfter": 11.134084807338844,
+    "protectedPhotoMeanDelta": 2.4909648596385887,
+    "whiteTextMeanDelta": 2.8898625429553375
+  },
+  {
+    "page": 9,
+    "backgroundBefore": 39.05838025090554,
+    "backgroundAfter": 11.238681937375382,
+    "protectedPhotoMeanDelta": 2.8150684931506977,
+    "whiteTextMeanDelta": 2.7871737509321433
+  },
+  {
+    "page": 10,
+    "backgroundBefore": 34.77016205426981,
+    "backgroundAfter": 9.25195930096923,
+    "protectedPhotoMeanDelta": 0.8973110875706055,
+    "whiteTextMeanDelta": 2.6923076923076925
+  },
+  {
+    "page": 12,
+    "backgroundBefore": 38.812613673938465,
+    "backgroundAfter": 11.053406084650247,
+    "protectedPhotoMeanDelta": 1.7870173030379748,
+    "whiteTextMeanDelta": 2.854556803995005
+  },
+  {
+    "page": 13,
+    "backgroundBefore": 38.50058063479589,
+    "backgroundAfter": 10.901183655471662,
+    "protectedPhotoMeanDelta": 2.1184449315326708,
+    "whiteTextMeanDelta": 2.9620737647877613
+  },
+  {
+    "page": 14,
+    "backgroundBefore": 38.80362590483981,
+    "backgroundAfter": 11.093274501190137,
+    "protectedPhotoMeanDelta": 2.1000044035404386,
+    "whiteTextMeanDelta": 2.9426182237601073
+  },
+  {
+    "page": 15,
+    "backgroundBefore": 38.80834429721986,
+    "backgroundAfter": 11.067195695933105,
+    "protectedPhotoMeanDelta": 2.5386759623836612,
+    "whiteTextMeanDelta": 2.623513617184492
+  },
+  {
+    "page": 16,
+    "backgroundBefore": 38.27113207256167,
+    "backgroundAfter": 10.789420883946306,
+    "protectedPhotoMeanDelta": 3.1434856965174207,
+    "whiteTextMeanDelta": 3.058904797789515
+  },
+  {
+    "page": 17,
+    "backgroundBefore": 38.32012949589579,
+    "backgroundAfter": 10.782653649280528,
+    "protectedPhotoMeanDelta": 3.277965013641479,
+    "whiteTextMeanDelta": 3.0746714456391837
+  },
+  {
+    "page": 18,
+    "backgroundBefore": 38.870767393607416,
+    "backgroundAfter": 11.128635532659194,
+    "protectedPhotoMeanDelta": 2.738690944513119,
+    "whiteTextMeanDelta": 2.9430996104619016
+  },
+  {
+    "page": 19,
+    "backgroundBefore": 38.116240133222874,
+    "backgroundAfter": 10.71603212677573,
+    "protectedPhotoMeanDelta": 1.9466485464053447,
+    "whiteTextMeanDelta": 2.806691449814133
+  },
+  {
+    "page": 23,
+    "backgroundBefore": 38.98081484420516,
+    "backgroundAfter": 11.189479659993804,
+    "protectedPhotoMeanDelta": 1.9089640988046346,
+    "whiteTextMeanDelta": 2.8824383164005876
+  },
+  {
+    "page": 26,
+    "backgroundBefore": 38.42513312318578,
+    "backgroundAfter": 11.020706804288182,
+    "protectedPhotoMeanDelta": 2.3924528301886827,
+    "whiteTextMeanDelta": 2.9666869177804815
+  },
+  {
+    "page": 4,
+    "backgroundBefore": 37.27956014504391,
+    "backgroundAfter": 10.806085448524415,
+    "protectedPhotoMeanDelta": 2.647919901656312,
+    "whiteTextMeanDelta": 3.35
+  }
+]
