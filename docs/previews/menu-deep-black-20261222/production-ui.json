@@ -1,0 +1,44 @@
+{
+  "base": "https://myeong-ga.com",
+  "rows": [
+    {
+      "lang": "ko",
+      "width": 390,
+      "menuPage": 9,
+      "JPGDownloaded": true
+    },
+    {
+      "lang": "ko",
+      "width": 1400,
+      "menuPage": 9,
+      "JPGDownloaded": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "menuPage": 9,
+      "JPGDownloaded": true
+    },
+    {
+      "lang": "en",
+      "width": 1400,
+      "menuPage": 9,
+      "JPGDownloaded": true
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "menuPage": 9,
+      "JPGDownloaded": true
+    },
+    {
+      "lang": "th",
+      "width": 1400,
+      "menuPage": 9,
+      "JPGDownloaded": true
+    }
+  ],
+  "errors": [],
+  "reservationPageJPGDownloaded": true,
+  "operationalFormsSubmitted": false
+}
