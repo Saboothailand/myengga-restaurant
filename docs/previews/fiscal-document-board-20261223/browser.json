@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "language": "ko",
+      "width": 360,
+      "rows": 20,
+      "noOverflow": true
+    },
+    {
+      "language": "ko",
+      "width": 1400,
+      "rows": 20,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 360,
+      "rows": 20,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 1400,
+      "rows": 20,
+      "noOverflow": true
+    },
+    {
+      "language": "th",
+      "width": 360,
+      "rows": 20,
+      "noOverflow": true
+    },
+    {
+      "language": "th",
+      "width": 1400,
+      "rows": 20,
+      "noOverflow": true
+    }
+  ],
+  "searchAndTypeFilter": true,
+  "pagination": true,
+  "currentPageCSV": true,
+  "readOnlyPreview": true,
+  "cashierNavigation": true,
+  "errors": [],
+  "productionWrites": 0
+}

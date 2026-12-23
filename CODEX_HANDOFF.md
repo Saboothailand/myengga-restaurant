@@ -172,3 +172,7 @@ PDF26쪽/온라인27쪽, 검정표지1·숯불소개2·요리17·예약27 유지
 ## 생갈비 불판 바닥 사진 후속 게시
 
 사장님의 “사이트 메뉴에 적용해주고 메뉴판에 적용 / pdf” 요청으로 운영기준8752bd0에서 사진·PDF만 별도 반영한다. 기존의 인쇄 작업은 이번 릴리스에 포함하지 않는다. 생갈비 사진1필드와 메뉴북5/6쪽, 다른24쪽·가격·번호·순서 보존. `docs/GRILL-BASE-APPLIED.md` 참고. 마지막 빌드는 `scripts/build-menu-original-photos.mjs`, 기준8752bd0. 검토 PNG·프롬프트는 `design/grill-base-correction/`. PDF26쪽/온라인27쪽, SHA bdd111814cb1750d3fadf7d97ada9bc77f04218d4a88d9415ae4ac5e56c163a3. 운영 배포·메뉴 revision·검증 결과는 완료 후 덧붙인다.
+
+## 2026-12-23 인보이스·부가세 영수증 문서 목록 · 로컬 구현/미배포
+
+관리자 `/admin?section=documents`, 캐셔 `/cashier#documents`에서 기존 발행 스냅샷을 목록으로 조회한다. M31 Invoice 보존 소스의 DocumentTable/ListView를 참고하고 명가 테넌트·기존 fiscal 권한/발행·사본 출력 기능을 재사용했다. 조회·미리보기 GET은 번호/문서/출력 이력/접근값을 쓰지 않는다. 새 DB migration·환경변수 없음. 사용자 요청의 커밋 전용 범위를 유지해 push·배포·운영 데이터 변경은 하지 않았다. 검증/수정 파일은 `docs/FISCAL-DOCUMENT-BOARD-20261223.md`와 전용 preview 폴더를 참조한다.
