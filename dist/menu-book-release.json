@@ -1,5 +1,5 @@
 {
-  "version": "20261222-deep-black-and-filled-photos",
+  "version": "20261224-anchang-approved-photo",
   "pages": 26,
   "bodySource": "Myeongga_Menu_Text_Review_15Pages.pdf",
   "bodySourceSha256": "2ddad1279ab8c064555be5e63fe0c758aa3325c81ecb863ad96b42de0feea63e",
@@ -13,8 +13,8 @@
   "salmon": "Natural pink correction retained",
   "previewPrefix": "/assets/menu-book-20261220-no-pronunciation/page-",
   "pdf": "/downloads/Myeongga_Menu_15Pages.pdf",
-  "pdfSha256": "1cbf4aa8f44514dd79d12ec322de59f7e540d6e2a28ae3b92e8df131f881d136",
-  "bytes": 18822319,
+  "pdfSha256": "4864a93d355f5ebecfd2d41127cc3a690e3f9b7aa00bc34e65e70bce6129f344",
+  "bytes": 19184018,
   "onlinePages": 27,
   "onlineReservationPage": "Existing interactive booking form retained as page 27",
   "servingDishes": "Approved round crab / triangular octopus / rectangular meat / white yukhoe",
@@ -313,7 +313,7 @@
           "en": "Beef",
           "th": "เนื้อวัว"
         },
-        "image": "/assets/menu-book-20261222-deep-black/page-06.jpg"
+        "image": "/assets/anchang-approved-20261224/page-06.jpg"
       },
       {
         "number": 7,
@@ -2583,5 +2583,16 @@
     "previewRenderer": "Native PDF renderer for consistent deeper blacks",
     "configMetadataUnchanged": true,
     "reservationPageOverlayPreserved": true
+  },
+  "anchangPhotoEdition": {
+    "sourceSha256": "936d7aae84fc003555300ab90500ceb5a8a1c10e5c8e03654d7a759bfa0690b4",
+    "image": "/assets/anchang-approved-20261224.jpg",
+    "changedPages": [
+      6
+    ],
+    "unchangedPdfPages": 25,
+    "preview": "/assets/anchang-approved-20261224/page-06.jpg",
+    "pdfSha256": "4864a93d355f5ebecfd2d41127cc3a690e3f9b7aa00bc34e65e70bce6129f344",
+    "menuNamesAndPricesUnchanged": true
   }
 }
