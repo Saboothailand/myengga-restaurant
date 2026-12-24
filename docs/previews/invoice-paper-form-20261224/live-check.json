@@ -1,0 +1,48 @@
+{
+  "source": "66b2a1a",
+  "version": "752bcfbf-027b-4011-8996-a093d5cc5fae",
+  "at": "2026-12-24T06:16:16.283Z",
+  "rows": [
+    {
+      "url": "/admin?section=documents",
+      "status": 200,
+      "sha256": "7dd6d9b292664df7e1fd507c06b4a4e6a4362a92cf6ef239e96bb793b1158ed3",
+      "matchesRelease": true
+    },
+    {
+      "url": "/cashier",
+      "status": 200,
+      "sha256": "cda4b63c65fb80a09665f3f35e0612b4dd6b57c0058cc685420d98627de8b25e",
+      "matchesRelease": true
+    },
+    {
+      "url": "/fiscal-board.css?v=20261224-paper-form",
+      "status": 200,
+      "sha256": "6f42ddb7c0081274578dc3616ebdf72257cb429fc987a25d3440b43a97d6ac16",
+      "matchesRelease": true
+    },
+    {
+      "url": "/manual-invoice-ui.mjs?v=20261224-paper-form",
+      "status": 200,
+      "sha256": "19fefdfa99f4f385fb91c2f54cf32d208a044b8d53a5adea1c9aefb01948172f",
+      "matchesRelease": true
+    },
+    {
+      "url": "/fiscal-board.mjs?v=20261224-paper-form",
+      "status": 200,
+      "sha256": "cbd07edead75ed55a2a46022291f6a1928a2ddfd8fdd33ca37e7b882591670ac",
+      "matchesRelease": true
+    },
+    {
+      "url": "/fiscal-a4.mjs",
+      "status": 200,
+      "sha256": "bfef44d51cef80293a53446f743e23bd2f6e3959e945a578a76176869242b916",
+      "matchesRelease": true
+    },
+    {
+      "url": "/api/pos/fiscal?action=invoice-entry",
+      "status": 401
+    }
+  ],
+  "productionWrites": 0
+}
