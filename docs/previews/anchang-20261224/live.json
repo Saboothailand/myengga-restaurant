@@ -1,0 +1,45 @@
+{
+  "base": "https://myeong-ga.com",
+  "verifiedAt": "2026-12-24T15:45:36.144Z",
+  "report": [
+    {
+      "file": "/assets/anchang-approved-20261224.jpg",
+      "status": 200,
+      "bytes": 360816,
+      "sha256": "936d7aae84fc003555300ab90500ceb5a8a1c10e5c8e03654d7a759bfa0690b4"
+    },
+    {
+      "file": "/assets/anchang-approved-20261224.thumb.webp",
+      "status": 200,
+      "bytes": 95072,
+      "sha256": "fb6d505b4c442aa09f114d386f5366baf3ec59d689f7a1d7a571164592c4bbe6"
+    },
+    {
+      "file": "/assets/anchang-approved-20261224/page-06.jpg",
+      "status": 200,
+      "bytes": 642253,
+      "sha256": "7913e4503ce5fa7d3e18c7b1a015f473d23d1cc4a12f60750927be773bb32b2f"
+    },
+    {
+      "file": "/downloads/Myeongga_Menu_15Pages.pdf",
+      "status": 200,
+      "bytes": 19184018,
+      "sha256": "4864a93d355f5ebecfd2d41127cc3a690e3f9b7aa00bc34e65e70bce6129f344"
+    },
+    {
+      "page": "ko/menu/beef",
+      "status": 200,
+      "newPhoto": true
+    },
+    {
+      "page": "th/menu/beef",
+      "status": 200,
+      "newPhoto": true
+    },
+    {
+      "page": "en/menu/beef",
+      "status": 200,
+      "newPhoto": true
+    }
+  ]
+}
