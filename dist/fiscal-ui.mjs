@@ -1,9 +1,9 @@
 import {translated} from './settings-copy.mjs';
-import {fiscalFieldErrors,requiredFiscalFields,validFiscalLogo} from './fiscal-validation.mjs?v=20261224-company-settings';
+import {fiscalFieldErrors,requiredFiscalFields,validFiscalLogo} from './fiscal-validation.mjs?v=20261224-manual-items';
 import {cw} from './cashier-copy.mjs';
 import {el,field,select,value,btn,modal as baseModal,table,money} from './pos-admin.mjs';
 import {protectApproval,approvalPayload} from './approval-security.mjs';
-import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261224-company-settings';
+import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261224-manual-items';
 import {printHtml80mm} from './print-80mm.mjs';
 import {allocate} from './fiscal-math.mjs';
 const modal=title=>{const m=baseModal(title);m.h.querySelector('button').textContent=ft('close');return m};

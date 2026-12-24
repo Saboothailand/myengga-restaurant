@@ -54,6 +54,24 @@ rows.uploadCompanyLogo=['회사 로고 업로드 (JPG·PNG·WebP, 8MB 이하)','
 rows.logoUploadInvalid=['JPG·PNG·WebP 이미지(8MB 이하)를 선택해 주세요.','Choose a JPG, PNG or WebP image up to 8MB.','เลือกภาพ JPG/PNG/WebP ขนาดไม่เกิน 8MB','8MB အောက် JPG/PNG/WebP ကို ရွေးပါ။'];
 rows.logoUploadReady=['로고를 선택했습니다. 저장 버튼을 눌러 회사 설정에 반영하세요.','Logo selected. Save to apply it to company settings.','เลือกโลโก้แล้ว กดบันทึกเพื่อนำไปใช้','လိုဂိုရွေးပြီး။ ဆက်တင်တွင်အသုံးပြုရန် သိမ်းပါ။'];
 
+rows.manualInvoiceTitle=["인보이스 작성", "Write an invoice", "เขียนใบกำกับภาษี", "အခွန်ပြေစာ ရေးရန်"];
+rows.manualInvoiceHint=["아래 작성 공간에 고객과 품목을 직접 입력하세요. 회사 정보는 저장된 설정을 사용합니다. 미리보기 후 확정 및 인쇄합니다.", "Enter the customer and items here. Company details come from saved settings. Review, then finalize and print.", "กรอกลูกค้าและรายการที่นี่ ข้อมูลบริษัทมาจากการตั้งค่า ดูตัวอย่างก่อนยืนยันและพิมพ์", "ဝယ်သူနှင့်ပစ္စည်းများကို ဖြည့်ပါ။ ကုမ္ပဏီဆက်တင်ကို သုံး၍ စစ်ပြီး အတည်ပြုပုံနှိပ်ပါ။"];
+rows.manualInvoiceDisabled=["회사 정보·VAT 등록·발행 기기를 설정에서 저장한 뒤 작성할 수 있습니다.", "Save company, VAT registration and terminal settings before issuing.", "บันทึกข้อมูลบริษัท การจด VAT และเครื่องก่อนออกเอกสาร", "ကုမ္ပဏီ၊ VAT နှင့် စက်ဆက်တင်ကို ဦးစွာသိမ်းပါ။"];
+rows.chooseInvoiceTerminal=["발행 기기 선택", "Choose issuing terminal", "เลือกเครื่องออกเอกสาร", "စာရွက်ထုတ်စက်ကို ရွေးပါ။"];
+rows.manualItemsTitle=["품목 작성", "Items", "รายการสินค้า", "ပစ္စည်းများ"];
+rows.manualItemName=["품목명", "Item name", "ชื่อสินค้า", "ပစ္စည်းအမည်"];
+rows.manualBarcode=["바코드 (선택)", "Barcode (optional)", "บาร์โค้ด (ถ้ามี)", "ဘားကုဒ် (ရှိလျှင်)"];
+rows.manualQuantity=["수량", "Quantity", "จำนวน", "အရေအတွက်"];
+rows.manualUnitPrice=["단가 (THB)", "Unit price (THB)", "ราคาต่อหน่วย (THB)", "တစ်ခုစျေး (THB)"];
+rows.manualAddItem=["품목 추가", "Add item", "เพิ่มรายการ", "ပစ္စည်းထည့်ရန်"];
+rows.manualVatMode=["입력 단가의 VAT 구분", "VAT treatment of entered prices", "VAT ของราคาที่กรอก", "ဖြည့်စျေး၏ VAT အမျိုးအစား"];
+rows.manualVatExcluded=["VAT 별도", "VAT excluded", "ยังไม่รวม VAT", "VAT မပါ"];
+rows.manualVatIncluded=["VAT 포함", "VAT included", "รวม VAT แล้ว", "VAT ပါ"];
+rows.manualVatRate=["VAT 세율 (%)", "VAT rate (%)", "อัตรา VAT (%)", "VAT နှုန်း (%)"];
+rows.manualSupply=["공급가액", "Taxable value", "มูลค่าก่อน VAT", "အခွန်မပါပမာဏ"];
+rows.manualItemsHint=["품목명·수량·단가를 입력하면 공급가액·VAT·합계가 계산됩니다.", "Enter item names, quantities and prices to calculate taxable value, VAT and total.", "กรอกชื่อ จำนวน และราคา เพื่อคำนวณมูลค่า VAT และยอดรวม", "အမည်၊ အရေအတွက်၊ စျေးဖြည့်၍ VAT နှင့်စုစုပေါင်းတွက်ပါ။"];
+rows.invoice_items=["품목명·수량·단가·VAT 설정을 확인하세요. 품목은 최대 200개입니다.", "Check item names, quantities, prices and VAT settings. Up to 200 items.", "ตรวจชื่อ จำนวน ราคา และ VAT สูงสุด 200 รายการ", "အမည်၊ အရေအတွက်၊ စျေးနှင့် VAT ကိုစစ်ပါ။ ပစ္စည်း ၂၀၀ အထိ။"];
+
 export function fiscalLanguage(){return (typeof location!=='undefined'&&!location.pathname.startsWith('/admin')?localStorage.getItem('myengga-fiscal-language'):null)||localStorage.getItem('myengga-admin-language')||'ko'}
 export function ft(k,lang=fiscalLanguage()){const a=rows[k];return a?.[({ko:0,en:1,th:2,my:3})[lang]??0]||k}
 

@@ -1,0 +1,13 @@
+# Upper manual invoice writing area — 2026-12-24
+
+Local implementation only. No push/deployment, production DB writes, actual print jobs, cash movement or notifications.
+
+The invoice document list now has an upper writing area. An authenticated administrator/cashier can enter customer details, optional PO and any number of item rows up to 200 (item name, optional barcode, quantity and unit price). Rows can be added/removed. Prices explicitly select VAT included/excluded and a visible VAT rate, initially the existing application default of 7%. Shared client/server validation calculates integer-satang line amounts and totals. Quantity supports up to six decimal places; unit prices use satang precision.
+
+The manual form uses saved company settings and an explicit configured issuing terminal. It produces a DRAFT preview with no document/counter/audit persistence. Closing the preview permits editing. The existing confirmation and finalize-and-print workflow saves an immutable invoice and original-print event atomically; retries return copies. Successful issuance resets the writing fields and reloads the document list. VOID remains manager-approved and append-only.
+
+Manual invoices are standalone documents (`source=manual`, no order/receipt parent). They do not create orders, receive payments, alter inventory or add POS sales totals. Existing receipt-based tax invoice issuance remains available. Multiple manual invoices share the existing terminal invoice sequence without reusing numbers. The existing one-invoice-per-receipt constraint still applies to receipt-based invoices.
+
+Changes: `dist/manual-invoice-ui.mjs`, `dist/manual-invoice-math.mjs`, `dist/fiscal-board.mjs`, fiscal translations and UI/cache imports, `server/fiscal.mjs`. Tests: `test-fiscal-manual-items.mjs`, `test-support/fiscal-manual-items-browser.mjs`. Existing immutable tables/counters/events are reused; no migration, environment variable or new resource.
+
+Validation: 67 relevant fiscal/POS/reservation/menu tests passed, including VAT inclusion/exclusion, fractional quantities, invalid input/terminal, draft no-write behavior, concurrent issuance/replays, immutable snapshots, VOID and unchanged payment totals. Local real worker/SQLite browser at 360px verified two entered rows, calculated 235.40 total, edit after preview, dismissed confirmation, simulated print, list registration and form reset, with no page overflow/browser errors. Existing document board regression passed Korean/English/Thai at 360/1400px, filters, CSV, read-only paper switching and cashier navigation. Deployment dry run passed. Proof: `docs/previews/fiscal-manual-items-20261224/`.

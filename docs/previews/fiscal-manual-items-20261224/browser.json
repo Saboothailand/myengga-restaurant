@@ -1,0 +1,14 @@
+{
+  "width": 360,
+  "topEntry": true,
+  "manualRows": true,
+  "totals": true,
+  "editableBeforePrint": true,
+  "draftHasNoPersistence": true,
+  "confirmationDismissed": true,
+  "finalizePrint": true,
+  "listed": true,
+  "errors": [],
+  "productionWrites": 0,
+  "actualPrintJobs": 0
+}
