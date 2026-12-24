@@ -201,3 +201,8 @@ PDF26쪽/온라인27쪽, 검정표지1·숯불소개2·요리17·예약27 유지
 ## 2026-12-24 인보이스 운영 배포 범위
 
 사용자 push·배포 승인으로 `outputs/myeongga-invoice-release-20261224` / `codex/invoice-release-20261224`에 인보이스 5개 커밋만 분리했다. 기준 main da28e52, 예약/LINE b92b297과 migration0010 제외. DB/비밀키/운영 설정 변경 없이 기존 Worker에 배포한다. 관련 검사74개·3언어×2폭·수동 작성 UI·dry-run/engine 검증 통과. 전체검사 기존실패10건은 기준 main에서도 재현했다. 세부·배포 버전은 `docs/INVOICE-RELEASE-20261224.md`. 기존 로컬 커밋 전용 기록은 당시 상태이며 아래 배포 검증 기록이 최신이다.
+
+
+## 2026-12-24 인보이스 배포 완료
+
+원격 main에 런타임 소스735d591 push, 기존 Worker 버전5d97c316-cce4-4321-b19b-1fe6818bc48e 배포 완료. 운영 `/admin?section=documents`, `/cashier`와 인보이스 모듈4개의 해시가 소스와 일치하고 공개3언어/메뉴북200, 비로그인 인보이스 API401 확인. 운영 DB/회사설정/실제 인보이스/인쇄/VOID 조작 없음. 예약/LINE b92b297은 보류 유지. 최신 배포 작업 경로 `outputs/myeongga-invoice-release-20261224`, 기록 `docs/INVOICE-RELEASE-20261224.md`. 다음 변경은 이 운영 기준 또는 최신 origin/main에서 진행하고 이전 예약 포함 로컬 브랜치를 통째로 배포하지 않는다.

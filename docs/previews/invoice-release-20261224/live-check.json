@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-24T05:58:29.630Z",
+  "workerVersion": "5d97c316-cce4-4321-b19b-1fe6818bc48e",
+  "source": "735d591",
+  "rows": [
+    {
+      "path": "/admin?section=documents",
+      "status": 200,
+      "sha256": "0c4eb19d1b1ab0418dc0aa87c2f90de229bef9c6aefcab937dd9f076de9e8dc1",
+      "matchesRelease": true
+    },
+    {
+      "path": "/cashier",
+      "status": 200,
+      "sha256": "ac753e336a36afcf711d3b327bf11edac7d9c734b7851387ff7f717573dca1b1",
+      "matchesRelease": true
+    },
+    {
+      "path": "/fiscal-board.mjs?v=20261224-manual-items",
+      "status": 200,
+      "sha256": "3d2f1f5077891e7e70ec40958eb4f870280af2f06eb5d2878939b579b6996185",
+      "matchesRelease": true
+    },
+    {
+      "path": "/manual-invoice-ui.mjs?v=20261224-manual-items",
+      "status": 200,
+      "sha256": "946b388ed46eee5eba4b7f5fbe0a1d0c1a6af78baea3c5b1971331ff2ead5301",
+      "matchesRelease": true
+    },
+    {
+      "path": "/manual-invoice-math.mjs",
+      "status": 200,
+      "sha256": "6fe78b22945e7a8883d210d6017f27cad366aa30940ea538b631345cc63d9b56",
+      "matchesRelease": true
+    },
+    {
+      "path": "/fiscal-ui.mjs?v=20261224-manual-items",
+      "status": 200,
+      "sha256": "4ecd5d57d4960f9c1bdf420eda2d4edc7443342873fddfa0bf7da4dc8db5dbbb",
+      "matchesRelease": true
+    },
+    {
+      "path": "/ko",
+      "status": 200
+    },
+    {
+      "path": "/th",
+      "status": 200
+    },
+    {
+      "path": "/en",
+      "status": 200
+    },
+    {
+      "path": "/ko/menu-book",
+      "status": 200
+    },
+    {
+      "path": "/api/pos/fiscal?action=documents",
+      "status": 401
+    },
+    {
+      "path": "/api/pos/fiscal?action=invoice-entry",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/pos/fiscal?action=document&id=nonexistent",
+      "status": 401
+    }
+  ],
+  "productionWrites": 0,
+  "actualInvoiceIssuance": 0,
+  "actualPrintJobs": 0
+}

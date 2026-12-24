@@ -17,4 +17,14 @@ No DB migration, new environment variable/resource, secret/auth change or produc
 
 ## Publication
 
-User authorized push/deploy in this conversation. Deployment identity and read-only live verification will be appended after completion. No live invoice, order, refund, VOID or company-setting mutation will be used as a smoke test.
+User authorized push/deploy in this conversation. Deployment completed and read-only live verification is recorded below. No live invoice, order, refund, VOID or company-setting mutation will be used as a smoke test.
+
+## Live result
+
+- Runtime source `735d591` pushed to GitHub main by fast-forward.
+- Existing Cloudflare Worker deployed successfully: **5d97c316-cce4-4321-b19b-1fe6818bc48e** (previous d3553dc7-361f-4087-bda7-7e3be6c8c815). Existing custom domains and cron schedules retained.
+- Live GET checks at 2026-12-24T05:58:29Z: admin documents and cashier HTML plus four invoice modules all HTTP 200 with SHA-256 matching the release files; Korean/Thai/English homepages and Korean menu book HTTP 200. Anonymous invoice list/entry/detail APIs all HTTP 401.
+- Evidence `docs/previews/invoice-release-20261224/live-check.json`. No production invoice issuance, actual print job, refund, VOID, company configuration change or database migration was performed.
+- Admin URL: https://myeong-ga.com/admin?section=documents ; cashier URL: https://myeong-ga.com/cashier#documents . Login is required. Company settings remain the user's manually entered values.
+
+This verification record is a documentation-only follow-up commit; runtime assets remain those deployed from 735d591.
