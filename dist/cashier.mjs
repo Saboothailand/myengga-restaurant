@@ -1,8 +1,8 @@
-import {mountFiscalBoard} from './fiscal-board.mjs?v=20261224-manual-items';
+import {mountFiscalBoard} from './fiscal-board.mjs?v=20261224-paper-form';
 import {cw} from './cashier-copy.mjs';
 import {openDelivery} from './delivery-admin.mjs';
 import {mountSales} from './sales-admin.mjs';
-import {mountOrderBoard} from './pos-admin.mjs?v=20261224-manual-items';
+import {mountOrderBoard} from './pos-admin.mjs?v=20261224-paper-form';
 import {mountGuestTables,mountKitchen} from './table-service.mjs?v=20261212-table-slip';
 const status=document.querySelector('#desk-status'),host=document.querySelector('#desk-board'),form=document.querySelector('#desk-login'),logout=document.querySelector('#desk-logout');
 let identity;const authPanel=document.querySelector('#cashier-auth'),badge=document.querySelector('#cashier-badge-entry'),secret=document.querySelector('#cashier-single-secret');

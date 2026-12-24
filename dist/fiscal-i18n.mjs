@@ -72,6 +72,14 @@ rows.manualSupply=["공급가액", "Taxable value", "มูลค่าก่อ
 rows.manualItemsHint=["품목명·수량·단가를 입력하면 공급가액·VAT·합계가 계산됩니다.", "Enter item names, quantities and prices to calculate taxable value, VAT and total.", "กรอกชื่อ จำนวน และราคา เพื่อคำนวณมูลค่า VAT และยอดรวม", "အမည်၊ အရေအတွက်၊ စျေးဖြည့်၍ VAT နှင့်စုစုပေါင်းတွက်ပါ။"];
 rows.invoice_items=["품목명·수량·단가·VAT 설정을 확인하세요. 품목은 최대 200개입니다.", "Check item names, quantities, prices and VAT settings. Up to 200 items.", "ตรวจชื่อ จำนวน ราคา และ VAT สูงสุด 200 รายการ", "အမည်၊ အရေအတွက်၊ စျေးနှင့် VAT ကိုစစ်ပါ။ ပစ္စည်း ၂၀၀ အထိ။"];
 
+rows.invoiceCompanyMenu=['회사 설정','Company settings','ตั้งค่าบริษัท','ကုမ္ပဏီဆက်တင်'];
+rows.invoiceWriteMenu=['작성','Write','เขียน','ရေးရန်'];
+rows.invoiceListMenu=['문서 목록','Documents','รายการเอกสาร','စာရွက်စာရင်း'];
+rows.invoiceLogoPlaceholder=['회사 로고 · 설정에서 등록','Company logo · upload in settings','โลโก้บริษัท · ตั้งค่า','ကုမ္ပဏီလိုဂို · ဆက်တင်'];
+rows.invoiceCompanyPlaceholder=['회사명은 설정에서 입력','Enter company name in settings','กรอกชื่อบริษัทในการตั้งค่า','ဆက်တင်တွင် ကုမ္ပဏီအမည်ဖြည့်ပါ'];
+rows.invoiceAddressPlaceholder=['회사 주소는 설정에서 입력','Enter company address in settings','กรอกที่อยู่บริษัทในการตั้งค่า','ဆက်တင်တွင် ကုမ္ပဏီလိပ်စာဖြည့်ပါ'];
+rows.invoiceRemoveRow=['×','×','×','×'];
+
 export function fiscalLanguage(){return (typeof location!=='undefined'&&!location.pathname.startsWith('/admin')?localStorage.getItem('myengga-fiscal-language'):null)||localStorage.getItem('myengga-admin-language')||'ko'}
 export function ft(k,lang=fiscalLanguage()){const a=rows[k];return a?.[({ko:0,en:1,th:2,my:3})[lang]??0]||k}
 

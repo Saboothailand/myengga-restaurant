@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "lang": "ko",
+      "width": 360,
+      "menu": "rgb(8, 8, 8)",
+      "header": "rgb(8, 8, 8)",
+      "paper": "rgb(255, 255, 255)",
+      "columns": 6,
+      "rows": 20,
+      "paperWidth": 328,
+      "paperHeight": 1237.5625,
+      "noPageOverflow": true
+    },
+    {
+      "lang": "ko",
+      "width": 1440,
+      "menu": "rgb(8, 8, 8)",
+      "header": "rgb(8, 8, 8)",
+      "paper": "rgb(255, 255, 255)",
+      "columns": 6,
+      "rows": 20,
+      "paperWidth": 794,
+      "paperHeight": 1160.5625,
+      "noPageOverflow": true
+    },
+    {
+      "lang": "th",
+      "width": 360,
+      "menu": "rgb(8, 8, 8)",
+      "header": "rgb(8, 8, 8)",
+      "paper": "rgb(255, 255, 255)",
+      "columns": 6,
+      "rows": 20,
+      "paperWidth": 328,
+      "paperHeight": 1237.5625,
+      "noPageOverflow": true
+    },
+    {
+      "lang": "th",
+      "width": 1440,
+      "menu": "rgb(8, 8, 8)",
+      "header": "rgb(8, 8, 8)",
+      "paper": "rgb(255, 255, 255)",
+      "columns": 6,
+      "rows": 20,
+      "paperWidth": 794,
+      "paperHeight": 1160.5625,
+      "noPageOverflow": true
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "menu": "rgb(8, 8, 8)",
+      "header": "rgb(8, 8, 8)",
+      "paper": "rgb(255, 255, 255)",
+      "columns": 6,
+      "rows": 20,
+      "paperWidth": 328,
+      "paperHeight": 1237.5625,
+      "noPageOverflow": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "menu": "rgb(8, 8, 8)",
+      "header": "rgb(8, 8, 8)",
+      "paper": "rgb(255, 255, 255)",
+      "columns": 6,
+      "rows": 20,
+      "paperWidth": 794,
+      "paperHeight": 1160.5625,
+      "noPageOverflow": true
+    }
+  ],
+  "blackThemeWhitePaper": true,
+  "workspaceClassCleanup": true,
+  "errors": [],
+  "productionWrites": 0,
+  "actualPrintJobs": 0
+}
