@@ -1,0 +1,212 @@
+{
+  "rows": [
+    {
+      "name": "sample",
+      "pages": 2,
+      "measurements": [
+        {
+          "copy": "original",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 765.265625,
+          "footerTop": 784.09375,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 765.265625,
+          "footerTop": 784.09375,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "name": "copy",
+      "pages": 1,
+      "measurements": [
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 765.265625,
+          "footerTop": 784.09375,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "pages": 18,
+      "measurements": [
+        {
+          "copy": "original",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "original",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "original",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "original",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "original",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "original",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "original",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "original",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "original",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 784.09375,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 994.078125,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        },
+        {
+          "copy": "copy",
+          "width": 793.6875,
+          "height": 1118.734375,
+          "tableBottom": 652.765625,
+          "footerTop": 784.09375,
+          "footerBottom": 1077.171875,
+          "overflow": 0
+        }
+      ]
+    }
+  ],
+  "operatingDocumentsIssued": 0
+}

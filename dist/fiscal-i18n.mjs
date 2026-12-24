@@ -33,6 +33,10 @@ rows.loadFailed=['영수증 정보를 불러오지 못했습니다. 새로고침
 rows.promptpay_setup=['설정에서 PromptPay ID를 먼저 입력하세요.','Enter the PromptPay ID in settings first.','กรอกหมายเลขพร้อมเพย์ในการตั้งค่าก่อน','ဆက်တင်တွင် PromptPay ID ကို ဦးစွာဖြည့်ပါ။'];
 rows.qr_confirm=['금액 QR을 먼저 표시하고 입금 확인 후 체크하세요.','Show the amount QR first, then verify the transfer and check the confirmation.','แสดง QR พร้อมยอดก่อน ตรวจสอบเงินเข้า แล้วเลือกยืนยัน','ပမာဏပါ QR ကိုအရင်ပြပါ။ ငွေဝင်စစ်ပြီး အတည်ပြုကိုရွေးပါ။'];
 
+rows.poNumber=['PO 번호 (선택)','PO number (optional)','เลขที่ PO (ถ้ามี)','PO နံပါတ် (ရှိလျှင်)'];
+rows.po_number=['PO 번호를 확인해 주세요.','Check the PO number.','โปรดตรวจสอบเลขที่ PO','PO နံပါတ်ကို စစ်ဆေးပါ။'];
+rows.previewSize=['미리보기 용지','Preview paper size','ขนาดกระดาษตัวอย่าง','နမူနာ စာရွက်အရွယ်'];
+
 export function fiscalLanguage(){return (typeof location!=='undefined'&&!location.pathname.startsWith('/admin')?localStorage.getItem('myengga-fiscal-language'):null)||localStorage.getItem('myengga-admin-language')||'ko'}
 export function ft(k,lang=fiscalLanguage()){const a=rows[k];return a?.[({ko:0,en:1,th:2,my:3})[lang]??0]||k}
 

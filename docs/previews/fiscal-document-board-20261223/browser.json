@@ -41,6 +41,8 @@
   "pagination": true,
   "currentPageCSV": true,
   "readOnlyPreview": true,
+  "a4And80mmPreview": true,
+  "mobileFittedPreview": true,
   "cashierNavigation": true,
   "errors": [],
   "productionWrites": 0
