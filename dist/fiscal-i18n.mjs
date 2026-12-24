@@ -48,6 +48,12 @@ rows.invoiceVoidNote=['VOID는 원문·번호를 보존하고 취소 사유와 �
 rows.confirmVoidInvoice=['이 인보이스를 VOID 취소하시겠습니까? 취소 이력은 삭제할 수 없습니다.','VOID this invoice? The cancellation audit cannot be deleted.','ยกเลิกใบกำกับนี้ด้วย VOID หรือไม่? ลบประวัติการยกเลิกไม่ได้','ဤအခွန်ပြေစာကို VOID လုပ်မလား။ ပယ်ဖျက်မှတ်တမ်းကို ဖျက်မရပါ။'];
 rows.invoice_already_void=['이미 VOID 취소된 인보이스입니다.','This invoice is already VOID.','ใบกำกับนี้ยกเลิกแล้ว','ဤအခွန်ပြေစာကို VOID လုပ်ပြီးဖြစ်သည်။'];
 
+rows.companyFiscalSettings=['회사 정보 · 인보이스/영수증 설정','Company details · Invoice/receipt settings','ข้อมูลบริษัท · ตั้งค่าใบกำกับ/ใบเสร็จ','ကုမ္ပဏီအချက်အလက် · ပြေစာဆက်တင်'];
+rows.companyManualNote=['회사명·주소·부가세 번호를 직접 입력하고 회사 로고를 업로드한 뒤 이 설정의 저장 버튼을 누르세요. 새 문서부터 반영되며 확정된 문서는 변경되지 않습니다.','Enter the company name, address and VAT number, upload the company logo, then save these settings. Changes apply to new documents; finalized documents stay unchanged.','กรอกชื่อบริษัท ที่อยู่ เลขประจำตัวผู้เสียภาษี และอัปโหลดโลโก้ แล้วบันทึก ใช้กับเอกสารใหม่เท่านั้น เอกสารยืนยันแล้วไม่เปลี่ยน','ကုမ္ပဏီအမည်၊ လိပ်စာ၊ VAT နံပါတ်နှင့် လိုဂိုကို ကိုယ်တိုင်ထည့်ပြီး သိမ်းပါ။ စာရွက်အသစ်တွင်သာ သက်ရောက်မည်။'];
+rows.uploadCompanyLogo=['회사 로고 업로드 (JPG·PNG·WebP, 8MB 이하)','Upload company logo (JPG/PNG/WebP, up to 8MB)','อัปโหลดโลโก้บริษัท (JPG/PNG/WebP ไม่เกิน 8MB)','ကုမ္ပဏီလိုဂိုတင်ရန် (JPG/PNG/WebP၊ 8MB အထိ)'];
+rows.logoUploadInvalid=['JPG·PNG·WebP 이미지(8MB 이하)를 선택해 주세요.','Choose a JPG, PNG or WebP image up to 8MB.','เลือกภาพ JPG/PNG/WebP ขนาดไม่เกิน 8MB','8MB အောက် JPG/PNG/WebP ကို ရွေးပါ။'];
+rows.logoUploadReady=['로고를 선택했습니다. 저장 버튼을 눌러 회사 설정에 반영하세요.','Logo selected. Save to apply it to company settings.','เลือกโลโก้แล้ว กดบันทึกเพื่อนำไปใช้','လိုဂိုရွေးပြီး။ ဆက်တင်တွင်အသုံးပြုရန် သိမ်းပါ။'];
+
 export function fiscalLanguage(){return (typeof location!=='undefined'&&!location.pathname.startsWith('/admin')?localStorage.getItem('myengga-fiscal-language'):null)||localStorage.getItem('myengga-admin-language')||'ko'}
 export function ft(k,lang=fiscalLanguage()){const a=rows[k];return a?.[({ko:0,en:1,th:2,my:3})[lang]??0]||k}
 

@@ -1,0 +1,10 @@
+{
+  "width": 360,
+  "manualAddress": true,
+  "manualTaxId": true,
+  "logoUpload": true,
+  "explicitSave": true,
+  "oldReceiptUnchanged": true,
+  "productionWrites": 0,
+  "errors": []
+}

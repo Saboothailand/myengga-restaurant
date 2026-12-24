@@ -1,6 +1,6 @@
 import {boardCopy} from './fiscal-board-copy.mjs';
 import {context} from './pos-admin.mjs';
-import {showFiscal} from './fiscal-ui.mjs?v=20261224-print-finalize';
+import {showFiscal} from './fiscal-ui.mjs?v=20261224-company-settings';
 import {downloadCSV} from './admin-export.mjs';
 export async function mountFiscalBoard(options){
  const {host,api,status,isCurrent=()=>true}=options,c=context(options),root=document.createElement('section');root.className='fiscal-document-board';root.dataset.fiscalBoard='';c.box.append(root);
