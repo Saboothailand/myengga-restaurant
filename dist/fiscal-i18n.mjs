@@ -37,6 +37,17 @@ rows.poNumber=['PO 번호 (선택)','PO number (optional)','เลขที่ P
 rows.po_number=['PO 번호를 확인해 주세요.','Check the PO number.','โปรดตรวจสอบเลขที่ PO','PO နံပါတ်ကို စစ်ဆေးပါ။'];
 rows.previewSize=['미리보기 용지','Preview paper size','ขนาดกระดาษตัวอย่าง','နမူနာ စာရွက်အရွယ်'];
 
+rows.invoicePreview=['미리보기','Preview','ดูตัวอย่าง','နမူနာကြည့်ရန်'];
+rows.invoiceDraftNote=['미리보기는 확정되지 않습니다. 내용을 확인한 뒤 확정 및 인쇄하세요.','Preview is a draft. Check the details, then finalize and print.','ตัวอย่างยังไม่ยืนยัน ตรวจสอบข้อมูลก่อนยืนยันและพิมพ์','နမူနာကို အတည်မပြုရသေးပါ။ စစ်ဆေးပြီးမှ အတည်ပြု၍ ပုံနှိပ်ပါ။'];
+rows.invoiceLockedNote=['확정된 문서는 수정·삭제할 수 없습니다. 인보이스 취소는 VOID로 처리합니다.','Finalized documents cannot be edited or deleted. Cancel an invoice using VOID.','เอกสารยืนยันแล้วแก้ไขหรือลบไม่ได้ ยกเลิกใบกำกับด้วย VOID','အတည်ပြုပြီးစာရွက်ကို ပြင်/ဖျက်မရပါ။ ပယ်ဖျက်ရန် VOID ကိုသုံးပါ။'];
+rows.finalizePrintA4=['확정 및 인쇄 · A4','Finalize and print · A4','ยืนยันและพิมพ์ · A4','အတည်ပြုပြီး ပုံနှိပ် · A4'];
+rows.finalizePrint80=['확정 및 인쇄 · 80mm','Finalize and print · 80mm','ยืนยันและพิมพ์ · 80mm','အတည်ပြုပြီး ပုံနှိပ် · 80mm'];
+rows.confirmFinalizePrint=['확정 및 인쇄하면 수정할 수 없습니다. 인쇄창을 닫거나 출력이 실패해도 확정은 유지되며 사본으로 재출력합니다. 확정하시겠습니까?','Finalizing and printing locks this document. It stays finalized even if the print dialog is cancelled or printing fails; retries are copies. Continue?','ยืนยันและพิมพ์แล้วแก้ไขไม่ได้ แม้ปิดหน้าต่างพิมพ์หรือพิมพ์ไม่สำเร็จ เอกสารยังยืนยันแล้ว พิมพ์ซ้ำเป็นสำเนา ดำเนินการต่อหรือไม่?','အတည်ပြုပြီး ပြင်မရပါ။ ပုံနှိပ်ပိတ်ခြင်း/မအောင်မြင်ခြင်းရှိလည်း အတည်ပြုထားမည်။ ထပ်ပုံနှိပ်သည် မိတ္တူဖြစ်မည်။ ဆက်လုပ်မလား။'];
+rows.voidInvoice=['VOID · 인보이스 취소','VOID · Cancel invoice','VOID · ยกเลิกใบกำกับ','VOID · အခွန်ပြေစာပယ်ဖျက်'];
+rows.invoiceVoidNote=['VOID는 원문·번호를 보존하고 취소 사유와 처리자를 기록합니다. 결제 환불은 별도로 처리합니다.','VOID preserves the original document and number and records the reason and operator. Payment refunds are separate.','VOID เก็บเอกสารและเลขเดิม พร้อมเหตุผลและผู้ดำเนินการ การคืนเงินแยกต่างหาก','VOID သည် မူလစာရွက်နှင့်နံပါတ်ကို ထိန်းသိမ်း၍ အကြောင်းရင်းနှင့်ဆောင်ရွက်သူကို မှတ်သည်။ ငွေပြန်အမ်းခြင်း သီးခြားဖြစ်သည်။'];
+rows.confirmVoidInvoice=['이 인보이스를 VOID 취소하시겠습니까? 취소 이력은 삭제할 수 없습니다.','VOID this invoice? The cancellation audit cannot be deleted.','ยกเลิกใบกำกับนี้ด้วย VOID หรือไม่? ลบประวัติการยกเลิกไม่ได้','ဤအခွန်ပြေစာကို VOID လုပ်မလား။ ပယ်ဖျက်မှတ်တမ်းကို ဖျက်မရပါ။'];
+rows.invoice_already_void=['이미 VOID 취소된 인보이스입니다.','This invoice is already VOID.','ใบกำกับนี้ยกเลิกแล้ว','ဤအခွန်ပြေစာကို VOID လုပ်ပြီးဖြစ်သည်။'];
+
 export function fiscalLanguage(){return (typeof location!=='undefined'&&!location.pathname.startsWith('/admin')?localStorage.getItem('myengga-fiscal-language'):null)||localStorage.getItem('myengga-admin-language')||'ko'}
 export function ft(k,lang=fiscalLanguage()){const a=rows[k];return a?.[({ko:0,en:1,th:2,my:3})[lang]??0]||k}
 

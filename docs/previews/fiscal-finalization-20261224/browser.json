@@ -1,0 +1,12 @@
+{
+  "width": 360,
+  "draftHasNoPersistence": true,
+  "dismissedConfirmHasNoPersistence": true,
+  "finalizeAndPrint": true,
+  "reprintCopy": true,
+  "voidAuditOnly": true,
+  "immutableOriginal": true,
+  "productionWrites": 0,
+  "actualPrintJobs": 0,
+  "errors": []
+}

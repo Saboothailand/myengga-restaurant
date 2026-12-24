@@ -286,7 +286,7 @@ function reservationMailSettings(settings){
  return section;
 }
 function settings(){
- const fiscalHost=node('div');edit.append(fiscalHost);import('./fiscal-ui.mjs?v=20261224-reference-a4').then(m=>m.mountFiscalSettings(fiscalHost,api,status)).catch(e=>status.textContent=e.message);
+ const fiscalHost=node('div');edit.append(fiscalHost);import('./fiscal-ui.mjs?v=20261224-print-finalize').then(m=>m.mountFiscalSettings(fiscalHost,api,status)).catch(e=>status.textContent=e.message);
  const s=data('site').settings;
  const purchasing=node('section','card settings-card');purchasing.append(node('h2',null,'발주 담당자 이름'),input('발주 담당자 이름',s.purchaseContactName||'',v=>s.purchaseContactName=v),select('발주 끝인사 존칭',[['ครับ','ครับ'],['ค่ะ','ค่ะ']],s.purchasePoliteness||'ครับ',v=>s.purchasePoliteness=v),node('p','muted','이름은 선택입니다. 존칭 기본값은 ครับ입니다.'));edit.append(purchasing);
  edit.append(reservationMailSettings(s));
@@ -356,7 +356,7 @@ const orderManagementAPI=(path,options)=>api(path.replace(/^\/api\/pos\//,'/api/
 let orderPreview;
 async function orders(){
  const preview=orderPreview;orderPreview=undefined;
- const {mountOrderBoard}=await import('./pos-admin.mjs?v=20261224-reference-a4');
+ const {mountOrderBoard}=await import('./pos-admin.mjs?v=20261224-print-finalize');
  if(tab==='orders')return mountOrderBoard({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='orders',preview});
 }
 async function tableService(section){
@@ -378,7 +378,7 @@ async function textPrintDesk(){const {mountTextPrint}=await import('./text-print
 async function translateDesk(){const {mountTranslate}=await import('./translate-admin.mjs?v=20261220-button-hierarchy');if(tab==='translate')return mountTranslate({host:edit,api,isCurrent:()=>tab==='translate'})}
 async function eighth(view){const {mountEighth}=await import('./eighth-admin.mjs');return mountEighth({host:edit,api,status,view,isCurrent:()=>tab===view})}
 async function todayDashboard(){const {mountToday}=await import('./today-admin.mjs');return mountToday({host:edit,api,status,isCurrent:()=>tab==='today'})}
-async function documents(){const {mountFiscalBoard}=await import('./fiscal-board.mjs?v=20261224-reference-a4');if(tab!=='documents')return;await mountFiscalBoard({host:edit,api,status,isCurrent:()=>tab==='documents'})}
+async function documents(){const {mountFiscalBoard}=await import('./fiscal-board.mjs?v=20261224-print-finalize');if(tab!=='documents')return;await mountFiscalBoard({host:edit,api,status,isCurrent:()=>tab==='documents'})}
 let galleryView=null;
 async function bannergallery(){const {renderBannerGallery}=await import('./banner-gallery-admin.mjs?v=20261222');if(tab!=='bannergallery')return;galleryView=await renderBannerGallery({root:edit,api});if(tab!=='bannergallery'){galleryView?.destroy();galleryView=null}}
 const names={documents:'인보이스 · 부가세 영수증',bannergallery:'배너 갤러리',today:'오늘',workforce:'근무 스케줄',checklists:'오픈·마감·위생',customers:'고객 기록',translate:'번역',textprint:'문구 인쇄',inventory:'재고·발주',profit:'손익',control:'할인·서비스 통제',promotions:'코스 · 세트 프로모션',manuals:'주방 PC 설치 매뉴얼',service:'Table QR sessions',kitchen:'Kitchen orders',attendance:'출퇴근 · Attendance',devices:'기기관리 · Devices',sales:'정산 · 판매 통계',backups:'백업 · 복원',payroll:'급여 목록 · Payroll',orders:'주문게시판',employees:'직원관리',tables:'테이블관리 · Tables',pages:'페이지 편집',hero:'히어로 배너',menu:'차림표 · 가격',magazine:'매거진',bookings:'예약 관리',stats:'방문 기록 · 통계',settings:'사이트 설정'};
