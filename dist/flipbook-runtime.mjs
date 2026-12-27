@@ -87,9 +87,9 @@ export async function mountMenuFlipbook({data,language='ko',labels=[]}){
  function build(force=false){
   if(destroyed||!pages.length)return;
   const mobile=matchMedia('(max-width:639px)').matches,padding=mobile?4:document.documentElement.classList.contains('embedded-book')?2:8;
-  const next=computeBookLayout(root.clientWidth,stage.clientHeight,{padding,headerHeight:0});
+  const next=computeBookLayout(stage.clientWidth,stage.clientHeight,{padding,headerHeight:0});
   const key=`${next.isSpread}-${next.pageWidth.toFixed(2)}-${next.pageHeight.toFixed(2)}`;if(key===layoutKey&&!force)return;
-  const index=state.index;layoutKey=key;layout=next;removeGuards();book?.destroy();book=null;layer.replaceChildren();
+  const index=state.index;layoutKey=key;layout=next;state.scale=1;state.pan={x:0,y:0};removeGuards();book?.destroy();book=null;layer.replaceChildren();
   const host=document.createElement('div');host.className='book-flip-host';host.style.width=next.bookWidth+'px';host.style.height=next.bookHeight+'px';layer.style.width=next.bookWidth+'px';layer.style.height=next.bookHeight+'px';layer.append(host);
   state.flipState='read';state.orientation=next.isSpread?'landscape':'portrait';
   book=new PageFlip(host,{width:next.pageWidth,height:next.pageHeight,size:'fixed',minWidth:next.pageWidth,maxWidth:next.pageWidth,minHeight:next.pageHeight,maxHeight:next.pageHeight,startPage:index,drawShadow:true,flippingTime:780,usePortrait:!next.isSpread,singlePage:!next.isSpread,startZIndex:0,autoSize:false,maxShadowOpacity:.1,showCover:false,mobileScrollSupport:false,clickEventForward:pages.some(p=>p.overlays?.length),useMouseEvents:true,swipeDistance:mobile?36:48,showPageCorners:false,disableFlipByClick:state.scale>1.02});
