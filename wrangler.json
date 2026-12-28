@@ -51,7 +51,8 @@
     "ORDER_LOGIN_MODE": "numbered",
     "PROMOTION_PREVIEW_PUBLIC": "true",
     "PUBLIC_ORIGIN": "https://myeong-ga.com",
-    "RESERVATION_DRIVE_FOLDER_ID": "18uatnnMammVjhiNRmU44Av05BdgQtyu6"
+    "RESERVATION_DRIVE_FOLDER_ID": "18uatnnMammVjhiNRmU44Av05BdgQtyu6",
+    "INVOICE_DRIVE_FOLDER_ID": "1HsAB9jDlkk3eW_K0IVXEhVEzL6X9Atxq"
   },
   "triggers": {
     "crons": [
@@ -63,5 +64,8 @@
   },
   "compatibility_flags": [
     "nodejs_compat"
-  ]
+  ],
+  "browser": {
+    "binding": "INVOICE_BROWSER"
+  }
 }

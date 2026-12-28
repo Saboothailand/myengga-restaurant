@@ -1,3 +1,4 @@
+import {mountInvoiceDrive} from './invoice-drive-admin.mjs?v=20261228-invoice-drive';
 import {mountManualInvoice} from './manual-invoice-ui.mjs?v=20261228-invoice-only-print';
 import {boardCopy} from './fiscal-board-copy.mjs';
 import {context} from './pos-admin.mjs';
@@ -6,6 +7,7 @@ import {downloadCSV} from './admin-export.mjs';
 export async function mountFiscalBoard(options){
  const {host,api,status,isCurrent=()=>true}=options,c=context(options),root=document.createElement('section');root.className='fiscal-document-board';root.dataset.fiscalBoard='';const entryHost=document.createElement('div');c.box.append(entryHost,root);document.body.classList.add('fiscal-workspace');
  const admin=location.pathname.startsWith('/admin'),prefix=admin?'/api/admin/pos/fiscal':'/api/pos/fiscal';let generation=0,filters={q:'',from:'',to:'',type:'',status:'',page:1};
+ if(admin)mountInvoiceDrive(c.box,api);
  const language=()=>localStorage.getItem('myengga-admin-language')||'ko',text=()=>boardCopy(language()),el=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n},money=n=>new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}).format((n||0)/100)+' ฿';
  const button=(label,fn)=>{const b=el('button',label);b.type='button';b.onclick=fn;return b};
  async function load(){const ticket=++generation,t=text();root.setAttribute('aria-busy','true');root.replaceChildren(el('p',t.loading));try{const p=new URLSearchParams({action:'documents',...Object.fromEntries(Object.entries(filters).map(([k,v])=>[k,String(v)]))}),data=await api(prefix+'?'+p);if(ticket!==generation||!isCurrent()||!root.isConnected)return;filters.page=data.page;render(data);}catch(e){if(ticket!==generation||!isCurrent())return;root.replaceChildren(el('p',t.failed),button(t.retry,load));status.textContent=e.message;}finally{if(ticket===generation)root.setAttribute('aria-busy','false')}}
