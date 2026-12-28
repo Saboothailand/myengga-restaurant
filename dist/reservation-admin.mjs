@@ -40,12 +40,9 @@ function confirmationPanel(booking,id){
   });
   copy.hidden=typeof ClipboardItem==='undefined'||!navigator.clipboard?.write;
   const preview=el('details','booking-confirmation-preview');
-  const frame=el('iframe');
-  frame.title='예약 확정 이메일 미리보기';
-  frame.setAttribute('sandbox','');
-  frame.loading='lazy';
-  frame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0">'+confirmationHTML(confirmation)+'</body></html>';
-  preview.append(el('summary',null,'예약 확정 이메일 미리보기'),frame);
+  const emailPreview=el('div','booking-confirmation-email');
+  emailPreview.attachShadow({mode:'open'}).innerHTML=confirmationHTML(confirmation);
+  preview.append(el('summary',null,'예약 확정 이메일 미리보기'),emailPreview);
   tools.append(gmail,copy);
   note.textContent='Gmail에서 내려받은 PDF를 첨부하고 내용을 확인한 뒤 보내세요.';
   card.append(feedback,preview);

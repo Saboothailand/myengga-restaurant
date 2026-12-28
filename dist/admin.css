@@ -301,4 +301,4 @@ nav.admin-navigation{display:block;margin-top:22px}.admin-nav-group{display:grid
 .booking-confirmation-panel .actions{align-items:center;display:flex;flex-wrap:wrap;gap:8px}
 .booking-confirmation-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 12px;border:1px solid currentColor;border-radius:6px;text-decoration:none;font-weight:600}
 .booking-confirmation-panel [role=status]:empty{display:none}
-.booking-confirmation-preview iframe{display:block;width:min(100%,580px);height:490px;margin-top:9px;border:0}
+.booking-confirmation-email{width:min(100%,580px);margin-top:9px}
