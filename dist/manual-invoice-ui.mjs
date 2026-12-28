@@ -1,38 +1,229 @@
 import {translated} from './settings-copy.mjs';
 import {el,field,select,value,btn,money} from './pos-admin.mjs';
-import {ft} from './fiscal-i18n.mjs?v=20261224-paper-form';
-import {showFiscal,fiscalCall} from './fiscal-ui.mjs?v=20261224-paper-form';
+import {ft,fiscalLanguage} from './fiscal-i18n.mjs?v=20261228-invoice-menu';
+import {showFiscal,fiscalCall} from './fiscal-ui.mjs?v=20261228-invoice-menu';
+import {fiscalHTML} from './fiscal-render.mjs?v=20261228-invoice-menu';
 import {manualInvoiceData,enteredUnitPrice} from './manual-invoice-math.mjs';
 import {validFiscalLogo} from './fiscal-validation.mjs?v=20261224-paper-form';
-import {bangkokToday} from './reservation-calendar.mjs';
+
+const text=(tag,key)=>translated(el(tag),key,ft);
+const label=(f,key)=>{f.node.firstChild.replaceWith(text('span',key));return f};
+const input=(key,initial,type)=>label(field(ft(key),initial,type),key);
+const button=(key,action,cls)=>translated(btn('',action,cls),key,ft);
+const normalize=value=>value.normalize('NFKC').toLocaleLowerCase().trim();
+const localized=(names,lang)=>names?.[lang]||names?.th||names?.en||names?.ko||names?.my||'';
+const itemName=(item,lang)=>[localized(item.name,lang),localized(item.variant,lang)].filter(Boolean).join(' · ');
+const foodCharge={name:{ko:'음식비',th:'ค่าอาหาร',en:'Food charge',my:'အစားအသောက်ဖိုး'},variant:null,priceMinor:null};
+
+function menuPicker(choose){
+ const wrap=el('div',undefined,'invoice-menu-picker'),search=input('invoiceMenuSearch','','search'),list=el('ul'),notice=el('p');
+ let menu=[],found=[],active=-1,state='invoiceMenuLoading';
+ list.id='invoice-menu-'+crypto.randomUUID();
+ list.setAttribute('role','listbox');
+ list.hidden=true;
+ notice.setAttribute('role','status');
+ search.input.autocomplete='off';
+ search.input.setAttribute('role','combobox');
+ search.input.setAttribute('aria-autocomplete','list');
+ search.input.setAttribute('aria-controls',list.id);
+ search.input.setAttribute('aria-expanded','false');
+ function close(){
+  list.hidden=true;
+  search.input.setAttribute('aria-expanded','false');
+  search.input.removeAttribute('aria-activedescendant');
+ }
+ function show(){
+  const terms=normalize(search.input.value).split(/\s+/).filter(Boolean);
+  found=[foodCharge,...menu].filter(item=>{
+   const tokens=normalize([item.number,...Object.values(item.name),...Object.values(item.variant||{})].join(' '));
+   return terms.every(term=>tokens.includes(term));
+  }).slice(0,20);
+  const lang=fiscalLanguage();
+  active=-1;
+  search.input.removeAttribute('aria-activedescendant');
+  list.replaceChildren(...found.map((item,index)=>{
+   const option=el('li');
+   option.setAttribute('role','option');
+   option.setAttribute('aria-selected','false');
+   option.id=list.id+'-'+index;
+   option.append(el('span',[item.number,itemName(item,lang)].filter(Boolean).join(' · ')));
+   if(item.priceMinor!==null)option.append(el('strong',money(item.priceMinor)));
+   option.addEventListener('mousedown',event=>event.preventDefault());
+   option.addEventListener('click',()=>pick(item));
+   return option;
+  }));
+  list.hidden=!found.length;
+  search.input.setAttribute('aria-expanded',String(!list.hidden));
+  notice.textContent=state?ft(state):found.length?'':ft('invoiceMenuEmpty');
+ }
+ function pick(item){
+  choose(item);
+  search.input.value='';
+  notice.textContent=state?ft(state):'';
+  close();
+ }
+ search.input.oninput=show;
+ search.input.onfocus=show;
+ search.input.onclick=show;
+ search.input.onblur=()=>{close();notice.textContent=state?ft(state):''};
+ search.input.onkeydown=event=>{
+  if(event.key==='Escape'){close();return}
+  if(event.key==='Enter'&&!list.hidden&&active>=0){event.preventDefault();pick(found[active]);return}
+  if(!['ArrowDown','ArrowUp'].includes(event.key))return;
+  event.preventDefault();
+  if(list.hidden)show();
+  if(!found.length)return;
+  const next=event.key==='ArrowDown'?(active+1)%found.length:active<0?found.length-1:(active-1+found.length)%found.length;
+  list.children[active]?.setAttribute('aria-selected','false');
+  active=next;
+  const option=list.children[active];
+  option.setAttribute('aria-selected','true');
+  search.input.setAttribute('aria-activedescendant',option.id);
+  option.scrollIntoView({block:'nearest'});
+ };
+ wrap.append(search.node,list,notice);
+ notice.textContent=ft(state);
+ return {wrap,search:search.input,refresh(){if(!list.hidden)show();else notice.textContent=state?ft(state):''},load(data){menu=data?.items||[];state=data?'':'invoiceMenuFailed';this.refresh()}};
+}
+
 export async function mountManualInvoice(host,c,onIssued){
- const text=(tag,key)=>translated(el(tag),key,ft),label=(f,key)=>{f.node.firstChild.replaceWith(text('span',key));return f};
- const panel=el('section');panel.dataset.manualInvoice='';panel.className='invoice-editor';host.append(panel);
- let settings;try{settings=await c.api('/api/pos/fiscal?action=invoice-entry')}catch(e){panel.append(text('p','loadFailed'));c.error(e);return}
- const company=settings.company,toolbar=el('nav'),controls=el('div'),paper=el('section'),body=el('tbody'),quantityTotal=el('strong','0'),total=el('p'),supply=el('strong','—'),vat=el('strong','—'),grand=el('strong','—');toolbar.className='invoice-black-menu';toolbar.setAttribute('aria-label',ft('manualInvoiceTitle'));controls.className='invoice-controls';paper.className='invoice-paper';
- const go=(key,fn)=>translated(btn('',fn),key,ft);
- const write=go('invoiceWriteMenu',()=>paper.scrollIntoView({behavior:'smooth',block:'start'})),list=go('invoiceListMenu',()=>host.parentElement.querySelector('[data-fiscal-board]')?.scrollIntoView({behavior:'smooth',block:'start'})),companySettings=el('a');translated(companySettings,'invoiceCompanyMenu',ft);companySettings.href='/admin?section=settings';
- const title=text('strong','manualInvoiceTitle');toolbar.append(title,write,list,companySettings);panel.append(toolbar,text('p','manualInvoiceHint'));
+ const panel=el('section',undefined,'invoice-editor');
+ panel.dataset.manualInvoice='';
+ host.append(panel);
+ let settings;
+ try{settings=await c.api('/api/pos/fiscal?action=invoice-entry')}catch(e){panel.append(text('p','loadFailed'));c.error(e);return}
+ if(!panel.isConnected)return;
+ const menu=c.api('/api/pos/fiscal?action=invoice-menu').catch(()=>null);
+ const toolbar=el('nav',undefined,'invoice-black-menu');
+ toolbar.setAttribute('aria-label',ft('manualInvoiceTitle'));
+ const list=button('invoiceListMenu',()=>host.parentElement.querySelector('[data-fiscal-board]')?.scrollIntoView({block:'start'}));
+ const companyLink=text('a','invoiceCompanyMenu');
+ companyLink.href='/admin?section=settings';
+ toolbar.append(text('strong','manualInvoiceTitle'),list,companyLink);
+ panel.append(toolbar,text('p','manualInvoiceHint'));
  if(!settings.enabled)panel.append(text('p','manualInvoiceDisabled'));
- const buyerName=label(field(ft('buyerName')),'buyerName'),address=label(field(ft('address')),'address'),taxId=label(field(ft('taxId')),'taxId'),branch=label(field(ft('branch'),'00000'),'branch'),po=label(field(ft('poNumber')),'poNumber'),terminal=label(select(ft('terminalName'),[['',ft('chooseInvoiceTerminal')],...settings.terminals.map(t=>[t.id,t.name+' · '+t.number])],settings.terminals.length===1?settings.terminals[0].id:''),'terminalName'),vatMode=label(select(ft('manualVatMode'),[['excluded',ft('manualVatExcluded')],['included',ft('manualVatIncluded')]],'excluded'),'manualVatMode'),vatRate=label(field(ft('manualVatRate'),7,'number'),'manualVatRate');vatRate.input.min=0;vatRate.input.max=100;vatRate.input.step='.01';buyerName.input.placeholder=ft('buyerName');address.input.placeholder=ft('address');po.input.placeholder='—';taxId.input.maxLength=13;taxId.input.inputMode='numeric';branch.input.maxLength=5;branch.input.inputMode='numeric';
- translated(terminal.input.options[0],'chooseInvoiceTerminal',ft);translated(vatMode.input.options[0],'manualVatExcluded',ft);translated(vatMode.input.options[1],'manualVatIncluded',ft);controls.append(terminal.node,vatMode.node,vatRate.node);panel.append(controls);
- const header=el('header'),seller=el('div'),meta=el('div');header.className='invoice-paper-header';seller.className='invoice-paper-seller';meta.className='invoice-paper-meta';
- if(company.showLogo&&company.logo&&validFiscalLogo(company.logo)){const logo=el('img');logo.src=company.logo;logo.alt=company.nameEn||company.nameTh||ft('logo');seller.append(logo)}else seller.append(text('div','invoiceLogoPlaceholder'));
- seller.append(el('h3',company.nameTh||company.nameEn||ft('invoiceCompanyPlaceholder')));if(company.nameTh&&company.nameEn)seller.append(el('p',company.nameEn));seller.append(el('p',company.address||ft('invoiceAddressPlaceholder')));if(company.phone)seller.append(el('p','Tel: '+company.phone));seller.append(el('p','เลขประจำตัวผู้เสียภาษี / Tax ID: '+(company.taxId||'—')));
- meta.append(el('strong','ร่าง / DRAFT'),el('h2','ใบกำกับภาษี'));
- const number=el('div'),poRow=el('div'),date=el('div');number.append(el('b','เลขที่:'),el('span','DRAFT'));poRow.append(el('b','เลขที่ PO:'),po.node);const day=bangkokToday().split('-').reverse().join('/');date.append(el('b','วันที่:'),el('span',day));meta.append(number,poRow,date);header.append(seller,meta);paper.append(header);
- const customer=el('section');customer.className='invoice-paper-customer';customer.append(el('b','ลูกค้า / Customer'),buyerName.node,address.node);const buyerIds=el('div');buyerIds.className='invoice-buyer-ids';buyerIds.append(taxId.node,branch.node);customer.append(buyerIds);paper.append(customer,el('b','รายละเอียดสินค้า:'));
- const tableWrap=el('div'),table=el('table'),head=el('thead'),headRow=el('tr');tableWrap.className='invoice-items-scroll';table.className='invoice-items-table';const colgroup=el('colgroup');for(const w of [6,14,48,8,11,13]){const col=el('col');col.style.width=w+'%';colgroup.append(col)}table.append(colgroup);
- for(const [th,en]of [['ลำดับ','No.'],['บาร์โค้ด','Barcode'],['ชื่อสินค้า','Product Name'],['จำนวน','Qty'],['ราคา','Price'],['รวม','Total']]){const cell=el('th',th);cell.append(el('small',en));headRow.append(cell)}head.append(headRow);table.append(head,body);const foot=el('tfoot'),footRow=el('tr'),footLabel=el('td','จำนวนรวม / Total Quantity'),footQty=el('td'),footEmpty=el('td');footLabel.colSpan=3;footQty.append(quantityTotal);footEmpty.colSpan=2;footRow.append(footLabel,footQty,footEmpty);foot.append(footRow);table.append(foot);tableWrap.append(table);paper.append(tableWrap);
- const paperBottom=el('div'),totals=el('div');paperBottom.className='invoice-paper-bottom';totals.className='invoice-paper-totals';for(const [name,node]of [['EX Vat / มูลค่าก่อนภาษี',supply],['Vat / ภาษีมูลค่าเพิ่ม',vat],['Total / ยอดรวม',grand]]){const r=el('div');r.append(el('b',name),node);totals.append(r)}paperBottom.append(totals);
- const signatures=el('div');signatures.className='invoice-paper-signatures';for(const caption of ['ผู้รับของ/Receiver (ตัวบรรจง)','ผู้ตรวจสอบ/Checked by','ผู้อนุมัติ/Authorized Signature']){const signature=el('div'),box=el('div');signature.append(el('b',caption));box.className='invoice-signature-box';box.append(el('p','........................................................'),el('p','( ...................................................... )'),el('p','วันที่/Date __________________'));signature.append(box);signatures.append(signature)}paperBottom.append(signatures,el('p','หน้า 1 จาก 1'));paper.append(paperBottom);panel.append(paper);
- let rows=[];
- const read=()=>{if(!value(vatRate).trim())throw Error(ft('invoice_items'));return {terminalId:value(terminal),poNumber:value(po),buyer:{name:value(buyerName),address:value(address),taxId:value(taxId),branch:value(branch)},policy:{vatMode:value(vatMode),vatRate:Number(value(vatRate))},lines:rows.map(r=>({name:value(r.name),barcode:value(r.barcode),quantity:Number(value(r.quantity)),unitPriceMinor:enteredUnitPrice(value(r.price))}))}};
- const plain=n=>new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n/100);
- const update=()=>{quantityTotal.textContent=String(rows.reduce((n,r)=>n+(Number(value(r.quantity))||0),0));for(const r of rows){try{r.lineTotal.textContent=plain(Math.round(Number(value(r.quantity))*enteredUnitPrice(value(r.price))))}catch{r.lineTotal.textContent='—'}}try{const d=manualInvoiceData(read());supply.textContent=plain(d.totals.supplyMinor);vat.textContent=plain(d.totals.vatMinor);grand.textContent=plain(d.totals.payableMinor);total.textContent=ft('manualSupply')+': '+money(d.totals.supplyMinor)+' · VAT: '+money(d.totals.vatMinor)+' · '+ft('total')+': '+money(d.totals.payableMinor)}catch{supply.textContent=vat.textContent=grand.textContent='—';total.textContent=ft('manualItemsHint')}};
- const fillers=()=>{body.querySelectorAll('[data-empty-line]').forEach(n=>n.remove());for(let i=rows.length;i<20;i++){const tr=el('tr');tr.dataset.emptyLine='';tr.setAttribute('aria-hidden','true');for(let j=0;j<6;j++)tr.append(el('td','\u00a0'));body.append(tr)}rows.forEach((r,i)=>r.number.textContent=i+1)};
- function add(){if(rows.length>=200)return;const card=el('tr'),number=el('span'),name=label(field(ft('manualItemName')),'manualItemName'),barcode=label(field(ft('manualBarcode')),'manualBarcode'),quantity=label(field(ft('manualQuantity'),1,'number'),'manualQuantity'),price=label(field(ft('manualUnitPrice'),'','number'),'manualUnitPrice'),lineTotal=el('span','—'),row={card,number,name,barcode,quantity,price,lineTotal};card.dataset.invoiceLine='';name.input.maxLength=300;barcode.input.maxLength=80;quantity.input.min='.000001';quantity.input.max='1000000';quantity.input.step='.000001';price.input.min='0';price.input.step='.01';const first=el('td'),remove=translated(btn('×',()=>{if(rows.length===1){name.input.value='';barcode.input.value='';quantity.input.value='1';price.input.value=''}else{rows=rows.filter(r=>r!==row);card.remove()}fillers();update()}),'invoiceRemoveRow',ft);remove.className='invoice-remove-row';remove.setAttribute('aria-label',ft('remove'));first.append(number,remove);card.append(first);for(const f of [barcode,name,quantity,price]){f.input.oninput=update;const cell=el('td');cell.append(f.node);card.append(cell)}const last=el('td');last.append(lineTotal);card.append(last);rows.push(row);body.querySelector('[data-empty-line]')?.before(card);if(!card.isConnected)body.append(card);fillers();update()}
- vatMode.input.onchange=update;vatRate.input.oninput=update;
- let reviewing=false;const review=go('invoicePreview',c.run(async()=>{if(reviewing)return;reviewing=true;review.disabled=true;try{let payload;try{payload={...read(),requestId:crypto.randomUUID()};manualInvoiceData(payload)}catch{throw Error(ft('invoice_items'))}const draft=await fiscalCall(c,{...payload,action:'manual-invoice-preview'});let formatChosen;showFiscal({...draft,onFinalize:async format=>{formatChosen??=format;const saved=await fiscalCall(c,{...payload,action:'manual-invoice',format:formatChosen});for(const f of [buyerName,address,taxId,po])f.input.value='';branch.input.value='00000';rows=[];body.replaceChildren();add();return saved}},c,onIssued)}finally{reviewing=false;review.disabled=!settings.enabled}}));review.disabled=!settings.enabled;toolbar.append(go('manualAddItem',add),review);
- const footer=el('div');footer.className='invoice-editor-footer';footer.append(total,go('manualAddItem',add));panel.append(footer);add();const languageChange=()=>update();document.addEventListener('adminlanguagechange',languageChange);const observer=new MutationObserver(()=>{if(!panel.isConnected){document.removeEventListener('adminlanguagechange',languageChange);observer.disconnect()}});observer.observe(host.parentElement,{childList:true});
+ const editor=el('div');
+ panel.append(editor);
+
+ function newInvoice(){
+  editor.replaceChildren();
+  const fields=el('fieldset',undefined,'invoice-entry-fields'),controls=el('div',undefined,'invoice-entry-grid');
+  const preview=el('section',undefined,'invoice-live-preview'),feedback=el('p',undefined,'invoice-entry-feedback');
+  preview.dataset.invoiceLivePreview='';
+  feedback.setAttribute('role','alert');
+  const buyerName=input('buyerName'),address=input('address'),taxId=input('taxId'),branch=input('branch','00000'),po=input('poNumber');
+  for(const [f,max] of [[buyerName,200],[address,1000],[taxId,13],[branch,5],[po,80]])f.input.maxLength=max;
+  for(const f of [buyerName,address,taxId,branch])f.input.required=true;
+  taxId.input.pattern='[0-9]{13}';
+  branch.input.pattern='[0-9]{5}';
+  taxId.input.inputMode=branch.input.inputMode='numeric';
+  const terminal=label(select(ft('terminalName'),[['',ft('chooseInvoiceTerminal')],...settings.terminals.map(t=>[t.id,t.name+' · '+t.number])],settings.terminals.length===1?settings.terminals[0].id:''),'terminalName');
+  translated(terminal.input.options[0],'chooseInvoiceTerminal',ft);
+  terminal.input.required=true;
+  const printLanguage=label(select(ft('invoicePrintLanguage'),[['th','ไทย'],['en','English']],settings.company.language==='en'?'en':'th'),'invoicePrintLanguage');
+  printLanguage.input.setAttribute('data-admin-language-options','');
+  const vatMode=label(select(ft('manualVatMode'),[['included',''],['excluded','']],settings.policy.vatMode),'manualVatMode');
+  translated(vatMode.input.options[0],'manualVatIncluded',ft);
+  translated(vatMode.input.options[1],'manualVatExcluded',ft);
+  const vatRate=input('manualVatRate',settings.policy.vatRate,'number');
+  Object.assign(vatRate.input,{required:true,min:'0',max:'100',step:'.01'});
+  controls.append(buyerName.node,address.node,taxId.node,branch.node,po.node,terminal.node,vatMode.node,vatRate.node,printLanguage.node);
+  const rowsHost=el('div',undefined,'invoice-entry-rows'),items=el('section',undefined,'invoice-entry-items');
+  const next=button('invoiceNew',()=>{newInvoice();editor.querySelector('input')?.focus()});
+  next.hidden=true;
+  editor.append(fields,feedback,next,preview);
+  fields.append(controls,items);
+  const add=button('manualAddItem',()=>addRow()?.name.input.focus());
+  const picker=menuPicker(item=>{
+   const row=rows.length===1&&rows[0].item===foodCharge&&rows[0].name.input.value===rows[0].filledName&&!rows[0].price.input.value?rows[0]:addRow();
+   if(!row)return;
+   row.item=item;
+   row.name.input.value=row.filledName=itemName(item,value(printLanguage));
+   row.price.input.value=item.priceMinor===null?'':(item.priceMinor/100).toFixed(2);
+   refresh();
+   if(item.priceMinor===null)row.price.input.focus();else picker.search.focus();
+  });
+  menu.then(data=>{if(picker.wrap.isConnected)picker.load(data)});
+  items.append(picker.wrap,rowsHost,add);
+  let rows=[],requestId,submitted,previewController,pendingFrame;
+  const readLine=row=>({name:row.item&&value(row.name)===row.filledName?itemName(row.item,value(printLanguage)):value(row.name),quantity:Number(value(row.quantity)),unitPriceMinor:enteredUnitPrice(value(row.price))});
+  const snapshot=()=>({terminalId:value(terminal),printLanguage:value(printLanguage),poNumber:value(po),buyer:{name:value(buyerName),address:value(address),taxId:value(taxId),branch:value(branch)},policy:{vatMode:value(vatMode),vatRate:Number(value(vatRate))}});
+  const draft={type:'invoice',draft:true,number:'DRAFT',at:new Date().toISOString(),seller:{...settings.company},currency:'THB'};
+  if(!validFiscalLogo(draft.seller.logo))draft.seller.logo='';
+  const renderDraft=()=>{
+   const data=snapshot(),lines=[];
+   for(const row of rows){
+    try{lines.push(readLine(row))}catch{}
+   }
+   let amounts={lines:[],totals:{},policy:data.policy};
+   try{amounts=manualInvoiceData({...data,lines})}catch{}
+   const terminalInfo=settings.terminals.find(t=>t.id===data.terminalId);
+   return fiscalHTML({...draft,...amounts,buyer:data.buyer,poNumber:data.poNumber,printLanguage:data.printLanguage,terminal:terminalInfo},{format:'a4'});
+  };
+  function refresh(){
+   for(const row of rows){
+    try{row.amount.textContent=money(Math.round(readLine(row).quantity*readLine(row).unitPriceMinor))}
+    catch{row.amount.textContent='—'}
+   }
+   add.disabled=rows.length>=200;
+   picker.search.disabled=rows.length>=200;
+   if(!previewController)return;
+   cancelAnimationFrame(pendingFrame);
+   pendingFrame=requestAnimationFrame(()=>previewController.updateDraft(renderDraft()));
+  }
+  function addRow(item=null){
+   if(rows.length>=200)return;
+   const node=el('div',undefined,'invoice-entry-line'),name=input('manualItemName',item?itemName(item,value(printLanguage)):''),quantity=input('manualQuantity',1,'number'),price=input('manualUnitPrice','','number'),amount=el('output','—'),lineTotal=el('div',undefined,'invoice-entry-amount');
+   node.dataset.invoiceLine='';
+   Object.assign(name.input,{required:true,maxLength:300});
+   Object.assign(quantity.input,{required:true,min:'.000001',max:'1000000',step:'.000001'});
+   Object.assign(price.input,{required:true,min:'0',max:'100000000',step:'.01'});
+   const row={node,name,quantity,price,amount,item,filledName:name.input.value};
+   const remove=button('remove',()=>{
+    rows=rows.filter(r=>r!==row);
+    node.remove();
+    if(!rows.length)addRow(foodCharge);
+    refresh();
+   });
+   lineTotal.append(text('span','total'),amount);
+   node.append(name.node,quantity.node,price.node,lineTotal,remove);
+   rows.push(row);
+   rowsHost.append(node);
+   refresh();
+   return row;
+  }
+  printLanguage.input.onchange=()=>{
+   for(const row of rows){
+    if(row.item&&row.name.input.value===row.filledName){
+     row.name.input.value=row.filledName=itemName(row.item,value(printLanguage));
+    }
+   }
+   refresh();
+  };
+  fields.oninput=refresh;
+  fields.onchange=refresh;
+  const first=addRow(foodCharge);
+  first.name.input.value=first.filledName=itemName(foodCharge,fiscalLanguage());
+  previewController=showFiscal({document:draft,html:renderDraft(),canIssue:()=>[...fields.querySelectorAll('input,select')].every(control=>control.reportValidity()),onFinalize:settings.enabled?async()=>{
+   feedback.textContent='';
+   let data;
+   try{data={...snapshot(),lines:rows.map(readLine)};manualInvoiceData(data)}
+   catch{feedback.textContent=ft('invoice_items');throw Error(ft('invoice_items'))}
+   const packed=JSON.stringify(data);
+   if(submitted!==packed){submitted=packed;requestId=crypto.randomUUID()}
+   fields.disabled=true;
+   try{
+    const result=await fiscalCall(c,{...data,requestId,action:'manual-invoice',format:'a4'});
+    next.hidden=false;
+    return result;
+   }catch(e){fields.disabled=false;feedback.textContent=e.message;throw e}
+  }:null},c,onIssued,preview);
+  const onLanguage=()=>picker.refresh();
+  document.addEventListener('adminlanguagechange',onLanguage);
+  const observer=new MutationObserver(()=>{
+   if(!fields.isConnected){document.removeEventListener('adminlanguagechange',onLanguage);observer.disconnect()}
+  });
+  observer.observe(panel.closest('main')||document.body,{childList:true,subtree:true});
+ }
+ newInvoice();
 }

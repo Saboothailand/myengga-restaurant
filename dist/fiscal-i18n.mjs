@@ -35,14 +35,17 @@ rows.qr_confirm=['금액 QR을 먼저 표시하고 입금 확인 후 체크하�
 
 rows.poNumber=['PO 번호 (선택)','PO number (optional)','เลขที่ PO (ถ้ามี)','PO နံပါတ် (ရှိလျှင်)'];
 rows.po_number=['PO 번호를 확인해 주세요.','Check the PO number.','โปรดตรวจสอบเลขที่ PO','PO နံပါတ်ကို စစ်ဆေးပါ။'];
+rows.fiscalReceiptPreview=['영수증 인쇄 미리보기','Receipt print preview','ตัวอย่างการพิมพ์ใบเสร็จ','ပြေစာ ပုံနှိပ်အစမ်း'];
+rows.fiscalReceiptPreviewNote=['입력한 회사 정보로 인쇄 형식을 확인합니다. 영수증은 발행되지 않습니다.','Preview the print layout with the company details entered here. No receipt is issued.','ดูรูปแบบการพิมพ์ด้วยข้อมูลบริษัทที่กรอกไว้ ระบบจะไม่ออกใบเสร็จ','ဖြည့်ထားသော ကုမ္ပဏီအချက်အလက်ဖြင့် ပုံနှိပ်ပုံကြည့်ပါ။ ပြေစာ မထုတ်ပါ။'];
 rows.previewSize=['미리보기 용지','Preview paper size','ขนาดกระดาษตัวอย่าง','နမူနာ စာရွက်အရွယ်'];
 
 rows.invoicePreview=['미리보기','Preview','ดูตัวอย่าง','နမူနာကြည့်ရန်'];
-rows.invoiceDraftNote=['미리보기는 확정되지 않습니다. 내용을 확인한 뒤 확정 및 인쇄하세요.','Preview is a draft. Check the details, then finalize and print.','ตัวอย่างยังไม่ยืนยัน ตรวจสอบข้อมูลก่อนยืนยันและพิมพ์','နမူနာကို အတည်မပြုရသေးပါ။ စစ်ဆေးပြီးမှ အတည်ပြု၍ ပုံနှိပ်ပါ။'];
-rows.invoiceLockedNote=['확정된 문서는 수정·삭제할 수 없습니다. 인보이스 취소는 VOID로 처리합니다.','Finalized documents cannot be edited or deleted. Cancel an invoice using VOID.','เอกสารยืนยันแล้วแก้ไขหรือลบไม่ได้ ยกเลิกใบกำกับด้วย VOID','အတည်ပြုပြီးစာရွက်ကို ပြင်/ဖျက်မရပါ။ ပယ်ဖျက်ရန် VOID ကိုသုံးပါ။'];
-rows.finalizePrintA4=['확정 및 인쇄 · A4','Finalize and print · A4','ยืนยันและพิมพ์ · A4','အတည်ပြုပြီး ပုံနှိပ် · A4'];
-rows.finalizePrint80=['확정 및 인쇄 · 80mm','Finalize and print · 80mm','ยืนยันและพิมพ์ · 80mm','အတည်ပြုပြီး ပုံနှိပ် · 80mm'];
-rows.confirmFinalizePrint=['확정 및 인쇄하면 수정할 수 없습니다. 인쇄창을 닫거나 출력이 실패해도 확정은 유지되며 사본으로 재출력합니다. 확정하시겠습니까?','Finalizing and printing locks this document. It stays finalized even if the print dialog is cancelled or printing fails; retries are copies. Continue?','ยืนยันและพิมพ์แล้วแก้ไขไม่ได้ แม้ปิดหน้าต่างพิมพ์หรือพิมพ์ไม่สำเร็จ เอกสารยังยืนยันแล้ว พิมพ์ซ้ำเป็นสำเนา ดำเนินการต่อหรือไม่?','အတည်ပြုပြီး ပြင်မရပါ။ ပုံနှိပ်ပိတ်ခြင်း/မအောင်မြင်ခြင်းရှိလည်း အတည်ပြုထားမည်။ ထပ်ပုံနှိပ်သည် မိတ္တူဖြစ်မည်။ ဆက်လုပ်မလား။'];
+rows.invoiceDraftNote=['내용을 확인한 뒤 발행하세요. 발행 후 원본과 사본을 인쇄할 수 있습니다.','Check the draft and issue it. The original and copy can be printed after issue.','ตรวจสอบร่างแล้วออกเอกสาร จากนั้นพิมพ์ต้นฉบับและสำเนาได้','မူကြမ်းကို စစ်ဆေးပြီး ထုတ်ပါ။ ထုတ်ပြီးလျှင် မူရင်းနှင့် မိတ္တူ ပုံနှိပ်နိုင်သည်။'];
+rows.invoiceLockedNote=['발행된 영수증을 취소하려면 VOID를 사용하세요.','To cancel an issued invoice, use VOID.','หากต้องการยกเลิกใบกำกับที่ออกแล้ว ให้ใช้ VOID','ထုတ်ပြီးအခွန်ပြေစာကို ပယ်ဖျက်ရန် VOID ကိုသုံးပါ။'];
+rows.confirmIssueInvoice=['이 영수증을 발행할까요? 발행 후에는 취소만 가능합니다.','Issue this invoice? Once issued, it can only be cancelled.','ออกใบกำกับภาษีนี้หรือไม่? เมื่อออกแล้วทำได้เพียงยกเลิก','ဤအခွန်ပြေစာကို ထုတ်မလား။ ထုတ်ပြီးလျှင် ပယ်ဖျက်ရန်သာ လုပ်နိုင်သည်။'];
+rows.printInvoiceBoth=['원본 + 사본 인쇄','Print original + copy','พิมพ์ต้นฉบับ + สำเนา','မူရင်း + မိတ္တူ ပုံနှိပ်'];
+rows.printInvoiceOriginal=['원본 인쇄','Print original','พิมพ์ต้นฉบับ','မူရင်း ပုံနှိပ်'];
+rows.printInvoiceCopy=['사본 인쇄','Print copy','พิมพ์สำเนา','မိတ္တူ ပုံနှိပ်'];
 rows.voidInvoice=['VOID · 인보이스 취소','VOID · Cancel invoice','VOID · ยกเลิกใบกำกับ','VOID · အခွန်ပြေစာပယ်ဖျက်'];
 rows.invoiceVoidNote=['VOID는 원문·번호를 보존하고 취소 사유와 처리자를 기록합니다. 결제 환불은 별도로 처리합니다.','VOID preserves the original document and number and records the reason and operator. Payment refunds are separate.','VOID เก็บเอกสารและเลขเดิม พร้อมเหตุผลและผู้ดำเนินการ การคืนเงินแยกต่างหาก','VOID သည် မူလစာရွက်နှင့်နံပါတ်ကို ထိန်းသိမ်း၍ အကြောင်းရင်းနှင့်ဆောင်ရွက်သူကို မှတ်သည်။ ငွေပြန်အမ်းခြင်း သီးခြားဖြစ်သည်။'];
 rows.confirmVoidInvoice=['이 인보이스를 VOID 취소하시겠습니까? 취소 이력은 삭제할 수 없습니다.','VOID this invoice? The cancellation audit cannot be deleted.','ยกเลิกใบกำกับนี้ด้วย VOID หรือไม่? ลบประวัติการยกเลิกไม่ได้','ဤအခွန်ပြေစာကို VOID လုပ်မလား။ ပယ်ဖျက်မှတ်တမ်းကို ဖျက်မရပါ။'];
@@ -55,7 +58,13 @@ rows.logoUploadInvalid=['JPG·PNG·WebP 이미지(8MB 이하)를 선택해 주�
 rows.logoUploadReady=['로고를 선택했습니다. 저장 버튼을 눌러 회사 설정에 반영하세요.','Logo selected. Save to apply it to company settings.','เลือกโลโก้แล้ว กดบันทึกเพื่อนำไปใช้','လိုဂိုရွေးပြီး။ ဆက်တင်တွင်အသုံးပြုရန် သိမ်းပါ။'];
 
 rows.manualInvoiceTitle=["인보이스 작성", "Write an invoice", "เขียนใบกำกับภาษี", "အခွန်ပြေစာ ရေးရန်"];
-rows.manualInvoiceHint=["아래 작성 공간에 고객과 품목을 직접 입력하세요. 회사 정보는 저장된 설정을 사용합니다. 미리보기 후 확정 및 인쇄합니다.", "Enter the customer and items here. Company details come from saved settings. Review, then finalize and print.", "กรอกลูกค้าและรายการที่นี่ ข้อมูลบริษัทมาจากการตั้งค่า ดูตัวอย่างก่อนยืนยันและพิมพ์", "ဝယ်သူနှင့်ပစ္စည်းများကို ဖြည့်ပါ။ ကုမ္ပဏီဆက်တင်ကို သုံး၍ စစ်ပြီး အတည်ပြုပုံနှိပ်ပါ။"];
+rows.manualInvoiceHint=['명가 메뉴를 검색해 품목을 추가하거나 음식비를 직접 입력하세요.','Search the Myeong Ga menu or enter a food charge.','ค้นหาเมนูเมียงกา หรือกรอกค่าอาหารเอง','မြောင်ဂါ မီနူးကို ရှာပါ သို့မဟုတ် အစားအသောက်ဖိုးကို ဖြည့်ပါ။'];
+rows.invoicePrintLanguage=['영수증 언어','Invoice language','ภาษาใบกำกับภาษี','အခွန်ပြေစာ ဘာသာစကား'];
+rows.invoiceMenuSearch=['명가 메뉴 검색','Search the Myeong Ga menu','ค้นหาเมนูเมียงกา','မြောင်ဂါ မီနူးရှာရန်'];
+rows.invoiceMenuLoading=['메뉴를 불러오는 중…','Loading menu…','กำลังโหลดเมนู…','မီနူးကို ဖွင့်နေသည်…'];
+rows.invoiceMenuFailed=['메뉴를 불러오지 못했습니다. 품목을 직접 입력할 수 있습니다.','Menu unavailable. You can enter items manually.','โหลดเมนูไม่ได้ สามารถกรอกรายการเองได้','မီနူးကို ဖွင့်မရပါ။ ပစ္စည်းကို ကိုယ်တိုင် ဖြည့်နိုင်ပါသည်။'];
+rows.invoiceMenuEmpty=['일치하는 메뉴가 없습니다.','No matching menu items.','ไม่พบเมนูที่ตรงกัน','ကိုက်ညီသော မီနူး မရှိပါ။'];
+rows.invoiceNew=['새 영수증 작성','Start a new invoice','สร้างใบกำกับภาษีใหม่','အခွန်ပြေစာအသစ် ရေးရန်'];
 rows.manualInvoiceDisabled=["회사 정보·VAT 등록·발행 기기를 설정에서 저장한 뒤 작성할 수 있습니다.", "Save company, VAT registration and terminal settings before issuing.", "บันทึกข้อมูลบริษัท การจด VAT และเครื่องก่อนออกเอกสาร", "ကုမ္ပဏီ၊ VAT နှင့် စက်ဆက်တင်ကို ဦးစွာသိမ်းပါ။"];
 rows.chooseInvoiceTerminal=["발행 기기 선택", "Choose issuing terminal", "เลือกเครื่องออกเอกสาร", "စာရွက်ထုတ်စက်ကို ရွေးပါ။"];
 rows.manualItemsTitle=["품목 작성", "Items", "รายการสินค้า", "ပစ္စည်းများ"];

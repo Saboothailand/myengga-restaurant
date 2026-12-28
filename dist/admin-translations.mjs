@@ -196,7 +196,18 @@ export const messages={
  "삭제하여 보관함으로 이동했습니다.": {"en": "Deleted and moved to the archive.", "th": "ลบและย้ายไปยังคลังแล้ว"},
  "변경했습니다. 처리 이력에서 확인할 수 있습니다.": {"en": "Updated. See the activity history for details.", "th": "อัปเดตแล้ว ดูรายละเอียดในประวัติการดำเนินการ"},
  "· 저장·처리했습니다.": {"en": "· Saved.", "th": "· บันทึกแล้ว"},
+ "예약 확정": {"en": "Confirm reservation", "th": "ยืนยันการจอง"},
+ "확정 이메일 작성": {"en": "Draft confirmation email", "th": "ร่างอีเมลยืนยันการจอง"},
+ "이메일을 열어 내용을 확인한 뒤 직접 보내 주세요.": {"en": "Review the draft in your email app and send it manually.", "th": "ตรวจสอบร่างในแอปอีเมลแล้วส่งด้วยตนเอง"},
  // reservation-admin.mjs
+ "예약 추가": {"en": "Add reservation", "th": "เพิ่มการจอง"},
+ "예약 저장": {"en": "Save reservation", "th": "บันทึกการจอง"},
+ "예약을 등록할까요?": {"en": "Save this reservation?", "th": "บันทึกการจองนี้หรือไม่"},
+ "예약을 등록했습니다.": {"en": "Reservation saved.", "th": "บันทึกการจองแล้ว"},
+ "연락처 (선택)": {"en": "Contact (optional)", "th": "ข้อมูลติดต่อ (ไม่บังคับ)"},
+ "이메일 (선택)": {"en": "Email (optional)", "th": "อีเมล (ไม่บังคับ)"},
+ "미발송 이메일이 있습니다.": {"en": "There are unsent emails.", "th": "มีอีเมลที่ยังไม่ได้ส่ง"},
+
  "확정 대기": {"en": "Awaiting confirmation", "th": "รอยืนยัน"},
  "확정": {"en": "Confirmed", "th": "ยืนยันแล้ว"},
  "독립룸": {"en": "Private room", "th": "ห้องส่วนตัว"},

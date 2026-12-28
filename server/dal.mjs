@@ -12,8 +12,20 @@ export async function save(env,key,data,revision,who,reason='콘텐츠 수정'){
 export async function rate(env,key,max,ttl=600){const end=Math.floor(Date.now()/1000/ttl)*ttl+ttl;const r=await env.DB.prepare('INSERT INTO rate_limits(key,count,expires) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires<? THEN 1 ELSE count+1 END,expires=? RETURNING count').bind(key,end,Math.floor(Date.now()/1000),end).first();need(r.count<=max,429,'요청이 많습니다. 잠시 후 다시 시도해 주세요.')}
 export async function listBookings(env,{all=false}={}){return (await env.DB.prepare('SELECT id,body,status,created_at,updated_at FROM reservations WHERE site_id=? AND deleted_at IS NULL ORDER BY created_at DESC'+(all?'':' LIMIT 300')).bind(SITE).all()).results.map(r=>({...r,body:JSON.parse(r.body)}))}
 export async function getBooking(env,id){return env.DB.prepare('SELECT * FROM reservations WHERE id=? AND site_id=? AND deleted_at IS NULL').bind(id,SITE).first()}
-export async function insertBooking(env,b){const now=new Date().toISOString();await env.DB.prepare("INSERT OR IGNORE INTO reservations(id,site_id,body,status,created_at,updated_at) VALUES(?,?,?,'pending',?,?)").bind(b.requestId,SITE,JSON.stringify(b),now,now).run();const saved=await getBooking(env,b.requestId);need(saved&&saved.body===JSON.stringify(b),409,'같은 요청 번호의 내용이 달라졌습니다. 새 요청으로 접수해 주세요.');return saved}
-export async function statusBooking(env,id,status,who='administrator'){const row=await getBooking(env,id);need(row,404);return changeBooking(env,row,{body:JSON.parse(row.body),status,deleted_at:null},who,'예약 상태 변경')}
+export async function insertBooking(env,b,{status='pending'}={}){
+ const now=new Date().toISOString(),payload=JSON.stringify(b);
+ const insert=env.DB.prepare('INSERT OR IGNORE INTO reservations(id,site_id,body,status,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind(b.requestId,SITE,payload,status,now,now);
+ await insert.run();
+ const saved=await getBooking(env,b.requestId);
+ need(saved&&saved.body===payload,409,'같은 요청 번호의 내용이 달라졌습니다. 새 요청으로 접수해 주세요.');
+ return saved;
+}
+export async function statusBooking(env,id,status,who='administrator'){
+ const row=await getBooking(env,id);need(row,404);
+ if(status==='confirmed')need(row.status!=='cancelled',409,'취소된 예약입니다.');
+ if(row.status===status)return;
+ return changeBooking(env,row,{body:JSON.parse(row.body),status,deleted_at:null},who,'예약 상태 변경');
+}
 async function changeBooking(env,row,after,who,reason){
  const ledger=await env.DB.prepare("SELECT COALESCE(MAX(revision),0) AS revision FROM gmp_record_revisions WHERE company_id=? AND app='myengga-bookings' AND record_type='booking' AND record_id=?").bind(company(env),row.id).first(),recordKey={app:'myengga-bookings',recordType:'booking',recordId:row.id},before={body:JSON.parse(row.body),status:row.status,deleted_at:row.deleted_at},statements=[],capture={prepare:sql=>env.DB.prepare(sql),batch:async s=>statements.push(...s)};let previousRevision=ledger.revision;
  if(!previousRevision){await saveRecordChange(capture,actor(env,who),recordKey,{previousRevision:0,before:null,after:before,reason:'기존 예약 초기 상태 보존',write:env.DB.prepare('UPDATE reservations SET updated_at=updated_at WHERE id=? AND site_id=? AND updated_at=?').bind(row.id,SITE,row.updated_at)});previousRevision=1}

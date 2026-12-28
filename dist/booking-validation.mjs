@@ -1,7 +1,7 @@
 export const validBookingPhone=value=>typeof value==='string'&&value.length<=40&&/^[+0-9 -]+$/.test(value)&&value.replace(/\D/g,'').length>=9;
 export const validBookingEmail=value=>typeof value==='string'&&value.length<200&&(value===''||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
 export const bookingValidation={
- ko:{phone:'전화번호는 숫자 9자리 이상이며 숫자, +, 공백, -만 사용할 수 있습니다.',email:'이메일 형식을 확인해 주세요.',optional:'선택',privacy:'개인정보 처리방침',fields:'예약 정보를 확인해 주세요.',date:'예약 가능한 방문 날짜와 시간을 선택해 주세요.'},
- th:{phone:'กรุณากรอกหมายเลขโทรศัพท์อย่างน้อย 9 หลัก โดยใช้เฉพาะตัวเลข + ช่องว่าง และ -',email:'กรุณาตรวจสอบรูปแบบอีเมล',optional:'ไม่บังคับ',privacy:'นโยบายความเป็นส่วนตัว',fields:'กรุณาตรวจสอบข้อมูลการจอง',date:'กรุณาเลือกวันและเวลาที่สามารถจองได้'},
- en:{phone:'Enter at least 9 digits using only numbers, +, spaces and -.',email:'Enter a valid email address.',optional:'Optional',privacy:'Privacy Policy',fields:'Please check the reservation details.',date:'Choose an available reservation date and time.'}
+ ko:{unavailable:'온라인 예약을 불러오지 못했습니다. 잠시 후 다시 시도하거나 매장에 전화해 주세요.',received:'예약 요청이 접수되었습니다. 매장의 확인 연락을 기다려 주세요.',phone:'전화번호는 숫자 9자리 이상이며 숫자, +, 공백, -만 사용할 수 있습니다.',email:'이메일 형식을 확인해 주세요.',optional:'선택',privacy:'개인정보 처리방침',fields:'예약 정보를 확인해 주세요.',date:'예약 가능한 방문 날짜와 시간을 선택해 주세요.'},
+ th:{unavailable:'ไม่สามารถโหลดระบบจองออนไลน์ได้ โปรดลองอีกครั้งหรือติดต่อร้านทางโทรศัพท์',received:'ได้รับคำขอจองแล้ว กรุณารอการยืนยันจากทางร้าน',phone:'กรุณากรอกหมายเลขโทรศัพท์อย่างน้อย 9 หลัก โดยใช้เฉพาะตัวเลข + ช่องว่าง และ -',email:'กรุณาตรวจสอบรูปแบบอีเมล',optional:'ไม่บังคับ',privacy:'นโยบายความเป็นส่วนตัว',fields:'กรุณาตรวจสอบข้อมูลการจอง',date:'กรุณาเลือกวันและเวลาที่สามารถจองได้'},
+ en:{unavailable:'Online reservations could not load. Please try again or call the restaurant.',received:'Your reservation request was received. Please wait for the restaurant to confirm.',phone:'Enter at least 9 digits using only numbers, +, spaces and -.',email:'Enter a valid email address.',optional:'Optional',privacy:'Privacy Policy',fields:'Please check the reservation details.',date:'Choose an available reservation date and time.'}
 };

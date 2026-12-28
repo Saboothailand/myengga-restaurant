@@ -1,7 +1,7 @@
 (async()=>{
  const {businessHours,bookingSlots}=await import('/business-hours.mjs');let hoursConfig=businessHours();
 
- const {validBookingPhone,validBookingEmail,bookingValidation}=await import('/booking-validation.mjs');
+ const {validBookingPhone,validBookingEmail,bookingValidation}=await import('/booking-validation.mjs?v=20261228-manual-confirmation');
  const form=document.querySelector('#booking-form'),date=form.elements.date,status=document.querySelector('#booking-status'),submit=document.querySelector('#booking-submit');
  const hour=document.querySelector('#booking-hour'),minute=document.querySelector('#booking-minute');
  function syncTime(){form.elements.time.value=hour.value!==''&&minute.value!==''?hour.value+':'+minute.value:'';form.elements.time.dispatchEvent(new Event('input',{bubbles:true}));}
@@ -9,7 +9,7 @@
  for(const input of [hour,minute]){input.addEventListener('input',syncTime);input.addEventListener('change',()=>{if(input===hour)refreshTimes();else syncTime()});}
  function timeLabels(){const labels=({ko:['시','분'],th:['ชั่วโมง','นาที'],en:['Hour','Minute']})[window.i18n.language]||['Hour','Minute'];for(const [i,input]of [hour,minute].entries()){input.setAttribute('aria-label',labels[i]);input.options[0].textContent=labels[i]}}
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- date.min=today;const maxDate=new Date(today+'T12:00:00');maxDate.setDate(maxDate.getDate()+365);date.max=[maxDate.getFullYear(),String(maxDate.getMonth()+1).padStart(2,'0'),String(maxDate.getDate()).padStart(2,'0')].join('-');let month=new Date(today+'T12:00:00+07:00');month.setDate(1);let ready=false,requestId=crypto.randomUUID();
+ date.min=today;const maxDate=new Date(today+'T12:00:00');maxDate.setDate(maxDate.getDate()+365);date.max=[maxDate.getFullYear(),String(maxDate.getMonth()+1).padStart(2,'0'),String(maxDate.getDate()).padStart(2,'0')].join('-');let month=new Date(today+'T12:00:00');month.setDate(1);let ready=null,requestId=crypto.randomUUID();
  const tr=k=>window.i18n.t(k);
  function validateContact(){const c=bookingValidation[window.i18n.language]||bookingValidation.ko;form.elements.phone.setCustomValidity(validBookingPhone(form.elements.phone.value)?'':c.phone);form.elements.email.required=false;form.elements.email.setCustomValidity(validBookingEmail(form.elements.email.value.trim())?'':c.email)}
  function contactLabels(){const c=bookingValidation[window.i18n.language]||bookingValidation.ko;let optional=form.elements.email.parentElement.querySelector('[data-booking-optional]');if(!optional){optional=document.createElement('small');optional.dataset.bookingOptional='';form.elements.email.before(optional)}optional.textContent=' ('+c.optional+')';for(const link of form.querySelectorAll('[data-booking-privacy]')){link.href='/'+window.i18n.language+'/privacy';link.textContent=c.privacy}validateContact()}
@@ -20,17 +20,17 @@
  date.addEventListener('change',()=>{if(date.value){month=new Date(date.value+'T12:00:00');month.setDate(1)}draw()});
  form.addEventListener('input',()=>requestId=crypto.randomUUID());
  function connectionText(){
-  if(!ready)status.textContent=tr('예약 이메일 연결 준비 중입니다. 현재 온라인 접수는 아직 시작되지 않았습니다.');
+  if(ready===false)status.textContent=(bookingValidation[window.i18n.language]||bookingValidation.ko).unavailable;
   if(new URLSearchParams(location.search).get('reservation_embed')!=='1')return;
   document.querySelector('.reservation-connection')?.remove();
-  if(ready)return;
+  if(ready!==false)return;
   const notice=document.createElement('div');notice.className='reservation-connection';
   const message=document.createElement('p');message.textContent=status.textContent;
   const call=document.createElement('a');call.href='tel:+6622294658';call.className='button gold';call.textContent=({ko:'전화로 예약하기',en:'Call to reserve',th:'โทรจองโต๊ะ'})[window.i18n.language]||'Call to reserve';
   notice.append(message,call);form.before(notice);
  }
- fetch('/api/booking-config').then(r=>r.json()).then(c=>{ready=c.ready;hoursConfig=businessHours(c.businessHours);refreshTimes();submit.disabled=!ready;connectionText()}).catch(()=>{submit.disabled=true;connectionText()});
- form.addEventListener('submit',async e=>{e.preventDefault();validateContact();if(!ready||!form.reportValidity())return;submit.disabled=true;status.textContent=tr('예약 요청을 보내고 있습니다.');const payload=Object.fromEntries(new FormData(form));payload.requestId=requestId;payload.consent=form.elements.consent.checked;payload.contactRetentionConsent=payload.consent;payload.language=document.documentElement.lang;try{const response=await fetch('/api/reservations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok)throw Object.assign(Error(result.error||'send_failed'),{serverMessage:result.error});status.textContent=tr('예약 요청이 전달되었습니다. 매장의 확인 연락을 기다려 주세요.');const link=document.querySelector('#booking-calendar');link.hidden=false;link.href=URL.createObjectURL(new Blob([result.calendar],{type:'text/calendar;charset=utf-8'}));link.download='myeongga-reservation.ics';link.textContent=tr('캘린더에 추가');form.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);}catch(error){status.textContent=error.serverMessage||tr('전송되지 않았습니다. 잠시 후 다시 시도해 주세요.');submit.disabled=false;}});
+ fetch('/api/booking-config').then(r=>{if(!r.ok)throw Error('booking_config');return r.json()}).then(c=>{ready=c.ready===true;hoursConfig=businessHours(c.businessHours);refreshTimes();submit.disabled=!ready;connectionText()}).catch(()=>{ready=false;submit.disabled=true;connectionText()});
+ form.addEventListener('submit',async e=>{e.preventDefault();validateContact();if(!ready||!form.reportValidity())return;submit.disabled=true;status.textContent=tr('예약 요청을 보내고 있습니다.');const payload=Object.fromEntries(new FormData(form));payload.requestId=requestId;payload.consent=form.elements.consent.checked;payload.contactRetentionConsent=payload.consent;payload.language=document.documentElement.lang;try{const response=await fetch('/api/reservations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok)throw Object.assign(Error(result.error||'send_failed'),{serverMessage:result.error});status.textContent=(bookingValidation[window.i18n.language]||bookingValidation.ko).received;const link=document.querySelector('#booking-calendar');link.hidden=false;link.href=URL.createObjectURL(new Blob([result.calendar],{type:'text/calendar;charset=utf-8'}));link.download='myeongga-reservation.ics';link.textContent=tr('캘린더에 추가');form.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);}catch(error){status.textContent=error.serverMessage||tr('전송되지 않았습니다. 잠시 후 다시 시도해 주세요.');submit.disabled=false;}});
  const roomPhotos=[5,1,3,4].map(n=>({id:n===5?'image-5e5d28f9efb2':`image-room-floor-3-${n}`,src:`/assets/room-floor-3-${n}.jpg`,title:'3층 다목적 룸',category:'공간 안내'}));
  function openRoomPhotos(index=0){openAlbum(roomPhotos,index)}
  document.querySelectorAll('[data-space-photo]').forEach((button,i)=>button.onclick=()=>{if(button.dataset.spacePhoto==='space-group')return openRoomPhotos();openAlbum([...document.querySelectorAll('[data-space-photo]')].map(b=>({src:b.querySelector('img').getAttribute('src'),title:b.dataset.spacePhoto==='space-group'?'3층 다목적 룸':b.getAttribute('aria-label'),category:'공간 안내'})),i)});

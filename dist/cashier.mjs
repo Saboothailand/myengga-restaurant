@@ -1,4 +1,4 @@
-import {mountFiscalBoard} from './fiscal-board.mjs?v=20261224-paper-form';
+import {mountFiscalBoard} from './fiscal-board.mjs?v=20261228-invoice-menu';
 import {cw} from './cashier-copy.mjs';
 import {openDelivery} from './delivery-admin.mjs';
 import {mountSales} from './sales-admin.mjs';

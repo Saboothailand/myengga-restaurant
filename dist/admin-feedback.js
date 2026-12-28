@@ -26,7 +26,7 @@
   const names={'/api/admin/document':({site:'페이지·배너·사이트 설정',menu:'차림표·가격',magazine:'매거진'})[b.key],'/api/admin/mail-connection':'이메일 연결','/api/admin/gemini-connection':'Gemini 연결','/api/admin/pos/employee':'직원 정보','/api/admin/pos/floor':'층 정보','/api/admin/pos/table':'테이블 정보','/api/admin/pos/device':'기기 연결 해제','/api/admin/pos/payroll':'급여 기록','/api/admin/pos/payroll-settings':'OT 계산 기준','/api/admin/pos/attendance':'출퇴근 기록','/api/admin/pos/backups':'암호화 백업','/api/admin/pos/backups/restore':'이전 정보 복원','/api/admin/pos/connect-device':'주문 기기 연결','/api/admin/pos/pair':'기기 연결번호'};
   let name=names[path],danger=!!b.remove||path==='/api/admin/pos/device',accept=danger?'삭제':'저장';
   if(path==='/api/admin/pos/payroll'&&b.action==='record_paid')name='급여 지급 내역 기록';
-  if(path==='/api/admin/reservation'){name=({confirm:'예약 확정 및 안내메일 발송',cancel:'예약 취소',retry:'예약 안내메일 재시도'})[b.action];danger=b.action==='cancel'}
+  if(path==='/api/admin/reservation'){name=({confirm:'예약 확정',cancel:'예약 취소'})[b.action];danger=b.action==='cancel'}
   if(path==='/api/pos/order'||path==='/api/admin/pos/order'){name=({confirm:'주문 확정',correct:'메뉴·수량 수정',cancel:'전체 주문 취소',close:'처리 완료',settle:'결제한 금액의 장부 기록 및 테이블 종료'})[b.action];danger=b.action==='cancel'||b.action==='correct'}
   if(!name)return null;
   const label=b.label||b.name||(b.number?b.floor+'층 '+b.number+'번':'');

@@ -2,4 +2,41 @@ import test from 'node:test';import assert from 'node:assert/strict';import {fis
 const input=f=>({terminalId:f.config.terminals[0].id,requestId:crypto.randomUUID(),buyer:{name:'LOCAL manual buyer',address:'LOCAL buyer address',taxId:'0000000000000',branch:'00000'},poNumber:'LOCAL-PO',policy:{vatMode:'excluded',vatRate:7},lines:[{name:'LOCAL item',quantity:2,unitPriceMinor:10000,barcode:'LOCAL-1'}]});
 test('manual item math reconciles included/excluded VAT, decimal quantities and integer satang',()=>{const b={policy:{vatMode:'excluded',vatRate:7},lines:[{name:' A ',quantity:1.25,unitPriceMinor:101}]},d=manualInvoiceData(b);assert.equal(d.lines[0].amountMinor,126);assert.equal(d.lines[0].name,'A');assert.equal(d.totals.payableMinor,d.totals.supplyMinor+d.totals.vatMinor);const included=manualInvoiceData({...b,policy:{vatMode:'included',vatRate:7},lines:[{name:'B',quantity:1,unitPriceMinor:10700}]});assert.equal(included.totals.supplyMinor,10000);assert.equal(included.totals.vatMinor,700);assert.equal(included.totals.payableMinor,10700);for(const lines of [[],[{name:'',quantity:1,unitPriceMinor:100}],[{name:'bad',quantity:-1,unitPriceMinor:100}],[{name:'bad',quantity:1,unitPriceMinor:100.5}],[{name:'bad',quantity:.0000001,unitPriceMinor:100}],Array(201).fill(b.lines[0])])assert.throws(()=>manualInvoiceData({...b,lines}));assert.throws(()=>manualInvoiceData({...b,policy:{vatMode:'excluded',vatRate:-1}}))});
 test('top-form preview never saves an invoice or reserves a number; server checks all fields',async()=>{const f=await fiscalFixture();try{const b=input(f),r=await f.invoke({...b,action:'manual-invoice-preview'});assert.equal(r.document.source,'manual');assert.equal(r.document.draft,true);assert.equal(r.document.id,null);assert.match(r.html,/LOCAL item/);assert.equal(f.sqlite.prepare('SELECT count(*) n FROM pos_fiscal_documents').get().n,0);assert.equal(f.sqlite.prepare('SELECT count(*) n FROM pos_fiscal_counters').get().n,0);assert.equal(f.sqlite.prepare('SELECT count(*) n FROM pos_fiscal_events').get().n,0);for(const change of [{lines:[]},{lines:[{name:'bad',quantity:0,unitPriceMinor:1}]},{buyer:{...b.buyer,taxId:'bad'}},{terminalId:'other-company-terminal'},{policy:{vatRate:1000,vatMode:'included'}}])await assert.rejects(()=>f.invoke({...b,...change,action:'manual-invoice-preview'}),e=>[400,409].includes(e.status));await f.settings({enabled:false});await assert.rejects(()=>f.invoke({...b,action:'manual-invoice'}),e=>e.status===409)}finally{f.close()}});
-test('manual print issues immutable stand-alone invoices, retries copies and VOID preserves money and numbering',async()=>{const f=await fiscalFixture();try{const before=await dailyReport(f.env,bangkokToday()),b={...input(f),action:'manual-invoice',format:'a4'},r=await Promise.all([f.invoke(b),f.invoke(b)]);assert.equal(r[0].document.id,r[1].document.id);assert.equal(r.filter(x=>x.html.includes('data-copy="original"')).length,1);const d=r[0].document;assert.equal(d.orderId,null);assert.equal(d.parentId,null);assert.equal(d.totals.payableMinor,21400);assert.equal(d.seller.taxId,f.config.taxId);assert.equal(d.payments.length,0);assert.equal(f.sqlite.prepare("SELECT count(*) n FROM pos_records WHERE kind='order'").get().n,0);assert.equal((await dailyReport(f.env,d.day)).paidMinor,before.paidMinor);const snapshot=f.sqlite.prepare('SELECT body FROM pos_fiscal_documents WHERE id=?').get(d.id).body;await f.invoke({action:'void-invoice',id:d.id,requestId:crypto.randomUUID(),reason:'LOCAL entry cancelled'});assert.equal(f.sqlite.prepare('SELECT body FROM pos_fiscal_documents WHERE id=?').get(d.id).body,snapshot);const second=await f.invoke({...b,requestId:crypto.randomUUID(),lines:[{name:'Second LOCAL item',quantity:1,unitPriceMinor:1000}]});assert.equal(second.document.sequence,d.sequence+1);assert.equal((await dailyReport(f.env,d.day)).paidMinor,before.paidMinor);assert.throws(()=>f.sqlite.prepare("UPDATE pos_fiscal_documents SET body='{}' WHERE id=?").run(d.id),/Immutable/);await assert.rejects(()=>fiscalAPI(new Request(f.base+'/api/pos/fiscal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),f.env,{id:'order-user',role:'staff'}),e=>e.status===403)}finally{f.close()}});
+test('manual issue locks stand-alone invoices, retries are idempotent and VOID preserves money and numbering',async()=>{const f=await fiscalFixture();try{const before=await dailyReport(f.env,bangkokToday()),b={...input(f),action:'manual-invoice',format:'a4'},r=await Promise.all([f.invoke(b),f.invoke(b)]);assert.equal(r[0].document.id,r[1].document.id);assert.equal(r.filter(x=>x.html.includes('data-copy="original"')).length,2);const d=r[0].document;assert.equal(d.orderId,null);assert.equal(d.parentId,null);assert.equal(d.totals.payableMinor,21400);assert.equal(d.seller.taxId,f.config.taxId);assert.equal(d.payments.length,0);assert.equal(f.sqlite.prepare("SELECT count(*) n FROM pos_records WHERE kind='order'").get().n,0);assert.equal((await dailyReport(f.env,d.day)).paidMinor,before.paidMinor);const snapshot=f.sqlite.prepare('SELECT body FROM pos_fiscal_documents WHERE id=?').get(d.id).body;await f.invoke({action:'void-invoice',id:d.id,requestId:crypto.randomUUID(),reason:'LOCAL entry cancelled'});assert.equal(f.sqlite.prepare('SELECT body FROM pos_fiscal_documents WHERE id=?').get(d.id).body,snapshot);const second=await f.invoke({...b,requestId:crypto.randomUUID(),lines:[{name:'Second LOCAL item',quantity:1,unitPriceMinor:1000}]});assert.equal(second.document.sequence,d.sequence+1);assert.equal((await dailyReport(f.env,d.day)).paidMinor,before.paidMinor);assert.throws(()=>f.sqlite.prepare("UPDATE pos_fiscal_documents SET body='{}' WHERE id=?").run(d.id),/Immutable/);await assert.rejects(()=>fiscalAPI(new Request(f.base+'/api/pos/fiscal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),f.env,{id:'order-user',role:'staff'}),e=>e.status===403)}finally{f.close()}});
+
+test('the fiscal menu picker reads current menu names and price variants without writing catalog changes',async()=>{
+ const {document,save}=await import('./server/dal.mjs');
+ const f=await fiscalFixture();
+ try{
+  const menu=await document(f.env,'menu');
+  const item=menu.body[0].items[0];
+  Object.assign(item,{ko:'메뉴 검색 테스트',th:'เมนูทดสอบ',en:'Picker test',price:'S 250 / L 400',variantLabels:[{ko:'소',en:'Small'},{ko:'대',en:'Large'}]});
+  await save(f.env,'menu',menu.body,menu.revision,f.who.id,'Test menu prices');
+  const before=await document(f.env,'menu');
+  const request=()=>new Request(f.base+'/api/pos/fiscal?action=invoice-menu');
+  const data=await (await fiscalAPI(request(),f.env,f.who)).json();
+  assert.deepEqual(data.items.filter(row=>row.name.ko==='메뉴 검색 테스트').map(row=>[row.name.th,row.variant.en,row.priceMinor]),[['เมนูทดสอบ','Small',25000],['เมนูทดสอบ','Large',40000]]);
+  assert.deepEqual(await document(f.env,'menu'),before);
+  await assert.rejects(()=>fiscalAPI(request(),f.env,{id:'order-staff',role:'staff'}),e=>e.status===403);
+ }finally{f.close()}
+});
+
+test('selected invoice language and manual price are preserved through issue and reprint',async()=>{
+ const f=await fiscalFixture();
+ try{
+  for(const [printLanguage,heading,name] of [['en','Tax invoice','Food charge'],['th','ใบกำกับภาษี','ค่าอาหาร']]){
+   const b={...input(f),action:'manual-invoice',printLanguage,policy:{vatMode:'included',vatRate:7},lines:[{name,quantity:2,unitPriceMinor:12345}]};
+   const issued=await f.invoke(b);
+   assert.equal(issued.document.printLanguage,printLanguage);
+   assert.equal(issued.document.lines[0].unitPriceMinor,12345);
+   assert.equal(issued.document.totals.payableMinor,24690);
+   assert.ok(issued.html.includes('lang="'+printLanguage+'"'));
+   assert.ok(issued.html.includes(heading));
+   assert.ok(issued.html.includes(name));
+   const copy=await f.invoke({action:'invoice-print',id:issued.document.id,format:'80',edition:'copy'});
+   assert.ok(copy.html.includes(heading));
+   assert.ok(copy.html.includes(name));
+  }
+  await assert.rejects(()=>f.invoke({...input(f),action:'manual-invoice',printLanguage:'ko'}),e=>e.status===400);
+ }finally{f.close()}
+});

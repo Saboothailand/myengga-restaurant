@@ -8,7 +8,6 @@ import {checklistAPI} from './checklists.mjs';
 import {translateAPI} from './translate.mjs';
 import {customersAPI,rememberCustomer,expireCustomers,customerContext} from './customers.mjs';
 import {seatingAPI} from './seating.mjs';
-import {reservationReminders} from './reminders.mjs';
 import {stockAPI} from './stock-api.mjs';
 import {profitAPI} from './profit.mjs';
 import {requestButtonPolicy,saveRequestButtons} from './request-buttons.mjs';
@@ -32,8 +31,6 @@ import {json,body,need,sameOrigin,digest,HttpError} from './security.mjs';
 import {admin,auth,passwordSignIn,renewAdminSession} from './auth.mjs';
 import * as db from './dal.mjs';
 import {validate,booking} from './validation.mjs';
-import {mailKey,saveMailKey} from './mail-secret.mjs';
-import {notify,deliver,mailReady} from './mail.mjs';
 import {localizedPage,sitemap,categorySlug} from './seo.mjs';
 const publicPages=new Set(['/','/index.html','/menu.html','/events.html','/privacy.html','/book.html','/index','/menu','/events','/privacy','/book']);
 const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
@@ -82,8 +79,23 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  if(p==='/favicon.ico'&&req.method==='GET'){const s=await seedSite(env),icon=s.settings.faviconURL;if(icon&&!/^\/?favicon\.(svg|ico)(?:\?|$)/.test(icon)){const target=new URL(icon,u.origin);if(target.pathname!==p)return Response.redirect(target.href,302)}return env.ASSETS.fetch(new Request(new URL('/favicon-default.ico',u.origin)))}
  if(p==='/api/public/site'){need(req.method==='GET',405);const s=await seedSite(env);return json({fields:s.fields,hero:s.hero,settings:{kakaoId:s.settings.kakaoId||'',lineId:s.settings.lineId||'',faviconURL:s.settings.faviconURL||'/favicon.svg?v=3',gaId:s.settings.gaId,photoReplacements:s.settings.photoReplacements||{},businessHours:businessHours(s.settings.businessHours),mapURL:s.settings.mapURL,privacyEmail:s.settings.privacyEmail,reservationRetentionDays:s.settings.reservationRetentionDays}})}
  if((p==='/menu.json'||p==='/news.json')&&req.method==='GET'){const d=await db.document(env,p==='/menu.json'?'menu':'magazine');return json(p==='/news.json'?d.body.filter(x=>!x.status||x.status==='published'):d.body)}
- if(p==='/api/booking-config'){need(req.method==='GET',405);const settings=(await seedSite(env)).settings;return json({ready:await mailReady(env,settings),timezone:'Asia/Bangkok',businessHours:businessHours(settings.businessHours)})}
- if(p==='/api/reservations'){sameOrigin(req);need(req.method==='POST',405);await limited(req,env,'booking',8);const b=booking(await body(req,8192)),s=await seedSite(env);need(await mailReady(env,s.settings),503,'매장 이메일 연결을 준비 중입니다. 전화로 문의해 주세요.');await db.insertBooking(env,b);await rememberCustomer(env,b);const mail=await notify(env,s.settings,b,'received');const date=new Date(b.date+'T'+b.time+':00+07:00'),fmt=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');const calendar=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Myeongga//Reservation//EN','BEGIN:VEVENT','UID:'+b.requestId+'@myengga.m31.app','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(date),'DTEND:'+fmt(new Date(date.getTime()+7200000)),'SUMMARY:Myeongga reservation request','STATUS:TENTATIVE','END:VEVENT','END:VCALENDAR',''].join('\r\n');return json({ok:true,status:'pending',requestId:b.requestId,mail,calendar,notice:'매장 확인 후 예약이 확정됩니다.'})}
+ if(p==='/api/booking-config'){
+  need(req.method==='GET',405);
+  const settings=(await seedSite(env)).settings;
+  return json({ready:true,timezone:'Asia/Bangkok',businessHours:businessHours(settings.businessHours)});
+ }
+ if(p==='/api/reservations'){
+  sameOrigin(req);need(req.method==='POST',405);await limited(req,env,'booking',8);
+  const b=booking(await body(req,8192));
+  const saved=await db.insertBooking(env,b);
+  if(saved.status==='pending'){
+   const customer=rememberCustomer(env,b).catch(()=>{});
+   if(ctx?.waitUntil)ctx.waitUntil(customer);else await customer;
+  }
+  const date=new Date(b.date+'T'+b.time+':00+07:00'),fmt=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+  const calendar=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Myeongga//Reservation//EN','BEGIN:VEVENT','UID:'+b.requestId+'@myengga.m31.app','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(date),'DTEND:'+fmt(new Date(date.getTime()+7200000)),'SUMMARY:Myeongga reservation request','STATUS:TENTATIVE','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  return json({ok:true,status:saved.status,requestId:b.requestId,calendar,notice:'매장 확인 후 예약이 확정됩니다.'});
+ }
  if(p==='/api/visit-stats'){sameOrigin(req);need(req.method==='POST',405);let c;try{c=JSON.parse(decodeURIComponent((req.headers.get('Cookie')||'').split(/;\s*/).find(x=>x.startsWith('myeongga_cookie_consent='))?.split('=').slice(1).join('=')))}catch{}need(c?.stats===true,403);const d=await body(req,1024);need(publicPages.has(d.path)||/^\/(ko|th|en)(?:\/(?:menu|magazine|banner-gallery|privacy|contact|terms|menu-book)(?:\/[a-z0-9-]+)?)?$/.test(d.path),400);await limited(req,env,'stats',100);const country=/^[A-Z]{2}$/.test(req.cf?.country||'')?req.cf.country:'XX',device=/Mobile|Android|iPhone/i.test(req.headers.get('User-Agent')||'')?'mobile':'desktop';await db.visits(env,day(),d.path==='/'?'/index.html':d.path,country,device);return json({ok:true})}
  if(p==='/admin/promotions-preview'){need(req.method==='GET',405);need(env.PROMOTION_PREVIEW_PUBLIC==='true',404,'Not found');const menu=(await db.document(env,'menu')).body;return new Response(buildPromotionPreview(menu,{admin:false}),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"frame-ancestors 'self'"}})}
  if(p.startsWith('/api/admin/')){const a=await admin(req,env);if(req.method!=='GET')sameOrigin(req);
@@ -91,16 +103,36 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
   for(const handler of [workforceAPI,checklistAPI,customersAPI,seatingAPI,translateAPI]){const result=await handler(req,env,a);if(result)return result;}
   const stock=await stockAPI(req,env,a);if(stock)return stock;const profit=await profitAPI(req,env,a);if(profit)return profit;
   if(p==='/api/admin/promotions/preview'){need(req.method==='GET',405);const menu=(await db.document(env,'menu')).body;return new Response(buildPromotionPreview(menu),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"frame-ancestors 'self'"}})}
-  if(p==='/api/admin/mail-connection'){need(req.method==='POST',405);const d=await body(req,2048);await saveMailKey(env,d.apiKey,a.user_id);return json({ok:true})}
   if(p==='/api/admin/photo-provenance'){need(req.method==='GET',405);return json(photoProvenance)}
-  if(p==='/api/admin/state'){need(req.method==='GET',405);const entries=await Promise.all(['site','menu','magazine'].map(async k=>[k,await db.document(env,k)]));return json({user:{name:a.name||a.user_id,local:!!a.local},documents:Object.fromEntries(entries),mailReady:await mailReady(env,(await seedSite(env)).settings),mailKeySaved:!!(await mailKey(env)),storage:'D1 · R2'})}
+  if(p==='/api/admin/state'){need(req.method==='GET',405);const entries=await Promise.all(['site','menu','magazine'].map(async k=>[k,await db.document(env,k)]));return json({user:{name:a.name||a.user_id,local:!!a.local},documents:Object.fromEntries(entries),storage:'D1 · R2'})}
   if(p==='/api/admin/request-buttons'){if(req.method==='GET')return json(await requestButtonPolicy(env));need(req.method==='POST',405);return json(await saveRequestButtons(env,a.user_id,await body(req,50000)))}
   if(p==='/api/admin/menu-copy'){need(req.method==='GET',405);return json({items:await menuCopy(env),categories:myCategories})}
   if(p==='/api/admin/document'){need(req.method==='PUT',405);const d=await body(req);validate(d.key,d.body);need(Number.isInteger(d.revision)&&d.revision>=0);const revision=await db.save(env,d.key,d.body,d.revision,a.user_id);return json({ok:true,revision})}
   if(p==='/api/admin/upload'){need(req.method==='POST',405);need(Number(req.headers.get('Content-Length')||0)<=8*1024*1024,413,'이미지는 8MB 이하로 올려 주세요.');const data=new Uint8Array(await req.arrayBuffer());need(data.length>8&&data.length<=8*1024*1024,413);let type,ext;if(data[0]===255&&data[1]===216&&data[2]===255){type='image/jpeg';ext='jpg'}else if(data.slice(0,8).join(',')==='137,80,78,71,13,10,26,10'){type='image/png';ext='png'}else if(new TextDecoder().decode(data.slice(0,4))==='RIFF'&&new TextDecoder().decode(data.slice(8,12))==='WEBP'){type='image/webp';ext='webp'}need(type,415,'JPG·PNG·WebP 파일만 업로드할 수 있습니다.');const key='uploads/'+crypto.randomUUID()+'.'+ext;await env.MEDIA.put(key,data,{httpMetadata:{contentType:type,cacheControl:'public,max-age=31536000,immutable'}});return json({url:'/media/'+key},201)}
   if(p==='/api/admin/reservation-calendar'){need(req.method==='GET',405);return json(await reservationCalendar(env,u.searchParams.get('period')||undefined))}
-  if(p==='/api/admin/reservations'){need(req.method==='GET',405);return json(await db.listBookings(env))}
-  if(p==='/api/admin/reservation'){need(req.method==='POST',405);const d=await body(req,2048),row=await db.getBooking(env,d.id);need(row,404);const s=(await seedSite(env)).settings,b=JSON.parse(row.body);if(['no_show','visited'].includes(d.action)){need(row.status==='confirmed',409);await db.updateBookingDetails(env,d.id,{...b,visitStatus:d.action},a.user_id,'예약 방문 결과 '+d.action);return json({ok:true})}if(d.action==='confirm'){need(row.status!=='cancelled',409,'취소된 예약입니다.');need(await mailReady(env,s),503,'메일 연결을 먼저 완료해 주세요.');await db.statusBooking(env,d.id,'confirmed',a.user_id);const mail=await notify(env,s,b,'confirmed');return json({ok:true,mail,status:'confirmed'})}if(d.action==='retry'){const mail=await deliver(env,d.id);return json({ok:mail.sent,mail})}if(d.action==='cancel'){await db.statusBooking(env,d.id,'cancelled',a.user_id);return json({ok:true})}throw new HttpError(400,'예약 작업을 확인해 주세요.')}
+  if(p==='/api/admin/reservations'){
+   if(req.method==='GET')return json(await db.listBookings(env));
+   need(req.method==='POST',405);await limited(req,env,'admin-booking',60);
+   const b=booking(await body(req,8192),{admin:true});
+   const saved=await db.insertBooking(env,b,{status:b.initialStatus});
+   return json({ok:true,requestId:b.requestId,status:saved.status});
+  }
+  if(p==='/api/admin/reservation'){
+   need(req.method==='POST',405);
+   const d=await body(req,2048),row=await db.getBooking(env,d.id);need(row,404);
+   const b=JSON.parse(row.body);
+   if(['no_show','visited'].includes(d.action)){
+    need(row.status==='confirmed',409);
+    await db.updateBookingDetails(env,d.id,{...b,visitStatus:d.action},a.user_id,'예약 방문 결과 '+d.action);
+    return json({ok:true});
+   }
+   if(d.action==='confirm'||d.action==='cancel'){
+    const status=d.action==='confirm'?'confirmed':'cancelled';
+    await db.statusBooking(env,d.id,status,a.user_id);
+    return json({ok:true,status});
+   }
+   throw new HttpError(400,'예약 작업을 확인해 주세요.');
+  }
   if(p==='/api/admin/traffic'){need(req.method==='GET',405);return json(await db.traffic(env))}
   if(p==='/api/admin/stats'){need(req.method==='GET',405);return json(await db.stats(env))}throw new HttpError(404,'요청을 찾을 수 없습니다.')
  }
@@ -113,4 +145,4 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  if(p==='/site.json'){const s=await seedSite(env);return json({fields:s.fields,hero:s.hero,settings:{kakaoId:s.settings.kakaoId||'',lineId:s.settings.lineId||'',faviconURL:s.settings.faviconURL||'/favicon.svg?v=3',gaId:s.settings.gaId,photoReplacements:s.settings.photoReplacements||{},businessHours:businessHours(s.settings.businessHours),mapURL:s.settings.mapURL,privacyEmail:s.settings.privacyEmail,reservationRetentionDays:s.settings.reservationRetentionDays}})}
  return env.ASSETS.fetch(req)
 }
-export default {async fetch(req,env,ctx){try{const r=await route(req,env,ctx);recordPageRequest(req,r,env,ctx);const h=new Headers(r.headers);if(r.status<400)await renewAdminSession(req,env,h);h.set('X-Content-Type-Options','nosniff');h.set('Referrer-Policy','strict-origin-when-cross-origin');const url=new URL(req.url);const adminPage=['/admin','/admin.html'].includes(url.pathname);h.set('Permissions-Policy',`camera=${adminPage?'(self)':'()'}, microphone=${adminPage?'(self)':'()'}, geolocation=()`);if(url.protocol==='https:')h.set('Strict-Transport-Security','max-age=31536000');return new Response(r.body,{status:r.status,headers:h})}catch(e){const response=json({error:e instanceof HttpError?e.message:'일시적인 서버 오류입니다.',...(e instanceof HttpError&&e.message==='invoice_duplicate_or_refunded'?{invoiceNumber:e.invoiceNumber||null,refunded:!!e.refunded}:{})},e.status||500);if(e instanceof OrderSessionChanged)response.headers.append('Set-Cookie',clearOrderSession());return response}},async scheduled(event,env,ctx){ctx.waitUntil((async()=>{if(event.cron==='0 8 * * *'){await reservationReminders(env);return;}if(env.MYEONGGA_COMMERCE_ENGINE==='web-v1')await createSnapshot(env);await db.cleanup(env);await expireCustomers(env)})())}};
+export default {async fetch(req,env,ctx){try{const r=await route(req,env,ctx);recordPageRequest(req,r,env,ctx);const h=new Headers(r.headers);if(r.status<400)await renewAdminSession(req,env,h);h.set('X-Content-Type-Options','nosniff');h.set('Referrer-Policy','strict-origin-when-cross-origin');const url=new URL(req.url);const adminPage=['/admin','/admin.html'].includes(url.pathname);h.set('Permissions-Policy',`camera=${adminPage?'(self)':'()'}, microphone=${adminPage?'(self)':'()'}, geolocation=()`);if(url.protocol==='https:')h.set('Strict-Transport-Security','max-age=31536000');return new Response(r.body,{status:r.status,headers:h})}catch(e){const response=json({error:e instanceof HttpError?e.message:'일시적인 서버 오류입니다.',...(e instanceof HttpError&&e.message==='invoice_duplicate_or_refunded'?{invoiceNumber:e.invoiceNumber||null,refunded:!!e.refunded}:{})},e.status||500);if(e instanceof OrderSessionChanged)response.headers.append('Set-Cookie',clearOrderSession());return response}},async scheduled(event,env,ctx){ctx.waitUntil((async()=>{if(event.cron==='0 8 * * *')return;if(env.MYEONGGA_COMMERCE_ENGINE==='web-v1')await createSnapshot(env);await db.cleanup(env);await expireCustomers(env)})())}};

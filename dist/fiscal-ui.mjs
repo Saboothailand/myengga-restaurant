@@ -3,31 +3,91 @@ import {fiscalFieldErrors,requiredFiscalFields,validFiscalLogo} from './fiscal-v
 import {cw} from './cashier-copy.mjs';
 import {el,field,select,value,btn,modal as baseModal,table,money} from './pos-admin.mjs';
 import {protectApproval,approvalPayload} from './approval-security.mjs';
-import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261224-paper-form';
+import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261228-invoice-menu';
 import {printHtml80mm} from './print-80mm.mjs';
 import {allocate} from './fiscal-math.mjs';
 const modal=title=>{const m=baseModal(title);m.h.querySelector('button').textContent=ft('close');return m};
 const minor=f=>Math.round(Number(value(f))*100);
 const checked=(key,v)=>select(ft(key),[['false',ft('no')],['true',ft('yes')]],String(v));
 export async function fiscalCall(c,b){try{return await c.post('/api/pos/fiscal',b)}catch(e){const error=Error(fiscalErrorMessage(e.code||e.message,e));Object.assign(error,{code:e.code||e.message,invoiceNumber:e.invoiceNumber,refunded:e.refunded});throw error}}
-export function showFiscal(result,c,onChanged=async()=>{}){
- const {h}=modal(result.document.number),frame=el('iframe'),viewport=el('div'),canvas=el('div');frame.title=result.document.number;frame.setAttribute('sandbox','allow-same-origin allow-modals');viewport.style.cssText='width:100%;max-height:70vh;overflow:auto;background:#e7e7e7';canvas.style.cssText='position:relative;width:100%;overflow:hidden';viewport.append(canvas);canvas.append(frame);
+export function showFiscal(result,c,onChanged=async()=>{},host){
+ const title=result.renderPreview?ft('fiscalReceiptPreview'):result.document.number;
+ const {h,d}=host?{h:host}:modal(title),frame=el('iframe'),viewport=el('div'),canvas=el('div');
+ if(host)h.append(translated(el('h2'),'invoicePreview',ft));frame.title=title;frame.setAttribute('sandbox','allow-same-origin allow-modals');viewport.style.cssText='width:100%;max-height:70vh;overflow:auto;background:#e7e7e7';canvas.style.cssText='position:relative;width:100%;overflow:hidden';viewport.append(canvas);canvas.append(frame);
  async function fit(){
   if(!frame.isConnected)return;try{await frame.contentDocument.fonts.ready}catch{}if(!frame.isConnected)return;
   const a4=frame.contentDocument?.documentElement?.dataset.paper==='a4';
   if(a4){const width=794,scale=Math.min(1,viewport.clientWidth/width);frame.style.cssText='position:absolute;left:0;top:0;border:0;background:white;width:'+width+'px;height:1123px;transform-origin:top left';const height=Math.max(1123,frame.contentDocument.documentElement.scrollHeight);frame.style.height=height+'px';frame.style.transform='scale('+scale+')';canvas.style.height=Math.ceil(height*scale)+'px';}
   else{frame.style.cssText='position:relative;width:100%;height:70vh;border:0;background:white';canvas.style.height='70vh'}
  }
- frame.addEventListener('load',fit);const observer=new ResizeObserver(fit);observer.observe(viewport);new MutationObserver((_,watcher)=>{if(!frame.isConnected){observer.disconnect();watcher.disconnect()}}).observe(h.parentElement.parentElement,{childList:true});
+ frame.addEventListener('load',fit);const observer=new ResizeObserver(fit);observer.observe(viewport);new MutationObserver((_,watcher)=>{if(!frame.isConnected){observer.disconnect();watcher.disconnect()}}).observe(host?host.closest('main')||document.body:h.parentElement.parentElement,{childList:true,subtree:!!host});
  const loadHTML=html=>new Promise(resolve=>{frame.addEventListener('load',resolve,{once:true});frame.srcdoc=html});
- let printing=false;
- const actions=el('div',undefined,'actions'),lifecycle=el('p'),printButtons=[];
- const sync=()=>{lifecycle.hidden=result.document.type!=='invoice';lifecycle.textContent=result.document.draft?ft('invoiceDraftNote'):result.document.voided?ft('invoiceVoidNote'):ft('invoiceLockedNote');for(const [button,format]of printButtons)button.textContent=ft(result.document.draft?(format==='a4'?'finalizePrintA4':'finalizePrint80'):(format==='a4'?'printA4':'print80'));voidButton.hidden=!c||result.document.type!=='invoice'||result.document.draft||result.document.voided;};
- const print=async format=>{if(printing)return;if(result.onFinalize&&!confirm(ft('confirmFinalizePrint')))return;printing=true;for(const [button]of printButtons)button.disabled=true;try{let html=result.html;if(result.onFinalize){const finalized=await result.onFinalize(format);Object.assign(result,finalized,{onFinalize:null,copyOnly:true});h.querySelector('h2').textContent=result.document.number;sync();html=result.html;try{await onChanged()}catch(e){c?.error(e)}}else if(c&&result.document.type!=='x')html=(await fiscalCall(c,{action:result.copyOnly?'copy':'print',id:result.document.id,format})).html;else html=html.replace(/@page\{size:(?:80mm auto|A4);margin:[^}]+}/,'@page{size:'+(format==='a4'?'A4':'80mm auto')+';margin:'+(format==='a4'?'14mm':'3mm')+'}');if(format==='80')return await printHtml80mm(html);await loadHTML(html);await frame.contentDocument.fonts.ready;frame.contentWindow.print()}finally{printing=false;for(const [button]of printButtons)button.disabled=false}};
- if(c&&result.copyOnly){const paper=select(ft('previewSize'),[['a4','A4'],['80','80mm']],'a4');paper.input.onchange=c.run(async()=>{const preview=await c.api('/api/pos/fiscal?'+new URLSearchParams({action:'document',id:result.document.id,format:value(paper)}));await loadHTML(preview.html)});actions.append(paper.node)}
- for(const format of ['80','a4']){const button=btn('',c?c.run(()=>print(format)):()=>print(format));printButtons.push([button,format]);actions.append(button)}
- const voidButton=btn(ft('voidInvoice'),c?.run(()=>{const {h:form,d}=modal(ft('voidInvoice')),reason=field(ft('reason')),code=field(ft('approver')),password=field(ft('password'),'','password');protectApproval(code,password);const requestId=crypto.randomUUID();form.append(el('p',ft('invoiceVoidNote')),reason.node,code.node,password.node,btn(ft('voidInvoice'),c.run(async()=>{if(!confirm(ft('confirmVoidInvoice')))return;await fiscalCall(c,{action:'void-invoice',id:result.document.id,requestId,reason:value(reason),...approvalPayload(code,password)});const updated=await c.api('/api/pos/fiscal?'+new URLSearchParams({action:'document',id:result.document.id}));Object.assign(result,updated);await loadHTML(result.html);sync();d.close();await onChanged()}),'danger'))}),'danger');actions.append(voidButton);sync();h.append(lifecycle,actions,viewport);frame.srcdoc=result.html;
+ let busy=false;
+ const invoice=result.document.type==='invoice',actions=el('div',undefined,'actions'),lifecycle=el('p'),printButtons=[];
+ const close=d?.querySelector('button');
+ d?.addEventListener('cancel',event=>{if(busy)event.preventDefault()});
+ const paper=select(ft('previewSize'),[['a4','A4'],['80','80mm']],'a4');
+ const run=async fn=>{
+  if(busy)return;
+  busy=true;if(close)close.disabled=true;paper.input.disabled=true;issueButton.disabled=true;
+  for(const [button] of printButtons)button.disabled=true;
+  try{await fn()}finally{
+   busy=false;if(close)close.disabled=false;paper.input.disabled=false;issueButton.disabled=!result.onFinalize;
+   for(const [button] of printButtons)button.disabled=false;
+  }
+ };
+ const issueButton=btn(ft('issue'),c?.run(()=>{
+  if(!result.onFinalize||result.canIssue?.()===false||!confirm(ft('confirmIssueInvoice')))return;
+  return run(async()=>{
+   const finalized=await result.onFinalize();
+   Object.assign(result,finalized,{onFinalize:null});
+   h.querySelector('h2').textContent=result.document.number;
+   frame.title=result.document.number;
+   sync();
+   await loadHTML(result.html);
+   try{await onChanged()}catch(e){c.error(e)}
+  });
+ }),'primary');
+ const sync=()=>{
+  lifecycle.hidden=!result.renderPreview&&!invoice;
+  lifecycle.textContent=result.renderPreview?ft('fiscalReceiptPreviewNote'):result.document.draft?ft('invoiceDraftNote'):result.document.voided?ft('invoiceVoidNote'):ft('invoiceLockedNote');
+  issueButton.hidden=!result.onFinalize&&!(host&&result.document.draft);
+  issueButton.disabled=!result.onFinalize;
+  if(invoice)paper.node.hidden=!!result.document.draft;
+  for(const [button,key] of printButtons)button.hidden=invoice&&(result.document.draft||result.document.voided&&key!=='copy');
+  voidButton.hidden=!c||!invoice||result.document.draft||result.document.voided;
+ };
+ const print=(format,edition)=>run(async()=>{
+  let html=result.html;
+  if(invoice)html=(await fiscalCall(c,{action:'invoice-print',id:result.document.id,format,edition})).html;
+  else if(result.renderPreview)html=result.renderPreview(format);
+  else if(c&&result.document.type!=='x')html=(await fiscalCall(c,{action:result.copyOnly?'copy':'print',id:result.document.id,format})).html;
+  else html=html.replace(/@page\{size:(?:80mm auto|A4);margin:[^}]+}/,'@page{size:'+(format==='a4'?'A4':'80mm auto')+';margin:'+(format==='a4'?'14mm':'3mm')+'}');
+  if(format==='80')return await printHtml80mm(html);
+  await loadHTML(html);
+  await Promise.all([frame.contentDocument.fonts.ready,...Array.from(frame.contentDocument.images,image=>image.decode().catch(()=>{}))]);
+  frame.contentWindow.print();
+ });
+ if(result.renderPreview||c&&(result.copyOnly||invoice)){
+  paper.input.onchange=result.renderPreview?()=>loadHTML(result.renderPreview(value(paper))):c.run(()=>run(async()=>{
+   const preview=await c.api('/api/pos/fiscal?'+new URLSearchParams({action:'document',id:result.document.id,format:value(paper)}));
+   Object.assign(result,preview);sync();await loadHTML(preview.html);
+  }));
+  actions.append(paper.node);
+ }
+ if(invoice){
+  actions.append(issueButton);
+  for(const [edition,label] of [['both','printInvoiceBoth'],['original','printInvoiceOriginal'],['copy','printInvoiceCopy']]){
+   const button=btn(ft(label),c.run(()=>print(value(paper),edition)),edition==='both'?'primary':'');
+   printButtons.push([button,edition]);actions.append(button);
+  }
+ }else for(const [format,label] of [['80','print80'],['a4','printA4']]){
+  const button=btn(ft(label),c?c.run(()=>print(format)):()=>print(format));
+  printButtons.push([button,format]);actions.append(button);
+ }
+ const voidButton=btn(ft('voidInvoice'),c?.run(()=>{const {h:form,d}=modal(ft('voidInvoice')),reason=field(ft('reason')),code=field(ft('approver')),password=field(ft('password'),'','password');protectApproval(code,password);const requestId=crypto.randomUUID();form.append(el('p',ft('invoiceVoidNote')),reason.node,code.node,password.node,btn(ft('voidInvoice'),c.run(async()=>{if(!confirm(ft('confirmVoidInvoice')))return;await fiscalCall(c,{action:'void-invoice',id:result.document.id,requestId,reason:value(reason),...approvalPayload(code,password)});const updated=await c.api('/api/pos/fiscal?'+new URLSearchParams({action:'document',id:result.document.id}));Object.assign(result,updated);paper.input.value='a4';await loadHTML(result.html);sync();d.close();await onChanged()}),'danger'))}),'danger');actions.append(voidButton);sync();h.append(lifecycle,actions,viewport);frame.srcdoc=result.html;
  if(result.url){const link=el('a',result.url);link.href=result.url;link.target='_blank';link.rel='noreferrer';link.style.overflowWrap='anywhere';h.append(link)}
+ return {updateDraft(html){if(result.document.draft&&!busy&&frame.srcdoc!==html)frame.srcdoc=html;}};
 }
 export async function mountFiscalSettings(host,api,status,{saved=false}={}){
  const box=el('section',undefined,'card settings-card'),feedback=el('p');feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');host.append(box);
@@ -35,11 +95,32 @@ export async function mountFiscalSettings(host,api,status,{saved=false}={}){
  box.append(translated(el('h2'),'companyFiscalSettings',ft),translated(el('p'),'companyManualNote',ft),translated(el('p'),'approvalNote',ft),feedback);if(saved)translated(feedback,'saved',cw);
  const bind=(path,f,key)=>{const error=el('strong'),id='fiscal-field-'+crypto.randomUUID();error.id=id;error.setAttribute('role','alert');error.hidden=true;f.input.setAttribute('aria-describedby',id);const label=el('span');f.node.firstChild.replaceWith(label);f.node.append(error);bindings.set(path,{f,key,error,label});if(['enabled','vatRegistered','showLogo'].includes(key))for(const option of f.input.options)translated(option,option.value==='true'?'yes':'no',ft);return f};
  for(const k of ['enabled','vatRegistered','showLogo']){fields[k]=bind(k,checked(k,config[k]),k);box.append(fields[k].node)}
- for(const k of ['nameTh','nameEn','address','taxId','branch','phone','promptPayId','header','footer','logo']){fields[k]=bind(k,field(ft(k),config[k]),k);box.append(fields[k].node)}
+ for(const k of ['nameTh','nameEn','address','taxId','branch','phone','promptPayId','header','footer','logo']){
+  const f=field(ft(k),config[k]);
+  if(k==='address'){
+   const input=el('textarea');input.rows=3;input.maxLength=1000;input.value=config.address||'';
+   f.input.replaceWith(input);f.input=input;
+  }
+  fields[k]=bind(k,f,k);box.append(f.node);
+ }
  const logoPreview=el('img'),logoUpload=field(ft('uploadCompanyLogo'),'','file'),logoFeedback=el('p');logoUpload.input.accept='image/jpeg,image/png,image/webp';logoFeedback.setAttribute('role','status');logoPreview.alt=ft('logo');logoPreview.style.cssText='max-width:220px;max-height:100px;object-fit:contain;display:block';const previewLogo=()=>{const path=value(fields.logo);logoPreview.hidden=!path||!validFiscalLogo(path);if(!logoPreview.hidden)logoPreview.src=path;else logoPreview.removeAttribute('src')};fields.logo.input.oninput=previewLogo;previewLogo();logoUpload.input.onchange=async()=>{const file=logoUpload.input.files?.[0];if(!file)return;logoUpload.input.disabled=true;try{if(file.size>8*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error(ft('logoUploadInvalid'));const uploaded=await api('/api/admin/upload',{method:'POST',body:new Uint8Array(await file.arrayBuffer())});if(!uploaded.url||!validFiscalLogo(uploaded.url))throw Error(ft('logoUploadInvalid'));fields.logo.input.value=uploaded.url;fields.showLogo.input.value='true';previewLogo();markers();logoFeedback.textContent=ft('logoUploadReady')}catch(e){logoFeedback.textContent=e.message}finally{logoUpload.input.disabled=false;logoUpload.input.value=''}};box.append(logoUpload.node,logoPreview,logoFeedback);
  fields.language=bind('language',select(ft('language'),[['th','ไทย'],['th-en','ไทย + English']],config.language),'language');fields.language.input.setAttribute('data-admin-language-options','');box.append(fields.language.node);
  const terminals=el('div'),terminalError=el('strong');terminalError.setAttribute('role','alert');terminalError.hidden=true;box.append(translated(el('h3'),'terminals',ft),terminalError,terminals);
  const readConfig=()=>{for(const [k,f]of Object.entries(fields))config[k]=['enabled','vatRegistered','showLogo'].includes(k)?value(f)==='true':value(f);config.terminals.forEach((t,i)=>Object.assign(t,read[i]()));return config};
+ const preview=translated(btn(ft('fiscalReceiptPreview'),async()=>{
+  preview.disabled=true;
+  try{
+   const {fiscalHTML}=await import('./fiscal-render.mjs?v=20261228-ruled-table');
+   if(!box.isConnected)return;
+   const seller={...readConfig()};
+   if(!validFiscalLogo(seller.logo))seller.logo='';
+   const document={type:'receipt',draft:true,number:'—',at:new Date().toISOString(),seller,lines:[],totals:{}};
+   const renderPreview=format=>fiscalHTML(document,{format,copy:true});
+   showFiscal({document,html:renderPreview('a4'),renderPreview});
+  }catch(e){feedback.setAttribute('role','alert');feedback.textContent=e.message}
+  finally{preview.disabled=false}
+ }),'fiscalReceiptPreview',ft);
+ feedback.after(preview);
  const markers=()=>{const required=new Set(requiredFiscalFields(readConfig()));for(const [path,{f,key,label}]of bindings){translated(label,key,ft,required.has(path)?' *':'');f.input.setAttribute('aria-required',String(required.has(path)))}};
  const clearErrors=()=>{feedback.textContent='';terminalError.hidden=true;for(const {f,error}of bindings.values()){error.hidden=true;error.textContent='';f.input.removeAttribute('aria-invalid')}};
  const errors=()=>{const found=fiscalFieldErrors(readConfig());for(const [path,key]of Object.entries(found)){if(path==='terminals'){terminalError.hidden=false;translated(terminalError,'required',cw);continue}const target=bindings.get(path);if(target){target.f.input.setAttribute('aria-invalid','true');target.error.hidden=false;translated(target.error,key,cw)}}return Object.keys(found).length};
@@ -62,8 +143,14 @@ export async function fiscalOrder(c,o,h,refresh){let state;try{state=await c.api
  advanced.append(mode.node,people.node,list,review,btn(ft('addPayment'),()=>leg()));
  qrArea.append(qrHint,btn(ft('qrShow'),c.run(async()=>{if(!state.promptPayAvailable)throw Error(ft('promptpay_setup'));const n=rows.filter(r=>value(r.method)==='qr').reduce((n,r)=>n+minor(r.amount),0),r=await fiscalCall(c,{action:'promptpay',amountMinor:n});qr.innerHTML=r.svg})),qr,confirm.node);
  h.append(amount,legs,qrArea,pay,advanced);updateVisibility();await loadPreview();})));
- for(const doc of state.documents){const row=el('section',undefined,'card');row.append(el('strong',doc.number+' · '+money(doc.totals?.payableMinor||0)),btn(ft('copy'),c.run(async()=>showFiscal(await fiscalCall(c,{action:'copy',id:doc.id}),c))));if(doc.type==='receipt'){
- const more=el('details');more.append(el('summary',ft('receiptOptions')));row.append(more);const invoiceState=invoiceStatus(doc,state.documents);if(invoiceState.invoice)more.append(el('p',ft('invoiceIssued')+': '+invoiceState.invoice.number));else if(invoiceState.refunded)more.append(el('p',ft('invoice_refunded')));if(state.enabled&&!invoiceState.invoice&&!invoiceState.refunded&&doc.seller.vatRegistered)more.append(btn(ft('invoice'),()=>{const {h,d}=modal(ft('invoice')),name=field(ft('buyerName')),address=field(ft('address')),taxId=field(ft('taxId')),branch=field(ft('branch'),'00000'),po=field(ft('poNumber'));h.append(el('p',ft('invoiceDraftNote')),name.node,address.node,taxId.node,branch.node,po.node,btn(ft('invoicePreview'),c.run(async()=>{const payload={requestId:crypto.randomUUID(),receiptId:doc.id,poNumber:value(po),buyer:{name:value(name),address:value(address),taxId:value(taxId),branch:value(branch)}};const result=await fiscalCall(c,{...payload,action:'invoice-preview'});let requestedFormat;showFiscal({...result,onFinalize:async format=>{requestedFormat??=format;const finalized=await fiscalCall(c,{...payload,action:'invoice',format:requestedFormat});d.close();return finalized}},c,refresh)})))}));
+ for(const doc of state.documents){
+ const row=el('section',undefined,'card'),invoice=doc.type==='invoice';
+ const open=c.run(async()=>{
+  const result=invoice?await c.api('/api/pos/fiscal?'+new URLSearchParams({action:'document',id:doc.id})):await fiscalCall(c,{action:'copy',id:doc.id});
+  showFiscal(result,c,refresh);
+ });
+ row.append(el('strong',doc.number+' · '+money(doc.totals?.payableMinor||0)),btn(ft(invoice?'invoicePreview':'copy'),open));if(doc.type==='receipt'){
+ const more=el('details');more.append(el('summary',ft('receiptOptions')));row.append(more);const invoiceState=invoiceStatus(doc,state.documents);if(invoiceState.invoice)more.append(el('p',ft('invoiceIssued')+': '+invoiceState.invoice.number));else if(invoiceState.refunded)more.append(el('p',ft('invoice_refunded')));if(state.enabled&&!invoiceState.invoice&&!invoiceState.refunded&&doc.seller.vatRegistered)more.append(btn(ft('invoice'),()=>{const {h,d}=modal(ft('invoice')),name=field(ft('buyerName')),address=field(ft('address')),taxId=field(ft('taxId')),branch=field(ft('branch'),'00000'),po=field(ft('poNumber'));h.append(el('p',ft('invoiceDraftNote')),name.node,address.node,taxId.node,branch.node,po.node,btn(ft('invoicePreview'),c.run(async()=>{const payload={requestId:crypto.randomUUID(),receiptId:doc.id,poNumber:value(po),buyer:{name:value(name),address:value(address),taxId:value(taxId),branch:value(branch)}};const result=await fiscalCall(c,{...payload,action:'invoice-preview'});showFiscal({...result,onFinalize:async()=>{const finalized=await fiscalCall(c,{...payload,action:'invoice',format:'a4'});d.close();return finalized}},c,refresh)})))}));
  for(const action of ['refund','void'])more.append(btn(ft(action),()=>{const {h,d}=modal(ft(action)),reason=field(ft('reason')),code=field(ft('approver')),password=field(ft('password'),'','password'),method=select(ft('payment'),(o.delivery?['platform']:['cash','qr','card']).map(k=>[k,ft(k)]),o.delivery?'platform':'cash'),credits=state.documents.filter(x=>x.type==='credit'&&x.parentId===doc.id),left=doc.lines.map(l=>({...l,quantity:l.quantity-credits.flatMap(c=>c.lines).filter(x=>x.id===l.id).reduce((n,x)=>n+x.quantity,0),amountMinor:l.amountMinor-credits.flatMap(c=>c.lines).filter(x=>x.id===l.id).reduce((n,x)=>n+x.amountMinor,0)})),selected=left.map(l=>({line:l,q:field(fiscalLineName(l)+' · '+ft('refundQuantity'),action==='void'?l.quantity:0,'number')})),sum=el('p');protectApproval(code,password);const calculation=()=>selected.reduce((n,x)=>n+(x.line.quantity?Math.round(x.line.amountMinor*Number(value(x.q))/x.line.quantity):0),0);selected.forEach(x=>{x.q.input.min=0;x.q.input.max=x.line.quantity;x.q.input.step='any';x.q.input.disabled=action==='void';x.q.input.oninput=()=>sum.textContent=ft('total')+': '+money(calculation());h.append(x.q.node)});sum.textContent=ft('total')+': '+money(calculation());h.append(sum,method.node,reason.node,code.node,password.node,btn(ft('issue'),c.run(async()=>{const result=await fiscalCall(c,{action,requestId:crypto.randomUUID(),receiptId:doc.id,revision:o.revision,items:selected.filter(x=>Number(value(x.q))>0).map(x=>({id:x.line.id,quantity:Number(value(x.q))})),payments:[{method:value(method),amountMinor:calculation()}],reason:value(reason),...approvalPayload(code,password)});d.close();showFiscal(result,c);await refresh()}),'danger'))}));}h.append(row)}
  const tableOptions=el('details');tableOptions.append(el('summary',ft('tableOptions')));if(state.enabled&&!o.delivery&&!o.fiscalPayments?.length&&['pending','confirmed'].includes(o.status)){h.append(tableOptions);for(const action of ['move','merge'])tableOptions.append(btn(ft(action),c.run(async()=>{const tables=state.tables||[],{h,d}=modal(ft(action)),target=select(ft('tableId'),tables.filter(t=>t.id!==o.tableId).map(t=>[t.id,t.floor+' · '+t.number]),'');h.append(target.node,btn(ft('save'),c.run(async()=>{await fiscalCall(c,{action,orderId:o.id,revision:o.revision,tableId:value(target)});d.close();await refresh()})))})));}
  return true;

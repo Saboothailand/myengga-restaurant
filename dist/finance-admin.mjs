@@ -1,4 +1,4 @@
-import {fiscalCall,fiscalClose,showFiscal} from './fiscal-ui.mjs?v=20261224-paper-form';
+import {fiscalCall,fiscalClose,showFiscal} from './fiscal-ui.mjs?v=20261228-invoice-menu';
 import {ft} from './fiscal-i18n.mjs';
 import {withPrintHeader} from './print-header.mjs';
 import {channelName} from './tenth-copy.mjs';

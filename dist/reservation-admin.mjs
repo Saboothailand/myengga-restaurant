@@ -1,3 +1,4 @@
+import {validBookingEmail} from './booking-validation.mjs?v=20261228-manual-confirmation';
 import {reservationExtras} from './eighth-admin.mjs';
 import {reservationYears} from './admin-display.mjs';
 import {downloadCSV,bookingStatistics} from './admin-export.mjs';
@@ -8,6 +9,15 @@ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className
 const labels={pending:'확정 대기',confirmed:'확정',cancelled:'취소',no_show:'노쇼'};
 const spaces={room:'독립룸',hall:'다이닝 홀',group:'단체 모임',any:'좌석 무관'};
 function btn(text,fn,cls=''){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
+function confirmationEmail({language,name,date,time,guests,email}){
+ const messages={
+  ko:['명가 예약이 확정되었습니다',name+'님, 안녕하세요. 명가 예약을 확정했습니다.',date+' '+time+' · '+guests+'명'],
+  en:['Your Myeong Ga reservation is confirmed','Hello '+name+', your reservation at Myeong Ga is confirmed.',date+' '+time+' · '+guests+' guests'],
+  th:['ยืนยันการจองร้านเมียงกา','สวัสดีคุณ '+name+' ทางร้านเมียงกาขอยืนยันการจองของคุณ',date+' '+time+' · '+guests+' ท่าน'],
+ };
+ const [subject,greeting,details]=messages[language]||messages.en;
+ return 'mailto:'+encodeURIComponent(email).replace('%40','@')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(greeting+'\r\n\r\n'+details+' (Asia/Bangkok)\r\n\r\nMyeong Ga');
+}
 const viewIcons={
  calendar:'M4 6h16v14H4z M8 4v4 M16 4v4 M4 10h16 M8 14h2 M14 14h2 M8 17h2',
  list:'M8 6h12 M8 12h12 M8 18h12 M4 6h.01 M4 12h.01 M4 18h.01',
@@ -27,6 +37,55 @@ function viewIcon(key){
 }
 function iconButton(text,key,action){const b=btn(text,action);b.prepend(viewIcon(key));return b}
 function choice(label,options,value,change){const l=el('label','booking-choice'),name=el('span','booking-sr-only',label),s=el('select');s.setAttribute('aria-label',label);for(const [v,text]of options){const o=el('option',null,text);o.value=v;s.append(o)}s.value=value;s.onchange=()=>change(s.value);l.append(name,s);return l}
+function addReservation({api,status,initialDay,onSaved}){
+ const dialog=el('dialog','pos-dialog'),form=el('form'),title=el('h2',null,'예약 추가'),error=el('p');
+ error.setAttribute('role','alert');
+ title.id='add-reservation-title';dialog.setAttribute('aria-labelledby',title.id);
+ dialog.append(title,form);
+ function field(name,label,type,options={}){
+  const wrapper=el('label'),input=el(['select','textarea'].includes(type)?type:'input');
+  if(input.tagName==='INPUT')input.type=type;
+  const caption=el('span',null,label);caption.id='add-reservation-'+name;
+  input.name=name;input.setAttribute('aria-labelledby',caption.id);Object.assign(input,options);
+  wrapper.append(caption,input);form.append(wrapper);
+  return input;
+ }
+ function select(name,label,labels,value){
+  const input=field(name,label,'select');
+  for(const [key,label] of Object.entries(labels)){const option=el('option',null,label);option.value=key;input.append(option);}
+  input.value=value;
+ }
+ const today=bangkokToday();
+ field('date','예약 날짜','date',{required:true,min:today,value:initialDay>=today?initialDay:today});
+ field('time','시간','time',{required:true});
+ field('name','예약자','text',{required:true,maxLength:80});
+ field('guests','인원','number',{required:true,min:1,max:100,value:2});
+ field('phone','연락처 (선택)','tel',{maxLength:40});
+ field('email','이메일 (선택)','email',{maxLength:199});
+ select('space','좌석',spaces,'any');
+ field('notes','요청 사항','textarea',{maxLength:1000,rows:2});
+ select('status','예약 상태',{pending:labels.pending,confirmed:labels.confirmed},'pending');
+ const actions=el('div','actions'),save=el('button','primary','예약 저장'),close=btn('닫기',()=>dialog.close());
+ save.type='submit';actions.append(save,close);form.append(error,actions);
+ let requestId=crypto.randomUUID();
+ form.addEventListener('input',()=>{if(!save.disabled)requestId=crypto.randomUUID()});
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();if(save.disabled)return;
+  const payload={...Object.fromEntries(new FormData(form)),requestId,language:document.documentElement.lang};
+  save.disabled=true;close.disabled=true;error.textContent='';
+  form.querySelectorAll('input,select,textarea').forEach(input=>input.disabled=true);
+  try{
+   if(!await window.MGAdmin.confirm('예약을 등록할까요?'))return;
+   await api('/api/admin/reservations',{method:'POST',body:JSON.stringify(payload)});
+   dialog.close();status.textContent='예약을 등록했습니다.';
+   onSaved(payload.date);
+  }catch(e){error.textContent=e.message}
+  finally{save.disabled=false;close.disabled=false;form.querySelectorAll('input,select,textarea').forEach(input=>input.disabled=false)}
+ });
+ dialog.addEventListener('cancel',event=>{if(save.disabled)event.preventDefault()});
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ document.body.append(dialog);dialog.showModal();
+}
 export async function mountReservationCalendar({host,api,status,isCurrent}){
  const ticket=++generation,period=scope==='year'?month.slice(0,4):month;
  host.replaceChildren(el('p','muted','예약 일정을 불러오는 중…'));
@@ -60,6 +119,9 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
   b.setAttribute('aria-pressed',String(view===key));
   views.append(b);
  }
+ navigation.append(btn('예약 추가',()=>addReservation({api,status,initialDay:detailDay||selectedDay,onSaved:date=>{
+  month=date.slice(0,7);selectedDay=date;detailDay=view==='list'?date:null;scope='month';filter='all';reload();
+ }}),'primary'));
  controls.append(navigation,views);host.append(controls);
  const allSummary=bookingSummary(result.bookings),rows=result.bookings.filter(r=>(filter==='all'||r.status===filter)&&(!detailDay||view==='calendar'||r.body.date===detailDay)),summary=bookingSummary(result.bookings.filter(r=>filter==='all'||r.status===filter));
  const totals=el('div','summary booking-summary');
@@ -100,9 +162,13 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
   const detailRow=el('tr','booking-detail-row');detailRow.hidden=!expanded.has(r.id);detailRow.dataset.reservationDetail=r.id;const cell=el('td');cell.colSpan=6;
   cell.append(el('h3',null,b.date+' '+b.time+' · '+b.name),el('p',null,'인원 '+b.guests+'명 · '+(spaces[b.space]||b.space)),el('p',null,'연락처 '+b.phone),el('p',null,'이메일 '+b.email),el('p','booking-notes','요청 사항: '+(b.notes||'없음')),el('small',null,'예약번호 '+r.id));
   const actions=el('div','actions');
-  for(const [action,label]of [['confirm','예약 확정 · 이메일 발송'],['retry','미발송 이메일 재시도'],['cancel','예약 취소']]){
+  if(r.status==='confirmed'&&b.visitStatus!=='no_show'&&b.email&&validBookingEmail(b.email)){
+   const email=el('a',null,'확정 이메일 작성');email.href=confirmationEmail(b);actions.append(email);
+   cell.append(el('p','muted','이메일을 열어 내용을 확인한 뒤 직접 보내 주세요.'));
+  }
+  for(const [action,label]of [['confirm','예약 확정'],['cancel','예약 취소']]){
    if(r.status==='cancelled'||action==='confirm'&&(r.status==='confirmed'||b.visitStatus==='no_show'))continue;
-   const control=btn(label,async()=>{control.disabled=true;try{const value=await api('/api/admin/reservation',{method:'POST',body:JSON.stringify({id:r.id,action})});status.textContent=value.mail?.pending?'예약은 저장됐지만 일부 이메일이 미발송 상태입니다. 재시도해 주세요.':'처리했습니다.';detailDay=b.date;selectedDay=b.date;filter=action==='confirm'?'confirmed':action==='cancel'?'cancelled':filter;expanded.add(r.id);reload()}catch(e){status.textContent=e.message;control.disabled=false}},action==='cancel'?'danger':'');actions.append(control)
+   const control=btn(label,async()=>{control.disabled=true;try{await api('/api/admin/reservation',{method:'POST',body:JSON.stringify({id:r.id,action})});status.textContent='처리했습니다.';detailDay=b.date;selectedDay=b.date;filter=action==='confirm'?'confirmed':'cancelled';expanded.add(r.id);reload()}catch(e){status.textContent=e.message;control.disabled=false}},action==='cancel'?'danger':'');actions.append(control)
   }
   reservationExtras({cell,actions,row:r,api,reload});cell.append(actions);detailRow.append(cell);const toggle=btn(detailRow.hidden?'상세보기':'닫기',()=>{if(expanded.has(r.id))expanded.delete(r.id);else expanded.add(r.id);draw()},'booking-detail-toggle');toggle.setAttribute('aria-expanded',String(!detailRow.hidden));const actionCell=el('td');actionCell.dataset.label='상세';actionCell.append(toggle);row.append(actionCell);body.append(row,detailRow);
  }table.append(body);wrap.append(table);host.append(wrap);
