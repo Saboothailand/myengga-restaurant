@@ -305,3 +305,12 @@ nav.admin-navigation{display:block;margin-top:22px}.admin-nav-group{display:grid
 .booking-scopes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .booking-scopes>button{min-height:44px;flex:1 1 60px;max-width:130px;white-space:nowrap}
 .booking-navigation>.booking-period-date{width:auto;min-width:136px;height:44px;margin:0}
+html .booking-navigation>button.booking-add-action,html[data-theme=white] .booking-navigation>button.booking-add-action{min-height:56px;height:auto;padding:13px 24px;background:#234a38;color:#fff;border-color:#234a38;font-size:18px;font-weight:800}
+html .booking-navigation>button.booking-add-action:hover,html[data-theme=white] .booking-navigation>button.booking-add-action:hover{background:#19392b;color:#fff;border-color:#19392b}
+@media(max-width:760px){.booking-navigation>.booking-add-action{flex:1 0 100%;min-height:56px}}
+.booking-month.has-bookings,.booking-day.has-bookings{border:2px solid #d57770;background:#321e1b}
+.booking-month.has-bookings>span,.booking-day.has-bookings .booking-day-count{color:#ffaba4;font-weight:800}
+html[data-theme=white] .booking-month.has-bookings,html[data-theme=white] .booking-day.has-bookings{border-color:#b33029;background:#fff1ee}
+html[data-theme=white] .booking-month.has-bookings>span,html[data-theme=white] .booking-day.has-bookings .booking-day-count{color:#a0221b;font-weight:800}
+
+.booking-calendar-sync-status{margin:0 0 14px;color:var(--ink-muted,inherit)}

@@ -1,3 +1,5 @@
+import {reservationDateRange} from '../dist/reservation-calendar.mjs';
+import {reservationGoogleCalendar} from './reservation-google-calendar.mjs';
 import {reservationDriveArchive,reservationDriveSettings,confirmationPDFResponse} from './reservation-drive.mjs';
 import {bannerGalleryAPI} from './banner-gallery.mjs';
 import {bannerGalleryPage} from './banner-gallery-page.mjs';
@@ -8,7 +10,7 @@ import {workforceAPI} from './workforce.mjs';
 import {checklistAPI} from './checklists.mjs';
 import {translateAPI} from './translate.mjs';
 import {customersAPI,rememberCustomer,expireCustomers,customerContext} from './customers.mjs';
-import {seatingAPI} from './seating.mjs';
+import {seatingAPI,overlapping} from './seating.mjs';
 import {stockAPI} from './stock-api.mjs';
 import {profitAPI} from './profit.mjs';
 import {requestButtonPolicy,saveRequestButtons} from './request-buttons.mjs';
@@ -31,7 +33,7 @@ import {recordPageRequest} from './traffic.mjs';
 import {json,body,need,sameOrigin,digest,HttpError} from './security.mjs';
 import {admin,auth,passwordSignIn,renewAdminSession} from './auth.mjs';
 import * as db from './dal.mjs';
-import {validate,booking} from './validation.mjs';
+import {validate,booking,reservationSpecialNotes} from './validation.mjs';
 import {localizedPage,sitemap,categorySlug} from './seo.mjs';
 const publicPages=new Set(['/','/index.html','/menu.html','/events.html','/privacy.html','/book.html','/index','/menu','/events','/privacy','/book']);
 const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
@@ -99,6 +101,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  }
  if(p==='/api/visit-stats'){sameOrigin(req);need(req.method==='POST',405);let c;try{c=JSON.parse(decodeURIComponent((req.headers.get('Cookie')||'').split(/;\s*/).find(x=>x.startsWith('myeongga_cookie_consent='))?.split('=').slice(1).join('=')))}catch{}need(c?.stats===true,403);const d=await body(req,1024);need(publicPages.has(d.path)||/^\/(ko|th|en)(?:\/(?:menu|magazine|banner-gallery|privacy|contact|terms|menu-book)(?:\/[a-z0-9-]+)?)?$/.test(d.path),400);await limited(req,env,'stats',100);const country=/^[A-Z]{2}$/.test(req.cf?.country||'')?req.cf.country:'XX',device=/Mobile|Android|iPhone/i.test(req.headers.get('User-Agent')||'')?'mobile':'desktop';await db.visits(env,day(),d.path==='/'?'/index.html':d.path,country,device);return json({ok:true})}
  if(p==='/admin/promotions-preview'){need(req.method==='GET',405);need(env.PROMOTION_PREVIEW_PUBLIC==='true',404,'Not found');const menu=(await db.document(env,'menu')).body;return new Response(buildPromotionPreview(menu,{admin:false}),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"frame-ancestors 'self'"}})}
+ if(p==='/api/integrations/reservation-calendar')return reservationGoogleCalendar(req,env);
  if(p==='/api/integrations/reservation-drive')return reservationDriveArchive(req,env);
  if(p.startsWith('/api/admin/')){const a=await admin(req,env);if(req.method!=='GET')sameOrigin(req);
   if(p==='/api/admin/today'){need(req.method==='GET',405);return json(await todayReport(env))}
@@ -133,6 +136,32 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
    need(req.method==='POST',405);
    const d=await body(req,2048),row=await db.getBooking(env,d.id);need(row,404);
    const b=JSON.parse(row.body);
+   if(d.action==='schedule'){
+    need(row.status!=='cancelled',409,'취소된 예약입니다.');
+    need(d.updated_at===row.updated_at,409,'예약이 변경되었습니다. 새로고침해 주세요.');
+    const changed={...b};
+    if(Object.hasOwn(d,'specialNotes')){
+     const note=reservationSpecialNotes(d.specialNotes);
+     if(note)changed.specialNotes=note;
+     else delete changed.specialNotes;
+    }
+    if(d.date!==undefined||d.time!==undefined||d.durationMinutes!==undefined){
+     try{reservationDateRange(d.date,'day')}catch{need(false,400,'예약 날짜를 확인해 주세요.')}
+     need(typeof d.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(d.time)&&Number.isInteger(d.durationMinutes)&&d.durationMinutes>=30&&d.durationMinutes<=720,400,'예약 시간과 이용 시간을 확인해 주세요.');
+     if(d.date!==b.date||d.time!==b.time||d.durationMinutes!==(b.durationMinutes||120)){
+      need(!b.visitStatus,409,'종료된 예약의 시간을 변경할 수 없습니다.');
+      const start=Date.parse(d.date+'T'+d.time+':00+07:00'),now=Date.now();
+      need(start>now&&start<now+366*86400000,400,'예약 가능한 방문 날짜와 시간을 선택해 주세요.');
+      Object.assign(changed,{date:d.date,time:d.time,durationMinutes:d.durationMinutes});
+      if(b.assignment?.tableIds?.length){
+       const collision=(await db.listBookings(env,{all:true})).some(r=>r.id!==row.id&&r.status!=='cancelled'&&r.body.visitStatus!=='no_show'&&r.body.assignment?.tableIds?.some(id=>b.assignment.tableIds.includes(id))&&overlapping(changed,r.body));
+       need(!collision,409,'변경할 시간에 배정된 테이블이 다른 예약과 겹칩니다.');
+      }
+     }
+    }
+    if(JSON.stringify(changed)!==row.body)await db.updateBookingDetails(env,d.id,changed,a.user_id,'예약 시간 또는 특이사항 변경',row);
+    return json({ok:true});
+   }
    if(['no_show','visited'].includes(d.action)){
     need(row.status==='confirmed',409);
     await db.updateBookingDetails(env,d.id,{...b,visitStatus:d.action},a.user_id,'예약 방문 결과 '+d.action);

@@ -6,10 +6,10 @@ export async function mountReservationDrive(host,api){
  const panel=make('details',null,'booking-confirmation-panel');
  panel.dataset.reservationDrive='';
  panel.append(make('summary','Google Drive 자동 저장'));
- const status=make('p'),instructions=make('div');
+ const status=make('p'),calendar=make('p',null,'booking-calendar-sync-status'),instructions=make('div');
  status.setAttribute('role','status');
  panel.append(status,instructions);
- host.append(panel);
+ host.append(panel,calendar);
  let settings;
  try{settings=await api(endpoint)}catch(error){status.textContent=error.message;return}
  if(!panel.isConnected)return;
@@ -25,13 +25,22 @@ export async function mountReservationDrive(host,api){
    when.dataset.adminData='';
    status.append(when);
   }else status.textContent=settings.configured?'설치 코드를 발급했습니다. 첫 자동 저장을 기다리는 중입니다.':'Google Apps Script를 처음 한 번 연결하세요.';
+  const sync=settings.calendar;
+  calendar.replaceChildren(make('strong','Google 캘린더 최근 반영'),document.createTextNode(' '));
+  if(sync?.lastSynced){
+   const when=make('time',new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bangkok'}).format(new Date(sync.lastSynced)));
+   when.dataset.adminData='';calendar.append(when);
+  }else calendar.append(make('span',settings.calendarEnabled?'첫 캘린더 반영 대기 중':'새 설치 코드를 발급하고 캘린더 권한을 승인하세요.'));
+  if(sync?.lastError){
+   calendar.append(make('br'),make('span',({source:'예약 정보를 불러오지 못했습니다.',calendar:'명가 예약 캘린더에 접근할 수 없습니다. Google 권한을 확인해 주세요.',write:'캘린더 일정에 변경을 반영하지 못했습니다.'})[sync.lastError]));
+  }
  }
  const activate=button(settings.configured?'설치 코드 다시 발급':'설치 코드 발급',async()=>{
   if(settings.configured&&!await window.MGAdmin.confirm('새 코드를 발급하면 기존 자동 저장 연결이 끊깁니다. 다시 발급할까요?'))return;
   activate.disabled=true;
   try{
    const result=await api(endpoint,{method:'POST',body:JSON.stringify({replace:settings.configured})});
-   settings.configured=true;
+   settings.configured=true;settings.calendarEnabled=true;
    activate.textContent='설치 코드 다시 발급';
    renderStatus();
    const script=result.script;
@@ -45,13 +54,19 @@ export async function mountReservationDrive(host,api){
     setTimeout(()=>URL.revokeObjectURL(url),2000);
    });
    const appsScript=make('a','Google Apps Script 열기');
-   appsScript.href='https://script.google.com/create';appsScript.target='_blank';appsScript.rel='noopener noreferrer';
-   instructions.replaceChildren(make('p','Google Apps Script에서 기존 내용을 설치 코드로 바꾸고 저장하세요. setupReservationArchive를 선택해 처음 한 번 실행하고 Google 권한을 승인하세요.'),copy,download,appsScript);
+   appsScript.href='https://script.google.com/home';appsScript.target='_blank';appsScript.rel='noopener noreferrer';
+   instructions.replaceChildren(make('p','기존 Drive용 Google Apps Script 프로젝트의 코드를 교체하고 저장하세요. 설치가 처음이면 새 프로젝트를 만드세요. setupReservationArchive를 실행해 Google Drive와 캘린더 권한을 승인하세요.'),copy,download,appsScript);
   }catch(error){status.textContent=error.message}
   finally{activate.disabled=false}
  });
  renderStatus();
+ panel.addEventListener('toggle',async()=>{
+  if(!panel.open||activate.disabled)return;
+  try{const current=await api(endpoint);if(panel.isConnected){settings=current;activate.textContent=settings.configured?'설치 코드 다시 발급':'설치 코드 발급';renderStatus()}}
+  catch(error){if(panel.isConnected)status.textContent=error.message}
+ });
  actions.append(folder,activate);
  panel.append(actions);
+ panel.append(make('p','캘린더는 명가 예약에만 반영됩니다. 예약 변경은 명가 관리자에서 해 주세요.','muted'));
  panel.append(make('p','설치 후 Google Drive에 예약 방문일의 연도와 월을 기준으로 확정 PDF가 저장됩니다. 약 5분 간격으로 처리합니다.','muted'));
 }

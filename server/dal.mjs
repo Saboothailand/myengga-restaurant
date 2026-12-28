@@ -47,4 +47,4 @@ export const privateGemini=env=>privateDocument(env,'private-gemini'),setPrivate
 
 export async function traffic(env){return (await env.DB.prepare('SELECT day,page,requests FROM daily_page_requests WHERE site_id=? AND day>=? ORDER BY day DESC,requests DESC').bind(SITE,new Date(Date.now()-29*86400000).toISOString().slice(0,10)).all()).results}
 
-export async function updateBookingDetails(env,id,details,who,reason){const row=await getBooking(env,id);need(row,404);return changeBooking(env,row,{body:details,status:row.status,deleted_at:null},who,reason)}
+export async function updateBookingDetails(env,id,details,who,reason,previous){const row=previous||await getBooking(env,id);need(row,404);return changeBooking(env,row,{body:details,status:row.status,deleted_at:null},who,reason)}

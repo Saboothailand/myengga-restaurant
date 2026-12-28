@@ -1,4 +1,4 @@
-import {translateAdminText} from './admin-translations.mjs?v=20261228-booking-period';
+import {translateAdminText} from './admin-translations.mjs?v=20261228-google-calendar';
 
 const languages=['ko','th','en'];
 const titleSource=document.title;

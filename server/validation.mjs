@@ -20,10 +20,15 @@ export function validate(key,v){
  if(key==='menu'){need(Array.isArray(v)&&v.length>0&&v.length<=40);let total=0;for(const c of v){need(str(c.label,80)&&(c.my===undefined||str(c.my,80))&&Array.isArray(c.items)&&(!c.slug||/^[a-z0-9-]{1,100}$/.test(c.slug)));if(c.names!==undefined)need(c.names&&typeof c.names==='object'&&!Array.isArray(c.names)&&['ko','th','en','my'].every(k=>str(c.names[k]??'',300)),400,'분류 번역 형식을 확인해 주세요.');for(const m of c.items){if(m.variantLabels!==undefined)need(Array.isArray(m.variantLabels)&&m.variantLabels.length<=20&&m.variantLabels.every(v=>v&&typeof v==='object'&&!Array.isArray(v)&&['ko','th','en','my'].every(k=>str(v[k]??'',300))),400,'옵션 번역 형식을 확인해 주세요.');need(++total<=500&&str(m.no,30)&&(!m.commerceId||/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(m.commerceId))&&str(m.ko,150)&&m.ko.trim()&&str(m.en,300)&&str(m.th,300)&&(m.my===undefined||str(m.my,300))&&str(m.price,80)&&/^(?:(?:S|L)\s*)?\d[\d,]*(?:\.\d{1,2})?(?:\s*(?:\/|·|-)\s*(?:(?:S|L)\s*)?\d[\d,]*(?:\.\d{1,2})?)*$/.test(m.price)&&safeUrl(m.image),400,'메뉴 이름·가격·사진을 확인해 주세요.');if(m.requestOptions!==undefined)validateRequests(m.requestOptions);if(m.description!==undefined)need(m.description&&typeof m.description==='object'&&!Array.isArray(m.description)&&Object.entries(m.description).every(([lang,text])=>['ko','en','th','my'].includes(lang)&&str(text,600)),400,'Product descriptions must be 600 characters or fewer per language.')}}return v}
  if(key==='magazine'){need(Array.isArray(v)&&v.length<=300);const ids=new Set();for(const p of v){need((!p.slug||/^[a-z0-9-]{1,100}$/.test(p.slug))&&str(p.id,100)&&/^[a-z0-9-]+$/.test(p.id)&&!ids.has(p.id)&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&localized(p.title)&&localized(p.summary)&&localized(p.publisher||{ko:'',en:'',th:''})&&(!p.body||localized(p.body))&&(!p.imageCaption||localized(p.imageCaption))&&(!p.image||safeUrl(p.image))&&(!p.source||/^https:\/\//.test(p.source))&&(!p.video||/^https:\/\//.test(p.video))&&['draft','published',undefined].includes(p.status),400,'매거진 날짜·제목·주소를 확인해 주세요.');ids.add(p.id)}return v}
  need(false,400,'허용되지 않은 콘텐츠입니다.')}
+export function reservationSpecialNotes(value){
+ need(value===undefined||typeof value==='string'&&value.length<=1000,400,'특이사항은 1,000자 이하로 입력해 주세요.');
+ return value?.trim()||'';
+}
 export function booking(b,{admin=false}={}){
  const language=['ko','en','th','my'].includes(b?.language)?b.language:'ko';
  const copy=bookingValidation[language]||bookingValidation.ko;
  need(b,400,copy.fields);
+ const specialNotes=admin?reservationSpecialNotes(b.specialNotes):'';
  const emailValue=typeof b.email==='string'?b.email.trim():b.email==null?'':null;
  const phone=typeof b.phone==='string'?b.phone.trim():admin&&b.phone==null?'':null;
  need(admin&&phone===''||validBookingPhone(b.phone),400,copy.phone);
@@ -37,5 +42,5 @@ export function booking(b,{admin=false}={}){
   at.getTime()>now&&at.getTime()<now+366*86400000,400,copy.date);
  return {requestId:b.requestId,name:b.name.trim(),email:emailValue.toLowerCase(),phone,date:b.date,time:b.time,guests:Number(b.guests),
   space:b.space,notes:(b.notes||'').trim(),consent:!admin,contactRetentionConsent:!admin&&b.contactRetentionConsent===true,language,
-  ...(admin?{source:'admin',initialStatus:b.status}:{})};
+  ...(admin?{source:'admin',initialStatus:b.status,...(specialNotes?{specialNotes}:{})}:{})};
 }

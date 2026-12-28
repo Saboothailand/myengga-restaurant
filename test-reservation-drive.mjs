@@ -44,6 +44,8 @@ test('the Apps Script installer creates visit-year and month folders, retries ac
  const item={id:'booking-1',date:'2027-01-14',filename:'confirmed.pdf'};
  const folders=new Map(),files=new Map(),triggers=[];
  let downloads=0,acknowledged=false,failOnce=true,pdfRequests=0;
+ const properties=new Map();
+ const calendar={isOwnedByMe:()=>true,getDescription:()=> 'Myeong Ga · reservation calendar · https://fixture.example/admin?',getId:()=> 'separate-calendar',getEvents:()=>[]};
  const iterator=entry=>({hasNext:()=>!!entry,next:()=>entry});
  function folder(path){return {
   getName:()=>path, getFoldersByName:n=>iterator(folders.get(path+'/'+n)),
@@ -54,10 +56,13 @@ test('the Apps Script installer creates visit-year and month folders, retries ac
  const response=(value,blob=null)=>({getResponseCode:()=>200,getContentText:()=>JSON.stringify(value),getBlob:()=>blob});
  const sandbox={
   DriveApp:{getFolderById:()=>folder('예약관리')},
+  CalendarApp:{getDefaultCalendar:()=>({getId:()=> 'primary'}),getOwnedCalendarsByName:()=>[],createCalendar:()=>calendar,getCalendarById:()=>calendar},
+  PropertiesService:{getScriptProperties:()=>({getProperty:k=>properties.get(k),setProperty:(k,v)=>properties.set(k,v)})},
   ScriptApp:{getProjectTriggers:()=>triggers,newTrigger:handler=>({timeBased:()=>({everyMinutes:()=>({create:()=>triggers.push({getHandlerFunction:()=>handler})})})})},
   LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>{}})},
   UrlFetchApp:{fetch:(url,options)=>{
    assert.equal(options.headers.Authorization,'Bearer test-only');
+   if(url.includes('/reservation-calendar'))return response(options.payload?{ok:true}:{events:[],from:'2026-12-28',timezone:'Asia/Bangkok'});
    if(options.payload){if(failOnce){failOnce=false;throw Error('Temporary acknowledgement failure')}
     assert.deepEqual(JSON.parse(options.payload),{id:'booking-1',fileId:'drive-pdf-file'});acknowledged=true;return response({ok:true})}
    if(url.includes('?id=')){pdfRequests++;return response(null,{getContentType:()=> 'application/pdf',setName:name=>({name})})}
@@ -66,7 +71,7 @@ test('the Apps Script installer creates visit-year and month folders, retries ac
  };
  vm.createContext(sandbox);
  vm.runInContext(reservationDriveScript({origin:'https://fixture.example',folder:'fixture-root',key:'test-only'}),sandbox);
- assert.throws(()=>vm.runInContext('setupReservationArchive()',sandbox),/remain pending/);
+ assert.throws(()=>vm.runInContext('setupReservationArchive()',sandbox),/Drive PDF sync failed/);
  vm.runInContext('setupReservationArchive()',sandbox);
  assert.equal(triggers.length,1);
  assert.equal(downloads,1);
