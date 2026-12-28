@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {fiscalHTML} from './dist/fiscal-render.mjs';import {a4InvoiceLines,a4InvoicePages} from './dist/fiscal-a4.mjs';import {fiscalFixture} from './test-support/fiscal-hotfix-fixture.mjs';
 const doc={type:'invoice',id:'sample',number:'LOCAL-F-0001',poNumber:'LOCAL-PO-1',at:'2026-12-24T03:00:00Z',seller:{nameTh:'ร้านทดสอบ',nameEn:'Layout Sample',address:'LOCAL SAMPLE',phone:'000000000',taxId:'0000000000000',branch:'00000',vatRegistered:true,language:'th-en',showLogo:true},buyer:{name:'Sample buyer',address:'Sample address',taxId:'0000000000000',branch:'00000'},policy:{vatRate:7},totals:{supplyMinor:10000,vatMinor:700,payableMinor:10700},lines:[{name:{th:'รายการทดสอบ',en:'Sample item'},quantity:3,unitPriceMinor:3567,displayMinor:10700,barcode:'LOCAL-ITEM'}]};
 test('A4 matches the reference sections and produces an original/copy pair without changing saved data',()=>{const before=JSON.stringify(doc),html=fiscalHTML(doc,{format:'a4'});assert.match(html,/data-paper="a4"/);assert.equal((html.match(/class="a4-sheet"/g)||[]).length,2);assert.match(html,/data-copy="original"/);assert.match(html,/data-copy="copy"/);for(const text of ['เลขที่ PO:','LOCAL-PO-1','Product Name','Total Quantity','Authorized Signature','Receiver','EX Vat'])assert.ok(html.includes(text),text);assert.equal(JSON.stringify(doc),before);assert.ok(!html.includes('สบู่'))});
-test('reprints contain only copies; thermal format retains the existing 80mm output',()=>{const copy=fiscalHTML(doc,{format:'a4',copy:true});assert.equal((copy.match(/class="a4-sheet"/g)||[]).length,1);assert.ok(!copy.includes('data-copy="original"'));const thermal=fiscalHTML(doc,{format:'80'});assert.match(thermal,/80mm auto/);assert.ok(!thermal.includes('class="a4-sheet"'))});
+test('reprints contain only copies; thermal format retains the existing 80mm output',()=>{const copy=fiscalHTML(doc,{format:'a4',copy:true});assert.equal((copy.match(/class="a4-sheet"/g)||[]).length,1);assert.ok(!copy.includes('data-copy="original"'));const thermal=fiscalHTML(doc,{format:'80'});assert.match(thermal,/80mm 297mm/);assert.ok(!thermal.includes('class="a4-sheet"'))});
 test('line taxable amounts reconcile exactly with the saved supply total; prices support fractional rounding',()=>{const lines=a4InvoiceLines({...doc,lines:[...doc.lines,{...doc.lines[0],quantity:.25,displayMinor:1}]});assert.equal(lines.reduce((n,l)=>n+l.a4SupplyMinor,0),doc.totals.supplyMinor);assert.equal(a4InvoiceLines(doc)[0].a4SupplyMinor,10000);assert.match(fiscalHTML(doc,{format:'a4'}),/33\.333/)});
 test('long multilingual lists paginate with no missing/repeated line numbers in each set',()=>{const d={...doc,lines:Array.from({length:45},(_,i)=>({...doc.lines[0],name:{th:'รายการทดสอบ '+i,en:'Very long example item description '.repeat(4)+i}}))},pages=a4InvoicePages(d);assert.ok(pages.length>2);assert.deepEqual(pages.flat().map(l=>l.rowNumber),Array.from({length:45},(_,i)=>i+1));assert.equal((fiscalHTML(d,{format:'a4'}).match(/class="a4-sheet"/g)||[]).length,pages.length*2)});
 test('HTML fields are escaped and an empty PO stays blank',()=>{const html=fiscalHTML({...doc,poNumber:'',buyer:{name:'<script>alert(1)</script>'},lines:doc.lines},{format:'a4'});assert.ok(!html.includes('<script>'));assert.match(html,/&lt;script&gt;/);assert.ok(!html.includes('LOCAL-PO-1'));assert.ok(!html.includes('LOCAL-ITEM'))});
@@ -16,4 +16,14 @@ test('A4 hides saved barcodes and prints ruled blanks in an empty items table',(
  assert.equal(body,rows.map(row=>row[0]).join(''));
  assert.equal((populated.match(/<tr data-item=/g)||[]).length,1);
  assert.ok(populated.includes('data-empty-line'));
+});
+
+test('a long buyer address reserves room for VAT and totals on the last printed sheet',()=>{
+ const d={...doc,buyer:{...doc.buyer,address:Array.from({length:15},(_,i)=>'Address line '+i).join('\n')},lines:Array.from({length:20},()=>doc.lines[0])};
+ const pages=a4InvoicePages(d);
+ assert.ok(pages.length>1);
+ assert.equal(pages.flat().length,d.lines.length);
+ const html=fiscalHTML(d,{format:'a4',edition:'both'});
+ assert.equal((html.match(/class="grand-total"/g)||[]).length,2);
+ assert.equal((html.match(/data-item=/g)||[]).length,40);
 });

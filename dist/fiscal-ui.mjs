@@ -3,13 +3,36 @@ import {fiscalFieldErrors,requiredFiscalFields,validFiscalLogo} from './fiscal-v
 import {cw} from './cashier-copy.mjs';
 import {el,field,select,value,btn,modal as baseModal,table,money} from './pos-admin.mjs';
 import {protectApproval,approvalPayload} from './approval-security.mjs';
-import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261228-invoice-menu';
+import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261228-invoice-print-layout';
 import {printHtml80mm} from './print-80mm.mjs';
 import {allocate} from './fiscal-math.mjs';
 const modal=title=>{const m=baseModal(title);m.h.querySelector('button').textContent=ft('close');return m};
 const minor=f=>Math.round(Number(value(f))*100);
 const checked=(key,v)=>select(ft(key),[['false',ft('no')],['true',ft('yes')]],String(v));
 export async function fiscalCall(c,b){try{return await c.post('/api/pos/fiscal',b)}catch(e){const error=Error(fiscalErrorMessage(e.code||e.message,e));Object.assign(error,{code:e.code||e.message,invoiceNumber:e.invoiceNumber,refunded:e.refunded});throw error}}
+async function printInvoiceWindow(win,html,format){
+ const doc=win.document;
+ doc.open();doc.write(html);doc.close();
+ const button=doc.createElement('button'),style=doc.createElement('style');
+ button.type='button';button.textContent=ft('printInvoiceAgain');
+ button.style.cssText='position:fixed;z-index:10;top:8px;right:8px;padding:10px 16px;border:1px solid #18382b;border-radius:4px;background:#18382b;color:white;font:inherit;cursor:pointer';
+ style.textContent='@media print{[data-invoice-print-control]{display:none!important}}';
+ button.dataset.invoicePrintControl='';
+ button.onclick=()=>{win.focus();win.print()};
+ doc.head.append(style);doc.body.append(button);
+ button.disabled=true;
+ await Promise.all([doc.fonts?.ready,...Array.from(doc.images,image=>image.decode().catch(()=>{}))]);
+ if(win.closed)return;
+ if(format==='80'){
+  const copies=Array.from(doc.querySelectorAll('.thermal-invoice-copy'));
+  if(copies.length){
+   const height=Math.ceil(Math.max(...copies.map(copy=>copy.getBoundingClientRect().height))/96*25.4)+8;
+   style.textContent+='@page{size:80mm '+height+'mm;margin:0}';
+  }
+ }
+ button.disabled=false;
+ button.click();
+}
 export function showFiscal(result,c,onChanged=async()=>{},host){
  const title=result.renderPreview?ft('fiscalReceiptPreview'):result.document.number;
  const {h,d}=host?{h:host}:modal(title),frame=el('iframe'),viewport=el('div'),canvas=el('div');
@@ -57,17 +80,32 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
   for(const [button,key] of printButtons)button.hidden=invoice&&(result.document.draft||result.document.voided&&key!=='copy');
   voidButton.hidden=!c||!invoice||result.document.draft||result.document.voided;
  };
- const print=(format,edition)=>run(async()=>{
+ const print=(format,edition)=>{
+  if(busy)return;
+  const printWindow=invoice?window.open('','_blank'):null;
+  if(invoice&&!printWindow)throw Error(ft('invoicePopupBlocked'));
+  if(printWindow){
+   printWindow.opener=null;
+   printWindow.document.body.textContent=ft('invoicePreparingPrint');
+  }
+  return run(async()=>{
+   if(printWindow){
+    try{
+     const output=await fiscalCall(c,{action:'invoice-print',id:result.document.id,format,edition});
+     if(!printWindow.closed)await printInvoiceWindow(printWindow,output.html,format);
+    }catch(error){printWindow.close();throw error}
+    return;
+   }
   let html=result.html;
-  if(invoice)html=(await fiscalCall(c,{action:'invoice-print',id:result.document.id,format,edition})).html;
-  else if(result.renderPreview)html=result.renderPreview(format);
+  if(result.renderPreview)html=result.renderPreview(format);
   else if(c&&result.document.type!=='x')html=(await fiscalCall(c,{action:result.copyOnly?'copy':'print',id:result.document.id,format})).html;
   else html=html.replace(/@page\{size:(?:80mm auto|A4);margin:[^}]+}/,'@page{size:'+(format==='a4'?'A4':'80mm auto')+';margin:'+(format==='a4'?'14mm':'3mm')+'}');
   if(format==='80')return await printHtml80mm(html);
   await loadHTML(html);
   await Promise.all([frame.contentDocument.fonts.ready,...Array.from(frame.contentDocument.images,image=>image.decode().catch(()=>{}))]);
   frame.contentWindow.print();
- });
+  });
+ };
  if(result.renderPreview||c&&(result.copyOnly||invoice)){
   paper.input.onchange=result.renderPreview?()=>loadHTML(result.renderPreview(value(paper))):c.run(()=>run(async()=>{
    const preview=await c.api('/api/pos/fiscal?'+new URLSearchParams({action:'document',id:result.document.id,format:value(paper)}));
@@ -110,7 +148,7 @@ export async function mountFiscalSettings(host,api,status,{saved=false}={}){
  const preview=translated(btn(ft('fiscalReceiptPreview'),async()=>{
   preview.disabled=true;
   try{
-   const {fiscalHTML}=await import('./fiscal-render.mjs?v=20261228-ruled-table');
+   const {fiscalHTML}=await import('./fiscal-render.mjs?v=20261228-invoice-print-layout');
    if(!box.isConnected)return;
    const seller={...readConfig()};
    if(!validFiscalLogo(seller.logo))seller.logo='';
