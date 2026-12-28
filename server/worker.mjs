@@ -14,6 +14,7 @@ import {translateAPI} from './translate.mjs';
 import {customersAPI,rememberCustomer,expireCustomers,customerContext} from './customers.mjs';
 import {seatingAPI,overlapping} from './seating.mjs';
 import {stockAPI} from './stock-api.mjs';
+import {liquorAPI} from './liquor.mjs';
 import {profitAPI} from './profit.mjs';
 import {requestButtonPolicy,saveRequestButtons} from './request-buttons.mjs';
 import {selfAttendanceAPI} from './self-attendance.mjs';
@@ -109,7 +110,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  if(p.startsWith('/api/admin/')){const a=await admin(req,env);if(req.method!=='GET')sameOrigin(req);
   if(p==='/api/admin/today'){need(req.method==='GET',405);return json(await todayReport(env))}
   for(const handler of [workforceAPI,checklistAPI,customersAPI,seatingAPI,translateAPI]){const result=await handler(req,env,a);if(result)return result;}
-  const stock=await stockAPI(req,env,a);if(stock)return stock;const profit=await profitAPI(req,env,a);if(profit)return profit;
+  const liquor=await liquorAPI(req,env,a);if(liquor)return liquor;const stock=await stockAPI(req,env,a);if(stock)return stock;const profit=await profitAPI(req,env,a);if(profit)return profit;
   if(p==='/api/admin/promotions/preview'){need(req.method==='GET',405);const menu=(await db.document(env,'menu')).body;return new Response(buildPromotionPreview(menu),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"frame-ancestors 'self'"}})}
   if(p==='/api/admin/photo-provenance'){need(req.method==='GET',405);return json(photoProvenance)}
   if(p==='/api/admin/state'){need(req.method==='GET',405);const entries=await Promise.all(['site','menu','magazine'].map(async k=>[k,await db.document(env,k)]));return json({user:{name:a.name||a.user_id,local:!!a.local},documents:Object.fromEntries(entries),storage:'D1 · R2'})}

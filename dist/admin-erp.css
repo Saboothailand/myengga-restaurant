@@ -1,0 +1,88 @@
+/* Avoid an empty notice gap when the checklist notice is hidden on other screens. */
+body .admin-operational-notices:has(>#stock-alert[hidden]):has(>#checklist-alert[hidden]){display:none!important}
+/* Shared ERP presentation. Screen-only: printed documents retain their original layout. */
+@media screen {
+body.admin-erp{--erp-bg:#f5f7fa;--erp-panel:#fff;--erp-soft:#f8fafc;--erp-line:#dfe5ec;--erp-text:#1d2939;--erp-muted:#667085;--erp-accent:#263e5b;--erp-selected:#eaf0f7;--erp-danger:#b42318;--border:var(--erp-line);--text:var(--erp-text);--muted:var(--erp-muted);--gold:var(--erp-accent);--ink-muted:var(--erp-text);--ink-accent:var(--erp-muted);background:var(--erp-bg);color:var(--erp-text);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px}
+html[data-theme=black] body.admin-erp{--erp-bg:#101720;--erp-panel:#1a232f;--erp-soft:#202c3b;--erp-line:#364457;--erp-text:#edf2f8;--erp-muted:#afbdd0;--erp-accent:#86a8d1;--erp-selected:#293e57;--erp-danger:#fda29b;color-scheme:dark}
+html[data-theme=white] body.admin-erp{color-scheme:light}
+body.admin-erp>.admin-header{background:var(--erp-panel)!important;border-color:var(--erp-line)!important}
+body.admin-erp .layout>aside{background:var(--erp-panel)!important;border-color:var(--erp-line)!important}
+body.admin-erp .layout>main{background:var(--erp-bg);color:var(--erp-text);min-width:0}
+body.admin-erp .layout>main>.toolbar{margin-bottom:20px;gap:16px}
+body.admin-erp .layout>main>.toolbar h1,body.admin-erp .rc-page-heading h1{color:var(--erp-text);font-size:25px;font-weight:700;letter-spacing:-.035em}
+body.admin-erp .admin-header :is(a,button,select,input),body.admin-erp .layout>aside :is(a,button){color:var(--erp-text)!important}
+body.admin-erp .admin-header :is(input,select),body.admin-erp .admin-header-orders>button{background:var(--erp-soft)!important;border-color:var(--erp-line)!important}
+body.admin-erp .layout>aside .admin-navigation :is(button,a){border-radius:6px;color:var(--erp-muted)!important;font-size:13px}
+body.admin-erp .layout>aside .admin-navigation :is(button.active,a[aria-current=page]){background:var(--erp-selected)!important;color:var(--erp-accent)!important;box-shadow:inset 3px 0 var(--erp-accent);font-weight:650}
+body.admin-erp .layout>aside .admin-navigation :is(button,a):hover{background:var(--erp-soft)!important;color:var(--erp-text)!important}
+body.admin-erp .admin-nav-group h2,body.admin-erp #account{color:var(--erp-muted)!important}
+body.admin-erp :is(main,.pos-dialog) :is(h2,h3):not(.invoice-paper *){color:var(--erp-text);font-weight:650;letter-spacing:-.015em}
+body.admin-erp :is(main,.pos-dialog) h2:not(.invoice-paper *){font-size:18px;line-height:1.5;margin:24px 0 14px}
+body.admin-erp :is(main,.pos-dialog) h3:not(.invoice-paper *){font-size:15px;line-height:1.5}
+body.admin-erp :is(main,.pos-dialog) :is(p,small,.muted):not(.invoice-paper *){line-height:1.65}
+body.admin-erp :is(main,.pos-dialog) :is(small,.muted):not(.invoice-paper *){color:var(--erp-muted)}
+body.admin-erp :is(main,.pos-dialog) :is(button,.button):not(.invoice-paper *):not(.booking-day):not(.booking-month){display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-height:40px;height:auto;max-height:none;padding:9px 14px;border:1px solid var(--erp-line);border-radius:6px;background:var(--erp-panel);color:var(--erp-text);font-size:13px;font-weight:550;line-height:1.45;white-space:normal;margin:0;max-width:100%;vertical-align:middle;transition:background .12s,border-color .12s}
+body.admin-erp :is(main,.pos-dialog) button:hover:not(:disabled):not(.invoice-paper *){background:var(--erp-soft);border-color:#98a9be}
+body.admin-erp :is(main,.pos-dialog) :is(button.primary,.button,button.active,button[aria-current=page],button[aria-pressed=true]):not(.invoice-paper *){background:var(--erp-accent);border-color:var(--erp-accent);color:var(--erp-panel)}
+body.admin-erp :is(main,.pos-dialog) button.danger:not(.invoice-paper *){color:var(--erp-danger);border-color:color-mix(in srgb,var(--erp-danger) 30%,var(--erp-line));background:var(--erp-panel)}
+body.admin-erp :is(main,.pos-dialog) button:disabled{opacity:.5;cursor:not-allowed}
+body.admin-erp :is(main,.pos-dialog) :is(button,input,select,textarea,a):focus-visible{outline:3px solid #a4c6ed;outline-offset:2px}
+body.admin-erp :is(main,.pos-dialog) label:not(.invoice-paper *){font-size:12px;font-weight:600;color:var(--erp-muted);line-height:1.5;min-width:0}
+body.admin-erp :is(main,.pos-dialog) :is(input,select,textarea):not(.invoice-paper *):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){box-sizing:border-box;min-width:0;max-width:100%;border:1px solid #cbd4df;border-radius:6px;background:var(--erp-panel);color:var(--erp-text);font:400 14px/1.5 system-ui,sans-serif;padding:9px 11px;min-height:40px;box-shadow:none}
+html[data-theme=black] body.admin-erp :is(main,.pos-dialog) :is(input,select,textarea):not(.invoice-paper *){border-color:var(--erp-line)}
+body.admin-erp :is(main,.pos-dialog) input::placeholder,body.admin-erp :is(main,.pos-dialog) textarea::placeholder{color:var(--erp-muted);opacity:.8}
+body.admin-erp :is(main,.pos-dialog) :is(input[type=checkbox],input[type=radio]){accent-color:var(--erp-accent);flex-shrink:0}
+body.admin-erp :is(main,.pos-dialog) :is(.card,.row,.booking-controls,.employee-profile-card,.fiscal-board-summary>div,.admin-mini-summary>p):not(.invoice-paper *){background:var(--erp-panel);border:1px solid var(--erp-line);border-radius:8px;color:var(--erp-text);box-shadow:0 1px 2px #10182803}
+body.admin-erp main :is(.card,.row){padding:20px;margin:16px 0}
+body.admin-erp main .summary{gap:16px;margin:16px 0 20px}
+body.admin-erp main .summary .card{margin:0;padding:18px 20px}
+body.admin-erp main .summary .card :is(p,small,span){color:var(--erp-muted);font-size:12px}
+body.admin-erp main .summary .card>strong{color:var(--erp-text);font-size:28px;line-height:1.3;font-variant-numeric:tabular-nums}
+body.admin-erp :is(main,.pos-dialog) :is(.actions,.admin-actions,.admin-toolbar,.rc-tools,.booking-views,.booking-navigation){gap:8px 10px;align-items:center}
+body.admin-erp main :is(.filters,.fiscal-board-filters){background:var(--erp-panel);border:1px solid var(--erp-line);border-radius:8px;padding:16px;margin:16px 0;align-items:end;gap:14px;min-width:0}
+body.admin-erp main .filters{display:flex;flex-wrap:wrap}
+body.admin-erp main :is(.filters,.admin-toolbar)>label{flex:1 1 165px;width:auto;max-width:320px;min-width:0;margin:0}
+body.admin-erp main :is(.filters,.admin-toolbar) :is(input,select){margin-top:6px;width:100%;max-width:100%;min-width:0}
+body.admin-erp main .admin-toolbar{padding:14px 16px;background:var(--erp-panel);border:1px solid var(--erp-line);border-radius:8px;align-items:end;margin:12px 0 18px}
+body.admin-erp main :is(.table-wrap,.fiscal-board-table-wrap,.rc-scroll){border:1px solid var(--erp-line);border-radius:8px;background:var(--erp-panel);overflow-x:auto;max-width:100%;margin:14px 0}
+body.admin-erp :is(main,.pos-dialog) table:not(.invoice-paper *){width:100%;border-collapse:collapse;font-size:13px;background:var(--erp-panel);color:var(--erp-text)}
+body.admin-erp :is(main,.pos-dialog) :is(th,td):not(.invoice-paper *){padding:12px 16px;border-bottom:1px solid var(--erp-line);line-height:1.5;vertical-align:middle}
+body.admin-erp :is(main,.pos-dialog) th:not(.invoice-paper *){font-size:12px;font-weight:600;background:var(--erp-soft);color:var(--erp-muted);border-bottom:1px solid var(--erp-line)}
+body.admin-erp :is(main,.pos-dialog) tr:last-child td:not(.invoice-paper *){border-bottom:0}
+body.admin-erp :is(main,.pos-dialog) tr:hover td:not(.invoice-paper *){background:var(--erp-soft)}
+body.admin-erp :is(main,.pos-dialog) table button:not(.invoice-paper *){min-height:34px;padding:6px 10px;font-size:12px}
+body.admin-erp :is(main,.pos-dialog) td.admin-empty{padding:30px 16px!important;color:var(--erp-muted);opacity:1;font-size:13px}
+body.admin-erp main details:not(.invoice-paper *):not(.admin-website-group){border:1px solid var(--erp-line);border-radius:8px;background:var(--erp-panel);margin:14px 0;min-width:0}
+body.admin-erp main details>summary{padding:14px 18px;font-size:14px;font-weight:650;color:var(--erp-text);cursor:pointer;line-height:1.5}
+body.admin-erp main details[open]>summary{border-bottom:1px solid var(--erp-line);margin-bottom:12px}
+body.admin-erp main details>.table-wrap{margin:0;border:0;border-radius:0}
+body.admin-erp .pos-dialog{background:var(--erp-panel);color:var(--erp-text);border:1px solid var(--erp-line);border-radius:12px;padding:24px;box-shadow:0 24px 64px #10182840}
+body.admin-erp .pos-dialog::backdrop{background:#10182880;backdrop-filter:blur(2px)}
+body.admin-erp .pos-dialog h2{margin-top:0}
+body.admin-erp #status{color:var(--erp-accent);font-size:13px}
+body.admin-erp main :is(.booking-day,.booking-month){background:var(--erp-panel);border-color:var(--erp-line);color:var(--erp-text)}
+body.admin-erp main .booking-day.selected{background:var(--erp-selected);box-shadow:inset 0 0 0 2px var(--erp-accent)}
+body.admin-erp main .booking-day.blank{background:var(--erp-soft);border-color:var(--erp-line)}
+html[data-theme] body.admin-erp #rc-root{--rc-panel:var(--erp-panel);--rc-panel-2:var(--erp-soft);--rc-border:var(--erp-line);--rc-text:var(--erp-text);--rc-muted:var(--erp-muted);--rc-accent:var(--erp-accent);--rc-on-accent:var(--erp-panel)}
+body.admin-erp :is(.fiscal-board-summary strong,.rc-page-heading,.today-heading){color:var(--erp-text)}
+body.admin-erp .fiscal-board-filters>label{max-width:none;flex:initial}
+body.admin-erp .invoice-black-menu :is(button,a){background:#161d27!important;border-color:#495566!important;color:#fff!important}
+body.admin-erp main .operations-workspace{--ops-bg:var(--erp-panel);--ops-soft:var(--erp-soft);--ops-line:var(--erp-line);--ops-ink:var(--erp-text);--ops-muted:var(--erp-muted);--ops-accent:var(--erp-accent)}
+body.admin-erp main .operations-workspace .ops-panel{margin:0!important}
+body.admin-erp main .operations-workspace .ops-panel h2{margin:0!important}
+body.admin-erp main .operations-workspace .ops-panel summary{margin:0!important}
+body.admin-erp main .operations-workspace .ops-tabs button[aria-current]{background:transparent!important;color:var(--erp-accent)!important}
+body.admin-erp .theme-switch button{background:var(--erp-panel)!important;color:var(--erp-muted)!important;border-color:var(--erp-line)!important}
+body.admin-erp .theme-switch button[aria-checked=true],body.admin-erp .theme-switch button[aria-pressed=true]{background:var(--erp-selected)!important;color:var(--erp-accent)!important}
+body.admin-erp #rc-root .rc-tabs{background:var(--erp-panel);border-color:var(--erp-line);border-radius:8px}
+body.admin-erp #rc-root .rc-tabs button{border-radius:6px;color:var(--erp-muted);background:transparent}
+body.admin-erp #rc-root .rc-tabs button[aria-pressed=true]{background:var(--erp-selected);color:var(--erp-accent);border-color:var(--erp-line);box-shadow:none}
+body.admin-erp #rc-root button{background:var(--erp-panel)!important;color:var(--erp-text)!important;border-color:var(--erp-line)!important;border-radius:6px!important}
+body.admin-erp #rc-root button.primary{background:var(--erp-accent)!important;color:var(--erp-panel)!important;border-color:var(--erp-accent)!important}
+body.admin-erp #rc-root button[aria-pressed=true]{background:var(--erp-selected)!important;color:var(--erp-accent)!important;border-color:var(--erp-line)!important}
+body.admin-erp #rc-root .rc-recipe-card{border-radius:8px;box-shadow:none}
+body.admin-erp #rc-root .rc-card-more{margin:0;border:0;background:transparent}
+body.admin-erp .invoice-entry-fields{padding:18px;background:var(--erp-panel);border:1px solid var(--erp-line);border-radius:8px;margin:16px 0}
+@media(max-width:760px){body.admin-erp main .summary{gap:10px}body.admin-erp main .summary .card{padding:14px}body.admin-erp main .summary .card>strong{font-size:23px}body.admin-erp main :is(.filters,.admin-toolbar){gap:12px;padding:14px}body.admin-erp main :is(.card,.row){padding:16px}body.admin-erp :is(main,.pos-dialog) :is(th,td):not(.invoice-paper *){padding:11px 12px}}
+@media(max-width:480px){body.admin-erp main :is(.filters,.admin-toolbar)>label{flex-basis:100%;max-width:none;width:100%}body.admin-erp main :is(.filters,.admin-toolbar)>button{flex:1 1 auto}body.admin-erp .pos-dialog{padding:18px;max-width:calc(100vw - 20px)}body.admin-erp :is(main,.pos-dialog) :is(button,.button):not(.invoice-paper *):not(.booking-day):not(.booking-month){min-height:44px}body.admin-erp main .fiscal-board-filters{grid-template-columns:minmax(0,1fr)}body.admin-erp .fiscal-board-filter-actions{flex-wrap:wrap}}
+}

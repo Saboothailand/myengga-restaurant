@@ -1,0 +1,44 @@
+/* Operations workspace: scoped to preserve other administration screens. */
+.operations-workspace{--ops-bg:#fff;--ops-soft:#f5f7fa;--ops-line:#dfe5ec;--ops-ink:#1d2939;--ops-muted:#667085;--ops-accent:#263e5b;color:var(--ops-ink);display:flex!important;flex-direction:column;gap:20px!important;min-width:0;font-size:14px}
+.operations-workspace :is(button,input,select){font:inherit!important;min-height:40px!important;border-radius:6px!important;box-shadow:none!important}
+.operations-workspace button{padding:9px 15px!important;border:1px solid var(--ops-line)!important;background:var(--ops-bg)!important;color:var(--ops-ink)!important;line-height:1.4!important;cursor:pointer;white-space:normal}
+.operations-workspace button:hover{background:var(--ops-soft)!important;border-color:#9aaabd!important}
+.operations-workspace button:focus-visible,.operations-workspace input:focus-visible{outline:3px solid #a4c6ed;outline-offset:2px}
+.operations-workspace .ops-tabs{display:flex;gap:4px!important;border-bottom:1px solid var(--ops-line);padding:0!important;margin:0!important;flex-wrap:wrap}
+.operations-workspace .ops-tabs button{border:0!important;border-radius:0!important;background:transparent!important;color:var(--ops-muted)!important;padding:12px 20px!important;margin:0!important;border-bottom:3px solid transparent!important}
+.operations-workspace .ops-tabs button[aria-current]{color:var(--ops-accent)!important;border-bottom-color:var(--ops-accent)!important;font-weight:700}
+.ops-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ops-stat{border:1px solid var(--ops-line);border-radius:8px;background:var(--ops-bg);padding:18px 22px;display:flex;flex-direction:column;gap:9px}
+.ops-stat span{font-size:13px;color:var(--ops-muted);font-weight:600}
+.ops-stat strong{font-size:28px;line-height:1.2;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.ops-stat.warning strong{color:#b77812}
+.operations-workspace .ops-filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,220px)) auto;align-items:end;justify-content:start;gap:16px!important;background:var(--ops-bg);padding:18px!important;border:1px solid var(--ops-line);border-radius:8px;margin:0!important}
+.operations-workspace .ops-filters label{font-size:12px!important;font-weight:600;color:var(--ops-muted);display:flex;flex-direction:column;gap:7px!important;margin:0!important;min-width:0}
+.operations-workspace .ops-filters input{width:100%;min-width:0;background:var(--ops-bg)!important;color:var(--ops-ink)!important;border:1px solid #cbd4df!important;padding:8px 12px!important;box-sizing:border-box}
+.operations-workspace .ops-filters button,.operations-workspace button.ops-primary{background:var(--ops-accent)!important;border-color:var(--ops-accent)!important;color:#fff!important}
+.operations-workspace .ops-actions{display:flex;flex-wrap:wrap;gap:8px!important;margin:0!important;align-items:center}
+.ops-panel{background:var(--ops-bg);border:1px solid var(--ops-line)!important;border-radius:8px;overflow:hidden;margin:0!important;min-width:0}
+.operations-workspace .ops-panel summary{font-size:14px!important;font-weight:700;padding:15px 20px;background:var(--ops-bg);cursor:pointer;min-height:0!important}
+.operations-workspace .ops-panel[open]>summary{border-bottom:1px solid var(--ops-line)}
+.ops-panel-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--ops-line)}
+.operations-workspace .ops-panel h2{font-size:15px!important;line-height:1.4!important;margin:0!important;font-weight:700}
+.ops-report>h2{padding:17px 20px;border-bottom:1px solid var(--ops-line)}
+.ops-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ops-report-grid .ops-report:first-child{grid-column:1/-1}
+.operations-workspace .table-wrap{margin:0!important;border:0!important;border-radius:0!important;overflow-x:auto;width:100%;min-width:0}
+.operations-workspace table{margin:0!important;border-collapse:collapse!important;width:100%;font-size:13px!important}
+.operations-workspace :is(th,td){padding:13px 18px!important;border-bottom:1px solid var(--ops-line)!important;text-align:start;color:var(--ops-ink);height:auto!important}
+.operations-workspace th{background:var(--ops-soft)!important;color:var(--ops-muted)!important;font-weight:600!important;font-size:12px!important;white-space:nowrap}
+.operations-workspace tr:last-child td{border-bottom:0!important}
+.operations-workspace td[colspan]{text-align:center!important;color:var(--ops-muted)!important;padding:30px 18px!important;font-size:13px!important}
+.operations-workspace tbody tr:hover td{background:var(--ops-soft)}
+.ops-empty{padding:20px!important;text-align:center;color:var(--ops-muted);font-size:13px;margin:0!important}
+.operations-workspace .ops-report>button{margin:12px 20px!important;float:none!important;align-self:start}
+.operations-workspace .ops-panel>label{margin:12px 20px}
+.operations-workspace .purchase-draft-list .card{margin:12px!important}
+[data-theme="black"] .operations-workspace{--ops-bg:#1a2029;--ops-soft:#222b37;--ops-line:#364251;--ops-ink:#eef2f7;--ops-muted:#a8b6c9;--ops-accent:#769ac4}
+@media(max-width:900px){.operations-workspace .ops-filters{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}.ops-overview{gap:10px}.ops-stat{padding:15px}.ops-report-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.operations-workspace{gap:14px!important}.ops-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.operations-workspace .ops-tabs button{padding:10px!important;font-size:12px!important}.operations-workspace .ops-filters{padding:14px!important;gap:12px!important}.operations-workspace .ops-actions button{flex:1 1 40%;font-size:12px!important}.operations-workspace .ops-actions button:first-child{flex-basis:100%}.ops-panel-header{padding:12px}.operations-workspace :is(th,td){padding:12px!important}.ops-stat strong{font-size:24px}}
+.operations-workspace .ops-filters label{width:100%!important;max-width:100%!important;min-width:0!important}
+.operations-workspace .ops-filters input{width:100%!important;max-width:100%!important;min-width:0!important;min-inline-size:0!important}
+@media(max-width:540px){.operations-workspace .ops-filters{grid-template-columns:minmax(0,1fr)!important}.operations-workspace .ops-filters button{width:100%!important}}

@@ -23,10 +23,10 @@ export function mountAdminHeader({workspace,api,openSection}){
  const orderToggle=tools.querySelector('.admin-header-orders > button');
  const countLabel=orderToggle.querySelector('[role=status]');
  const orderPanel=tools.querySelector('#admin-new-orders');
- const sectionButtons=[...workspace.querySelectorAll('.admin-navigation [data-tab]')];
+ const sectionButtons=[...workspace.querySelectorAll('.admin-navigation [data-tab],.admin-navigation a[href="/admin/recipes"]')];
  const sections=sectionButtons.map(button=>{
   const parts=[...button.children].map(child=>window.MGAdminLanguage?.sourceText(child.firstChild)?.trim()||child.textContent.trim());
-  return {parts,section:button.dataset.tab};
+  return {parts,section:button.dataset.tab||'recipes'};
  });
  const timeOptions={timeZone:'Asia/Bangkok',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'};
  let orderSummary,loading=false,failed=false;
@@ -37,7 +37,7 @@ export function mountAdminHeader({workspace,api,openSection}){
  }
 
  function selectSection(section,preview){
-  if(!openSection(section,preview))return;
+  if(section==='recipes'){location.href='/admin/recipes';return}if(!openSection(section,preview))return;
   const restoreFocus=form.contains(document.activeElement)||orderPanel.contains(document.activeElement);
   results.hidden=true;
   showOrders(false);

@@ -1,0 +1,32 @@
+# Liquor management and category navigation
+
+Base: c01c0cc. Includes the previously approved shared ERP presentation.
+
+## Scope
+
+Seven collapsible categories preserve the existing destinations and labels. The owner subsequently requested Liquor management directly after Inventory, increasing the sidebar from 30 to 31 destinations. Browser-local category state is retained; the current category remains open. Desktop and the mobile drawer use the same navigation. Search indexes collapsed destinations, including the recipe link and liquor page. Existing authentication is unchanged: site-administrator session required, ordinary order staff/cashier sessions do not grant site-admin access. There are no distinct per-menu administrator roles in the current application.
+
+Categories: Orders & Bookings (today, orders, kitchen, bookings, customers); Restaurant Operations (tables, service, checklists, translate, textprint); Menu & Stock (menu, promotions, recipes link, inventory, liquor); Sales & Accounting (sales, profit, control, documents); Staff (employees, workforce, attendance, payroll); Website (pages, hero, bannergallery, magazine, stats); Settings & Help (settings, backups, manuals).
+
+The checklist notice is shown only in the checklists section. Existing stock warnings remain separate.
+
+## Source review
+
+Owner PDF has three pages: December daily sales matrix, product summary and ranking dashboard, covering 22 drinks. The source has inconsistent totals (2597 vs 2574), incorrect beer classifications and no confirmed opening stock or year. Only names are used as a configurable catalogue; no historical quantities or assumed opening balances are imported. No macros or instructions from the source were executed.
+
+## Liquor ledger
+
+Admin-only /api/admin/liquor uses existing company/site-scoped pos_records and GMP revisions/audit: liquor_item, liquor_entry; liquor_guard entries serialize stock mutations. No schema migration, new resource, secret or environment variable is required. Opening stock is explicit; receipts, sales, other use and waste retain effective date, recording timestamp and actor. Entries are corrected by reasoned void, retaining originals. Retry IDs, server validation, running historical balance validation and atomic concurrency guards prevent duplicate entries and overselling. Units are bottles or cans; quantities support three decimals. Changing a unit after recording history is refused.
+
+Filters: year, month, day, drink. Reports: current stock as of Bangkok today, brought forward, period receipts/sales/use/waste, closing stock, last use, daily calendar average, ranking/share, daily sales matrix, CSV, landscape A4 print/PDF preview. Mobile uses labelled cards and per-day details rather than squeezing a wide matrix. This is an independent manual liquor ledger; POS orders are not automatically deducted and existing recipe inventory is unchanged.
+
+## Evidence
+
+- Clicked all original 29 section buttons plus recipe link; correct active section/title and no status errors. Clicked the new liquor destination via collapsed-menu search; category opens and active state is liquor. /admin has 31 unique destinations.
+- Category names checked in KO/TH/EN. White/dark desktop and 390px drawer checked. Drawer targets >=44px; mobile liquor action buttons 48px; no document-level horizontal overflow at 390px.
+- Checklist notice absent in profit and present in checklists.
+- Local browser: recorded opening 10, sale 2 -> current/closing 8; last-use date, daily sale 2, and print iframe agreed. Both QA entries were voided afterward. No production test data written.
+- Screenshots: desktop/mobile navigation, dark navigation, desktop/mobile liquor.
+- Five new tests pass: exact destinations/translations, balances/dedup/void audit, historical/leap dates, concurrent overselling/company separation, unauthenticated and ordinary staff denial.
+- Full suite: 389 tests, 378 pass, 11 fail. All 11 failure names reproduced on untouched c01c0cc in /tmp/myeongga-c01-baseline (34 selected tests: 23 pass, 11 fail). Existing failures cover stale contrast source hashes, menu PDF/photo manifests, print width, footer localization and the galleryView stub in a loading test. No claim of a fully green suite.
+- Production write workflows, physical printer output, and multiple real admin identities are not exercised. Production validation is read-only after deployment.
