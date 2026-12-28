@@ -1,3 +1,4 @@
+import {invoicePrintForm,invoicePrintPage} from './invoice-print-page.mjs';
 import {invoiceArchiveInsert} from './invoice-drive.mjs';
 import {document as siteDocument} from './dal.mjs';
 import {labels4,priceVariants} from '../dist/menu-i18n.mjs';
@@ -75,7 +76,7 @@ async function capturedOrder(env,who,old,data,reason){if(env.MYEONGGA_COMMERCE_E
 async function terminalFor(req,config){const id=req.headers.get('X-Myengga-Device'),t=config.terminals.find(t=>t.devices.includes(id));need(t,409,'terminal_unbound');return t}
 function rejectInvoiceConflict(docs,parentId){const invoice=docs.find(d=>d.type==='invoice'&&d.parentId===parentId),refunded=docs.some(d=>d.type==='credit'&&d.parentId===parentId);if(invoice||refunded)throw Object.assign(new HttpError(409,'invoice_duplicate_or_refunded'),{invoiceNumber:invoice?.number||null,refunded})}
 async function approval(who,authorize,b){need(typeof b.reason==='string'&&b.reason.trim().length>=2&&b.reason.length<=500&&authorize,400,'reason_required');const approved=await authorize(b);need(approved.admin||approved.role==='manager',403,'manager_required');return actor(approved)}
-export async function fiscalAPI(req,env,who,authorize){need(who.admin||['cashier','manager'].includes(who.role),403);const u=new URL(req.url),b=req.method==='POST'?await body(req,65536):null,action=b?.action||u.searchParams.get('action')||'state',oldConfig=await dal.get(env,'fiscal-settings','policy'),config=oldConfig?.body||fiscalDefaults();
+export async function fiscalAPI(req,env,who,authorize){need(who.admin||['cashier','manager'].includes(who.role),403);const u=new URL(req.url),printPage=u.searchParams.get('action')==='invoice-print-page';const b=req.method==='POST'?(printPage?await invoicePrintForm(req):await body(req,65536)):null,action=printPage?'invoice-print-page':b?.action||u.searchParams.get('action')||'state',oldConfig=await dal.get(env,'fiscal-settings','policy'),config=oldConfig?.body||fiscalDefaults();
  if(action==='invoice-entry'){
   need(req.method==='GET',405);
   const {nameTh,nameEn,address,taxId,phone,branch,logo,showLogo,header,footer,language,vatRegistered}=config;
@@ -93,16 +94,18 @@ export async function fiscalAPI(req,env,who,authorize){need(who.admin||['cashier
  if(action==='documents'){need(req.method==='GET',405);return json(await fiscalDocumentBoard(env,u.searchParams))}
  if(action==='document'){need(req.method==='GET',405);const doc=await fiscalDocument(env,u.searchParams.get('id'));need(doc&&['receipt','invoice','credit'].includes(doc.type),404);const document=await documentView(env,doc);const format=u.searchParams.get('format')==='80'?'80':'a4';return json(document.type==='invoice'?invoiceOutput(document,format):{document,html:fiscalHTML(document,{copy:true,format}),copyOnly:true})}
  if(action==='settings'){need(who.admin||who.role==='manager',403);if(req.method==='GET')return json({revision:oldConfig?.revision||0,body:config});need(b.revision===(oldConfig?.revision||0),409);const next=validateFiscalConfig(b.body);for(const doc of await fiscalDocuments(env)){if(doc.terminal.id==='site-z')continue;const nextTerminal=next.terminals.find(t=>t.id===doc.terminal.id);need(nextTerminal&&nextTerminal.number===doc.terminal.number,409,'terminal_number_locked')}return json(await dal.saveLocal(env,actor(who).id,'policy','fiscal-settings',next,oldConfig,'POS receipt settings'))}
- if(action==='state'){const orderId=u.searchParams.get('orderId');return json({enabled:config.enabled,terminal:config.terminals.find(t=>t.devices.includes(req.headers.get('X-Myengga-Device')))||null,promptPayAvailable:!!config.promptPayId,tables:config.enabled?(await dal.list(env,'table')).filter(t=>t.body.active).map(t=>({id:t.id,...t.body})):[],documents:orderId?await Promise.all((await fiscalDocuments(env)).filter(d=>d.orderId===orderId).map(d=>documentView(env,d))):[]})}need(config.enabled||['print','copy','invoice-print','refund','void','void-invoice','x','z','reopen'].includes(action),409,'fiscal_disabled');need(req.method==='POST',405);
+ if(action==='state'){const orderId=u.searchParams.get('orderId');return json({enabled:config.enabled,terminal:config.terminals.find(t=>t.devices.includes(req.headers.get('X-Myengga-Device')))||null,promptPayAvailable:!!config.promptPayId,tables:config.enabled?(await dal.list(env,'table')).filter(t=>t.body.active).map(t=>({id:t.id,...t.body})):[],documents:orderId?await Promise.all((await fiscalDocuments(env)).filter(d=>d.orderId===orderId).map(d=>documentView(env,d))):[]})}need(config.enabled||['print','copy','invoice-print','invoice-print-page','refund','void','void-invoice','x','z','reopen'].includes(action),409,'fiscal_disabled');need(req.method==='POST',405);
 
- if(action==='invoice-print'){
+ if(action==='invoice-print'||action==='invoice-print-page'){
+  need(!printPage||uuid(b.id),400,'fiscal_action');
   const d=await fiscalDocument(env,b.id);need(d?.type==='invoice',404);
   const edition=b.edition??'both',format=b.format??'a4';
   need(['both','original','copy'].includes(edition)&&['a4','80'].includes(format),400,'fiscal_action');
   const document=await documentView(env,d);
   need(!document.voided||edition==='copy',409,'invoice_already_void');
   await env.DB.batch([event(env,d,who,'invoice_print',{edition,format})]);
-  return json(invoiceOutput(document,format,edition));
+  const output=invoiceOutput(document,format,edition);
+  return printPage?invoicePrintPage(req,output.html,b.language,format):json(output);
  }
  if(action==='print'){const d=await fiscalDocument(env,b.id);need(d,404);let copy=d.type==='invoice'||(await documentView(env,d)).voided||!!await env.DB.prepare("SELECT 1 FROM pos_fiscal_events WHERE company_id=? AND site_id=? AND document_id=? AND action='original_print'").bind(...scope(env),d.id).first();try{await env.DB.batch([event(env,d,who,copy?'copy':'original_print',{format:b.format==='a4'?'a4':'80'})])}catch{copy=true;await env.DB.batch([event(env,d,who,'copy',{format:b.format==='a4'?'a4':'80'})])}return json(await rendered(req,env,d,{copy,format:b.format==='a4'?'a4':'80'}))}
  if(action==='copy'){const d=await fiscalDocument(env,b.id);need(d,404);await env.DB.batch([event(env,d,who,'copy',{format:b.format==='a4'?'a4':'80'})]);return json(await rendered(req,env,d,{copy:true,format:b.format==='a4'?'a4':'80'}))}

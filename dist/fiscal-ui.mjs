@@ -5,12 +5,23 @@ import {el,field,select,value,btn,modal as baseModal,table,money} from './pos-ad
 import {protectApproval,approvalPayload} from './approval-security.mjs';
 import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261228-invoice-only-print';
 import {printHtml80mm} from './print-80mm.mjs';
-import {printInvoiceDocument,registerInvoicePreview} from './fiscal-invoice-print.mjs?v=20261228-invoice-only-print';
+import {registerInvoicePreview} from './fiscal-invoice-print.mjs?v=20261228-invoice-standalone';
 import {allocate} from './fiscal-math.mjs';
 const modal=title=>{const m=baseModal(title);m.h.querySelector('button').textContent=ft('close');return m};
 const minor=f=>Math.round(Number(value(f))*100);
 const checked=(key,v)=>select(ft(key),[['false',ft('no')],['true',ft('yes')]],String(v));
 export async function fiscalCall(c,b){try{return await c.post('/api/pos/fiscal',b)}catch(e){const error=Error(fiscalErrorMessage(e.code||e.message,e));Object.assign(error,{code:e.code||e.message,invoiceNumber:e.invoiceNumber,refunded:e.refunded});throw error}}
+function openInvoicePrint(id,format,edition){
+ const form=el('form');
+ form.method='POST';
+ form.action=(location.pathname.startsWith('/admin')?'/api/admin/pos/fiscal':'/api/pos/fiscal')+'?action=invoice-print-page';
+ form.hidden=true;
+ for(const [name,value] of Object.entries({id,format,edition,language:fiscalLanguage()})){
+  const input=el('input');input.type='hidden';input.name=name;input.value=value;form.append(input);
+ }
+ document.body.append(form);
+ form.submit();
+}
 export function showFiscal(result,c,onChanged=async()=>{},host){
  const title=result.renderPreview?ft('fiscalReceiptPreview'):result.document.number;
  const {h,d}=host?{h:host}:modal(title),frame=el('iframe'),viewport=el('div'),canvas=el('div');
@@ -63,11 +74,6 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
   voidButton.hidden=!c||!invoice||result.document.draft||result.document.voided;
  };
  const print=(format,edition)=>run(async()=>{
-  if(invoice){
-   const output=await fiscalCall(c,{action:'invoice-print',id:result.document.id,format,edition});
-   await printInvoiceDocument(output.html);
-   return;
-  }
   let html=result.html;
   if(result.renderPreview)html=result.renderPreview(format);
   else if(c&&result.document.type!=='x')html=(await fiscalCall(c,{action:result.copyOnly?'copy':'print',id:result.document.id,format})).html;
@@ -87,7 +93,7 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
  if(invoice){
   actions.append(issueButton);
   for(const [edition,label] of [['both','printInvoiceBoth'],['original','printInvoiceOriginal'],['copy','printInvoiceCopy']]){
-   const button=btn(ft(label),c.run(()=>print(value(paper),edition)),edition==='both'?'primary':'');
+   const button=btn(ft(label),()=>openInvoicePrint(result.document.id,value(paper),edition),edition==='both'?'primary':'');
    printButtons.push([button,edition]);actions.append(button);
   }
  }else for(const [format,label] of [['80','print80'],['a4','printA4']]){

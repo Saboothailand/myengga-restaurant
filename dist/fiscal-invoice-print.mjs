@@ -80,14 +80,3 @@ export function registerInvoicePreview(frame){
  previews.add(frame);
  return ()=>previews.delete(frame);
 }
-
-export async function printInvoiceDocument(html){
- watchPrint();
- const job=stageInvoice(html);
- try{
-  await Promise.all([prepareFonts(),...Array.from(job.paper.querySelectorAll('img'),image=>image.decode().catch(()=>{}))]);
-  if(prepared!==job)return;
-  updatePrintStyle(job);
-  window.print();
- }catch(error){clearPrint();throw error}
-}

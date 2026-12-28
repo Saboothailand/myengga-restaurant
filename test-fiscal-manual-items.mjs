@@ -63,3 +63,32 @@ test('manual invoices default to inclusive prices and show VAT only in the A4 to
   }
  }finally{f.close()}
 });
+
+test('invoice print navigation returns standalone HTML and keeps edition and void controls',async t=>{
+ const f=await fiscalFixture();
+ t.after(()=>f.close());
+ const {document:issued}=await f.invoke({...input(f),action:'manual-invoice',printLanguage:'en'});
+ const url=f.base+'/api/admin/pos/fiscal?action=invoice-print-page';
+ const print=(edition,format='a4')=>fiscalAPI(new Request(url,{method:'POST',body:new URLSearchParams({
+  id:issued.id,edition,format,language:'ko',
+ })}),f.env,f.who);
+ for(const [edition,original,copy] of [['both',true,true],['original',true,false],['copy',false,true]]){
+  const response=await print(edition);
+  assert.match(response.headers.get('Content-Type'),/^text\/html/);
+  assert.match(response.headers.get('Cache-Control'),/no-store/);
+  assert.match(response.headers.get('Content-Security-Policy'),/frame-ancestors 'none'/);
+  const html=await response.text();
+  assert.match(html,/data-invoice-print-controls/);
+  assert.match(html,/invoice-print-page\.mjs/);
+  assert.doesNotMatch(html,/admin\.js|fiscal-board|<iframe/);
+  assert.equal(html.includes('data-copy="original"'),original);
+  assert.equal(html.includes('data-copy="copy"'),copy);
+  assert.match(html,/Vat 7%/);
+ }
+ assert.match(await (await print('both','80')).text(),/data-format="80"/);
+ assert.equal(f.sqlite.prepare("SELECT count(*) n FROM pos_fiscal_events WHERE action='invoice_print'").get().n,4);
+ await assert.rejects(()=>fiscalAPI(new Request(url),f.env,f.who),e=>e.status===405);
+ await f.invoke({action:'void-invoice',id:issued.id,requestId:crypto.randomUUID(),reason:'LOCAL cancellation'});
+ await assert.rejects(()=>print('original'),e=>e.status===409);
+ assert.match(await (await print('copy')).text(),/VOID/);
+});
