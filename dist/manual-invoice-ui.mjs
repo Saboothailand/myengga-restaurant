@@ -2,7 +2,7 @@ import {translated} from './settings-copy.mjs';
 import {el,field,select,value,btn,money} from './pos-admin.mjs';
 import {ft,fiscalLanguage} from './fiscal-i18n.mjs?v=20261228-invoice-menu';
 import {showFiscal,fiscalCall} from './fiscal-ui.mjs?v=20261228-invoice-menu';
-import {fiscalHTML} from './fiscal-render.mjs?v=20261228-invoice-menu';
+import {fiscalHTML} from './fiscal-render.mjs?v=20261228-invoice-vat-totals';
 import {manualInvoiceData,enteredUnitPrice} from './manual-invoice-math.mjs';
 import {validFiscalLogo} from './fiscal-validation.mjs?v=20261224-paper-form';
 
@@ -148,7 +148,7 @@ export async function mountManualInvoice(host,c,onIssued){
   let rows=[],requestId,submitted,previewController,pendingFrame;
   const readLine=row=>({name:row.item&&value(row.name)===row.filledName?itemName(row.item,value(printLanguage)):value(row.name),quantity:Number(value(row.quantity)),unitPriceMinor:enteredUnitPrice(value(row.price))});
   const snapshot=()=>({terminalId:value(terminal),printLanguage:value(printLanguage),poNumber:value(po),buyer:{name:value(buyerName),address:value(address),taxId:value(taxId),branch:value(branch)},policy:{vatMode:value(vatMode),vatRate:Number(value(vatRate))}});
-  const draft={type:'invoice',draft:true,number:'DRAFT',at:new Date().toISOString(),seller:{...settings.company},currency:'THB'};
+  const draft={type:'invoice',source:'manual',draft:true,number:'DRAFT',at:new Date().toISOString(),seller:{...settings.company},currency:'THB'};
   if(!validFiscalLogo(draft.seller.logo))draft.seller.logo='';
   const renderDraft=()=>{
    const data=snapshot(),lines=[];

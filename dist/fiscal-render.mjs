@@ -1,4 +1,4 @@
-import {fiscalA4HTML} from './fiscal-a4.mjs?v=20261228-invoice-menu';
+import {fiscalA4HTML} from './fiscal-a4.mjs?v=20261228-invoice-vat-totals';
 import {printFontCss} from './kitchen-ticket.mjs';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});

@@ -78,8 +78,8 @@ export async function fiscalAPI(req,env,who,authorize){need(who.admin||['cashier
  if(action==='invoice-entry'){
   need(req.method==='GET',405);
   const {nameTh,nameEn,address,taxId,phone,branch,logo,showLogo,header,footer,language,vatRegistered}=config;
-  const {vatMode,vatRate}=await financePolicy(env);
-  return json({enabled:config.enabled&&vatRegistered,company:{nameTh,nameEn,address,taxId,phone,branch,logo,showLogo,header,footer,language,vatRegistered},policy:{vatMode,vatRate},terminals:config.terminals.map(({id,name,number,rdCode})=>({id,name,number,rdCode}))});
+  const {vatRate}=await financePolicy(env);
+  return json({enabled:config.enabled&&vatRegistered,company:{nameTh,nameEn,address,taxId,phone,branch,logo,showLogo,header,footer,language,vatRegistered},policy:{vatMode:'included',vatRate},terminals:config.terminals.map(({id,name,number,rdCode})=>({id,name,number,rdCode}))});
  }
  if(action==='invoice-menu'){
   need(req.method==='GET',405);

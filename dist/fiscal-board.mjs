@@ -1,4 +1,4 @@
-import {mountManualInvoice} from './manual-invoice-ui.mjs?v=20261228-invoice-menu';
+import {mountManualInvoice} from './manual-invoice-ui.mjs?v=20261228-invoice-vat-totals';
 import {boardCopy} from './fiscal-board-copy.mjs';
 import {context} from './pos-admin.mjs';
 import {showFiscal} from './fiscal-ui.mjs?v=20261228-invoice-menu';

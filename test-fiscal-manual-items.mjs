@@ -40,3 +40,26 @@ test('selected invoice language and manual price are preserved through issue and
   await assert.rejects(()=>f.invoke({...input(f),action:'manual-invoice',printLanguage:'ko'}),e=>e.status===400);
  }finally{f.close()}
 });
+
+test('manual invoices default to inclusive prices and show VAT only in the A4 totals',async()=>{
+ const {saveLocal}=await import('./server/pos-dal.mjs');
+ const f=await fiscalFixture();
+ try{
+  await saveLocal(f.env,f.who.id,'policy','finance-policy',{vatMode:'excluded',vatRate:7},null,'Test POS policy');
+  const response=await fiscalAPI(new Request(f.base+'/api/pos/fiscal?action=invoice-entry'),f.env,f.who);
+  assert.deepEqual((await response.json()).policy,{vatMode:'included',vatRate:7});
+  for(const [vatMode,unitPriceMinor] of [['included',10700],['excluded',10000]]){
+   const b={...input(f),format:'a4',printLanguage:'en',policy:{vatMode,vatRate:7},lines:[{name:'Food charge',quantity:1,unitPriceMinor}]};
+   const preview=await f.invoke({...b,action:'manual-invoice-preview'});
+   const issued=await f.invoke({...b,action:'manual-invoice'});
+   const reprinted=await f.invoke({action:'invoice-print',id:issued.document.id,format:'a4',edition:'copy'});
+   for(const doc of [preview,issued,reprinted]){
+    assert.match(doc.html,/<thead><tr><th>Product Name<\/th><th>Qty<\/th><th>Total<\/th><\/tr><\/thead>/);
+    assert.match(doc.html,new RegExp('data-line-amount="'+unitPriceMinor+'">'+(unitPriceMinor/100).toFixed(2)));
+    assert.match(doc.html,/<b>Excl\. VAT<\/b><strong>100\.00<\/strong>/);
+    assert.match(doc.html,/<b>Vat 7%<\/b><strong>7\.00<\/strong>/);
+    assert.match(doc.html,/<div class="grand-total"><b>Total<\/b><strong>107\.00<\/strong>/);
+   }
+  }
+ }finally{f.close()}
+});
