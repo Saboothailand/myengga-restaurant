@@ -20,12 +20,13 @@ export function invoicePrintPage(req,html,language,format){
  const [print,back]=labels[ui];
  const path=new URL(req.url).pathname.startsWith('/api/admin/')?'/admin?section=documents':'/cashier#documents';
  const controls='<nav data-invoice-print-controls data-format="'+format+'" lang="'+ui+'"><button type="button" disabled>'+print+'</button> <a href="'+path+'">'+back+'</a></nav>';
- const style=`<style>
+ const viewport=format==='80'?'<meta name="viewport" content="width=device-width, initial-scale=1">':'';
+ const style=`${viewport}<style>
  [data-invoice-print-controls]{position:sticky;top:0;z-index:1;padding:10px 12px;background:white;color:#18382b;font:14px/1.4 system-ui,sans-serif;border-bottom:1px solid #d8d2c4;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
  [data-invoice-print-controls] button{border:1px solid #18382b;background:#18382b;color:white;font:inherit;border-radius:4px;padding:8px 12px;cursor:pointer}
  [data-invoice-print-controls] a{color:inherit}
  @media print{[data-invoice-print-controls]{display:none!important}}
- </style><script type="module" src="/invoice-print-page.mjs?v=20261228-invoice-standalone"></script>`;
+ </style><script type="module" src="/invoice-print-page.mjs?v=20261228-invoice-mobile-qa"></script>`;
  return new Response(html.replace('</head>',style+'</head>').replace('<body>','<body>'+controls),{headers:{
   'Content-Type':'text/html; charset=utf-8',
   'Cache-Control':'private, no-store',

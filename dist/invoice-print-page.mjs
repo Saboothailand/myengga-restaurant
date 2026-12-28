@@ -1,6 +1,11 @@
 const controls=document.querySelector('[data-invoice-print-controls]');
 const print=controls.querySelector('button');
-await Promise.allSettled([document.fonts.ready,...Array.from(document.images,image=>image.decode())]);
+let timeout;
+await Promise.race([
+ Promise.allSettled([document.fonts?.ready,...Array.from(document.images,image=>image.decode?.())]),
+ new Promise(resolve=>{timeout=setTimeout(resolve,4000)}),
+]);
+clearTimeout(timeout);
 
 if(controls.dataset.format==='80'){
  const copies=[...document.querySelectorAll('.thermal-invoice-copy')];

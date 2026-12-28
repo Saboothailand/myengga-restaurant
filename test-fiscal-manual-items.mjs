@@ -85,10 +85,34 @@ test('invoice print navigation returns standalone HTML and keeps edition and voi
   assert.equal(html.includes('data-copy="copy"'),copy);
   assert.match(html,/Vat 7%/);
  }
- assert.match(await (await print('both','80')).text(),/data-format="80"/);
+ const thermal=await (await print('both','80')).text();
+ assert.match(thermal,/data-format="80"/);
+ assert.match(thermal,/<meta name="viewport" content="width=device-width, initial-scale=1">/);
  assert.equal(f.sqlite.prepare("SELECT count(*) n FROM pos_fiscal_events WHERE action='invoice_print'").get().n,4);
  await assert.rejects(()=>fiscalAPI(new Request(url),f.env,f.who),e=>e.status===405);
  await f.invoke({action:'void-invoice',id:issued.id,requestId:crypto.randomUUID(),reason:'LOCAL cancellation'});
  await assert.rejects(()=>print('original'),e=>e.status===409);
  assert.match(await (await print('copy')).text(),/VOID/);
+});
+
+test('standalone printing uses the authenticated admin route and rejects cross-origin submits',async t=>{
+ const {default:worker}=await import('./server/worker.mjs');
+ const f=await fiscalFixture();
+ t.after(()=>f.close());
+ const payload={...input(f),action:'manual-invoice'};
+ const {document:issued}=await f.invoke(payload);
+ const base='http://localhost';
+ const request=origin=>new Request(base+'/api/admin/pos/fiscal?action=invoice-print-page',{
+  method:'POST',headers:{Origin:origin},body:new URLSearchParams({id:issued.id,edition:'original',format:'a4'}),
+ });
+ const env={...f.env,APP_ORIGIN:base,LOCAL_ADMIN:'true'};
+ assert.equal((await worker.fetch(request('https://other.example'),env)).status,403);
+ assert.equal((await worker.fetch(request(base),{...env,LOCAL_ADMIN:'false'})).status,401);
+ assert.equal(f.sqlite.prepare("SELECT count(*) n FROM pos_fiscal_events WHERE action='invoice_print'").get().n,0);
+ const response=await worker.fetch(request(base),env);
+ assert.equal(response.status,200);
+ const html=await response.text();
+ assert.match(html,/data-copy="original"/);
+ assert.doesNotMatch(html,/data-copy="copy"|admin\.js|<iframe/);
+ assert.equal(f.sqlite.prepare("SELECT count(*) n FROM pos_fiscal_events WHERE action='invoice_print'").get().n,1);
 });
