@@ -3,7 +3,7 @@ import {fiscalFieldErrors,requiredFiscalFields,validFiscalLogo} from './fiscal-v
 import {cw} from './cashier-copy.mjs';
 import {el,field,select,value,btn,modal as baseModal,table,money} from './pos-admin.mjs';
 import {protectApproval,approvalPayload} from './approval-security.mjs';
-import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261228-invoice-void';
+import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261228-invoice-download';
 import {printHtml80mm} from './print-80mm.mjs';
 import {registerInvoicePreview} from './fiscal-invoice-print.mjs?v=20261228-invoice-standalone';
 import {allocate} from './fiscal-math.mjs';
@@ -53,10 +53,10 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
  }
  const run=async fn=>{
   if(busy)return;
-  busy=true;if(close)close.disabled=true;paper.input.disabled=true;issueButton.disabled=true;
+  busy=true;if(close)close.disabled=true;paper.input.disabled=true;issueButton.disabled=true;savePDF.disabled=true;
   for(const [button] of printButtons)button.disabled=true;
   try{await fn()}finally{
-   busy=false;if(close)close.disabled=false;paper.input.disabled=false;issueButton.disabled=!result.onFinalize;
+   busy=false;if(close)close.disabled=false;paper.input.disabled=false;issueButton.disabled=!result.onFinalize;savePDF.disabled=false;
    for(const [button] of printButtons)button.disabled=false;
   }
  };
@@ -79,6 +79,7 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
   issueButton.disabled=!result.onFinalize;
   if(invoice)paper.node.hidden=!!result.document.draft;
   for(const [button,key] of printButtons)button.hidden=invoice&&(result.document.draft||result.document.voided&&key!=='copy');
+  savePDF.hidden=!c||!invoice||result.document.draft;
   voidButton.hidden=!c||!invoice||result.document.draft||result.document.voided;
  };
  const print=(format,edition)=>run(async()=>{
@@ -108,6 +109,23 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
   const button=btn(ft(label),c?c.run(()=>print(format)):()=>print(format));
   printButtons.push([button,format]);actions.append(button);
  }
+ const savePDF=btn(ft('saveInvoicePDF'),c?.run(()=>run(async()=>{
+  const path=location.pathname.startsWith('/admin')?'/api/admin/pos/fiscal':'/api/pos/fiscal';
+  const params=new URLSearchParams({action:'invoice-pdf',id:result.document.id,format:value(paper)});
+  const response=await fetch(path+'?'+params);
+  if(!response.ok||response.headers.get('Content-Type')?.split(';')[0]!=='application/pdf'){
+   throw Error(ft('invoice_pdf_unavailable'));
+  }
+  const url=URL.createObjectURL(await response.blob());
+  const link=el('a');
+  link.href=url;
+  link.download=result.document.number+(result.document.voided?'-copy':'-original-copy')+'.pdf';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ })));
+ if(invoice)actions.append(savePDF);
  const voidButton=btn(ft('voidInvoice'),c?.run(()=>{
   const {h:form,d:warning}=modal(ft('voidInvoice')+' · '+result.document.number);
   const keep=form.querySelector('button');

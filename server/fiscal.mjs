@@ -93,6 +93,21 @@ export async function fiscalAPI(req,env,who,authorize){need(who.admin||['cashier
  }
  if(action==='documents'){need(req.method==='GET',405);return json(await fiscalDocumentBoard(env,u.searchParams))}
  if(action==='document'){need(req.method==='GET',405);const doc=await fiscalDocument(env,u.searchParams.get('id'));need(doc&&['receipt','invoice','credit'].includes(doc.type),404);const document=await documentView(env,doc);const format=u.searchParams.get('format')==='80'?'80':'a4';return json(document.type==='invoice'?invoiceOutput(document,format):{document,html:fiscalHTML(document,{copy:true,format}),copyOnly:true})}
+ if(action==='invoice-pdf'){
+  need(req.method==='GET',405);
+  const id=u.searchParams.get('id'),format=u.searchParams.get('format')??'a4';
+  need(uuid(id)&&['a4','80'].includes(format),400,'fiscal_action');
+  const invoice=await fiscalDocument(env,id);
+  need(invoice?.type==='invoice',404);
+  const document=await documentView(env,invoice),edition=document.voided?'copy':'both';
+  need(env.INVOICE_BROWSER,503,'invoice_pdf_unavailable');
+  const {invoiceArchivePDF}=await import('./invoice-archive-pdf.mjs');
+  const pdf=await invoiceArchivePDF(env,document,{format,edition});
+  const filename=document.number+(edition==='copy'?'-copy':'-original-copy')+'.pdf';
+  return new Response(pdf,{headers:{
+   'Content-Type':'application/pdf','Cache-Control':'private, no-store','Content-Disposition':'attachment; filename="'+filename+'"',
+  }});
+ }
  if(action==='settings'){need(who.admin||who.role==='manager',403);if(req.method==='GET')return json({revision:oldConfig?.revision||0,body:config});need(b.revision===(oldConfig?.revision||0),409);const next=validateFiscalConfig(b.body);for(const doc of await fiscalDocuments(env)){if(doc.terminal.id==='site-z')continue;const nextTerminal=next.terminals.find(t=>t.id===doc.terminal.id);need(nextTerminal&&nextTerminal.number===doc.terminal.number,409,'terminal_number_locked')}return json(await dal.saveLocal(env,actor(who).id,'policy','fiscal-settings',next,oldConfig,'POS receipt settings'))}
  if(action==='state'){const orderId=u.searchParams.get('orderId');return json({enabled:config.enabled,terminal:config.terminals.find(t=>t.devices.includes(req.headers.get('X-Myengga-Device')))||null,promptPayAvailable:!!config.promptPayId,tables:config.enabled?(await dal.list(env,'table')).filter(t=>t.body.active).map(t=>({id:t.id,...t.body})):[],documents:orderId?await Promise.all((await fiscalDocuments(env)).filter(d=>d.orderId===orderId).map(d=>documentView(env,d))):[]})}need(config.enabled||['print','copy','invoice-print','invoice-print-page','refund','void','void-invoice','x','z','reopen'].includes(action),409,'fiscal_disabled');need(req.method==='POST',405);
 

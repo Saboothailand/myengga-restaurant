@@ -13,8 +13,8 @@ async function printAsset(env,path){
  return null;
 }
 
-export async function invoiceArchivePDF(env,invoice,launch=puppeteer.launch.bind(puppeteer)){
- const html=fiscalHTML(invoice,{format:'a4',edition:'both'}).replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="script-src \'none\'"><base href="'+origin+'/">');
+export async function invoiceArchivePDF(env,invoice,{format='a4',edition='both',launch=puppeteer.launch.bind(puppeteer)}={}){
+ const html=fiscalHTML(invoice,{format,edition}).replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="script-src \'none\'"><base href="'+origin+'/">');
  const browser=await launch(env.INVOICE_BROWSER);
  try{
   const page=await browser.newPage();
@@ -34,6 +34,13 @@ export async function invoiceArchivePDF(env,invoice,launch=puppeteer.launch.bind
    return [...document.images].every(img=>img.complete&&img.naturalWidth>0);
   });
   if(!logoReady)throw new Error('Invoice logo could not be loaded.');
+  if(format==='80'){
+   const height=await page.evaluate(()=>{
+    const copies=[...document.querySelectorAll('.thermal-invoice-copy')];
+    return Math.ceil(Math.max(...copies.map(copy=>copy.getBoundingClientRect().height))/96*25.4)+8;
+   });
+   await page.addStyleTag({content:'@page{size:80mm '+height+'mm;margin:0}'});
+  }
   return await page.pdf({preferCSSPageSize:true,printBackground:true,timeout:20000});
  }finally{await browser.close()}
 }
