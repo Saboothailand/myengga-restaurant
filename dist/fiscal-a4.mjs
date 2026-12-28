@@ -23,14 +23,30 @@ function extraHeaderRows(doc){
 }
 export function a4InvoicePages(doc){
  const both=bilingualNames(doc),lang=printName(doc),pages=[];
- const headerRows=extraHeaderRows(doc),maxRows=Math.max(1,20-headerRows),maxUnits=Math.max(1,24-headerRows);
- let page=[],units=0;
- for(const line of a4InvoiceLines(doc)){
-  const size=lineUnits(line,both,lang);
-  if(page.length&&(page.length>=maxRows||units+size>maxUnits)){pages.push(page);page=[];units=0}
-  page.push(line);units+=size;
+ const lines=a4InvoiceLines(doc);
+ if(!lines.length)return [[]];
+ const units=lines.map(line=>lineUnits(line,both,lang)),headerRows=extraHeaderRows(doc);
+ const lastRows=Math.max(1,20-headerRows),lastUnits=Math.max(1,24-headerRows);
+ // Earlier invoice pages have room where the final page shows totals and signatures.
+ const extra=doc.type==='invoice'?8:0;
+ const nextRows=lastRows+extra,nextUnits=lastUnits+extra;
+ let start=0,remainingUnits=units.reduce((sum,size)=>sum+size,0);
+ while(start<lines.length){
+  const remainingRows=lines.length-start;
+  if((remainingRows<=lastRows&&remainingUnits<=lastUnits)||remainingRows===1){
+   pages.push(lines.slice(start));
+   break;
+  }
+  // Leave at least one item for the page with the invoice totals.
+  let end=start+1,used=units[start];
+  while(end<lines.length-1&&end-start<nextRows&&used+units[end]<=nextUnits){
+   used+=units[end];
+   end++;
+  }
+  pages.push(lines.slice(start,end));
+  start=end;
+  remainingUnits-=used;
  }
- if(page.length||!pages.length)pages.push(page);
  return pages;
 }
 export function fiscalA4HTML(doc,{copy=false,edition,operatorName=''}={}){

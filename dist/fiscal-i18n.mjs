@@ -41,14 +41,16 @@ rows.previewSize=['미리보기 용지','Preview paper size','ขนาดกร
 
 rows.invoicePreview=['미리보기','Preview','ดูตัวอย่าง','နမူနာကြည့်ရန်'];
 rows.invoiceDraftNote=['내용을 확인한 뒤 발행하세요. 발행 후 원본과 사본을 인쇄할 수 있습니다.','Check the draft and issue it. The original and copy can be printed after issue.','ตรวจสอบร่างแล้วออกเอกสาร จากนั้นพิมพ์ต้นฉบับและสำเนาได้','မူကြမ်းကို စစ်ဆေးပြီး ထုတ်ပါ။ ထုတ်ပြီးလျှင် မူရင်းနှင့် မိတ္တူ ပုံနှိပ်နိုင်သည်။'];
-rows.invoiceLockedNote=['발행된 영수증을 취소하려면 VOID를 사용하세요.','To cancel an issued invoice, use VOID.','หากต้องการยกเลิกใบกำกับที่ออกแล้ว ให้ใช้ VOID','ထုတ်ပြီးအခွန်ပြေစာကို ပယ်ဖျက်ရန် VOID ကိုသုံးပါ။'];
+rows.invoiceLockedNote=['발행된 영수증은 취소하기 버튼으로 취소할 수 있습니다.','Use Cancel invoice to void an issued invoice.','กดปุ่มยกเลิกใบกำกับภาษีเพื่อยกเลิกเอกสารที่ออกแล้ว','ထုတ်ပြီးအခွန်ပြေစာကို ပယ်ဖျက်ရန် ပယ်ဖျက်ခလုတ်ကို နှိပ်ပါ။'];
 rows.confirmIssueInvoice=['이 영수증을 발행할까요? 발행 후에는 취소만 가능합니다.','Issue this invoice? Once issued, it can only be cancelled.','ออกใบกำกับภาษีนี้หรือไม่? เมื่อออกแล้วทำได้เพียงยกเลิก','ဤအခွန်ပြေစာကို ထုတ်မလား။ ထုတ်ပြီးလျှင် ပယ်ဖျက်ရန်သာ လုပ်နိုင်သည်။'];
 rows.printInvoiceBoth=['원본 + 사본 인쇄','Print original + copy','พิมพ์ต้นฉบับ + สำเนา','မူရင်း + မိတ္တူ ပုံနှိပ်'];
 rows.printInvoiceOriginal=['원본 인쇄','Print original','พิมพ์ต้นฉบับ','မူရင်း ပုံနှိပ်'];
 rows.printInvoiceCopy=['사본 인쇄','Print copy','พิมพ์สำเนา','မိတ္တူ ပုံနှိပ်'];
-rows.voidInvoice=['VOID · 인보이스 취소','VOID · Cancel invoice','VOID · ยกเลิกใบกำกับ','VOID · အခွန်ပြေစာပယ်ဖျက်'];
+rows.voidInvoice=['인보이스 취소하기','Cancel invoice','ยกเลิกใบกำกับภาษี','အခွန်ပြေစာ ပယ်ဖျက်ရန်'];
+rows.keepInvoice=['돌아가기','Go back','ย้อนกลับ','နောက်သို့ ပြန်သွားရန်'];
+rows.approveInvoiceVoid=['취소 확정 (VOID)','Confirm cancellation (VOID)','ยืนยันการยกเลิก (VOID)','ပယ်ဖျက်မှု အတည်ပြုရန် (VOID)'];
 rows.invoiceVoidNote=['VOID는 원문·번호를 보존하고 취소 사유와 처리자를 기록합니다. 결제 환불은 별도로 처리합니다.','VOID preserves the original document and number and records the reason and operator. Payment refunds are separate.','VOID เก็บเอกสารและเลขเดิม พร้อมเหตุผลและผู้ดำเนินการ การคืนเงินแยกต่างหาก','VOID သည် မူလစာရွက်နှင့်နံပါတ်ကို ထိန်းသိမ်း၍ အကြောင်းရင်းနှင့်ဆောင်ရွက်သူကို မှတ်သည်။ ငွေပြန်အမ်းခြင်း သီးခြားဖြစ်သည်။'];
-rows.confirmVoidInvoice=['이 인보이스를 VOID 취소하시겠습니까? 취소 이력은 삭제할 수 없습니다.','VOID this invoice? The cancellation audit cannot be deleted.','ยกเลิกใบกำกับนี้ด้วย VOID หรือไม่? ลบประวัติการยกเลิกไม่ได้','ဤအခွန်ပြေစာကို VOID လုပ်မလား။ ပယ်ဖျက်မှတ်တမ်းကို ဖျက်မရပါ။'];
+rows.confirmVoidInvoice=['취소를 확정하면 되돌릴 수 없습니다. 이 인보이스를 취소하시겠습니까?','Cancelling this invoice is permanent. Do you want to continue?','เมื่อยืนยันแล้วจะย้อนกลับไม่ได้ ต้องการยกเลิกใบกำกับภาษีนี้หรือไม่?','ပယ်ဖျက်မှုကို အတည်ပြုပြီးလျှင် ပြန်ပြင်မရပါ။ ဤအခွန်ပြေစာကို ပယ်ဖျက်မလား။'];
 rows.invoice_already_void=['이미 VOID 취소된 인보이스입니다.','This invoice is already VOID.','ใบกำกับนี้ยกเลิกแล้ว','ဤအခွန်ပြေစာကို VOID လုပ်ပြီးဖြစ်သည်။'];
 
 rows.companyFiscalSettings=['회사 정보 · 인보이스/영수증 설정','Company details · Invoice/receipt settings','ข้อมูลบริษัท · ตั้งค่าใบกำกับ/ใบเสร็จ','ကုမ္ပဏီအချက်အလက် · ပြေစာဆက်တင်'];

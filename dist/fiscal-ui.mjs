@@ -3,7 +3,7 @@ import {fiscalFieldErrors,requiredFiscalFields,validFiscalLogo} from './fiscal-v
 import {cw} from './cashier-copy.mjs';
 import {el,field,select,value,btn,modal as baseModal,table,money} from './pos-admin.mjs';
 import {protectApproval,approvalPayload} from './approval-security.mjs';
-import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261228-invoice-only-print';
+import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261228-invoice-void';
 import {printHtml80mm} from './print-80mm.mjs';
 import {registerInvoicePreview} from './fiscal-invoice-print.mjs?v=20261228-invoice-standalone';
 import {allocate} from './fiscal-math.mjs';
@@ -108,7 +108,41 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
   const button=btn(ft(label),c?c.run(()=>print(format)):()=>print(format));
   printButtons.push([button,format]);actions.append(button);
  }
- const voidButton=btn(ft('voidInvoice'),c?.run(()=>{const {h:form,d}=modal(ft('voidInvoice')),reason=field(ft('reason')),code=field(ft('approver')),password=field(ft('password'),'','password');protectApproval(code,password);const requestId=crypto.randomUUID();form.append(el('p',ft('invoiceVoidNote')),reason.node,code.node,password.node,btn(ft('voidInvoice'),c.run(async()=>{if(!confirm(ft('confirmVoidInvoice')))return;await fiscalCall(c,{action:'void-invoice',id:result.document.id,requestId,reason:value(reason),...approvalPayload(code,password)});const updated=await c.api('/api/pos/fiscal?'+new URLSearchParams({action:'document',id:result.document.id}));Object.assign(result,updated);paper.input.value='a4';await loadHTML(result.html);sync();d.close();await onChanged()}),'danger'))}),'danger');actions.append(voidButton);sync();h.append(lifecycle,actions,viewport);frame.srcdoc=result.html;
+ const voidButton=btn(ft('voidInvoice'),c?.run(()=>{
+  const {h:form,d:warning}=modal(ft('voidInvoice')+' · '+result.document.number);
+  const keep=form.querySelector('button');
+  keep.textContent=ft('keepInvoice');
+  const message=el('p',ft('confirmVoidInvoice'));
+  const reason=field(ft('reason')),code=field(ft('approver')),password=field(ft('password'),'','password');
+  protectApproval(code,password);
+  const requestId=crypto.randomUUID();
+  reason.input.required=true;
+  const approve=btn(ft('approveInvoiceVoid'),c.run(async()=>{
+   reason.input.value=value(reason).trim();
+   if(!reason.input.reportValidity())return;
+   keep.disabled=true;
+   try{
+    await fiscalCall(c,{action:'void-invoice',id:result.document.id,requestId,reason:value(reason),...approvalPayload(code,password)});
+    result.document.voided=true;
+    sync();
+    viewport.hidden=true;
+    warning.close();
+    paper.input.value='a4';
+    const updated=await c.api('/api/pos/fiscal?'+new URLSearchParams({action:'document',id:result.document.id,format:'a4'}));
+    Object.assign(result,updated);
+    await loadHTML(result.html);
+    viewport.hidden=false;
+    await onChanged();
+   }finally{keep.disabled=false}
+  }),'danger');
+  warning.addEventListener('cancel',event=>{if(keep.disabled)event.preventDefault()});
+  form.append(message,reason.node,code.node,password.node,el('p',ft('invoiceVoidNote')));
+  const choices=el('div',undefined,'actions');
+  choices.append(keep,approve);
+  form.append(choices);
+  keep.focus();
+ }),'danger');
+ actions.append(voidButton);sync();h.append(lifecycle,actions,viewport);frame.srcdoc=result.html;
  if(result.url){const link=el('a',result.url);link.href=result.url;link.target='_blank';link.rel='noreferrer';link.style.overflowWrap='anywhere';h.append(link)}
  return {updateDraft(html){if(result.document.draft&&!busy&&frame.srcdoc!==html)frame.srcdoc=html;}};
 }
@@ -133,7 +167,7 @@ export async function mountFiscalSettings(host,api,status,{saved=false}={}){
  const preview=translated(btn(ft('fiscalReceiptPreview'),async()=>{
   preview.disabled=true;
   try{
-   const {fiscalHTML}=await import('./fiscal-render.mjs?v=20261228-invoice-bilingual');
+   const {fiscalHTML}=await import('./fiscal-render.mjs?v=20261228-invoice-page-fill');
    if(!box.isConnected)return;
    const seller={...readConfig()};
    if(!validFiscalLogo(seller.logo))seller.logo='';

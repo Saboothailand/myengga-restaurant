@@ -1,4 +1,4 @@
-import {fiscalA4HTML} from './fiscal-a4.mjs?v=20261228-invoice-bilingual';
+import {fiscalA4HTML} from './fiscal-a4.mjs?v=20261228-invoice-page-fill';
 import {printFontCss} from './kitchen-ticket.mjs';
 import {validFiscalLogo} from './fiscal-validation.mjs';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

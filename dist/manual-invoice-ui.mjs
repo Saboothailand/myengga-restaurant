@@ -1,8 +1,8 @@
 import {translated} from './settings-copy.mjs';
 import {el,field,select,value,btn,money} from './pos-admin.mjs';
 import {ft,fiscalLanguage} from './fiscal-i18n.mjs?v=20261228-invoice-menu';
-import {showFiscal,fiscalCall} from './fiscal-ui.mjs?v=20261228-invoice-standalone';
-import {fiscalHTML} from './fiscal-render.mjs?v=20261228-invoice-bilingual';
+import {showFiscal,fiscalCall} from './fiscal-ui.mjs?v=20261228-invoice-void';
+import {fiscalHTML} from './fiscal-render.mjs?v=20261228-invoice-page-fill';
 import {manualInvoiceData,enteredUnitPrice} from './manual-invoice-math.mjs';
 import {validFiscalLogo} from './fiscal-validation.mjs?v=20261224-paper-form';
 

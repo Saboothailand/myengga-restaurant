@@ -27,3 +27,17 @@ test('a long buyer address reserves room for VAT and totals on the last printed 
  assert.equal((html.match(/class="grand-total"/g)||[]).length,2);
  assert.equal((html.match(/data-item=/g)||[]).length,40);
 });
+
+test('A4 fills earlier invoice pages before continuing and leaves items beside the final totals',()=>{
+ const d={...doc,source:'manual',printLanguage:'en',lines:Array.from({length:48},(_,i)=>({
+  ...doc.lines[0],name:'Item '+(i+1)
+ }))};
+ const pages=a4InvoicePages(d);
+ assert.deepEqual(pages.map(page=>page.length),[28,20]);
+ assert.deepEqual(pages.flat().map(line=>line.rowNumber),Array.from({length:48},(_,i)=>i+1));
+ const both=fiscalHTML(d,{format:'a4',edition:'both'});
+ assert.deepEqual([...both.matchAll(/<section class="a4-sheet" data-copy="([^"]+)".*?<\/section>(?=<section class="a4-sheet"|<\/body>)/gs)]
+  .map(([sheet,edition])=>[edition,(sheet.match(/data-item=/g)||[]).length,sheet.includes('class="grand-total"')]),
+  [['original',28,false],['original',20,true],['copy',28,false],['copy',20,true]]);
+ assert.deepEqual(a4InvoicePages({...d,lines:d.lines.slice(0,21)}).map(page=>page.length),[20,1]);
+});
