@@ -56,3 +56,40 @@ test('guest and administrator bookings share the calendar with email handled man
  assert.equal(outbound.mock.callCount(),0);
  assert.equal(f.sqlite.prepare('SELECT COUNT(*) n FROM mail_jobs').get().n,1);
 });
+
+test('Gmail uses the confirmed guest details and the download requires an active confirmation and an administrator',async t=>{
+ const {confirmationGmail,confirmationHTML,reservationConfirmation}=await import('./dist/reservation-confirmation.mjs');
+ const f=await fixture();
+ t.after(()=>f.close());
+ Object.assign(f.env,{APP_ORIGIN:'http://localhost',LOCAL_ADMIN:'true'});
+ const staticFetch=f.env.ASSETS.fetch;
+ f.env.ASSETS.fetch=async request=>{
+  const path=new URL(request.url).pathname;
+  if(path.startsWith('/fonts/'))return new Response(await readFile('dist'+path));
+  return staticFetch(request);
+ };
+ const data={requestId:crypto.randomUUID(),name:'고객 <테스트>',email:'guest+booking@fixture.example',phone:'000000000',
+  date:bangkokToday(new Date(Date.now()+2*86400000)),time:'18:26',guests:4,space:'room',consent:true,language:'ko'};
+ const request=(path,body,env=f.env)=>worker.fetch(new Request('http://localhost'+path,{
+  method:body?'POST':'GET',headers:{Origin:'http://localhost','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,
+ }),env);
+ const pdfPath='/api/admin/reservation-confirmation?id='+data.requestId;
+ assert.equal((await request('/api/reservations',data)).status,200);
+ assert.equal((await request(pdfPath)).status,409);
+ assert.equal((await request(pdfPath,null,{...f.env,LOCAL_ADMIN:'false'})).status,401);
+ assert.equal((await request('/api/admin/reservation',{id:data.requestId,action:'confirm'})).status,200);
+ const c=reservationConfirmation(data,data.requestId);
+ const url=new URL(confirmationGmail(c,data.email));
+ assert.equal(url.origin,'https://mail.google.com');
+ assert.equal(url.searchParams.get('to'),data.email);
+ assert.match(url.searchParams.get('body'),/명가를 선택해 주셔서 감사합니다/);
+ assert.match(url.searchParams.get('body'),/18:26.*UTC\+7/);
+ assert.match(confirmationHTML(c),/&lt;테스트&gt;/);
+ const pdf=await request(pdfPath);
+ assert.equal(pdf.status,200);
+ assert.equal(pdf.headers.get('Content-Type'),'application/pdf');
+ assert.equal(pdf.headers.get('Cache-Control'),'private, no-store');
+ assert.ok(Buffer.from(await pdf.arrayBuffer()).subarray(0,5).equals(Buffer.from('%PDF-')));
+ assert.equal((await request('/api/admin/reservation',{id:data.requestId,action:'cancel'})).status,200);
+ assert.equal((await request(pdfPath)).status,409);
+});

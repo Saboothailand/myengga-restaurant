@@ -296,3 +296,9 @@ nav.admin-navigation{display:block;margin-top:22px}.admin-nav-group{display:grid
 .pos-dialog .delivery-entry-form>.delivery-selected-lines{gap:16px}
 .delivery-selected-lines .card{display:grid;gap:12px;min-width:0}
 @media(max-width:600px){.delivery-toolbar{display:grid;grid-template-columns:1fr}.delivery-toolbar>button{width:100%}.pos-dialog .delivery-entry-form{grid-template-columns:1fr;gap:16px}.delivery-board th,.delivery-board td{padding:12px 10px}}
+
+.booking-confirmation-panel{margin:12px 0;padding:12px;border:1px solid var(--line,#9e967e);border-radius:7px}
+.booking-confirmation-panel .actions{align-items:center;display:flex;flex-wrap:wrap;gap:8px}
+.booking-confirmation-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 12px;border:1px solid currentColor;border-radius:6px;text-decoration:none;font-weight:600}
+.booking-confirmation-panel [role=status]:empty{display:none}
+.booking-confirmation-preview iframe{display:block;width:min(100%,580px);height:490px;margin-top:9px;border:0}

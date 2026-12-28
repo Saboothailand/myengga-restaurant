@@ -1,4 +1,4 @@
-import {translateAdminText} from './admin-translations.mjs?v=20261228-manual-confirmation';
+import {translateAdminText} from './admin-translations.mjs?v=20261228-gmail';
 
 const languages=['ko','th','en'];
 const titleSource=document.title;

@@ -1,3 +1,4 @@
+import {reservationConfirmation,confirmationGmail,confirmationHTML,confirmationText} from './reservation-confirmation.mjs?v=20261228-gmail';
 import {validBookingEmail} from './booking-validation.mjs?v=20261228-manual-confirmation';
 import {reservationExtras} from './eighth-admin.mjs';
 import {reservationYears} from './admin-display.mjs';
@@ -9,14 +10,48 @@ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className
 const labels={pending:'확정 대기',confirmed:'확정',cancelled:'취소',no_show:'노쇼'};
 const spaces={room:'독립룸',hall:'다이닝 홀',group:'단체 모임',any:'좌석 무관'};
 function btn(text,fn,cls=''){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
-function confirmationEmail({language,name,date,time,guests,email}){
- const messages={
-  ko:['명가 예약이 확정되었습니다',name+'님, 안녕하세요. 명가 예약을 확정했습니다.',date+' '+time+' · '+guests+'명'],
-  en:['Your Myeong Ga reservation is confirmed','Hello '+name+', your reservation at Myeong Ga is confirmed.',date+' '+time+' · '+guests+' guests'],
-  th:['ยืนยันการจองร้านเมียงกา','สวัสดีคุณ '+name+' ทางร้านเมียงกาขอยืนยันการจองของคุณ',date+' '+time+' · '+guests+' ท่าน'],
- };
- const [subject,greeting,details]=messages[language]||messages.en;
- return 'mailto:'+encodeURIComponent(email).replace('%40','@')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(greeting+'\r\n\r\n'+details+' (Asia/Bangkok)\r\n\r\nMyeong Ga');
+function confirmationPanel(booking,id){
+ const card=el('div','booking-confirmation-panel');
+ const download=el('a','booking-confirmation-link','예약 확인서 PDF');
+ download.href='/api/admin/reservation-confirmation?'+new URLSearchParams({id});
+ download.download='myeongga-reservation-'+id+'.pdf';
+ const tools=el('div','actions');
+ const note=el('p','muted');
+ card.append(tools,note);
+ if(booking.email&&validBookingEmail(booking.email)){
+  const confirmation=reservationConfirmation(booking,id);
+  const gmail=el('a','booking-confirmation-link primary','Gmail에서 확인 메일 작성');
+  gmail.href=confirmationGmail(confirmation,booking.email);
+  gmail.target='_blank';gmail.rel='noopener noreferrer';
+  gmail.dataset.confirmationGmail='';
+  gmail.addEventListener('click',()=>download.click());
+  const feedback=el('p');
+  feedback.setAttribute('role','status');
+  const copy=btn('서식 있는 본문 복사',async()=>{
+   try{
+    await navigator.clipboard.write([new ClipboardItem({
+     'text/html':new Blob([confirmationHTML(confirmation)],{type:'text/html'}),
+     'text/plain':new Blob([confirmationText(confirmation)],{type:'text/plain'}),
+    })]);
+    feedback.textContent='본문을 복사했습니다. Gmail의 기존 본문을 선택해 바꿔 붙여 넣으세요.';
+   }catch{
+    feedback.textContent='복사할 수 없습니다. Gmail에 입력된 본문을 사용하세요.';
+   }
+  });
+  copy.hidden=typeof ClipboardItem==='undefined'||!navigator.clipboard?.write;
+  const preview=el('details','booking-confirmation-preview');
+  const frame=el('iframe');
+  frame.title='예약 확정 이메일 미리보기';
+  frame.setAttribute('sandbox','');
+  frame.loading='lazy';
+  frame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0">'+confirmationHTML(confirmation)+'</body></html>';
+  preview.append(el('summary',null,'예약 확정 이메일 미리보기'),frame);
+  tools.append(gmail,copy);
+  note.textContent='Gmail에서 내려받은 PDF를 첨부하고 내용을 확인한 뒤 보내세요.';
+  card.append(feedback,preview);
+ }else note.textContent='손님 이메일이 없습니다. 확인서는 내려받을 수 있습니다.';
+ tools.append(download);
+ return card;
 }
 const viewIcons={
  calendar:'M4 6h16v14H4z M8 4v4 M16 4v4 M4 10h16 M8 14h2 M14 14h2 M8 17h2',
@@ -162,13 +197,10 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
   const detailRow=el('tr','booking-detail-row');detailRow.hidden=!expanded.has(r.id);detailRow.dataset.reservationDetail=r.id;const cell=el('td');cell.colSpan=6;
   cell.append(el('h3',null,b.date+' '+b.time+' · '+b.name),el('p',null,'인원 '+b.guests+'명 · '+(spaces[b.space]||b.space)),el('p',null,'연락처 '+b.phone),el('p',null,'이메일 '+b.email),el('p','booking-notes','요청 사항: '+(b.notes||'없음')),el('small',null,'예약번호 '+r.id));
   const actions=el('div','actions');
-  if(r.status==='confirmed'&&b.visitStatus!=='no_show'&&b.email&&validBookingEmail(b.email)){
-   const email=el('a',null,'확정 이메일 작성');email.href=confirmationEmail(b);actions.append(email);
-   cell.append(el('p','muted','이메일을 열어 내용을 확인한 뒤 직접 보내 주세요.'));
-  }
+  if(r.status==='confirmed'&&b.visitStatus!=='no_show')cell.append(confirmationPanel(b,r.id));
   for(const [action,label]of [['confirm','예약 확정'],['cancel','예약 취소']]){
    if(r.status==='cancelled'||action==='confirm'&&(r.status==='confirmed'||b.visitStatus==='no_show'))continue;
-   const control=btn(label,async()=>{control.disabled=true;try{await api('/api/admin/reservation',{method:'POST',body:JSON.stringify({id:r.id,action})});status.textContent='처리했습니다.';detailDay=b.date;selectedDay=b.date;filter=action==='confirm'?'confirmed':'cancelled';expanded.add(r.id);reload()}catch(e){status.textContent=e.message;control.disabled=false}},action==='cancel'?'danger':'');actions.append(control)
+   const control=btn(label,async()=>{control.disabled=true;try{await api('/api/admin/reservation',{method:'POST',body:JSON.stringify({id:r.id,action})});status.textContent=action==='confirm'?'예약을 확정했습니다.':'처리했습니다.';detailDay=b.date;selectedDay=b.date;filter=action==='confirm'?'confirmed':'cancelled';expanded.add(r.id);reload()}catch(e){status.textContent=e.message;control.disabled=false}},action==='cancel'?'danger':'');actions.append(control)
   }
   reservationExtras({cell,actions,row:r,api,reload});cell.append(actions);detailRow.append(cell);const toggle=btn(detailRow.hidden?'상세보기':'닫기',()=>{if(expanded.has(r.id))expanded.delete(r.id);else expanded.add(r.id);draw()},'booking-detail-toggle');toggle.setAttribute('aria-expanded',String(!detailRow.hidden));const actionCell=el('td');actionCell.dataset.label='상세';actionCell.append(toggle);row.append(actionCell);body.append(row,detailRow);
  }table.append(body);wrap.append(table);host.append(wrap);
