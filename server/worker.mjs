@@ -1,3 +1,4 @@
+import {reservationDriveArchive,reservationDriveSettings,confirmationPDFResponse} from './reservation-drive.mjs';
 import {bannerGalleryAPI} from './banner-gallery.mjs';
 import {bannerGalleryPage} from './banner-gallery-page.mjs';
 import {publishedHeroSlides} from './public-hero.mjs';
@@ -98,6 +99,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  }
  if(p==='/api/visit-stats'){sameOrigin(req);need(req.method==='POST',405);let c;try{c=JSON.parse(decodeURIComponent((req.headers.get('Cookie')||'').split(/;\s*/).find(x=>x.startsWith('myeongga_cookie_consent='))?.split('=').slice(1).join('=')))}catch{}need(c?.stats===true,403);const d=await body(req,1024);need(publicPages.has(d.path)||/^\/(ko|th|en)(?:\/(?:menu|magazine|banner-gallery|privacy|contact|terms|menu-book)(?:\/[a-z0-9-]+)?)?$/.test(d.path),400);await limited(req,env,'stats',100);const country=/^[A-Z]{2}$/.test(req.cf?.country||'')?req.cf.country:'XX',device=/Mobile|Android|iPhone/i.test(req.headers.get('User-Agent')||'')?'mobile':'desktop';await db.visits(env,day(),d.path==='/'?'/index.html':d.path,country,device);return json({ok:true})}
  if(p==='/admin/promotions-preview'){need(req.method==='GET',405);need(env.PROMOTION_PREVIEW_PUBLIC==='true',404,'Not found');const menu=(await db.document(env,'menu')).body;return new Response(buildPromotionPreview(menu,{admin:false}),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"frame-ancestors 'self'"}})}
+ if(p==='/api/integrations/reservation-drive')return reservationDriveArchive(req,env);
  if(p.startsWith('/api/admin/')){const a=await admin(req,env);if(req.method!=='GET')sameOrigin(req);
   if(p==='/api/admin/today'){need(req.method==='GET',405);return json(await todayReport(env))}
   for(const handler of [workforceAPI,checklistAPI,customersAPI,seatingAPI,translateAPI]){const result=await handler(req,env,a);if(result)return result;}
@@ -109,6 +111,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
   if(p==='/api/admin/menu-copy'){need(req.method==='GET',405);return json({items:await menuCopy(env),categories:myCategories})}
   if(p==='/api/admin/document'){need(req.method==='PUT',405);const d=await body(req);validate(d.key,d.body);need(Number.isInteger(d.revision)&&d.revision>=0);const revision=await db.save(env,d.key,d.body,d.revision,a.user_id);return json({ok:true,revision})}
   if(p==='/api/admin/upload'){need(req.method==='POST',405);need(Number(req.headers.get('Content-Length')||0)<=8*1024*1024,413,'이미지는 8MB 이하로 올려 주세요.');const data=new Uint8Array(await req.arrayBuffer());need(data.length>8&&data.length<=8*1024*1024,413);let type,ext;if(data[0]===255&&data[1]===216&&data[2]===255){type='image/jpeg';ext='jpg'}else if(data.slice(0,8).join(',')==='137,80,78,71,13,10,26,10'){type='image/png';ext='png'}else if(new TextDecoder().decode(data.slice(0,4))==='RIFF'&&new TextDecoder().decode(data.slice(8,12))==='WEBP'){type='image/webp';ext='webp'}need(type,415,'JPG·PNG·WebP 파일만 업로드할 수 있습니다.');const key='uploads/'+crypto.randomUUID()+'.'+ext;await env.MEDIA.put(key,data,{httpMetadata:{contentType:type,cacheControl:'public,max-age=31536000,immutable'}});return json({url:'/media/'+key},201)}
+  if(p==='/api/admin/reservation-drive')return reservationDriveSettings(req,env,a);
   if(p==='/api/admin/reservation-calendar'){need(req.method==='GET',405);return json(await reservationCalendar(env,u.searchParams.get('period')||undefined))}
   if(p==='/api/admin/reservation-confirmation'){
    need(req.method==='GET',405);
@@ -117,9 +120,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
    const row=await db.getBooking(env,id);need(row,404);
    const booking=JSON.parse(row.body);
    need(row.status==='confirmed'&&booking.visitStatus!=='no_show',409,'확정된 예약만 확인서를 받을 수 있습니다.');
-   const {reservationConfirmationPDF}=await import('./reservation-confirmation-pdf.mjs');
-   const bytes=await reservationConfirmationPDF(env,booking,row.id);
-   return new Response(bytes,{headers:{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="myeongga-reservation-'+row.id+'.pdf"','Cache-Control':'private, no-store'}});
+   return confirmationPDFResponse(env,row);
   }
   if(p==='/api/admin/reservations'){
    if(req.method==='GET')return json(await db.listBookings(env));

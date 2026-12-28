@@ -50,7 +50,8 @@
     "STAFF_USERNAME": "staff",
     "ORDER_LOGIN_MODE": "numbered",
     "PROMOTION_PREVIEW_PUBLIC": "true",
-    "PUBLIC_ORIGIN": "https://myeong-ga.com"
+    "PUBLIC_ORIGIN": "https://myeong-ga.com",
+    "RESERVATION_DRIVE_FOLDER_ID": "18uatnnMammVjhiNRmU44Av05BdgQtyu6"
   },
   "triggers": {
     "crons": [

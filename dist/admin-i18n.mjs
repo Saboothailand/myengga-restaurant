@@ -1,4 +1,4 @@
-import {translateAdminText} from './admin-translations.mjs?v=20261228-gmail';
+import {translateAdminText} from './admin-translations.mjs?v=20261228-drive';
 
 const languages=['ko','th','en'];
 const titleSource=document.title;
