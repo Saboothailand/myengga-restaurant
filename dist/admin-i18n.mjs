@@ -1,4 +1,4 @@
-import {translateAdminText} from './admin-translations.mjs?v=20261228-drive';
+import {translateAdminText} from './admin-translations.mjs?v=20261228-booking-period';
 
 const languages=['ko','th','en'];
 const titleSource=document.title;

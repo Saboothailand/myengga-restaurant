@@ -3,8 +3,8 @@ import {validBookingEmail} from './booking-validation.mjs?v=20261228-manual-conf
 import {reservationExtras} from './eighth-admin.mjs';
 import {reservationYears} from './admin-display.mjs';
 import {downloadCSV,bookingStatistics} from './admin-export.mjs';
-import {bangkokToday,monthCells,shiftPeriod,bookingSummary} from './reservation-calendar.mjs';
-let view='calendar',scope='month',month=bangkokToday().slice(0,7),selectedDay=bangkokToday(),detailDay=null,filter='all',generation=0;
+import {bangkokToday,monthCells,shiftPeriod,shiftBookingDate,bookingSummary} from './reservation-calendar.mjs?v=20261228-booking-period';
+let view='calendar',scope='month',selectedDay=bangkokToday(),detailDay=null,filter='all',generation=0;
 const expanded=new Set();
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const labels={pending:'확정 대기',confirmed:'확정',cancelled:'취소',no_show:'노쇼'};
@@ -119,11 +119,16 @@ function addReservation({api,status,initialDay,onSaved}){
  document.body.append(dialog);dialog.showModal();
 }
 export async function mountReservationCalendar({host,api,status,isCurrent}){
- const ticket=++generation,period=scope==='year'?month.slice(0,4):month;
+ const ticket=++generation,month=selectedDay.slice(0,7);
+ const period=scope==='year'?month.slice(0,4):scope==='month'?month:selectedDay;
+ const params=new URLSearchParams({period});
+ if(scope==='day'||scope==='week')params.set('scope',scope);
  host.replaceChildren(el('p','muted','예약 일정을 불러오는 중…'));
- let result;try{result=await api('/api/admin/reservation-calendar?period='+period)}catch(e){if(ticket===generation&&isCurrent()){host.replaceChildren(el('p',null,'예약 일정을 불러오지 못했습니다.'),btn('다시 시도',()=>mountReservationCalendar({host,api,status,isCurrent})));status.textContent=e.message}return}
+ let result;try{result=await api('/api/admin/reservation-calendar?'+params)}catch(e){if(ticket===generation&&isCurrent()){host.replaceChildren(el('p',null,'예약 일정을 불러오지 못했습니다.'),btn('다시 시도',()=>mountReservationCalendar({host,api,status,isCurrent})));status.textContent=e.message}return}
  if(ticket!==generation||!isCurrent())return;
  const reload=()=>mountReservationCalendar({host,api,status,isCurrent});
+ const rangeLabel=scope==='week'?result.from+' – '+result.to:period;
+ const exportPeriod=scope==='week'?result.from+'_to_'+result.to:period;
  function openList(day,state='all'){
   detailDay=day;selectedDay=day||selectedDay;filter=state;view='list';
   if(day)for(const r of result.bookings)if(r.body.date===day&&(state==='all'||r.status===state))expanded.add(r.id);
@@ -133,11 +138,30 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
  function draw(){
  host.replaceChildren();
  const controls=el('section','booking-controls'),navigation=el('div','booking-navigation'),year=Number(month.slice(0,4));
- const step=delta=>{month=scope==='year'?shiftPeriod(month.slice(0,4),delta)+month.slice(4):shiftPeriod(month,delta);resetPeriod()};
- navigation.append(btn('‹ 이전',()=>step(-1)),
-  choice('연도',reservationYears(result.years||[]).map(y=>[String(y),y+'년']),String(year),v=>{month=v+month.slice(4);resetPeriod()}),
-  choice('월',[['all','전체 월'],...Array.from({length:12},(_,i)=>[String(i+1).padStart(2,'0'),(i+1)+'월'])],scope==='year'?'all':month.slice(5),v=>{scope=v==='all'?'year':'month';if(v!=='all')month=month.slice(0,4)+'-'+v;resetPeriod()}),
-  btn('다음 ›',()=>step(1)),btn('오늘',()=>{selectedDay=bangkokToday();month=selectedDay.slice(0,7);scope='month';detailDay=view==='list'?selectedDay:null;reload()}),btn('새로고침',reload),
+ const scopeControls=el('div','booking-scopes');
+ scopeControls.setAttribute('role','group');scopeControls.setAttribute('aria-label','예약 조회 기간');
+ for(const [key,label] of [['year','연간'],['month','월간'],['week','주간'],['day','일간']]){
+  const b=btn(label,()=>{if(scope!==key){scope=key;resetPeriod()}},scope===key?'primary':'');
+  b.dataset.bookingScope=key;
+  b.setAttribute('aria-pressed',String(scope===key));scopeControls.append(b);
+ }
+ function step(delta){
+  const day=scope==='year'?shiftPeriod(month.slice(0,4),delta)+month.slice(4)+'-01':
+   scope==='month'?shiftPeriod(month,delta)+'-01':shiftBookingDate(selectedDay,scope==='week'?delta*7:delta);
+  if(day<'2000-01-01'||day>'2099-12-31')return;
+  selectedDay=day;resetPeriod();
+ }
+ navigation.append(btn('‹ 이전',()=>step(-1)));
+ if(scope==='year'||scope==='month'){
+  const years=Array.from(new Set([...reservationYears(result.years||[]),year])).sort((a,b)=>a-b);
+  navigation.append(choice('연도',years.map(y=>[String(y),y+'년']),String(year),v=>{selectedDay=v+month.slice(4)+'-01';resetPeriod()}));
+  if(scope==='month')navigation.append(choice('월',Array.from({length:12},(_,i)=>[String(i+1).padStart(2,'0'),(i+1)+'월']),month.slice(5),v=>{selectedDay=month.slice(0,4)+'-'+v+'-01';resetPeriod()}));
+ }else{
+  const date=el('input','booking-period-date');date.type='date';date.min='2000-01-01';date.max='2099-12-31';date.value=selectedDay;
+  date.setAttribute('aria-label','기준 날짜');date.onchange=()=>{if(date.value&&date.validity.valid){selectedDay=date.value;resetPeriod()}};
+  navigation.append(date);
+ }
+ navigation.append(btn('다음 ›',()=>step(1)),btn('오늘',()=>{selectedDay=bangkokToday();resetPeriod()}),btn('새로고침',reload),
   choice('예약 상태',[['all','전체 상태'],['pending','예약'],['confirmed','확정'],['cancelled','취소'],['no_show','노쇼']],filter,v=>{filter=v;draw()}));
  const views=el('div','booking-views');
  for(const [key,text] of [['calendar','달력 보기'],['list','리스트 보기'],['stats','통계 보기']]){
@@ -152,9 +176,9 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
   views.append(b);
  }
  navigation.append(btn('예약 추가',()=>addReservation({api,status,initialDay:detailDay||selectedDay,onSaved:date=>{
-  month=date.slice(0,7);selectedDay=date;detailDay=view==='list'?date:null;scope='month';filter='all';reload();
+  selectedDay=date;detailDay=view==='list'?date:null;filter='all';reload();
  }}),'primary'));
- controls.append(navigation,views);host.append(controls);
+ controls.append(scopeControls,navigation,views,el('p','muted booking-period-label',rangeLabel));host.append(controls);
  const allSummary=bookingSummary(result.bookings),rows=result.bookings.filter(r=>(filter==='all'||r.status===filter)&&(!detailDay||view==='calendar'||r.body.date===detailDay)),summary=bookingSummary(result.bookings.filter(r=>filter==='all'||r.status===filter));
  const totals=el('div','summary booking-summary');
  for(const [key,label]of [['total','전체 예약'],['pending','확정 대기'],['confirmed','확정'],['cancelled','취소'],['guests','방문 인원 · 취소 제외']]){
@@ -162,28 +186,39 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
   card.append(el('small',null,label),el('strong',null,String(allSummary[key])));if(key!=='guests')card.setAttribute('aria-label',label+' 예약 '+allSummary[key]+'건 리스트 보기');totals.append(card)
  }host.append(totals);
  const statistics=bookingStatistics(rows),csvRecords=()=>rows.map(r=>[r.body.date,r.body.time,r.body.name,r.body.guests,spaces[r.body.space]||r.body.space,labels[r.status],r.body.phone,r.body.email,r.body.notes,r.id]),statsRows=Object.entries(statistics).flatMap(([group,values])=>values.map(r=>[({dates:'날짜별',times:'시간대별',spaces:'좌석별'})[group],group==='spaces'?(spaces[r.key]||r.key):r.key,r.total,r.pending,r.confirmed,r.cancelled,r.guests]));
- const exports=el('div','booking-export-controls');exports.append(iconButton('예약 CSV','download',()=>downloadCSV('myengga-reservations-'+(detailDay||period)+'.csv',['날짜','시간','예약자','인원','좌석','상태','연락처','이메일','요청 사항','예약번호'],csvRecords())),iconButton('통계 CSV','stats',()=>downloadCSV('myengga-reservation-statistics-'+(detailDay||period)+'.csv',['분류','항목','전체 예약','확정 대기','확정','취소','예정 인원(취소 제외)'],statsRows)),iconButton('인쇄','print',()=>window.print()));host.append(exports);
- if(view==='stats'){host.append(el('h2',null,period+' 예약 통계'),el('p','muted','선택 기간·상태 기준입니다. 인원 합계는 취소를 제외한 방문 예정 인원입니다.'));renderStatistics(host,statistics);return}
+ const exports=el('div','booking-export-controls');exports.append(iconButton('예약 CSV','download',()=>downloadCSV('myengga-reservations-'+(detailDay||exportPeriod)+'.csv',['날짜','시간','예약자','인원','좌석','상태','연락처','이메일','요청 사항','예약번호'],csvRecords())),iconButton('통계 CSV','stats',()=>downloadCSV('myengga-reservation-statistics-'+(detailDay||exportPeriod)+'.csv',['분류','항목','전체 예약','확정 대기','확정','취소','예정 인원(취소 제외)'],statsRows)),iconButton('인쇄','print',()=>window.print()));host.append(exports);
+ if(view==='stats'){host.append(el('h2',null,rangeLabel+' 예약 통계'),el('p','muted','선택 기간·상태 기준입니다. 인원 합계는 취소를 제외한 방문 예정 인원입니다.'));renderStatistics(host,statistics);return}
 
  if(view==='calendar'&&scope==='year'){
-  const grid=el('div','booking-year');for(let i=1;i<=12;i++){const key=month.slice(0,4)+'-'+String(i).padStart(2,'0'),s=summary.months[key]||{total:0,guests:0},b=btn('',()=>{month=key;selectedDay=key+'-01';scope='month';resetPeriod()},'booking-month');b.append(el('strong',null,i+'월'),el('span',null,s.total+'건 · '+s.guests+'명'));grid.append(b)}host.append(grid);return;
+  const grid=el('div','booking-year');for(let i=1;i<=12;i++){const key=month.slice(0,4)+'-'+String(i).padStart(2,'0'),s=summary.months[key]||{total:0,guests:0},b=btn('',()=>{selectedDay=key+'-01';scope='month';resetPeriod()},'booking-month');b.append(el('strong',null,i+'월'),el('span',null,s.total+'건 · '+s.guests+'명'));grid.append(b)}host.append(grid);return;
  }
- if(view==='calendar'){
-  const calendar=el('section','booking-calendar');calendar.setAttribute('aria-label',year+'년 '+Number(month.slice(5))+'월 예약 달력');const headings=el('div','booking-weekdays');for(const day of ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'])headings.append(el('span',null,day));calendar.append(headings);
+ if(view==='calendar'&&scope!=='day'){
+  const calendar=el('section','booking-calendar');calendar.setAttribute('aria-label',scope==='week'?'주간 예약 달력':year+'년 '+Number(month.slice(5))+'월 예약 달력');const headings=el('div','booking-weekdays');for(const day of ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'])headings.append(el('span',null,day));calendar.append(headings);
   const grid=el('div','booking-days');
-  for(const day of monthCells(month)){
+  const days=scope==='week'?Array.from({length:7},(_,i)=>shiftBookingDate(result.from,i)):monthCells(month);
+  for(const day of days){
    if(!day){grid.append(el('div','booking-day blank'));continue}
    const s=summary.days[day]||{total:0,pending:0,confirmed:0,cancelled:0},cell=el('div','booking-day'+(day===selectedDay?' selected':'')+(day===bangkokToday()?' today':''));
-   const dayButton=btn('',()=>openList(day),'booking-day-select');dayButton.setAttribute('aria-label',day+' 예약 '+s.total+'건 상세 목록');dayButton.append(el('strong',null,String(Number(day.slice(-2)))),el('span',null,s.total?s.total+'건':'—'));cell.append(dayButton);
+   const dayButton=btn('',()=>openList(day),'booking-day-select');dayButton.setAttribute('aria-label',day+' 예약 '+s.total+'건 상세 목록');dayButton.append(el('strong',null,scope==='week'?day.slice(5).replace('-','/'):String(Number(day.slice(-2)))),el('span',null,s.total?s.total+'건':'—'));cell.append(dayButton);
    for(const [state,label]of [['pending','대기'],['confirmed','확정'],['cancelled','취소']])if(s[state]){const b=btn(label+' '+s[state],()=>openList(day,state),'booking-status-link '+state);b.setAttribute('aria-label',day+' '+labels[state]+' '+s[state]+'건 상세 목록');cell.append(b)}
    for(const r of result.bookings.filter(r=>r.body.date===day&&r.body.assignment)){cell.append(el('small',null,r.body.time+' · '+r.body.assignment.labels.join(', ')))}
    grid.append(cell)
   }calendar.append(grid);host.append(calendar);return;
  }
- const heading=el('h2','booking-list-title',(detailDay||period)+' '+(filter==='all'?'예약':labels[filter]+' 예약')+' 상세 목록');heading.dataset.bookingListTitle='';heading.tabIndex=-1;host.append(heading);
+ const heading=el('h2','booking-list-title',(detailDay||rangeLabel)+' '+(filter==='all'?'예약':labels[filter]+' 예약')+' 상세 목록');heading.dataset.bookingListTitle='';heading.tabIndex=-1;host.append(heading);
  const tools=el('div','booking-list-tools');
- if(detailDay)tools.append(btn(scope==='year'?'연간 전체 목록':'월 전체 목록',()=>{detailDay=null;draw()}));
- const date=el('input');date.type='date';date.setAttribute('aria-label','예약 날짜');date.value=detailDay||'';date.onchange=()=>{detailDay=date.value||null;if(detailDay){selectedDay=detailDay;if(!detailDay.startsWith(month)){month=detailDay.slice(0,7);scope='month';reload();return}}draw()};tools.append(date);host.append(tools);
+ if(detailDay&&scope!=='day')tools.append(btn('선택 기간 전체 목록',()=>{detailDay=null;draw()}));
+ if(view==='list'&&scope!=='day'){
+  const date=el('input');date.type='date';date.min='2000-01-01';date.max='2099-12-31';date.setAttribute('aria-label','예약 날짜');date.value=detailDay||'';
+  date.onchange=()=>{
+   if(!date.validity.valid)return;
+   detailDay=date.value||null;
+   if(detailDay){selectedDay=detailDay;if(detailDay<result.from||detailDay>result.to){reload();return}}
+   draw();
+  };
+  tools.append(date);
+ }
+ if(tools.childElementCount)host.append(tools);
  const show=rows.sort((a,b)=>(a.body.date+' '+a.body.time).localeCompare(b.body.date+' '+b.body.time)||a.id.localeCompare(b.id));
  if(!show.length){host.append(el('p','muted','선택한 날짜와 상태에 해당하는 예약이 없습니다.'));return}
  const wrap=el('div','table-wrap'),table=el('table','booking-list'),thead=el('thead'),tr=el('tr'),columns=['날짜 · 시간','예약자','인원','좌석','상태','상세'];

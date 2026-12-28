@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFile} from 'node:fs/promises';
-import {periodRange,monthCells,shiftPeriod,bangkokToday,bookingSummary} from './dist/reservation-calendar.mjs';
+import {periodRange,reservationDateRange,monthCells,shiftPeriod,bangkokToday,bookingSummary} from './dist/reservation-calendar.mjs';
 import {reservationCalendar} from './server/reservation-calendar.mjs';
 import worker from './server/worker.mjs';
 const schema=await Promise.all(['0001_site.sql','0003_pos_engine.sql'].map(file=>readFile('migrations/'+file,'utf8')));
@@ -29,6 +29,18 @@ test('calendar returns every reservation for the selected month in time order an
  assert.equal(r.summary.cancelled,1);assert.equal(r.summary.guests,620);assert.equal(r.summary.days['2026-11-29'].total,311);
  assert.equal(r.bookings[0].body.time,'12:00');assert.equal(r.bookings.at(-1).status,'cancelled');assert.ok(!r.bookings.some(x=>['other-site','deleted','next-month'].includes(x.id)));
  const year=await reservationCalendar({DB:f.db,COMPANY_ID:'fixture-company'},'2026');assert.equal(year.summary.months['2026-12'].total,1);
+ }finally{f.sqlite.close()}
+});
+test('weekly and daily views filter by Bangkok visit date across a year boundary',async()=>{
+ const f=fixture();
+ try{
+  for(const [id,date] of [['previous','2026-12-26'],['start','2026-12-27'],['middle','2026-12-31'],['end','2027-01-02'],['next','2027-01-03']])f.insert(id,date,'12:00');
+  const env={DB:f.db,COMPANY_ID:'fixture-company'};
+  assert.deepEqual(reservationDateRange('2027-01-01','week'),{from:'2026-12-27',to:'2027-01-02'});
+  assert.deepEqual((await reservationCalendar(env,'2027-01-01','week')).bookings.map(r=>r.id),['start','middle','end']);
+  assert.deepEqual((await reservationCalendar(env,'2026-12-31','day')).bookings.map(r=>r.id),['middle']);
+  assert.throws(()=>reservationDateRange('2027-02-29','day'));
+  assert.throws(()=>reservationDateRange('2027-01-01','quarter'));
  }finally{f.sqlite.close()}
 });
 test('invalid calendar period fails before querying private data',async()=>{

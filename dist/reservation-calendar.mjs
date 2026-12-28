@@ -5,6 +5,17 @@ export function periodRange(period){
  const year=Number(period.slice(0,4)),month=period.length===7?Number(period.slice(5)):null;
  return {from:period+(month?'-01':'-01-01'),to:month?period+'-'+new Date(Date.UTC(year,month,0)).getUTCDate():period+'-12-31',year,month};
 }
+export function shiftBookingDate(day,delta){
+ const date=new Date(day+'T00:00:00Z');
+ date.setUTCDate(date.getUTCDate()+delta);
+ return date.toISOString().slice(0,10);
+}
+export function reservationDateRange(day,scope){
+ if(!['day','week'].includes(scope)||typeof day!=='string'||!/^20\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/.test(day)||shiftBookingDate(day,0)!==day)throw new Error('예약 날짜를 확인해 주세요.');
+ const offset=new Date(day+'T00:00:00Z').getUTCDay();
+ const from=scope==='week'?shiftBookingDate(day,-offset):day;
+ return {from,to:scope==='week'?shiftBookingDate(from,6):day};
+}
 export function monthCells(period){
  const {from,to,year,month}=periodRange(period);if(!month)throw new Error('월을 선택해 주세요.');
  const offset=new Date(from+'T00:00:00Z').getUTCDay(),count=Number(to.slice(-2));
