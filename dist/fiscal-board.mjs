@@ -1,7 +1,7 @@
-import {mountManualInvoice} from './manual-invoice-ui.mjs?v=20261228-invoice-print-layout';
+import {mountManualInvoice} from './manual-invoice-ui.mjs?v=20261228-invoice-only-print';
 import {boardCopy} from './fiscal-board-copy.mjs';
 import {context} from './pos-admin.mjs';
-import {showFiscal} from './fiscal-ui.mjs?v=20261228-invoice-print-layout';
+import {showFiscal} from './fiscal-ui.mjs?v=20261228-invoice-only-print';
 import {downloadCSV} from './admin-export.mjs';
 export async function mountFiscalBoard(options){
  const {host,api,status,isCurrent=()=>true}=options,c=context(options),root=document.createElement('section');root.className='fiscal-document-board';root.dataset.fiscalBoard='';const entryHost=document.createElement('div');c.box.append(entryHost,root);document.body.classList.add('fiscal-workspace');

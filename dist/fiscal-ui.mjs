@@ -3,36 +3,14 @@ import {fiscalFieldErrors,requiredFiscalFields,validFiscalLogo} from './fiscal-v
 import {cw} from './cashier-copy.mjs';
 import {el,field,select,value,btn,modal as baseModal,table,money} from './pos-admin.mjs';
 import {protectApproval,approvalPayload} from './approval-security.mjs';
-import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261228-invoice-print-layout';
+import {ft,fiscalLanguage,fiscalErrorMessage,fiscalLineName,invoiceStatus} from './fiscal-i18n.mjs?v=20261228-invoice-only-print';
 import {printHtml80mm} from './print-80mm.mjs';
+import {printInvoiceDocument,registerInvoicePreview} from './fiscal-invoice-print.mjs?v=20261228-invoice-only-print';
 import {allocate} from './fiscal-math.mjs';
 const modal=title=>{const m=baseModal(title);m.h.querySelector('button').textContent=ft('close');return m};
 const minor=f=>Math.round(Number(value(f))*100);
 const checked=(key,v)=>select(ft(key),[['false',ft('no')],['true',ft('yes')]],String(v));
 export async function fiscalCall(c,b){try{return await c.post('/api/pos/fiscal',b)}catch(e){const error=Error(fiscalErrorMessage(e.code||e.message,e));Object.assign(error,{code:e.code||e.message,invoiceNumber:e.invoiceNumber,refunded:e.refunded});throw error}}
-async function printInvoiceWindow(win,html,format){
- const doc=win.document;
- doc.open();doc.write(html);doc.close();
- const button=doc.createElement('button'),style=doc.createElement('style');
- button.type='button';button.textContent=ft('printInvoiceAgain');
- button.style.cssText='position:fixed;z-index:10;top:8px;right:8px;padding:10px 16px;border:1px solid #18382b;border-radius:4px;background:#18382b;color:white;font:inherit;cursor:pointer';
- style.textContent='@media print{[data-invoice-print-control]{display:none!important}}';
- button.dataset.invoicePrintControl='';
- button.onclick=()=>{win.focus();win.print()};
- doc.head.append(style);doc.body.append(button);
- button.disabled=true;
- await Promise.all([doc.fonts?.ready,...Array.from(doc.images,image=>image.decode().catch(()=>{}))]);
- if(win.closed)return;
- if(format==='80'){
-  const copies=Array.from(doc.querySelectorAll('.thermal-invoice-copy'));
-  if(copies.length){
-   const height=Math.ceil(Math.max(...copies.map(copy=>copy.getBoundingClientRect().height))/96*25.4)+8;
-   style.textContent+='@page{size:80mm '+height+'mm;margin:0}';
-  }
- }
- button.disabled=false;
- button.click();
-}
 export function showFiscal(result,c,onChanged=async()=>{},host){
  const title=result.renderPreview?ft('fiscalReceiptPreview'):result.document.number;
  const {h,d}=host?{h:host}:modal(title),frame=el('iframe'),viewport=el('div'),canvas=el('div');
@@ -43,10 +21,14 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
   if(a4){const width=794,scale=Math.min(1,viewport.clientWidth/width);frame.style.cssText='position:absolute;left:0;top:0;border:0;background:white;width:'+width+'px;height:1123px;transform-origin:top left';const height=Math.max(1123,frame.contentDocument.documentElement.scrollHeight);frame.style.height=height+'px';frame.style.transform='scale('+scale+')';canvas.style.height=Math.ceil(height*scale)+'px';}
   else{frame.style.cssText='position:relative;width:100%;height:70vh;border:0;background:white';canvas.style.height='70vh'}
  }
- frame.addEventListener('load',fit);const observer=new ResizeObserver(fit);observer.observe(viewport);new MutationObserver((_,watcher)=>{if(!frame.isConnected){observer.disconnect();watcher.disconnect()}}).observe(host?host.closest('main')||document.body:h.parentElement.parentElement,{childList:true,subtree:!!host});
+ const invoice=result.document.type==='invoice';
+ const unregister=invoice?registerInvoicePreview(frame):null;
+ frame.addEventListener('load',fit);
+ const observer=new ResizeObserver(fit);observer.observe(viewport);
+ new MutationObserver((_,watcher)=>{if(!frame.isConnected){observer.disconnect();watcher.disconnect();unregister?.()}}).observe(host?host.closest('main')||document.body:h.parentElement.parentElement,{childList:true,subtree:!!host});
  const loadHTML=html=>new Promise(resolve=>{frame.addEventListener('load',resolve,{once:true});frame.srcdoc=html});
  let busy=false;
- const invoice=result.document.type==='invoice',actions=el('div',undefined,'actions'),lifecycle=el('p'),printButtons=[];
+ const actions=el('div',undefined,'actions'),lifecycle=el('p'),printButtons=[];
  const close=d?.querySelector('button');
  d?.addEventListener('cancel',event=>{if(busy)event.preventDefault()});
  const paper=select(ft('previewSize'),[['a4','A4'],['80','80mm']],'a4');
@@ -80,22 +62,12 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
   for(const [button,key] of printButtons)button.hidden=invoice&&(result.document.draft||result.document.voided&&key!=='copy');
   voidButton.hidden=!c||!invoice||result.document.draft||result.document.voided;
  };
- const print=(format,edition)=>{
-  if(busy)return;
-  const printWindow=invoice?window.open('','_blank'):null;
-  if(invoice&&!printWindow)throw Error(ft('invoicePopupBlocked'));
-  if(printWindow){
-   printWindow.opener=null;
-   printWindow.document.body.textContent=ft('invoicePreparingPrint');
+ const print=(format,edition)=>run(async()=>{
+  if(invoice){
+   const output=await fiscalCall(c,{action:'invoice-print',id:result.document.id,format,edition});
+   await printInvoiceDocument(output.html);
+   return;
   }
-  return run(async()=>{
-   if(printWindow){
-    try{
-     const output=await fiscalCall(c,{action:'invoice-print',id:result.document.id,format,edition});
-     if(!printWindow.closed)await printInvoiceWindow(printWindow,output.html,format);
-    }catch(error){printWindow.close();throw error}
-    return;
-   }
   let html=result.html;
   if(result.renderPreview)html=result.renderPreview(format);
   else if(c&&result.document.type!=='x')html=(await fiscalCall(c,{action:result.copyOnly?'copy':'print',id:result.document.id,format})).html;
@@ -104,8 +76,7 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
   await loadHTML(html);
   await Promise.all([frame.contentDocument.fonts.ready,...Array.from(frame.contentDocument.images,image=>image.decode().catch(()=>{}))]);
   frame.contentWindow.print();
-  });
- };
+ });
  if(result.renderPreview||c&&(result.copyOnly||invoice)){
   paper.input.onchange=result.renderPreview?()=>loadHTML(result.renderPreview(value(paper))):c.run(()=>run(async()=>{
    const preview=await c.api('/api/pos/fiscal?'+new URLSearchParams({action:'document',id:result.document.id,format:value(paper)}));
