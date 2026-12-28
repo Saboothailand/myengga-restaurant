@@ -3,7 +3,7 @@ import {waitForPrintFonts} from './print-80mm.mjs';
 
 const rootId='fiscal-invoice-print-root';
 const previews=new Set();
-let prepared,fontsReady;
+let prepared,fontsReady,watchingPrint=false;
 
 function prepareFonts(){
  if(!fontsReady){
@@ -62,21 +62,27 @@ function updatePrintStyle({style,paper,a4}){
  `;
 }
 
-window.addEventListener('beforeprint',()=>{
- if(prepared)return;
- const frontDialog=[...document.querySelectorAll('dialog[open]')].at(-1);
- const preview=[...previews].reverse().find(frame=>frame.isConnected&&frame.closest('dialog')===(frontDialog||null));
- if(preview?.srcdoc)stageInvoice(preview.srcdoc);
-});
-window.addEventListener('afterprint',clearPrint);
+function watchPrint(){
+ if(watchingPrint)return;
+ watchingPrint=true;
+ window.addEventListener('beforeprint',()=>{
+  if(prepared)return;
+  const frontDialog=[...document.querySelectorAll('dialog[open]')].at(-1);
+  const preview=[...previews].reverse().find(frame=>frame.isConnected&&frame.closest('dialog')===(frontDialog||null));
+  if(preview?.srcdoc)stageInvoice(preview.srcdoc);
+ });
+ window.addEventListener('afterprint',clearPrint);
+}
 
 export function registerInvoicePreview(frame){
+ watchPrint();
  prepareFonts();
  previews.add(frame);
  return ()=>previews.delete(frame);
 }
 
 export async function printInvoiceDocument(html){
+ watchPrint();
  const job=stageInvoice(html);
  try{
   await Promise.all([prepareFonts(),...Array.from(job.paper.querySelectorAll('img'),image=>image.decode().catch(()=>{}))]);

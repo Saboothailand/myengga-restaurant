@@ -333,9 +333,9 @@ async function tableService(section){
  if(tab!==section)return;
  await (section==='service'?mountGuestTables:mountKitchen)({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab===section});if(section==='kitchen'&&tab===section){const {mountKitchenSettings}=await import('./kitchen-admin.mjs');await mountKitchenSettings({host:edit,api,status,isCurrent:()=>tab===section})}
 }
-async function employees(){const {mountEmployees}=await import('./hr-admin.mjs?v=20261212-qr-history');if(tab==='employees')return mountEmployees({host:edit,api,status,isCurrent:()=>tab==='employees'})}
+async function employees(){const {mountEmployees}=await import('./hr-admin.mjs?v=20261228-employee-card');if(tab==='employees')return mountEmployees({host:edit,api,status,isCurrent:()=>tab==='employees'})}
 async function tables(){const {mountTables}=await import('./pos-admin.mjs?v=20261204-layout');if(tab==='tables')return mountTables({host:edit,api,status,mode:'tables',isCurrent:()=>tab==='tables'})}
-async function payroll(){const {mountPayroll}=await import('./hr-admin.mjs?v=20261212-qr-history');if(tab==='payroll')return mountPayroll({host:edit,api,status,isCurrent:()=>tab==='payroll'})}
+async function payroll(){const {mountPayroll}=await import('./hr-admin.mjs?v=20261228-employee-card');if(tab==='payroll')return mountPayroll({host:edit,api,status,isCurrent:()=>tab==='payroll'})}
 async function devices(){edit.append(node('p',null,'기기 관리는 비활성화되었습니다. 주문받기는 직원 계정으로 로그인하면 모든 기기에서 사용할 수 있습니다.'))}
 async function sales(){const {mountSales}=await import('./sales-admin.mjs');if(tab==='sales')return mountSales({host:edit,api:orderManagementAPI,status,isCurrent:()=>tab==='sales'})}
 async function backups(){const {mountBackups}=await import('./backups-admin.mjs?v=20261130-floors');if(tab==='backups')return mountBackups({host:edit,api,status,isCurrent:()=>tab==='backups'})}

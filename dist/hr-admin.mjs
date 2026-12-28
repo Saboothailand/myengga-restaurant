@@ -17,6 +17,51 @@ let enlargedPhoto;const showPhoto=(img)=>{enlargedPhoto?.remove();const box=el('
 const permitView=e=>{const box=el('span',e.profile?.workPermitExpiry||'—'),status=permitStatus(e.profile?.workPermitExpiry,today());if(status)box.append(' · ',el('strong',status==='expired'?'워크퍼밋 만료':'30일 이내 만료'));return box};
 const photo=e=>{const img=el('img',undefined,'pos-photo');if(e.hasPhoto)img.src=e.photo;img.alt=e.hasPhoto?e.name:'등록 사진 없음';if(e.hasPhoto){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',e.name+' 사진 확대');img.onmouseenter=()=>showPhoto(img);img.onmouseleave=hidePhoto;img.onfocus=()=>showPhoto(img);img.onblur=hidePhoto;img.onclick=()=>showPhoto(img);img.onkeydown=event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();showPhoto(img)}}}return img};
 const alert=(form,error)=>{let m=form.querySelector('[role=alert]');if(!m){m=el('p');m.setAttribute('role','alert');form.prepend(m)}m.textContent=error.message};
+const employeeCardCopy={
+ ko:{card:'직원카드',nameMissing:'이름 미등록',photoMissing:'등록 사진 없음',id:'직원번호',role:'역할',shift:'근무 시간',hire:'입사일',end:'퇴사일',edit:'직원 정보 수정',close:'닫기',active:'재직',paused:'중지',terminated:'퇴사',staff:'일반 직원',cashier:'캐셔',manager:'매니저'},
+ en:{card:'Employee card',nameMissing:'Name not registered',photoMissing:'No employee photo',id:'Employee ID',role:'Role',shift:'Work hours',hire:'Hire date',end:'Resignation date',edit:'Edit employee',close:'Close',active:'Employed',paused:'Suspended',terminated:'Resigned',staff:'Staff',cashier:'Cashier',manager:'Manager'},
+ th:{card:'บัตรพนักงาน',nameMissing:'ยังไม่ได้ลงทะเบียนชื่อ',photoMissing:'ยังไม่มีรูปพนักงาน',id:'รหัสพนักงาน',role:'ตำแหน่ง',shift:'เวลาทำงาน',hire:'วันที่เริ่มงาน',end:'วันที่ลาออก',edit:'แก้ไขข้อมูลพนักงาน',close:'ปิด',active:'ทำงานอยู่',paused:'พักงาน',terminated:'ลาออก',staff:'พนักงาน',cashier:'แคชเชียร์',manager:'ผู้จัดการ'},
+};
+const cardText=()=>employeeCardCopy[document.documentElement.lang]||employeeCardCopy.ko;
+
+function showEmployeeCard(c,employee,refresh){
+ const text=cardText(),employmentState=employment(employee),{d,h}=modal(text.card);
+ const heading=h.querySelector('h2');
+ heading.id='employee-card-'+employee.id;
+ d.setAttribute('aria-labelledby',heading.id);
+ d.classList.add('employee-card-dialog');
+ h.querySelector('button').textContent=text.close;
+ const card=el('section',undefined,'employee-profile-card'),picture=el('div',undefined,'employee-card-picture');
+ const name=isUnassigned(employee)?text.nameMissing:employee.name;
+ const placeholder=()=>picture.replaceChildren(el('span',text.photoMissing));
+ if(employee.hasPhoto&&employee.photo){
+  const image=el('img');
+  image.alt=name;
+  image.addEventListener('error',placeholder,{once:true});
+  image.src=employee.photo;
+  picture.append(image);
+ }else placeholder();
+ const profile=el('div',undefined,'employee-card-profile');
+ profile.append(el('h3',name),el('span',text[employmentState],'employee-card-state'));
+ const fields=el('dl');
+ const {workStart,workEnd,hireDate,endDate}=employee.payroll||{};
+ const entries=[
+  [text.id,employee.code],
+  [text.role,text[employee.role]||labels[employee.role]],
+  [text.shift,workStart||workEnd?[workStart||'—',workEnd||'—'].join(' – '):'—'],
+  [text.hire,hireDate||'—'],
+ ];
+ if(endDate)entries.push([text.end,endDate]);
+ for(const [label,value] of entries){
+  const row=el('div');
+  row.append(el('dt',label),el('dd',value||'—'));fields.append(row);
+ }
+ profile.append(fields);
+ card.append(picture,profile);
+ const actions=el('div',undefined,'actions');
+ actions.append(btn(text.edit,c.run(()=>{d.close();return employeeEditor(c,employee,refresh)}),'primary'));
+ h.append(card,actions);
+}
 async function employeeOrders(c,employee){
  const {d,h}=modal('Order history · '+employee.name+' ('+employee.code+')');
  const month=field('Order month',today().slice(0,7),'month');
@@ -144,6 +189,7 @@ export async function mountEmployees(options){
    list.replaceChildren(table(['Photo','Employee ID','Employee name','Employment status','주문 계정 / Order account','HR password','Role','Pay type','Pay','Shift','Hire date','Actions','Resignation date','계좌번호','워크퍼밋 만료일'],rows.map(e=>{
     const actions=el('div',undefined,'actions');
     actions.append(
+     btn(cardText().card,()=>showEmployeeCard(c,e,draw)),
      btn('Edit account',c.run(()=>employeeEditor(c,e,draw))),
      translated(btn(cw('manage'),c.run(()=>cashierAccountEditor(c,e,draw))),'manage',cw),
      btn('Order history',c.run(()=>employeeOrders(c,e))),
