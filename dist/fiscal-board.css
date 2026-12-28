@@ -42,3 +42,15 @@
 @media(max-width:400px){
  .invoice-entry-grid label:nth-child(-n+2){grid-column:1/-1}
 }
+
+.fiscal-invoice-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;height:auto;margin:0;padding:0;border:0;background:none}
+.fiscal-invoice-dialog-heading h2{margin:0;overflow-wrap:anywhere}
+.fiscal-invoice-dialog-heading button{margin:0;flex:none}
+.fiscal-print-actions.actions{align-items:flex-end;gap:10px;margin:0 0 12px}
+.fiscal-print-actions.actions>label{display:grid;gap:6px;margin:0;min-width:88px}
+.fiscal-print-actions.actions>label>select,.fiscal-print-actions.actions>button{height:44px;min-height:44px;margin:0;box-sizing:border-box}
+@media(max-width:560px){
+ .fiscal-print-actions.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .fiscal-print-actions.actions>label,.fiscal-print-actions.actions>button.primary,.fiscal-print-actions.actions>button.danger{grid-column:1/-1}
+ .fiscal-print-actions.actions>button{height:auto;white-space:normal}
+}

@@ -116,3 +116,25 @@ test('standalone printing uses the authenticated admin route and rejects cross-o
  assert.doesNotMatch(html,/data-copy="copy"|admin\.js|<iframe/);
  assert.equal(f.sqlite.prepare("SELECT count(*) n FROM pos_fiscal_events WHERE action='invoice_print'").get().n,1);
 });
+
+test('the sample bilingual format is consistent from draft through both printed copies',async t=>{
+ const f=await fiscalFixture();
+ t.after(()=>f.close());
+ const b={...input(f),format:'a4',printLanguage:'th-en',policy:{vatMode:'included',vatRate:7},lines:[
+  {name:'อาหารและเครื่องดื่ม / Food and Beverage',quantity:1,unitPriceMinor:107000}
+ ]};
+ const draft=await f.invoke({...b,action:'manual-invoice-preview'});
+ const issued=await f.invoke({...b,action:'manual-invoice'});
+ const printed=await f.invoke({action:'invoice-print',id:issued.document.id,format:'a4',edition:'both'});
+ assert.equal(issued.document.printLanguage,'th-en');
+ assert.match(draft.html,/ร่าง \/ DRAFT/);
+ assert.match(printed.html,/ต้นฉบับ \/ ORIGINAL/);
+ assert.match(printed.html,/สำเนา \/ COPY/);
+ for(const result of [draft,issued,printed]){
+  assert.match(result.html,/ร้านตัวอย่าง<small>Example restaurant<\/small>/);
+  assert.ok(result.html.includes('src="/assets/myeongga-calligraphy-gold.svg"'));
+  assert.match(result.html,/ชื่อสินค้า<small>Product Name<\/small>/);
+  assert.match(result.html,/อาหารและเครื่องดื่ม \/ Food and Beverage/);
+  assert.match(result.html,/Vat 7% \/ ภาษีมูลค่าเพิ่ม<\/b><strong>70\.00<\/strong>/);
+ }
+});

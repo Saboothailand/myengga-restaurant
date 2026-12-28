@@ -123,7 +123,7 @@ export async function fiscalAPI(req,env,who,authorize){need(who.admin||['cashier
  }
  if(manual){
  need(config.vatRegistered,409,'not_vat_registered');const buyer=b.buyer,poNumber=b.poNumber??'';need(buyer&&['name','address','taxId','branch'].every(k=>typeof buyer[k]==='string')&&buyer.name.trim()&&buyer.name.length<=200&&buyer.address.trim()&&buyer.address.length<=1000&&/^\d{13}$/.test(buyer.taxId)&&/^\d{5}$/.test(buyer.branch),400,'buyer_required');need(typeof poNumber==='string'&&poNumber.length<=80&&!/[\u0000-\u001f]/.test(poNumber),400,'po_number');let data;try{data=manualInvoiceData(b)}catch{need(false,400,'invoice_items')}
- const printLanguage=b.printLanguage;need(printLanguage===undefined||['th','en'].includes(printLanguage),400,'fiscal_language');
+ const printLanguage=b.printLanguage;need(printLanguage===undefined||['th','en','th-en'].includes(printLanguage),400,'fiscal_language');
  const fields={source:'manual',...(printLanguage?{printLanguage}:{}),seller:config,orderId:null,parentId:null,poNumber:poNumber.trim(),buyer:{name:buyer.name.trim(),address:buyer.address.trim(),taxId:buyer.taxId,branch:buyer.branch},...data,payments:[]};
  if(action==='manual-invoice-preview'){const document={...fields,id:null,type:'invoice',number:'DRAFT',draft:true,at:stamp(),currency:'THB'};return json({document,html:fiscalHTML(document,{copy:true,format:b.format==='80'?'80':'a4'}),draft:true})}
  const d=await issue(env,who,b.requestId,x=>({...x,...fields}),undefined,{terminal,type:'invoice',monthlyVatNumber:true,requestHash:await digest(JSON.stringify(b))});return json(invoiceOutput(await documentView(env,d),b.format==='80'?'80':'a4'));

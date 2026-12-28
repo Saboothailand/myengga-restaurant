@@ -2,7 +2,7 @@ import {translated} from './settings-copy.mjs';
 import {el,field,select,value,btn,money} from './pos-admin.mjs';
 import {ft,fiscalLanguage} from './fiscal-i18n.mjs?v=20261228-invoice-menu';
 import {showFiscal,fiscalCall} from './fiscal-ui.mjs?v=20261228-invoice-standalone';
-import {fiscalHTML} from './fiscal-render.mjs?v=20261228-invoice-print-layout';
+import {fiscalHTML} from './fiscal-render.mjs?v=20261228-invoice-bilingual';
 import {manualInvoiceData,enteredUnitPrice} from './manual-invoice-math.mjs';
 import {validFiscalLogo} from './fiscal-validation.mjs?v=20261224-paper-form';
 
@@ -12,7 +12,12 @@ const input=(key,initial,type)=>label(field(ft(key),initial,type),key);
 const button=(key,action,cls)=>translated(btn('',action,cls),key,ft);
 const normalize=value=>value.normalize('NFKC').toLocaleLowerCase().trim();
 const localized=(names,lang)=>names?.[lang]||names?.th||names?.en||names?.ko||names?.my||'';
-const itemName=(item,lang)=>[localized(item.name,lang),localized(item.variant,lang)].filter(Boolean).join(' · ');
+const itemName=(item,lang)=>{
+ if(lang==='th-en'){
+  return [...new Set([itemName(item,'th'),itemName(item,'en')].filter(Boolean))].join(' / ');
+ }
+ return [localized(item.name,lang),localized(item.variant,lang)].filter(Boolean).join(' · ');
+};
 const foodCharge={name:{ko:'음식비',th:'ค่าอาหาร',en:'Food charge',my:'အစားအသောက်ဖိုး'},variant:null,priceMinor:null};
 
 function menuPicker(choose){
@@ -120,7 +125,7 @@ export async function mountManualInvoice(host,c,onIssued){
   const terminal=label(select(ft('terminalName'),[['',ft('chooseInvoiceTerminal')],...settings.terminals.map(t=>[t.id,t.name+' · '+t.number])],settings.terminals.length===1?settings.terminals[0].id:''),'terminalName');
   translated(terminal.input.options[0],'chooseInvoiceTerminal',ft);
   terminal.input.required=true;
-  const printLanguage=label(select(ft('invoicePrintLanguage'),[['th','ไทย'],['en','English']],settings.company.language==='en'?'en':'th'),'invoicePrintLanguage');
+  const printLanguage=label(select(ft('invoicePrintLanguage'),[['th-en','ไทย + English'],['th','ไทย'],['en','English']],'th-en'),'invoicePrintLanguage');
   printLanguage.input.setAttribute('data-admin-language-options','');
   const vatMode=label(select(ft('manualVatMode'),[['included',''],['excluded','']],settings.policy.vatMode),'manualVatMode');
   translated(vatMode.input.options[0],'manualVatIncluded',ft);

@@ -43,6 +43,14 @@ export function showFiscal(result,c,onChanged=async()=>{},host){
  const close=d?.querySelector('button');
  d?.addEventListener('cancel',event=>{if(busy)event.preventDefault()});
  const paper=select(ft('previewSize'),[['a4','A4'],['80','80mm']],'a4');
+ if(invoice){
+  actions.classList.add('fiscal-print-actions');
+  if(d&&close){
+   const header=el('div',undefined,'fiscal-invoice-dialog-heading');
+   const heading=h.querySelector('h2');
+   h.prepend(header);header.append(heading,close);
+  }
+ }
  const run=async fn=>{
   if(busy)return;
   busy=true;if(close)close.disabled=true;paper.input.disabled=true;issueButton.disabled=true;
@@ -125,7 +133,7 @@ export async function mountFiscalSettings(host,api,status,{saved=false}={}){
  const preview=translated(btn(ft('fiscalReceiptPreview'),async()=>{
   preview.disabled=true;
   try{
-   const {fiscalHTML}=await import('./fiscal-render.mjs?v=20261228-invoice-print-layout');
+   const {fiscalHTML}=await import('./fiscal-render.mjs?v=20261228-invoice-bilingual');
    if(!box.isConnected)return;
    const seller={...readConfig()};
    if(!validFiscalLogo(seller.logo))seller.logo='';
