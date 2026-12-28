@@ -273,7 +273,7 @@ function settings(){
  const iconCard=node('section','card');iconCard.append(node('h2',null,'사이트 아이콘 · 파비콘'),node('p','muted','브라우저 탭에 표시되는 작은 아이콘입니다. 정사각형 PNG를 권장합니다. 업로드 후 변경 내용 저장을 눌러 적용하세요.'),imageEditor(s.faviconURL||'/favicon.svg?v=3',v=>s.faviconURL=v),button('기본 금색 名 아이콘으로 복원',()=>{s.faviconURL='/favicon.svg?v=3';change();render()}));edit.append(iconCard);const printLogo=node('section','card');printLogo.append(node('h2',null,'급여 인쇄 로고'),imageEditor(s.payrollLogoURL||'/assets/myeongga-calligraphy-gold.svg?v=2',v=>s.payrollLogoURL=v));edit.append(printLogo);for(const [key,title]of [['address','매장 주소'],['phone','대표 전화'],['kakaoId','카카오톡 ID'],['lineId','LINE ID']])edit.append(input(title,s[key],v=>s[key]=v));for(const [key,title]of [['privacyEmail','개인정보 문의 이메일'],['gaId','Google Analytics 측정 ID · G-로 시작'],['searchConsoleVerification','Google Search Console 소유권 인증 코드 · content 값만 입력']]){const field=input(title,s[key],v=>{s[key]=v;badge.hidden=!!v.trim()});const badge=node('strong','required-setting','입력 필요');badge.hidden=!!String(s[key]||'').trim()||key==='gaId';field.append(badge);edit.append(field)}edit.append(input('예약 정보 보관 일수 · 30~365',s.reservationRetentionDays,v=>s.reservationRetentionDays=Number(v),'number'))}
 async function bookings(){
  const [{mountReservationCalendar},{mountReservationDrive}]=await Promise.all([
-  import('./reservation-admin.mjs?v=20261228-restaurant-choice'),import('./reservation-drive-admin.mjs?v=20261228-google-calendar')
+  import('./reservation-admin.mjs?v=20261228-restaurant-choice'),import('./reservation-drive-admin.mjs?v=20261228-install-code')
  ]);
  if(tab!=='bookings')return;
  const archive=node('div'),calendar=node('div');

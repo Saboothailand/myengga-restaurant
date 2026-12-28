@@ -17,6 +17,8 @@ export async function mountReservationDrive(host,api){
  const folder=make('a','예약관리 폴더 열기');
  folder.href='https://drive.google.com/drive/folders/'+settings.folder;
  folder.target='_blank';folder.rel='noopener noreferrer';
+ const appsScript=make('a','Google Apps Script 열기');
+ appsScript.href='https://script.google.com/home/';appsScript.target='_blank';appsScript.rel='noopener noreferrer';
  const actions=make('div',null,'actions');
  function renderStatus(){
   if(settings.lastSaved){
@@ -44,18 +46,38 @@ export async function mountReservationDrive(host,api){
    activate.textContent='설치 코드 다시 발급';
    renderStatus();
    const script=result.script;
+   const code=make('textarea');
+   code.setAttribute('aria-label','설치 코드');
+   code.setAttribute('translate','no');
+   code.dataset.adminData='';
+   code.readOnly=true;
+   code.spellcheck=false;
+   code.wrap='off';
+   code.rows=8;
+   code.style.cssText='display:block;width:100%;max-width:100%;box-sizing:border-box;font-family:monospace';
+   code.value=script;
+   const feedback=make('p');
+   feedback.setAttribute('role','status');
+   const selectCode=()=>{
+    code.focus();
+    code.select();
+    feedback.textContent='코드 전체를 선택했습니다. Ctrl+C 또는 ⌘C로 복사하세요.';
+   };
    const copy=button('설치 코드 복사',async()=>{
-    try{await navigator.clipboard.writeText(script);status.textContent='설치 코드를 복사했습니다.'}
-    catch{status.textContent='복사할 수 없습니다. 설치 파일을 내려받으세요.'}
+    try{await navigator.clipboard.writeText(script);feedback.textContent='설치 코드를 복사했습니다.'}
+    catch{selectCode()}
    });
    const download=button('설치 파일 다운로드',()=>{
     const url=URL.createObjectURL(new Blob([script],{type:'text/plain;charset=utf-8'}));
-    const link=make('a');link.href=url;link.download='myeongga-reservation-drive.gs';link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    const link=make('a');link.href=url;link.download='myeongga-reservation-drive.gs';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
    });
-   const appsScript=make('a','Google Apps Script 열기');
-   appsScript.href='https://script.google.com/home';appsScript.target='_blank';appsScript.rel='noopener noreferrer';
-   instructions.replaceChildren(make('p','기존 Drive용 Google Apps Script 프로젝트의 코드를 교체하고 저장하세요. 설치가 처음이면 새 프로젝트를 만드세요. setupReservationArchive를 실행해 Google Drive와 캘린더 권한을 승인하세요.'),copy,download,appsScript);
+   const codeActions=make('div',null,'actions');
+   codeActions.append(copy,button('코드 전체 선택',selectCode),download);
+   instructions.replaceChildren(make('p','아래 코드를 Google Apps Script의 Code.gs 전체에 붙여넣고 저장하세요. setupReservationArchive를 실행한 뒤 Google Drive와 캘린더 권한을 허용하세요.'),code,codeActions,feedback);
   }catch(error){status.textContent=error.message}
   finally{activate.disabled=false}
  });
@@ -65,7 +87,7 @@ export async function mountReservationDrive(host,api){
   try{const current=await api(endpoint);if(panel.isConnected){settings=current;activate.textContent=settings.configured?'설치 코드 다시 발급':'설치 코드 발급';renderStatus()}}
   catch(error){if(panel.isConnected)status.textContent=error.message}
  });
- actions.append(folder,activate);
+ actions.append(folder,appsScript,activate);
  panel.append(actions);
  panel.append(make('p','캘린더는 명가 예약에만 반영됩니다. 예약 변경은 명가 관리자에서 해 주세요.','muted'));
  panel.append(make('p','설치 후 Google Drive에 예약 방문일의 연도와 월을 기준으로 확정 PDF가 저장됩니다. 약 5분 간격으로 처리합니다.','muted'));
