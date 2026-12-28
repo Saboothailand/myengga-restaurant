@@ -86,3 +86,24 @@ body.admin-erp .invoice-entry-fields{padding:18px;background:var(--erp-panel);bo
 @media(max-width:760px){body.admin-erp main .summary{gap:10px}body.admin-erp main .summary .card{padding:14px}body.admin-erp main .summary .card>strong{font-size:23px}body.admin-erp main :is(.filters,.admin-toolbar){gap:12px;padding:14px}body.admin-erp main :is(.card,.row){padding:16px}body.admin-erp :is(main,.pos-dialog) :is(th,td):not(.invoice-paper *){padding:11px 12px}}
 @media(max-width:480px){body.admin-erp main :is(.filters,.admin-toolbar)>label{flex-basis:100%;max-width:none;width:100%}body.admin-erp main :is(.filters,.admin-toolbar)>button{flex:1 1 auto}body.admin-erp .pos-dialog{padding:18px;max-width:calc(100vw - 20px)}body.admin-erp :is(main,.pos-dialog) :is(button,.button):not(.invoice-paper *):not(.booking-day):not(.booking-month){min-height:44px}body.admin-erp main .fiscal-board-filters{grid-template-columns:minmax(0,1fr)}body.admin-erp .fiscal-board-filter-actions{flex-wrap:wrap}}
 }
+
+@media screen {
+body.admin-erp .erp-form-dialog:not(.liquor-dialog){padding:0!important;width:min(760px,calc(100vw - 24px));border-radius:12px}
+.erp-form-dialog:not(.liquor-dialog)>.erp-dialog-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;padding:24px;position:relative}
+body.admin-erp .erp-form-dialog:not(.liquor-dialog)>.erp-dialog-content>h2:first-child{grid-column:1/-1;margin:-24px -24px 2px!important;padding:20px 105px 20px 24px;border-bottom:1px solid var(--erp-line);font-size:19px!important;min-height:78px}
+body.admin-erp .erp-form-dialog .erp-dialog-close{position:absolute;top:18px;right:24px;min-height:40px!important;margin:0!important}
+.erp-form-dialog:not(.liquor-dialog)>.erp-dialog-content>:not(label):not(.erp-dialog-close){grid-column:1/-1}
+body.admin-erp .erp-form-dialog:not(.liquor-dialog) :is(.erp-dialog-content>label,form>label){display:flex;flex-direction:column;gap:7px;margin:0;width:100%;max-width:none;min-width:0}
+body.admin-erp .erp-form-dialog:not(.liquor-dialog) :is(.erp-dialog-content>label,form>label):has(input[type=checkbox]){flex-direction:row;align-items:center;min-height:44px}
+body.admin-erp .erp-form-dialog:not(.liquor-dialog) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not(.invoice-paper *){margin:0!important;width:100%;max-width:100%;min-height:44px;padding:10px 12px;font-size:14px}
+body.admin-erp .erp-form-dialog form{gap:18px 20px}
+body.admin-erp .erp-form-dialog:not(.liquor-dialog)>.erp-dialog-content>button:not(.erp-dialog-close){justify-self:end;min-width:110px;margin-top:8px!important;min-height:44px!important}
+body.admin-erp .erp-form-dialog :is(button.primary,form>button[type=submit]){background:var(--erp-accent)!important;color:var(--erp-panel)!important;border-color:var(--erp-accent)!important}
+body.admin-erp .erp-form-dialog :is(form>.actions,.actions){grid-column:1/-1;justify-content:flex-end;padding-top:14px;border-top:1px solid var(--erp-line)}
+body.admin-erp .pos-dialog form>label{min-width:0}
+body.admin-erp .pos-dialog form>label:has(textarea){grid-column:1/-1}
+@media(max-width:540px){.erp-form-dialog:not(.liquor-dialog)>.erp-dialog-content{grid-template-columns:minmax(0,1fr);padding:20px;gap:16px}body.admin-erp .erp-form-dialog:not(.liquor-dialog)>.erp-dialog-content>h2:first-child{margin:-20px -20px 0!important;padding:18px 90px 18px 20px;font-size:17px!important;min-height:76px}body.admin-erp .erp-form-dialog .erp-dialog-close{right:20px;top:16px}body.admin-erp .erp-form-dialog form{grid-template-columns:minmax(0,1fr)!important}body.admin-erp .erp-form-dialog:not(.liquor-dialog)>.erp-dialog-content>button:not(.erp-dialog-close){width:100%}}
+}
+
+@media screen{body.admin-erp .pos-dialog form :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not(.invoice-paper *){min-height:44px;margin-top:6px;box-sizing:border-box}body.admin-erp .pos-dialog form>label{margin:0;max-width:none;width:100%}body.admin-erp .pos-dialog form{gap:18px 20px}}
+@media screen{body.admin-erp .pos-dialog>h2:first-child{font-size:19px;margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--erp-line)}body.admin-erp .rc-history{background:var(--erp-panel);color:var(--erp-text);border:1px solid var(--erp-line);border-radius:12px;padding:24px}body.admin-erp .rc-history label{display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--erp-muted)}body.admin-erp .rc-history :is(input,select,textarea):not([type=checkbox]){min-height:44px;border:1px solid var(--erp-line);border-radius:6px;background:var(--erp-panel);color:var(--erp-text);padding:10px 12px}body.admin-erp .rc-history>h2:first-child{font-size:19px;margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--erp-line)}body.admin-erp .rc-history button.primary{background:var(--erp-accent);color:var(--erp-panel);border-color:var(--erp-accent)}}
