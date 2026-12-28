@@ -314,3 +314,13 @@ html[data-theme=white] .booking-month.has-bookings,html[data-theme=white] .booki
 html[data-theme=white] .booking-month.has-bookings>span,html[data-theme=white] .booking-day.has-bookings .booking-day-count{color:#a0221b;font-weight:800}
 
 .booking-calendar-sync-status{margin:0 0 14px;color:var(--ink-muted,inherit)}
+
+@media screen {
+ .summary.booking-summary{margin:18px 0 20px;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+ .summary.booking-summary>.card{margin:0;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+ .summary.booking-summary>.card>strong{margin:0;flex:none}
+}
+@media screen and (max-width:760px){
+ .summary.booking-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .summary.booking-summary>.card:last-child{grid-column:1/-1}
+}
