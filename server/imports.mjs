@@ -27,7 +27,7 @@ export async function previewImport(env,input){
    const weeklyOff=(c[19]||'').split('|').filter(Boolean).map(x=>['일','월','화','수','목','금','토'].indexOf(x));
    for(const [col,key,val]of [[4,'phone',c[4]],[5,'language',c[5]],[13,'bankName',c[13]],[14,'bankAccount',c[14]],[15,'bankHolder',c[15]],[19,'weeklyOff',weeklyOff],[22,'workPermitExpiry',c[22]]])try{employeeProfile({[key]:val})}catch{rowError(r,col,'profile')}
    for(const col of [20,21])if(c[col]&&!/^\d{4}-\d{2}-\d{2}$/.test(c[col]))rowError(r,col,'format');for(const col of [17,18])if(c[col]&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(c[col]))rowError(r,col,'format');
-   let ep;try{ep=employeeProfile({phone:c[4],language:c[5],bankName:c[13],bankAccount:c[14],bankHolder:c[15],weeklyOff,workPermitExpiry:c[22]})}catch{rowError(r,'전화번호 / 사용언어 / 주휴무요일 / 워크퍼밋만료일','profile')}
+   let ep;try{ep=employeeProfile({phone:c[4],language:c[5],bankName:c[13],bankAccount:c[14],bankHolder:c[15],weeklyOff,workPermitExpiry:c[22]},old?.body.profile)}catch{rowError(r,'전화번호 / 사용언어 / 주휴무요일 / 워크퍼밋만료일','profile')}
    if(p.paymentMethod==='bank')for(const col of [13,14,15])if(!c[col]?.trim())rowError(r,col,'required');
    try{validatePayProfile(p)}catch{rowError(r,'급여 / 날짜 / 근무시간','profile')}
    if(!r.errors.length)changes.push({kind:'employee',id:old?.id||await stable('staff',r.key),old,data:{...old?.body,code:c[0],name:c[1].trim(),employmentStatus,role,active:employmentStatus==='active',pin_hash:old?.body.pin_hash||'',photo_path:old?.body.photo_path||'',profile:ep,payroll:p}});

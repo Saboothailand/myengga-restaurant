@@ -40,3 +40,20 @@ test('changes during import backup abort the whole multi-row transaction',async(
 test('many low-price channel items never produce negative rounding VAT allocations',async()=>{const f=await setup();try{const c=await catalog(f.env),variants=c.categories.flatMap(g=>g.items.flatMap(i=>i.variants)).slice(0,20),channels=defaultChannels(),ch=channels.find(c=>c.id==='grab');ch.enabled=true;ch.priceMode='separate';ch.menu=Object.fromEntries(variants.map(v=>[v.id,{enabled:true,soldOut:false,priceMinor:8}]));await dal.saveLocal(f.env,'qa','policy','delivery-channels',{channels},null,'fixture');const r=await createDeliveryOrder(f.env,admin,{channelId:'grab',platformOrderId:'QA-TINY-PRICES',catalogVersion:c.version,platformTotalMinor:160,items:variants.map(v=>({menuId:v.id,quantity:1,unit:'portion'}))});const items=f.sqlite.prepare('SELECT tax_amount FROM m31_shop_order_items WHERE order_id=? AND deleted_at IS NULL').all(r.body.commerceOrderId);assert.ok(items.every(i=>Number(i.tax_amount)>=0));assert.equal(Math.round(items.reduce((n,i)=>n+Number(i.tax_amount),0)*100),r.body.finance.vatMinor)}finally{f.close()}});
 
 test('delivery cancellation retains supervisor password approval, reason and cancellation ticket',async()=>{const f=await setup();try{const c=await catalog(f.env),v=c.categories[0].items[0].variants[0],channels=defaultChannels();channels.find(c=>c.id==='grab').enabled=true;await dal.saveLocal(f.env,'qa','policy','delivery-channels',{channels},null,'fixture');const r=await createDeliveryOrder(f.env,admin,{channelId:'grab',platformOrderId:'QA-CANCEL',catalogVersion:c.version,platformTotalMinor:v.priceMinor,items:[{menuId:v.id,quantity:1,unit:'portion'}]}),input={id:r.id,revision:r.revision,action:'cancelled',reason:'QA cancellation',approverCode:'201'};await assert.rejects(()=>f.call('/api/pos/delivery-orders',{...input,password:'wrong'},f.cc),e=>e.status===403);await assert.rejects(()=>f.call('/api/pos/delivery-orders',{...input,reason:'',password:'fixture-password'},f.cc),e=>e.status===400);const done=(await f.call('/api/pos/delivery-orders',{...input,password:'fixture-password'},f.cc)).data;assert.equal(done.body.status,'cancelled');assert.equal(done.body.delivery.cancelledBy.code,'201');assert.equal(done.body.kitchenTickets.at(-1).kind,'Cancellation');assert.equal(done.body.events.at(-1).reason,'QA cancellation')}finally{f.close()}});
+
+test('staff CSV updates preserve names stored on the employee card',async t=>{
+ const f=await setup();
+ t.after(()=>f.close());
+ const record=await dal.saveLocal(f.env,admin.id,'employee',crypto.randomUUID(),{
+  code:'DEMO001',name:'Previous name',role:'staff',active:true,profile:{nickname:'Bee',nameTh:'พนักงานตัวอย่าง'}
+ },null,'QA existing card');
+ const input={kind:'staff',files:{staff:staffFile()}};
+ const preview=await previewImport(f.env,input);
+ assert.equal(preview.valid,true);
+ const response=await importsAPI(req('/api/admin/import',{...input,action:'save',fingerprint:preview.fingerprint}),f.env);
+ assert.equal((await response.clone().json()).updated,1);
+ assert.equal(response.ok,true);
+ const updated=await dal.get(f.env,record.id,'employee');
+ assert.equal(updated.body.profile.nickname,'Bee');
+ assert.equal(updated.body.profile.nameTh,'พนักงานตัวอย่าง');
+});

@@ -337,3 +337,5 @@ html[data-theme=white] .booking-month.has-bookings>span,html[data-theme=white] .
 .employee-card-profile dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line,#9d8f75)}
 .employee-card-profile dt,.employee-card-profile dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:430px){.employee-card-dialog{padding:16px}.employee-profile-card{gap:12px}.employee-card-profile dl div{grid-template-columns:1fr;gap:2px}}
+
+.employee-card-local-name{margin:0 0 6px;overflow-wrap:anywhere}

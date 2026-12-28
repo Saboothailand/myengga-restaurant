@@ -3,7 +3,7 @@ import {cashierAccountEditor} from './cashier-account-ui.mjs';
 import {cw} from './cashier-copy.mjs';
 import {withPrintHeader} from './print-header.mjs';
 import {importButton} from './csv-import.mjs';
-import {employeeProfileDefaults,permitStatus,maskedAccount} from './employee-profile.mjs';
+import {employeeProfileDefaults,permitStatus,maskedAccount} from './employee-profile.mjs?v=20261228-hr-names';
 import {createEmployeePhotoEditor} from './employee-photo-editor.mjs';
 import {buildPayrollListPrintHtml} from './vendor/erp-payroll-print.mjs';
 import {downloadCSV} from './admin-export.mjs';
@@ -23,6 +23,8 @@ const employeeCardCopy={
  th:{card:'บัตรพนักงาน',nameMissing:'ยังไม่ได้ลงทะเบียนชื่อ',photoMissing:'ยังไม่มีรูปพนักงาน',id:'รหัสพนักงาน',role:'ตำแหน่ง',shift:'เวลาทำงาน',hire:'วันที่เริ่มงาน',end:'วันที่ลาออก',edit:'แก้ไขข้อมูลพนักงาน',close:'ปิด',active:'ทำงานอยู่',paused:'พักงาน',terminated:'ลาออก',staff:'พนักงาน',cashier:'แคชเชียร์',manager:'ผู้จัดการ'},
 };
 const cardText=()=>employeeCardCopy[document.documentElement.lang]||employeeCardCopy.ko;
+const employeeName=employee=>[isUnassigned(employee)?cardText().nameMissing:employee.name,employee.profile?.nickname].filter(Boolean).join(' · ');
+const employeeSearchText=value=>(value||'').normalize('NFKC').toLocaleLowerCase();
 
 function showEmployeeCard(c,employee,refresh){
  const text=cardText(),employmentState=employment(employee),{d,h}=modal(text.card);
@@ -32,7 +34,7 @@ function showEmployeeCard(c,employee,refresh){
  d.classList.add('employee-card-dialog');
  h.querySelector('button').textContent=text.close;
  const card=el('section',undefined,'employee-profile-card'),picture=el('div',undefined,'employee-card-picture');
- const name=isUnassigned(employee)?text.nameMissing:employee.name;
+ const name=employeeName(employee),nameTh=employee.profile?.nameTh;
  const placeholder=()=>picture.replaceChildren(el('span',text.photoMissing));
  if(employee.hasPhoto&&employee.photo){
   const image=el('img');
@@ -42,7 +44,9 @@ function showEmployeeCard(c,employee,refresh){
   picture.append(image);
  }else placeholder();
  const profile=el('div',undefined,'employee-card-profile');
- profile.append(el('h3',name),el('span',text[employmentState],'employee-card-state'));
+ profile.append(el('h3',name));
+ if(nameTh&&nameTh!==employee.name)profile.append(el('p',nameTh,'employee-card-local-name'));
+ profile.append(el('span',text[employmentState],'employee-card-state'));
  const fields=el('dl');
  const {workStart,workEnd,hireDate,endDate}=employee.payroll||{};
  const entries=[
@@ -106,7 +110,7 @@ async function employeeOrders(c,employee){
 }
 function monthDates(period,p){const y=Number(period.slice(0,4)),m=Number(period.slice(5)),day=(ym,day)=>new Date(Date.UTC(y,ym-1,Math.min(day,new Date(Date.UTC(y,ym,0)).getUTCDate()))).toISOString().slice(0,10);const end=day(m,p.cutoffDay||31),prev=day(m-1,p.cutoffDay||31);return {start:p.cutoffDay?new Date(Date.parse(prev+'T12:00:00Z')+86400000).toISOString().slice(0,10):period+'-01',end}}
 async function employeeEditor(c,e,refresh,accountCode=''){const existing=!!e;e=e||{id:crypto.randomUUID(),code:accountCode,name:'',role:'staff',active:true,employmentStatus:'active'};const p={...profileDefaults(),...e.payroll},{d,h}=modal(existing?'Edit employee account':'Add employee account'),form=el('form');let imagePath=e.photo_path||'',uploadedPhoto;
- const photoEditor=createEmployeePhotoEditor(d,e);
+ const photoEditor=createEmployeePhotoEditor(d,e),ep={...employeeProfileDefaults(),...e.profile};
  if(accountCode)h.append(el('p','주문 계정 '+accountCode+'와 직원코드로 연결됩니다. 주문 비밀번호는 그대로 유지됩니다.'));
  if(existing)h.append(btn('Order history',c.run(()=>employeeOrders(c,e))),translated(btn(cw('manage'),c.run(()=>cashierAccountEditor(c,e,refresh))),'manage',cw));
  const code=field('Employee ID',e.code),name=field('Employee name',isUnassigned(e)?'':e.name),role=select('역할',[['staff','일반 직원'],['cashier','캐시어'],['manager','매니저']],e.role),state=select('Employment status',[['active','Employed'],['terminated','Resigned'],['paused','Suspended']],employment(e)),password=field(e.hasPassword?'New personal password · optional':'Personal password','','password');
@@ -120,8 +124,10 @@ async function employeeEditor(c,e,refresh,accountCode=''){const existing=!!e;e=e
  const updatePasswordRequirement=()=>{password.input.required=!existing&&!accountCode&&value(state)==='active'};
  state.input.addEventListener('change',updatePasswordRequirement);
  updatePasswordRequirement();
- form.append(code.node,name.node,state.node,password.node,role.node,photoEditor.node,el('h3','급여 기본 설정'));
- const ep={...employeeProfileDefaults(),...e.profile},extra={phone:field('전화번호',ep.phone,'tel'),language:select('사용 언어',[['ko','한국어'],['th','ไทย'],['en','English'],['my','미얀마어']],ep.language),bankName:field('은행명',ep.bankName),bankAccount:field('계좌번호',ep.bankAccount),bankHolder:field('예금주',ep.bankHolder),workPermitExpiry:field('워크퍼밋 만료일',ep.workPermitExpiry,'date')};
+ const nickname=field('별명',ep.nickname),nameTh=field('태국어 이름',ep.nameTh);
+ nickname.input.maxLength=60;nameTh.input.maxLength=100;
+ form.append(code.node,name.node,nickname.node,nameTh.node,state.node,password.node,role.node,photoEditor.node,el('h3','급여 기본 설정'));
+ const extra={phone:field('전화번호',ep.phone,'tel'),language:select('사용 언어',[['ko','한국어'],['th','ไทย'],['en','English'],['my','미얀마어']],ep.language),bankName:field('은행명',ep.bankName),bankAccount:field('계좌번호',ep.bankAccount),bankHolder:field('예금주',ep.bankHolder),workPermitExpiry:field('워크퍼밋 만료일',ep.workPermitExpiry,'date')};
  const off=el('fieldset');off.append(el('legend','주 휴무 요일'));['일','월','화','수','목','금','토'].forEach((day,i)=>{const l=el('label'),cb=el('input');cb.type='checkbox';cb.value=i;cb.checked=ep.weeklyOff.includes(i);l.append(cb,el('span',day));off.append(l)});
  form.append(...Object.values(extra).map(f=>f.node),off);
  const taxMode=select('원천징수 방식',[['none','없음'],['fixed','정액 THB'],['percent','비율 %']],p.withholding?.mode||'none'),taxValue=field('원천징수 값',p.withholding?.value||0,'number');taxValue.input.min=0;taxValue.input.step='.01';form.append(taxMode.node,taxValue.node);
@@ -140,7 +146,7 @@ async function employeeEditor(c,e,refresh,accountCode=''){const existing=!!e;e=e
    for(const [k,f] of Object.entries(fields))p[k]=k.endsWith('Minor')?Math.round(Number(value(f))*100):['cutoffDay','payDay','payMonthOffset'].includes(k)?Number(value(f)):k==='hold'?value(f)==='true':value(f);
    const url='/api/admin/pos/employee';
    const employee={id:e.id,revision:e.revision,code:value(code),name:value(name),role:value(role),active:value(state)==='active',employmentStatus:value(state),password:value(password),payroll:p};
-   employee.profile=Object.fromEntries(Object.entries(extra).map(([k,f])=>[k,value(f)]));employee.profile.weeklyOff=[...off.querySelectorAll('input:checked')].map(i=>Number(i.value));employee.payroll.withholding={mode:value(taxMode),value:Number(value(taxValue))};
+   employee.profile={...Object.fromEntries(Object.entries(extra).map(([k,f])=>[k,value(f)])),nickname:value(nickname),nameTh:value(nameTh)};employee.profile.weeklyOff=[...off.querySelectorAll('input:checked')].map(i=>Number(i.value));employee.payroll.withholding={mode:value(taxMode),value:Number(value(taxValue))};
    const selectedPhoto=photoEditor.photo;
    if(selectedPhoto){
     await window.MGAdmin?.before(url,{method:'POST',body:JSON.stringify(employee)});
@@ -174,17 +180,17 @@ export async function mountEmployees(options){
   c.box.append(connections);
 
   const controls=el('div',undefined,'filters');
-  const search=field('Find employee by ID or name',query,'search');
+  const search=field('직원 검색 · 번호, 이름, 별명',query,'search');
   const state=select('Employment status',[
    ['all','All employees'],['active','Employed'],['terminated','Resigned'],['paused','Suspended'],['unassigned','Unassigned'],
   ],filter);
   const list=el('div');
   const statuses={active:'Employed',terminated:'Resigned',paused:'Suspended'};
   function renderList(){
-   const term=query.trim().toLowerCase();
+   const terms=employeeSearchText(query).split(/\s+/).filter(Boolean);
    const rows=employees.filter(e=>!e.deleted&&
     (filter==='all'||(filter==='unassigned'?isUnassigned(e):employment(e)===filter))&&
-    (!term||[e.code,e.name].some(value=>value.toLowerCase().includes(term))));
+    terms.every(term=>[e.code,e.name,e.profile?.nameTh,e.profile?.nickname].some(value=>employeeSearchText(value).includes(term))));
    rows.sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));
    list.replaceChildren(table(['Photo','Employee ID','Employee name','Employment status','주문 계정 / Order account','HR password','Role','Pay type','Pay','Shift','Hire date','Actions','Resignation date','계좌번호','워크퍼밋 만료일'],rows.map(e=>{
     const actions=el('div',undefined,'actions');
@@ -200,7 +206,7 @@ export async function mountEmployees(options){
      })),
     );
     return [
-     photo(e),e.code,isUnassigned(e)?'Unassigned':e.name,statuses[employment(e)],
+     photo(e),e.code,employeeName(e),statuses[employment(e)],
      orderAccounts.some(a=>a.employeeId===e.id)?e.code+' · 연결됨':'—',e.hasPassword?'Set':'비밀번호 설정 필요',labels[e.role],e.payroll?.payType==='daily'?'Daily':'Monthly',
      e.payroll?money(e.payroll.payType==='daily'?e.payroll.dailyMinor:e.payroll.baseMinor):'—',
      (e.payroll?.workStart||'—')+' ~ '+(e.payroll?.workEnd||'—'),e.payroll?.hireDate||'—',actions,e.payroll?.endDate||'—',maskedAccount(e.profile?.bankAccount)||'—',permitView(e),
