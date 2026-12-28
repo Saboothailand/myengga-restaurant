@@ -1,3 +1,4 @@
+import {bookingRestaurantName} from '../dist/reservation-restaurants.mjs';
 import {reservationDateRange} from '../dist/reservation-calendar.mjs';
 import {reservationGoogleCalendar} from './reservation-google-calendar.mjs';
 import {reservationDriveArchive,reservationDriveSettings,confirmationPDFResponse} from './reservation-drive.mjs';
@@ -96,7 +97,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
    if(ctx?.waitUntil)ctx.waitUntil(customer);else await customer;
   }
   const date=new Date(b.date+'T'+b.time+':00+07:00'),fmt=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
-  const calendar=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Myeongga//Reservation//EN','BEGIN:VEVENT','UID:'+b.requestId+'@myengga.m31.app','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(date),'DTEND:'+fmt(new Date(date.getTime()+7200000)),'SUMMARY:Myeongga reservation request','STATUS:TENTATIVE','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  const calendar=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Myeongga//Reservation//EN','BEGIN:VEVENT','UID:'+b.requestId+'@myengga.m31.app','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(date),'DTEND:'+fmt(new Date(date.getTime()+7200000)),'SUMMARY:'+bookingRestaurantName(b.restaurant,b.language)+' reservation request','STATUS:TENTATIVE','END:VEVENT','END:VCALENDAR',''].join('\r\n');
   return json({ok:true,status:saved.status,requestId:b.requestId,calendar,notice:'매장 확인 후 예약이 확정됩니다.'});
  }
  if(p==='/api/visit-stats'){sameOrigin(req);need(req.method==='POST',405);let c;try{c=JSON.parse(decodeURIComponent((req.headers.get('Cookie')||'').split(/;\s*/).find(x=>x.startsWith('myeongga_cookie_consent='))?.split('=').slice(1).join('=')))}catch{}need(c?.stats===true,403);const d=await body(req,1024);need(publicPages.has(d.path)||/^\/(ko|th|en)(?:\/(?:menu|magazine|banner-gallery|privacy|contact|terms|menu-book)(?:\/[a-z0-9-]+)?)?$/.test(d.path),400);await limited(req,env,'stats',100);const country=/^[A-Z]{2}$/.test(req.cf?.country||'')?req.cf.country:'XX',device=/Mobile|Android|iPhone/i.test(req.headers.get('User-Agent')||'')?'mobile':'desktop';await db.visits(env,day(),d.path==='/'?'/index.html':d.path,country,device);return json({ok:true})}

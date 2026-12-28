@@ -2,6 +2,7 @@
  const {businessHours,bookingSlots}=await import('/business-hours.mjs');let hoursConfig=businessHours();
 
  const {validBookingPhone,validBookingEmail,bookingValidation}=await import('/booking-validation.mjs?v=20261228-manual-confirmation');
+ const {bookingRestaurants,bookingRestaurantLabels,bookingRestaurantName,defaultBookingRestaurant}=await import('/reservation-restaurants.mjs?v=20261228-restaurant-choice');
  const form=document.querySelector('#booking-form'),date=form.elements.date,status=document.querySelector('#booking-status'),submit=document.querySelector('#booking-submit');
  const hour=document.querySelector('#booking-hour'),minute=document.querySelector('#booking-minute');
  function syncTime(){form.elements.time.value=hour.value!==''&&minute.value!==''?hour.value+':'+minute.value:'';form.elements.time.dispatchEvent(new Event('input',{bubbles:true}));}
@@ -11,6 +12,23 @@
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  date.min=today;const maxDate=new Date(today+'T12:00:00');maxDate.setDate(maxDate.getDate()+365);date.max=[maxDate.getFullYear(),String(maxDate.getMonth()+1).padStart(2,'0'),String(maxDate.getDate()).padStart(2,'0')].join('-');let month=new Date(today+'T12:00:00');month.setDate(1);let ready=null,requestId=crypto.randomUUID();
  const tr=k=>window.i18n.t(k);
+ const restaurantLabel=document.createElement('label'),restaurantCaption=document.createElement('span'),restaurant=document.createElement('select');
+ restaurantCaption.id='booking-restaurant-label';
+ restaurant.name='restaurant';restaurant.required=true;restaurant.setAttribute('aria-labelledby',restaurantCaption.id);
+ for(const id of Object.keys(bookingRestaurants))restaurant.add(new Option('',id));
+ restaurantLabel.append(restaurantCaption,restaurant);form.prepend(restaurantLabel);
+ function showRestaurant(){
+  const language=window.i18n.language;
+  restaurantCaption.textContent=bookingRestaurantLabels[language]||bookingRestaurantLabels.en;
+  for(const option of restaurant.options)option.textContent=bookingRestaurantName(option.value,language);
+  const preview=document.querySelector('.seat-preview');
+  const main=restaurant.value===defaultBookingRestaurant;
+  if(!main)form.elements.space.value='any';
+  form.elements.space.parentElement.style.display=main?'':'none';
+  (preview.closest('.reservation-seat-details')||preview).style.display=main?'':'none';
+ }
+ restaurant.addEventListener('change',()=>{requestId=crypto.randomUUID();showRestaurant();showSeat()});
+ document.addEventListener('languagechange',showRestaurant);showRestaurant();
  function validateContact(){const c=bookingValidation[window.i18n.language]||bookingValidation.ko;form.elements.phone.setCustomValidity(validBookingPhone(form.elements.phone.value)?'':c.phone);form.elements.email.required=false;form.elements.email.setCustomValidity(validBookingEmail(form.elements.email.value.trim())?'':c.email)}
  function contactLabels(){const c=bookingValidation[window.i18n.language]||bookingValidation.ko;let optional=form.elements.email.parentElement.querySelector('[data-booking-optional]');if(!optional){optional=document.createElement('small');optional.dataset.bookingOptional='';form.elements.email.before(optional)}optional.textContent=' ('+c.optional+')';for(const link of form.querySelectorAll('[data-booking-privacy]')){link.href='/'+window.i18n.language+'/privacy';link.textContent=c.privacy}validateContact()}
  for(const field of [form.elements.phone,form.elements.email])field.addEventListener('input',validateContact);

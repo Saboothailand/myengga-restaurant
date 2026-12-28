@@ -1,3 +1,4 @@
+import {bookingRestaurantName,defaultBookingRestaurant} from '../dist/reservation-restaurants.mjs';
 import * as bookings from './dal.mjs';
 import * as records from './pos-dal.mjs';
 import {body,json,need} from './security.mjs';
@@ -19,10 +20,11 @@ export function reservationCalendarEvent(row,adminOrigin){
  if(!state||!Number.isFinite(start.getTime()))return null;
  const link=new URL('/admin',adminOrigin);
  link.search=new URLSearchParams({section:'bookings',date:b.date,reservation:row.id});
- const notes=clean(b.notes);
+ const notes=clean(b.notes),restaurant=b.restaurant||defaultBookingRestaurant;
+ const venue=restaurant===defaultBookingRestaurant?(spaces[b.space]||spaces.any):bookingRestaurantName(restaurant);
  return {
   id:row.id,
-  title:'['+state[0]+'] '+b.time+' '+clean(b.name).replace(/\s+/g,' ')+' '+b.guests+'명 · '+(spaces[b.space]||spaces.any),
+  title:'['+state[0]+'] '+b.time+' '+clean(b.name).replace(/\s+/g,' ')+' '+b.guests+'명 · '+venue,
   color:state[1],start:start.toISOString(),end:new Date(start.getTime()+minutes*60000).toISOString(),
   description:[notes,link.href].filter(Boolean).join('\n\n'),
  };

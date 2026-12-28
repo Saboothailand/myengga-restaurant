@@ -16,7 +16,7 @@ export async function reservationConfirmationPDF(env,booking,id){
  const pdf=await PDFDocument.create();
  pdf.registerFontkit(fontkit);
  pdf.setTitle(confirmation.subject);
- pdf.setAuthor('Myeong Ga');
+ pdf.setAuthor(confirmation.restaurantEn);
  const page=pdf.addPage([480,560]),loaded={},supported={};
  const content=[confirmation.title,confirmation.greeting,confirmation.thanks,confirmation.closing,confirmation.location,...confirmation.details.flat()].join(' ');
  const required=new Set(['en',...[...graphemes.segment(content.normalize('NFC'))].map(({segment})=>script(segment))]);
@@ -61,7 +61,7 @@ export async function reservationConfirmationPDF(env,booking,id){
  page.drawRectangle({x:0,y:0,width:480,height:560,color:paper});
  page.drawRectangle({x:0,y:445,width:480,height:115,color:green});
  page.drawRectangle({x:32,y:478,width:416,height:1,color:gold});
- draw('M Y E O N G   G A',32,511,16,gold);
+ draw(confirmation.restaurantEn.toUpperCase(),32,511,16,gold);
  draw(confirmation.title,32,453,22,paper);
  let y=paragraph(confirmation.greeting,32,417,416);
  y=paragraph(confirmation.thanks,32,y-6,416)-9;
@@ -74,7 +74,7 @@ export async function reservationConfirmationPDF(env,booking,id){
  }
  paragraph(confirmation.closing,32,y-4,416);
  page.drawRectangle({x:0,y:0,width:480,height:59,color:green});
- draw(confirmation.location,32,34,10,paper);
+ if(confirmation.location)draw(confirmation.location,32,34,10,paper);
  draw(confirmation.website,32,15,10,gold);
  return pdf.save();
 }

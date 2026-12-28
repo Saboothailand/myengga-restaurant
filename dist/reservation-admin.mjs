@@ -1,6 +1,7 @@
-import {reservationConfirmation,confirmationGmail,confirmationHTML,confirmationText} from './reservation-confirmation.mjs?v=20261228-gmail';
+import {bookingRestaurants,bookingRestaurantLabels,bookingRestaurantName,defaultBookingRestaurant} from './reservation-restaurants.mjs?v=20261228-restaurant-choice';
+import {reservationConfirmation,confirmationGmail,confirmationHTML,confirmationText} from './reservation-confirmation.mjs?v=20261228-restaurant-choice';
 import {validBookingEmail} from './booking-validation.mjs?v=20261228-manual-confirmation';
-import {reservationExtras} from './eighth-admin.mjs';
+import {reservationExtras} from './eighth-admin.mjs?v=20261228-restaurant-choice';
 import {reservationYears} from './admin-display.mjs';
 import {downloadCSV,bookingStatistics} from './admin-export.mjs';
 import {bangkokToday,monthCells,shiftPeriod,shiftBookingDate,reservationDateRange,bookingSummary} from './reservation-calendar.mjs?v=20261228-booking-period';
@@ -95,6 +96,7 @@ function addReservation({api,status,initialDay,onSaved,existing}){
   const input=field(name,label,'select');
   for(const [key,label] of Object.entries(labels)){const option=el('option',null,label);option.value=key;input.append(option);}
   input.value=value;
+  return input;
  }
  const today=bangkokToday();
  if(!onlyNotes){
@@ -103,11 +105,17 @@ function addReservation({api,status,initialDay,onSaved,existing}){
   if(existing)field('durationMinutes','이용 시간 (분)','number',{required:true,min:30,max:720,value:existing.body.durationMinutes||120});
  }
  if(!existing){
+ const language=document.documentElement.lang,restaurant=select('restaurant',bookingRestaurantLabels[language]||bookingRestaurantLabels.ko,Object.fromEntries(Object.keys(bookingRestaurants).map(id=>[id,bookingRestaurantName(id,language)])),defaultBookingRestaurant);
  field('name','예약자','text',{required:true,maxLength:80});
  field('guests','인원','number',{required:true,min:1,max:100,value:2});
  field('phone','연락처 (선택)','tel',{maxLength:40});
  field('email','이메일 (선택)','email',{maxLength:199});
- select('space','좌석',spaces,'any');
+ const seat=select('space','좌석',spaces,'any');
+ restaurant.addEventListener('change',()=>{
+  const main=restaurant.value===defaultBookingRestaurant;
+  if(!main)seat.value='any';
+  seat.parentElement.style.display=main?'':'none';
+ });
  field('notes','요청 사항','textarea',{maxLength:1000,rows:2});
  select('status','예약 상태',{pending:labels.pending,confirmed:labels.confirmed},'pending');
  }
@@ -202,8 +210,8 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
   const card=key==='guests'?el('div','card'):btn('',()=>openList(null,key==='total'?'all':key),'card booking-summary-link');
   card.append(el('small',null,label),el('strong',null,String(allSummary[key])));if(key!=='guests')card.setAttribute('aria-label',label+' 예약 '+allSummary[key]+'건 리스트 보기');totals.append(card)
  }host.append(totals);
- const statistics=bookingStatistics(rows),csvRecords=()=>rows.map(r=>[r.body.date,r.body.time,r.body.name,r.body.guests,spaces[r.body.space]||r.body.space,labels[r.status],r.body.phone,r.body.email,r.body.notes,r.id]),statsRows=Object.entries(statistics).flatMap(([group,values])=>values.map(r=>[({dates:'날짜별',times:'시간대별',spaces:'좌석별'})[group],group==='spaces'?(spaces[r.key]||r.key):r.key,r.total,r.pending,r.confirmed,r.cancelled,r.guests]));
- const exports=el('div','booking-export-controls');exports.append(iconButton('예약 CSV','download',()=>downloadCSV('myengga-reservations-'+(detailDay||exportPeriod)+'.csv',['날짜','시간','예약자','인원','좌석','상태','연락처','이메일','요청 사항','예약번호'],csvRecords())),iconButton('통계 CSV','stats',()=>downloadCSV('myengga-reservation-statistics-'+(detailDay||exportPeriod)+'.csv',['분류','항목','전체 예약','확정 대기','확정','취소','예정 인원(취소 제외)'],statsRows)),iconButton('인쇄','print',()=>window.print()));host.append(exports);
+ const statistics=bookingStatistics(rows),csvRecords=()=>rows.map(r=>[r.body.date,r.body.time,bookingRestaurantName(r.body.restaurant),r.body.name,r.body.guests,spaces[r.body.space]||r.body.space,labels[r.status],r.body.phone,r.body.email,r.body.notes,r.id]),statsRows=Object.entries(statistics).flatMap(([group,values])=>values.map(r=>[({dates:'날짜별',times:'시간대별',spaces:'좌석별'})[group],group==='spaces'?(spaces[r.key]||r.key):r.key,r.total,r.pending,r.confirmed,r.cancelled,r.guests]));
+ const exports=el('div','booking-export-controls');exports.append(iconButton('예약 CSV','download',()=>downloadCSV('myengga-reservations-'+(detailDay||exportPeriod)+'.csv',['날짜','시간','식당','예약자','인원','좌석','상태','연락처','이메일','요청 사항','예약번호'],csvRecords())),iconButton('통계 CSV','stats',()=>downloadCSV('myengga-reservation-statistics-'+(detailDay||exportPeriod)+'.csv',['분류','항목','전체 예약','확정 대기','확정','취소','예정 인원(취소 제외)'],statsRows)),iconButton('인쇄','print',()=>window.print()));host.append(exports);
  if(view==='stats'){host.append(el('h2',null,rangeLabel+' 예약 통계'),el('p','muted','선택 기간·상태 기준입니다. 인원 합계는 취소를 제외한 방문 예정 인원입니다.'));renderStatistics(host,statistics);return}
 
  if(view==='calendar'&&scope==='year'){
@@ -242,9 +250,9 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
  for(const name of columns)tr.append(el('th',null,name));thead.append(tr);table.append(thead);const body=el('tbody');
  for(const r of show){
   const b=r.body,row=el('tr','booking-list-row');row.dataset.bookingId=r.id;
-  for(const [i,value]of [b.date+' '+b.time,b.name,b.guests+'명',(spaces[b.space]||b.space)+(b.assignment?' · '+b.assignment.labels.join(', '):''),labels[r.status]].entries()){const td=el('td',i===4?r.status:null,value);td.dataset.label=columns[i];if(i===1){const name=el('span',null,b.name);name.dataset.adminData='';td.replaceChildren(name)}row.append(td)}
+  for(const [i,value]of [b.date+' '+b.time,b.name,b.guests+'명',(spaces[b.space]||b.space)+(b.assignment?' · '+b.assignment.labels.join(', '):''),labels[r.status]].entries()){const td=el('td',i===4?r.status:null,value);td.dataset.label=columns[i];if(i===1){const name=el('span',null,b.name);name.dataset.adminData='';td.replaceChildren(name,el('br'),el('small','muted booking-restaurant',bookingRestaurantName(b.restaurant)))}row.append(td)}
   const detailRow=el('tr','booking-detail-row');detailRow.hidden=!expanded.has(r.id);detailRow.dataset.reservationDetail=r.id;const cell=el('td');cell.colSpan=6;
-  cell.append(el('h3',null,b.date+' '+b.time+' · '+b.name),el('p',null,'인원 '+b.guests+'명 · '+(spaces[b.space]||b.space)),el('p',null,'연락처 '+b.phone),el('p',null,'이메일 '+b.email),el('p','booking-notes','요청 사항: '+(b.notes||'없음')),el('small',null,'예약번호 '+r.id));
+  cell.append(el('h3',null,b.date+' '+b.time+' · '+b.name),el('p',null,bookingRestaurantName(b.restaurant)+' · 인원 '+b.guests+'명 · '+(spaces[b.space]||b.space)),el('p',null,'연락처 '+b.phone),el('p',null,'이메일 '+b.email),el('p','booking-notes','요청 사항: '+(b.notes||'없음')),el('small',null,'예약번호 '+r.id));
   if(b.specialNotes){const special=el('p','booking-notes');const content=el('span',null,b.specialNotes);content.dataset.adminData='';special.append(el('strong',null,'특이사항 (관리자용)'),document.createTextNode(' '),content);cell.prepend(special);}
   const actions=el('div','actions');
   if(r.status==='confirmed'&&b.visitStatus!=='no_show')cell.append(confirmationPanel(b,r.id));

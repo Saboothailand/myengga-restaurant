@@ -1,3 +1,4 @@
+import {defaultBookingRestaurant} from '../dist/reservation-restaurants.mjs';
 import {saveRecordChange} from './vendor/gmp/record-history.mjs';
 import {company,actor} from './pos-dal.mjs';
 import {need} from './security.mjs';
@@ -17,7 +18,10 @@ export async function insertBooking(env,b,{status='pending'}={}){
  const insert=env.DB.prepare('INSERT OR IGNORE INTO reservations(id,site_id,body,status,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind(b.requestId,SITE,payload,status,now,now);
  await insert.run();
  const saved=await getBooking(env,b.requestId);
- need(saved&&saved.body===payload,409,'같은 요청 번호의 내용이 달라졌습니다. 새 요청으로 접수해 주세요.');
+ // Requests first saved before the restaurant field was added belong to Myeong Ga.
+ const previous=saved&&JSON.parse(saved.body);
+ const sameBooking=saved&&(saved.body===payload||(!Object.hasOwn(previous,'restaurant')&&b.restaurant===defaultBookingRestaurant&&JSON.stringify({...previous,restaurant:defaultBookingRestaurant})===payload));
+ need(sameBooking,409,'같은 요청 번호의 내용이 달라졌습니다. 새 요청으로 접수해 주세요.');
  return saved;
 }
 export async function statusBooking(env,id,status,who='administrator'){

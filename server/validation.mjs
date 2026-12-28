@@ -1,3 +1,4 @@
+import {defaultBookingRestaurant,validBookingRestaurant} from '../dist/reservation-restaurants.mjs';
 import {validBookingPhone,validBookingEmail,bookingValidation} from '../dist/booking-validation.mjs';
 import {validBusinessHours} from '../dist/business-hours.mjs';
 import {need,safeUrl,email} from './security.mjs';
@@ -28,6 +29,8 @@ export function booking(b,{admin=false}={}){
  const language=['ko','en','th','my'].includes(b?.language)?b.language:'ko';
  const copy=bookingValidation[language]||bookingValidation.ko;
  need(b,400,copy.fields);
+ const restaurant=b.restaurant===undefined?defaultBookingRestaurant:b.restaurant;
+ need(validBookingRestaurant(restaurant),400,copy.fields);
  const specialNotes=admin?reservationSpecialNotes(b.specialNotes):'';
  const emailValue=typeof b.email==='string'?b.email.trim():b.email==null?'':null;
  const phone=typeof b.phone==='string'?b.phone.trim():admin&&b.phone==null?'':null;
@@ -41,6 +44,6 @@ export function booking(b,{admin=false}={}){
  need(Number.isFinite(at.getTime())&&Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===b.date&&
   at.getTime()>now&&at.getTime()<now+366*86400000,400,copy.date);
  return {requestId:b.requestId,name:b.name.trim(),email:emailValue.toLowerCase(),phone,date:b.date,time:b.time,guests:Number(b.guests),
-  space:b.space,notes:(b.notes||'').trim(),consent:!admin,contactRetentionConsent:!admin&&b.contactRetentionConsent===true,language,
-  ...(admin?{source:'admin',initialStatus:b.status,...(specialNotes?{specialNotes}:{})}:{})};
+  space:restaurant===defaultBookingRestaurant?b.space:'any',notes:(b.notes||'').trim(),consent:!admin,contactRetentionConsent:!admin&&b.contactRetentionConsent===true,language,
+  ...(admin?{source:'admin',initialStatus:b.status,...(specialNotes?{specialNotes}:{})}:{}),restaurant};
 }

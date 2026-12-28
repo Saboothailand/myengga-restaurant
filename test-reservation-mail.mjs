@@ -19,17 +19,21 @@ test('guest and administrator bookings share the calendar with email handled man
   const r=await worker.fetch(new Request('http://localhost'+path,{method:data?'POST':'GET',headers:{Origin:'http://localhost','Content-Type':'application/json'},body:data?JSON.stringify(data):undefined}),env);
   return {status:r.status,data:await r.json()};
  }
- const guest={requestId:crypto.randomUUID(),name:'Guest reservation',email:'guest@fixture.example',phone:'000000000',date:bangkokToday(new Date(Date.now()+2*86400000)),time:'18:26',guests:4,space:'room',notes:'Local test',consent:true};
- const manual={...guest,requestId:crypto.randomUUID(),name:'Phone reservation',phone:'',email:'',consent:false,status:'confirmed'};
+ const guest={requestId:crypto.randomUUID(),name:'Guest reservation',email:'guest@fixture.example',phone:'000000000',date:bangkokToday(new Date(Date.now()+2*86400000)),time:'18:26',guests:4,space:'any',restaurant:'gaborae',notes:'Local test',consent:true};
+ const manual={...guest,requestId:crypto.randomUUID(),name:'Phone reservation',phone:'',email:'',restaurant:'dongi',consent:false,status:'confirmed'};
  assert.equal((await call('/api/booking-config')).data.ready,true);
  assert.equal((await call('/api/admin/reservations',manual,{...f.env,LOCAL_ADMIN:'false'})).status,401);
  assert.equal((await call('/api/admin/reservations',{...manual,status:'cancelled'})).status,400);
+ assert.equal((await call('/api/admin/reservations',{...manual,restaurant:'unknown'})).status,400);
+ assert.equal((await call('/api/reservations',{...guest,restaurant:'unknown'})).status,400);
  assert.equal((await call('/api/admin/reservations',{...manual,date:'2027-02-30'})).status,400);
  const request=await call('/api/reservations',guest);
  assert.equal(request.status,200);
  assert.equal(request.data.status,'pending');
  assert.equal((await db.getBooking(f.env,guest.requestId)).status,'pending');
  assert.equal('mail' in request.data,false);
+ assert.match(request.data.calendar,/SUMMARY:가보래 reservation request/);
+ assert.equal((await call('/api/reservations',{...guest,restaurant:'dongi'})).status,409);
  const results=await Promise.all([call('/api/admin/reservations',manual),call('/api/admin/reservations',manual)]);
  assert.ok(results.every(r=>r.status===200&&r.data.status==='confirmed'));
  assert.equal((await call('/api/admin/reservations',{...manual,guests:8})).status,409);
@@ -39,6 +43,9 @@ test('guest and administrator bookings share the calendar with email handled man
  assert.equal(calendar.summary.days[guest.date].pending,1);
  assert.equal(calendar.summary.days[guest.date].confirmed,1);
  assert.equal(calendar.bookings.find(r=>r.id===guest.requestId).body.email,guest.email);
+ assert.equal(calendar.bookings.find(r=>r.id===guest.requestId).body.restaurant,'gaborae');
+ assert.equal(calendar.bookings.find(r=>r.id===manual.requestId).body.restaurant,'dongi');
+ assert.equal((await call('/api/admin/seating?id='+manual.requestId)).status,409);
  assert.equal(calendar.bookings.find(r=>r.id===manual.requestId).body.phone,'');
  assert.equal(calendar.bookings.find(r=>r.id===manual.requestId).body.email,'');
  assert.equal((await call('/api/admin/reservation',{id:guest.requestId,action:'confirm'})).data.status,'confirmed');
@@ -79,6 +86,12 @@ test('Gmail uses the confirmed guest details and the download requires an active
  assert.equal((await request(pdfPath,null,{...f.env,LOCAL_ADMIN:'false'})).status,401);
  assert.equal((await request('/api/admin/reservation',{id:data.requestId,action:'confirm'})).status,200);
  const c=reservationConfirmation(data,data.requestId);
+ assert.equal(JSON.parse((await db.getBooking(f.env,data.requestId)).body).restaurant,'myeongga');
+ const alternate=reservationConfirmation({...data,restaurant:'gaborae'},data.requestId);
+ assert.match(confirmationHTML(alternate),/GABORAE/);
+ assert.match(confirmationGmail(alternate,data.email),/su=%5B/);
+ assert.equal(alternate.subject,'[가보래] 예약 확정 안내');
+ assert.equal(alternate.location,'');
  const url=new URL(confirmationGmail(c,data.email));
  assert.equal(url.origin,'https://mail.google.com');
  assert.equal(url.searchParams.get('to'),data.email);
