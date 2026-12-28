@@ -17,7 +17,10 @@ export async function mountFiscalBoard(options){
   const form=el('form',undefined,'fiscal-board-filters');form.setAttribute('aria-label',t.search);
   function field(key,label,type='text',choices){const l=el('label'),caption=el('span',label),i=el(choices?'select':'input');if(choices)for(const [v,name]of choices){const o=el('option',name);o.value=v;i.append(o)}else i.type=type;i.name=key;i.value=filters[key];if(key==='q'){i.maxLength=120;i.placeholder=t.search}i.oninput=()=>{filters[key]=i.value};l.append(caption,i);form.append(l);return i;}
   field('q',t.search,'search');field('from',t.from,'date');field('to',t.to,'date');field('type',t.type,'text',[['',t.all],...['receipt','invoice','credit'].map(k=>[k,t[k]])]);field('status',t.state,'text',[['',t.all],...['issued','invoiced','partially_refunded','refunded','voided'].map(k=>[k,t[k]])]);
-  const apply=el('button',t.apply);apply.type='submit';form.append(apply,button(t.clear,()=>{filters={q:'',from:'',to:'',type:'',status:'',page:1};load()}));form.onsubmit=e=>{e.preventDefault();filters.page=1;load()};root.append(form);
+  const apply=el('button',t.apply),filterActions=el('div',undefined,'fiscal-board-filter-actions');
+  apply.type='submit';
+  filterActions.append(apply,button(t.clear,()=>{filters={q:'',from:'',to:'',type:'',status:'',page:1};load()}));
+  form.append(filterActions);form.onsubmit=e=>{e.preventDefault();filters.page=1;load()};root.append(form);
   const tools=el('div',undefined,'fiscal-board-tools');tools.append(el('p',data.total+' '+t.count));const csv=button(t.csv,()=>downloadCSV('Myeongga_documents_page_'+data.page+'.csv',[t.number,t.type,t.buyer,t.date,t.supply,t.vat,t.total,t.state],data.rows.map(r=>[r.number,t[r.type],r.buyerName,r.day,(r.supplyMinor||0)/100,(r.vatMinor||0)/100,(r.totalMinor||0)/100,t[r.status]])));csv.disabled=!data.rows.length;tools.append(csv);root.append(tools);
   if(!data.rows.length){root.append(el('p',t.empty,'fiscal-board-empty'));return}
   const wrap=el('div',undefined,'fiscal-board-table-wrap'),table=el('table'),head=el('thead'),tr=el('tr'),labels=[t.number,t.type,t.buyer,t.date,t.supply,t.vat,t.total,t.state,t.view];for(const l of labels){const th=el('th',l);th.scope='col';tr.append(th)}head.append(tr);table.append(head);const body=el('tbody');
