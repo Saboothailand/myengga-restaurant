@@ -18,7 +18,7 @@ export async function invoicePrintForm(req){
 export function invoicePrintPage(req,html,language,format){
  const ui=Object.hasOwn(labels,language)?language:'ko';
  const [print,back]=labels[ui];
- const path=new URL(req.url).pathname.startsWith('/api/admin/')?'/admin?section=documents':'/cashier#documents';
+ const path=new URL(req.url).pathname.startsWith('/api/admin/')?'/admin?section=tax-invoices':'/cashier#documents';
  const controls='<nav data-invoice-print-controls data-format="'+format+'" lang="'+ui+'"><button type="button" disabled>'+print+'</button> <a href="'+path+'">'+back+'</a></nav>';
  const viewport=format==='80'?'<meta name="viewport" content="width=device-width, initial-scale=1">':'';
  const style=`${viewport}<style>

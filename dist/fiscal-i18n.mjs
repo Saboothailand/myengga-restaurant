@@ -62,6 +62,9 @@ rows.logoUploadInvalid=['JPG·PNG·WebP 이미지(8MB 이하)를 선택해 주�
 rows.logoUploadReady=['로고를 선택했습니다. 저장 버튼을 눌러 회사 설정에 반영하세요.','Logo selected. Save to apply it to company settings.','เลือกโลโก้แล้ว กดบันทึกเพื่อนำไปใช้','လိုဂိုရွေးပြီး။ ဆက်တင်တွင်အသုံးပြုရန် သိမ်းပါ။'];
 
 rows.manualInvoiceTitle=["인보이스 작성", "Write an invoice", "เขียนใบกำกับภาษี", "အခွန်ပြေစာ ရေးရန်"];
+rows.invoiceFromReceipt=['영수증으로 부가세 인보이스 작성','Prepare a tax invoice from a receipt','จัดทำใบกำกับภาษีจากใบเสร็จรับเงิน','ပြေစာမှ အခွန်ပြေစာရေးရန်'];
+rows.invoiceBackToReceipt=['영수증으로 돌아가기','Back to receipt','กลับไปที่ใบเสร็จรับเงิน','ပြေစာသို့ ပြန်သွားရန်'];
+rows.invoiceReceiptUnavailable=['이 영수증은 부가세 인보이스를 발행할 수 없습니다.','A tax invoice cannot be issued for this receipt.','ไม่สามารถออกใบกำกับภาษีสำหรับใบเสร็จนี้','ဤပြေစာအတွက် အခွန်ပြေစာ ထုတ်မရပါ။'];
 rows.manualInvoiceHint=['명가 메뉴를 검색해 품목을 추가하거나 음식비를 직접 입력하세요.','Search the Myeong Ga menu or enter a food charge.','ค้นหาเมนูเมียงกา หรือกรอกค่าอาหารเอง','မြောင်ဂါ မီနူးကို ရှာပါ သို့မဟုတ် အစားအသောက်ဖိုးကို ဖြည့်ပါ။'];
 rows.invoicePrintLanguage=['영수증 언어','Invoice language','ภาษาใบกำกับภาษี','အခွန်ပြေစာ ဘာသာစကား'];
 rows.invoiceMenuSearch=['명가 메뉴 검색','Search the Myeong Ga menu','ค้นหาเมนูเมียงกา','မြောင်ဂါ မီနူးရှာရန်'];

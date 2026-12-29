@@ -1,6 +1,6 @@
 import {translated} from './settings-copy.mjs';
 import {el,field,select,value,btn,money} from './pos-admin.mjs';
-import {ft,fiscalLanguage} from './fiscal-i18n.mjs?v=20261228-invoice-menu';
+import {ft,fiscalLanguage,fiscalErrorMessage} from './fiscal-i18n.mjs?v=20261229-document-categories';
 import {showFiscal,fiscalCall} from './fiscal-ui.mjs?v=20261228-invoice-download';
 import {fiscalHTML} from './fiscal-render.mjs?v=20261228-invoice-page-fill';
 import {manualInvoiceData,enteredUnitPrice} from './manual-invoice-math.mjs';
@@ -231,4 +231,61 @@ export async function mountManualInvoice(host,c,onIssued){
   observer.observe(panel.closest('main')||document.body,{childList:true,subtree:true});
  }
  newInvoice();
+}
+
+export async function mountReceiptInvoice(host,c,source,onIssued){
+ const endpoint='/api/admin/pos/fiscal';
+ const settings=await c.api(endpoint+'?action=invoice-entry');
+ if(!host.isConnected)return;
+ const panel=el('section',undefined,'invoice-editor'),toolbar=el('nav',undefined,'invoice-black-menu');
+ const back=text('a','invoiceBackToReceipt');
+ back.href='/admin?'+new URLSearchParams({section:'receipts',document:source.id});
+ toolbar.append(text('strong','invoiceFromReceipt'),el('span',source.number),back);
+ panel.append(toolbar);
+ host.append(panel);
+
+ const fields=el('fieldset',undefined,'invoice-entry-fields'),controls=el('div',undefined,'invoice-entry-grid');
+ const buyerName=input('buyerName'),address=input('address'),taxId=input('taxId'),branch=input('branch','00000'),po=input('poNumber');
+ for(const [control,maxLength] of [[buyerName,200],[address,1000],[taxId,13],[branch,5],[po,80]])control.input.maxLength=maxLength;
+ for(const control of [buyerName,address,taxId,branch])control.input.required=true;
+ taxId.input.pattern='[0-9]{13}';branch.input.pattern='[0-9]{5}';
+ taxId.input.inputMode=branch.input.inputMode='numeric';
+ const terminals=settings.terminals.map(t=>[t.id,t.name+' · '+t.number]);
+ const initialTerminal=terminals.find(([id])=>id===source.terminal?.id)?.[0]||(terminals.length===1?terminals[0][0]:'');
+ const terminal=label(select(ft('terminalName'),[['',ft('chooseInvoiceTerminal')],...terminals],initialTerminal),'terminalName');
+ terminal.input.required=true;
+ const language=label(select(ft('invoicePrintLanguage'),[['th-en','ไทย + English'],['th','ไทย'],['en','English']],'th-en'),'invoicePrintLanguage');
+ language.input.setAttribute('data-admin-language-options','');
+ controls.append(buyerName.node,address.node,taxId.node,branch.node,po.node,terminal.node,language.node);
+ fields.append(controls);
+ if(!settings.enabled||!source.seller?.vatRegistered||source.voided||source.refundedMinor){
+  panel.append(text('p','invoiceReceiptUnavailable'));fields.disabled=true;
+ }
+ const preview=el('section',undefined,'invoice-live-preview'),feedback=el('p');
+ feedback.setAttribute('role','alert');
+ panel.append(fields,feedback,preview);
+ const payload=()=>({terminalId:value(terminal),printLanguage:value(language),poNumber:value(po),receiptId:source.id,
+  buyer:{name:value(buyerName),address:value(address),taxId:value(taxId),branch:value(branch)}});
+ const draft={...source,id:null,type:'invoice',number:'DRAFT',parentNumber:source.number,seller:settings.company,
+  draft:true,at:new Date().toISOString()};
+ const render=()=>{
+  const data=payload();
+  return fiscalHTML({...draft,buyer:data.buyer,poNumber:data.poNumber,printLanguage:data.printLanguage,
+   terminal:settings.terminals.find(t=>t.id===data.terminalId)},{format:'a4'});
+ };
+ let previous,requestId;
+ const onFinalize=fields.disabled?null:async()=>{
+  const data=payload(),signature=JSON.stringify(data);
+  if(previous!==signature){previous=signature;requestId=crypto.randomUUID()}
+  feedback.textContent='';fields.disabled=true;
+  try{return await c.post(endpoint,{...data,requestId,action:'invoice',format:'a4'})}
+  catch(error){
+   fields.disabled=false;
+   feedback.textContent=fiscalErrorMessage(error.code||error.message,error);
+   throw Error(feedback.textContent);
+  }
+ };
+ const controller=showFiscal({document:draft,html:render(),onFinalize,
+  canIssue:()=>[...fields.querySelectorAll('input,select')].every(input=>input.reportValidity())},c,onIssued,preview);
+ fields.oninput=fields.onchange=()=>controller.updateDraft(render());
 }

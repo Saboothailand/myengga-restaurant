@@ -2,7 +2,7 @@ export const sidebarGroups=[
  {id:'orders',ko:'주문·예약',th:'ออเดอร์และการจอง',en:'Orders & Bookings',items:['today','orders','kitchen','bookings','customers','business-cards']},
  {id:'operations',ko:'매장 운영',th:'งานหน้าร้าน',en:'Restaurant Operations',items:['tables','service','checklists','translate','textprint']},
  {id:'stock',ko:'메뉴·재고',th:'เมนูและสต็อก',en:'Menu & Stock',items:['menu','promotions','recipes','inventory','liquor']},
- {id:'accounting',ko:'매출·회계',th:'ยอดขายและบัญชี',en:'Sales & Accounting',items:['sales','profit','control','documents']},
+ {id:'accounting',ko:'매출·회계',th:'ยอดขายและบัญชี',en:'Sales & Accounting',items:['sales','profit','control','receipts','tax-invoices']},
  {id:'staff',ko:'직원 관리',th:'พนักงาน',en:'Staff',items:['employees','workforce','attendance','payroll']},
  {id:'website',ko:'홈페이지 관리',th:'จัดการเว็บไซต์',en:'Website',items:['pages','hero','bannergallery','magazine','stats']},
  {id:'help',ko:'설정·도움말',th:'ตั้งค่าและช่วยเหลือ',en:'Settings & Help',items:['settings','backups','manuals']}

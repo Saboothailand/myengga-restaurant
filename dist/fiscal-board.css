@@ -65,3 +65,8 @@
  .fiscal-board-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
  .fiscal-board-filters>label:first-child{grid-column:1/-1}
 }
+
+.fiscal-document-board[data-fiscal-board="receipts"] .fiscal-board-summary,
+.fiscal-document-board[data-fiscal-board="tax-invoices"] .fiscal-board-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fiscal-board-row-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.fiscal-board-row-actions>a{overflow-wrap:anywhere}
