@@ -44,3 +44,10 @@ Subsequent owner instructions extend this release:
 - New and relevant regression tests: 26 pass, including source idempotency/reconciliation, category/name consistency, historical running balances and three-sheet workbook safety. Earlier full-suite baseline failures remain documented above.
 
 Final owner adjustment: Query filters and sort/apply controls are separate. Stock overview opens first again, with current stock and stock-registration counts above the report toolbar. Sales dashboard/TOP 10 remains a top-level report tab. Unknown opening stock remains explicitly unregistered; source sales volumes are not presented as current inventory.
+
+## Bar and pie report follow-up, 2026-12-29
+
+- Sales statistics offer bar, pie and both views. Category/period/product filters feed the same quantities and percentages. Top ten plus an explicit remainder preserve the full denominator. Product analysis also exposes outgoing and weekday composition in both formats.
+- Screen and print share an accessible SVG/HTML renderer with escaped labels and empty/single-value handling. Mobile stacks the charts and retains large controls. Excel retains three sheets and now embeds native bar and pie charts, including the remainder.
+- Verified actual browser mode switching, beer filtering and 390px layout without document overflow. Downloaded workbook independently parsed with openpyxl: three sheets, BarChart and PieChart, both cached totals equal the selected source sales total. No operational records changed in verification.
+- Relevant regression tests: 29/29 pass; deployment dry run and diff whitespace checks pass. No DB or environment-variable changes.

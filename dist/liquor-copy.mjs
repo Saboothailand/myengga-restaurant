@@ -1,4 +1,5 @@
 const words={
+barChart:['막대 그래프','Bar chart','กราฟแท่ง'],pieChart:['원형 그래프','Pie chart','กราฟวงกลม'],bothCharts:['두 그래프 함께 보기','Show both charts','ดูทั้งสองกราฟ'],salesStatistics:['주류 판매 통계 보고서','Liquor sales statistics','รายงานสถิติยอดขายเครื่องดื่ม'],chartOther:['그 외 주류','Other drinks','เครื่องดื่มอื่น'],chartGrouping:['상위 10개와 나머지 합계 · 전체 판매량 기준','Top 10 plus the remaining total · share of all sales','10 อันดับแรกและยอดอื่น ๆ · สัดส่วนจากยอดขายทั้งหมด'],
 applySort:['정렬 적용','Apply sort','ใช้การเรียง'],registered:['재고 등록 품목','Stock recorded','รายการที่ตั้งสต็อกแล้ว'],partialStock:['등록된 품목의 재고만 합산','Only recorded stock is included','รวมเฉพาะสต็อกที่บันทึกแล้ว'],
 admin:['관리자','Administrator','ผู้ดูแล'],adminImport:['관리자 · 원본 자료 등록','Administrator · source import','ผู้ดูแล · นำเข้าข้อมูลต้นฉบับ'],
 countUnit:['개','units','หน่วย'],
