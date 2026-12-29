@@ -12,6 +12,7 @@ import {workforceAPI} from './workforce.mjs';
 import {checklistAPI} from './checklists.mjs';
 import {translateAPI} from './translate.mjs';
 import {customersAPI,rememberCustomer,expireCustomers,customerContext} from './customers.mjs';
+import {businessCardsAPI} from './business-cards.mjs';
 import {seatingAPI,overlapping} from './seating.mjs';
 import {stockAPI} from './stock-api.mjs';
 import {liquorAPI} from './liquor.mjs';
@@ -109,7 +110,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  if(p==='/api/integrations/reservation-drive')return reservationDriveArchive(req,env);
  if(p.startsWith('/api/admin/')){const a=await admin(req,env);if(req.method!=='GET')sameOrigin(req);
   if(p==='/api/admin/today'){need(req.method==='GET',405);return json(await todayReport(env))}
-  for(const handler of [workforceAPI,checklistAPI,customersAPI,seatingAPI,translateAPI]){const result=await handler(req,env,a);if(result)return result;}
+  for(const handler of [workforceAPI,checklistAPI,customersAPI,businessCardsAPI,seatingAPI,translateAPI]){const result=await handler(req,env,a);if(result)return result;}
   const liquor=await liquorAPI(req,env,a);if(liquor)return liquor;const stock=await stockAPI(req,env,a);if(stock)return stock;const profit=await profitAPI(req,env,a);if(profit)return profit;
   if(p==='/api/admin/promotions/preview'){need(req.method==='GET',405);const menu=(await db.document(env,'menu')).body;return new Response(buildPromotionPreview(menu),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"frame-ancestors 'self'"}})}
   if(p==='/api/admin/photo-provenance'){need(req.method==='GET',405);return json(photoProvenance)}
@@ -139,7 +140,7 @@ async function route(req,env,ctx){const u=new URL(req.url),p=u.pathname;
   }
   if(p==='/api/admin/reservation'){
    need(req.method==='POST',405);
-   const d=await body(req,2048),row=await db.getBooking(env,d.id);need(row,404);
+   const d=await body(req,8192),row=await db.getBooking(env,d.id);need(row,404);
    const b=JSON.parse(row.body);
    if(d.action==='schedule'){
     need(row.status!=='cancelled',409,'취소된 예약입니다.');

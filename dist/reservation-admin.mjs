@@ -78,9 +78,9 @@ function viewIcon(key){
 }
 function iconButton(text,key,action){const b=btn(text,action);b.prepend(viewIcon(key));return b}
 function choice(label,options,value,change){const l=el('label','booking-choice'),name=el('span','booking-sr-only',label),s=el('select');s.setAttribute('aria-label',label);for(const [v,text]of options){const o=el('option',null,text);o.value=v;s.append(o)}s.value=value;s.onchange=()=>change(s.value);l.append(name,s);return l}
-function addReservation({api,status,initialDay,onSaved,existing}){
- const onlyNotes=!!existing?.body.visitStatus;
- const dialog=el('dialog','pos-dialog'),form=el('form'),title=el('h2',null,existing?(onlyNotes?'특이사항 수정':'예약 정보 수정'):'예약 추가'),error=el('p');
+function addReservation({api,status,initialDay,onSaved,existing,notesOnly=false}){
+ const onlyNotes=notesOnly||!!existing?.body.visitStatus;
+ const dialog=el('dialog','pos-dialog'),form=el('form'),title=el('h2',null,existing?(onlyNotes?'예약 메모':'예약 정보 수정'):'예약 추가'),error=el('p');
  error.setAttribute('role','alert');
  title.id='add-reservation-title';dialog.setAttribute('aria-labelledby',title.id);
  dialog.append(title,form);
@@ -119,8 +119,8 @@ function addReservation({api,status,initialDay,onSaved,existing}){
  field('notes','요청 사항','textarea',{maxLength:1000,rows:2});
  select('status','예약 상태',{pending:labels.pending,confirmed:labels.confirmed},'pending');
  }
- field('specialNotes','특이사항 (관리자용)','textarea',{maxLength:1000,rows:3,value:existing?.body.specialNotes||''});
- const actions=el('div','actions'),save=el('button','primary','예약 저장'),close=btn('닫기',()=>dialog.close());
+ field('specialNotes','예약 메모 (관리자용)','textarea',{maxLength:1000,rows:3,value:existing?.body.specialNotes||''});
+ const actions=el('div','actions'),save=el('button','primary',onlyNotes?'메모 저장':'예약 저장'),close=btn('닫기',()=>dialog.close());
  save.type='submit';actions.append(save,close);form.append(error,actions);
  let requestId=crypto.randomUUID();
  form.addEventListener('input',()=>{if(!save.disabled)requestId=crypto.randomUUID()});
@@ -130,11 +130,11 @@ function addReservation({api,status,initialDay,onSaved,existing}){
   save.disabled=true;close.disabled=true;error.textContent='';
   form.querySelectorAll('input,select,textarea').forEach(input=>input.disabled=true);
   try{
-   if(!await window.MGAdmin.confirm(existing?'예약 변경 내용을 저장할까요?':'예약을 등록할까요?'))return;
+   if(!await window.MGAdmin.confirm(onlyNotes?'예약 메모를 저장할까요?':existing?'예약 변경 내용을 저장할까요?':'예약을 등록할까요?'))return;
    if(existing){
     await api('/api/admin/reservation',{method:'POST',body:JSON.stringify({id:existing.id,action:'schedule',updated_at:existing.updated_at,specialNotes:payload.specialNotes,...(onlyNotes?{}:{date:payload.date,time:payload.time,durationMinutes:Number(payload.durationMinutes)})})});
    }else await api('/api/admin/reservations',{method:'POST',body:JSON.stringify(payload)});
-   dialog.close();status.textContent=existing?'예약 변경 내용을 저장했습니다.':'예약을 등록했습니다.';
+   dialog.close();status.textContent=onlyNotes?'예약 메모를 저장했습니다.':existing?'예약 변경 내용을 저장했습니다.':'예약을 등록했습니다.';
    onSaved(payload.date||existing.body.date);
   }catch(e){error.textContent=e.message}
   finally{save.disabled=false;close.disabled=false;form.querySelectorAll('input,select,textarea').forEach(input=>input.disabled=false)}
@@ -253,16 +253,20 @@ export async function mountReservationCalendar({host,api,status,isCurrent}){
   for(const [i,value]of [b.date+' '+b.time,b.name,b.guests+'명',(spaces[b.space]||b.space)+(b.assignment?' · '+b.assignment.labels.join(', '):''),labels[r.status]].entries()){const td=el('td',i===4?r.status:null,value);td.dataset.label=columns[i];if(i===1){const name=el('span',null,b.name);name.dataset.adminData='';td.replaceChildren(name,el('br'),el('small','muted booking-restaurant',bookingRestaurantName(b.restaurant)))}row.append(td)}
   const detailRow=el('tr','booking-detail-row');detailRow.hidden=!expanded.has(r.id);detailRow.dataset.reservationDetail=r.id;const cell=el('td');cell.colSpan=6;
   cell.append(el('h3',null,b.date+' '+b.time+' · '+b.name),el('p',null,bookingRestaurantName(b.restaurant)+' · 인원 '+b.guests+'명 · '+(spaces[b.space]||b.space)),el('p',null,'연락처 '+b.phone),el('p',null,'이메일 '+b.email),el('p','booking-notes','요청 사항: '+(b.notes||'없음')),el('small',null,'예약번호 '+r.id));
-  if(b.specialNotes){const special=el('p','booking-notes');const content=el('span',null,b.specialNotes);content.dataset.adminData='';special.append(el('strong',null,'특이사항 (관리자용)'),document.createTextNode(' '),content);cell.prepend(special);}
+  if(b.specialNotes){const special=el('p','booking-notes');const content=el('span',null,b.specialNotes);content.dataset.adminData='';special.append(el('strong',null,'예약 메모 (관리자용)'),document.createTextNode(' '),content);cell.prepend(special);}
   const actions=el('div','actions');
   if(r.status==='confirmed'&&b.visitStatus!=='no_show')cell.append(confirmationPanel(b,r.id));
   for(const [action,label]of [['confirm','예약 확정'],['cancel','예약 취소']]){
    if(r.status==='cancelled'||action==='confirm'&&(r.status==='confirmed'||b.visitStatus==='no_show'))continue;
    const control=btn(label,async()=>{control.disabled=true;try{await api('/api/admin/reservation',{method:'POST',body:JSON.stringify({id:r.id,action})});status.textContent=action==='confirm'?'예약을 확정했습니다.':'처리했습니다.';detailDay=b.date;selectedDay=b.date;filter=action==='confirm'?'confirmed':'cancelled';expanded.add(r.id);reload()}catch(e){status.textContent=e.message;control.disabled=false}},action==='cancel'?'danger':'');actions.append(control)
   }
-  if(r.status!=='cancelled')actions.append(btn(b.visitStatus?'특이사항 수정':'예약 정보 수정',()=>addReservation({api,status,initialDay:b.date,existing:r,onSaved:date=>{
-   selectedDay=date;detailDay=date;view='list';expanded.add(r.id);reload();
-  }})));
+  if(r.status!=='cancelled'){
+   const edit=(notesOnly)=>addReservation({api,status,initialDay:b.date,existing:r,notesOnly,onSaved:date=>{
+    selectedDay=date;detailDay=date;view='list';expanded.add(r.id);reload();
+   }});
+   if(!b.visitStatus)actions.append(btn('예약 정보 수정',()=>edit(false)));
+   actions.append(btn(b.specialNotes?'메모 수정':'메모 추가',()=>edit(true)));
+  }
   reservationExtras({cell,actions,row:r,api,reload});cell.append(actions);detailRow.append(cell);const toggle=btn(detailRow.hidden?'상세보기':'닫기',()=>{if(expanded.has(r.id))expanded.delete(r.id);else expanded.add(r.id);draw()},'booking-detail-toggle');toggle.setAttribute('aria-expanded',String(!detailRow.hidden));const actionCell=el('td');actionCell.dataset.label='상세';actionCell.append(toggle);row.append(actionCell);body.append(row,detailRow);
  }table.append(body);wrap.append(table);host.append(wrap);
  }draw();

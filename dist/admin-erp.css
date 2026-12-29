@@ -118,3 +118,24 @@ body.admin-erp :is(button,a[href],summary,[role=button]):not(.invoice-paper *):f
 }
 body.admin-erp :is(button,[role=button])[aria-disabled=true]{cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){body.admin-erp :is(button,a[href],summary,[role=button]){transition:none}}
+
+.business-cards{display:grid;gap:16px}
+.business-card-form,.business-card-archive{min-width:0}
+.business-card-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.business-cards label{display:grid;gap:6px;min-width:0;margin:0}
+.business-cards .business-card-form>label{margin-block:12px}
+body.admin-erp .business-cards :is(input,textarea){width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+body main .business-cards label:has(>input[type=date]){width:100%;max-width:none}
+.business-card-list-heading{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.business-card-list{list-style:none;padding:0;margin:12px 0 0}
+.business-card-row{display:grid;grid-template-columns:96px minmax(0,2fr) minmax(0,1.6fr) auto auto;align-items:center;gap:14px;padding-block:12px;border-top:1px solid var(--erp-line,#dfe5ec);overflow-wrap:anywhere}
+.business-card-thumbnail img{display:block;width:100%;height:64px;object-fit:contain;border:1px solid var(--erp-line,#dfe5ec);border-radius:6px}
+.business-card-note{white-space:pre-wrap}
+@media(max-width:640px){
+ .business-card-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .business-card-row{grid-template-columns:64px minmax(0,1fr) auto;gap:8px 10px}
+ .business-card-thumbnail{grid-row:1/3}
+ .business-card-contact{grid-column:2}
+ .business-card-row time{grid-column:3;grid-row:2}
+ .business-card-row button{grid-column:3;grid-row:1;justify-self:end}
+}
