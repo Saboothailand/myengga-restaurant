@@ -21,3 +21,11 @@
 - Published admin cards and published-post editing screens use the same dialog, with a separate public detail link. The dialog fetches the saved public post; archived/draft content remains inaccessible through the public API.
 - The dialog contains photo previews, editable caption, four platform links, caption/link copy, photo downloads and prepared native file sharing. It aborts pending loads on close, handles load/download errors, and preserves focus through native dialog behavior. No automatic external posting or new authentication is introduced.
 - Local browser verification covered public list/detail and admin list/detail entry points, actual copy and photo download, 390px dialog bounds and 48px targets. Existing six gallery/social tests and deployment dry run pass; SSR assertions now check a share button per public card and detail entry point. No database changes.
+
+## Public visitor flow, navigation and search
+- Added the public promotional gallery to the main navigation in Korean, Thai and English, including the mobile menu. Compact desktop navigation switches to the existing menu control where needed.
+- Public list/detail sharing needs no site login; admin publishing remains authenticated. Removed the public admin-writing link.
+- Added title/caption search before 20-item pagination, preserved query in pagination/language changes, literal parameterized matching and 100-character validation. Search-result URLs are noindex; published details are included in the sitemap.
+- Fixed the actual admin.js cache version in admin.html so current gallery buttons load instead of cached older labels.
+- Verification: 7 gallery tests passed (including unauthenticated visibility, company isolation, search, pagination, sitemap, five-photo limit and revision preservation). Deployment dry run passed. Local browser: Korean search for 갈비 returned 2 posts; list sharing opened the four-platform dialog; main navigation contained the gallery; 390px search had no horizontal overflow; Thai 1440px navigation fit. No external social post was sent.
+- No DB migration, production record change, environment variable or account permission change.

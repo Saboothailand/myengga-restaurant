@@ -14,11 +14,15 @@ export async function addGalleryLibrary(env,actor){
  return {added,skipped};
 }
 export function galleryPageNumber(value){const n=Number(value||1);need(Number.isSafeInteger(n)&&n>=1&&n<=100000,400,'페이지 번호를 확인해 주세요.');return n;}
-export async function galleryList(env,page=1,includePrivate=false){
- const scope="company_id=? AND site_id=? AND kind=? AND deleted_at IS NULL"+(includePrivate?'':" AND json_extract(body,'$.status')='published'"),params=[dal.company(env),dal.site,kind];
+export function gallerySearch(value=''){need(typeof value==='string'&&value.length<=100,400,'검색어는 100자 이하로 입력해 주세요.');return value.trim();}
+export async function galleryPublishedIDs(env){return ((await env.DB.prepare("SELECT id FROM pos_records WHERE company_id=? AND site_id=? AND kind=? AND deleted_at IS NULL AND json_extract(body,'$.status')='published'").bind(dal.company(env),dal.site,kind).all()).results||[]).map(r=>r.id);}
+export async function galleryList(env,page=1,includePrivate=false,query=''){
+ query=gallerySearch(query);
+ let scope="company_id=? AND site_id=? AND kind=? AND deleted_at IS NULL"+(includePrivate?'':" AND json_extract(body,'$.status')='published'"),params=[dal.company(env),dal.site,kind];
+ if(query){scope+=" AND (instr(lower(coalesce(json_extract(body,'$.title'),'')),lower(?))>0 OR instr(lower(coalesce(json_extract(body,'$.text'),'')),lower(?))>0)";params.push(query,query);}
  const count=await env.DB.prepare('SELECT COUNT(*) AS total FROM pos_records WHERE '+scope).bind(...params).first();
  const rows=(await env.DB.prepare('SELECT id,body,revision,created_at,updated_at FROM pos_records WHERE '+scope+' ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?').bind(...params,pageSize,(page-1)*pageSize).all()).results||[];
- return {items:rows.map(r=>({...r,body:JSON.parse(r.body)})),page,pageSize,total:count.total,pageCount:Math.max(1,Math.ceil(count.total/pageSize))};
+ return {items:rows.map(r=>({...r,body:JSON.parse(r.body)})),page,pageSize,query,total:count.total,pageCount:Math.max(1,Math.ceil(count.total/pageSize))};
 }
 export async function galleryPost(env,id,includePrivate=false){need(idPattern.test(id),404,'게시물을 찾을 수 없습니다.');const row=await dal.get(env,id,kind);need(row&&(includePrivate||row.body.status==='published'),404,'게시물을 찾을 수 없습니다.');return row;}
 async function validatePost(env,value){
@@ -32,7 +36,7 @@ async function validatePost(env,value){
 export async function bannerGalleryAPI(req,env){
  const u=new URL(req.url),match=u.pathname.match(/^\/api\/(admin\/)?banner-gallery(?:\/([^/]+))?$/);if(!match)return null;
  const isAdmin=!!match[1],id=match[2];let who;if(isAdmin){who=await admin(req,env);if(req.method!=='GET')sameOrigin(req);}else need(req.method==='GET',405);
- if(req.method==='GET')return json(id?await galleryPost(env,id,isAdmin):await galleryList(env,galleryPageNumber(u.searchParams.get('page')),isAdmin));
+ if(req.method==='GET')return json(id?await galleryPost(env,id,isAdmin):await galleryList(env,galleryPageNumber(u.searchParams.get('page')),isAdmin,u.searchParams.get('q')||''));
  need(req.method===(id?'PUT':'POST'),405);const input=await body(req,120000);if(!id&&input.action==='add-library')return json(await addGalleryLibrary(env,who.user_id));need(Number.isInteger(input.revision)&&input.revision>=0,400,'버전을 확인해 주세요.');
  const previous=id?await galleryPost(env,id,true):null;need(input.revision===(previous?.revision||0),409,'다른 창에서 수정됐습니다. 새로 불러온 뒤 저장해 주세요.');
  const value=await validatePost(env,input.body);const result=await dal.saveLocal(env,who.user_id,kind,id||crypto.randomUUID(),value,previous,value.status==='archived'?'홍보배너 갤러리 보관':previous?.body.status==='archived'?'홍보배너 갤러리 복원':'홍보배너 갤러리 저장');return json(result,previous?200:201);
