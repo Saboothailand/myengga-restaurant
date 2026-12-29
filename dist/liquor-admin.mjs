@@ -1,5 +1,5 @@
 import {el,field,select,value,btn,modal,table,context,today} from './pos-admin.mjs';
-import {liquorPreviews} from './liquor-preview.mjs';
+import {liquorPreviews} from './liquor-preview.mjs?v=20261229-thumbnails';
 import {lt} from './liquor-copy.mjs';
 import {chartModel,chartsHTML,chartStyles} from './liquor-charts.mjs?v=20261229';
 import {liquorSheets,liquorWorkbook} from './liquor-export.mjs';
@@ -9,7 +9,7 @@ import {previewPrint} from './operations-admin.mjs?v=20261228-erp';
 let removeLanguageListener;
 const qty=n=>n===null?'—':new Intl.NumberFormat(undefined,{maximumFractionDigits:3}).format(n/1000);
 export async function mountLiquor(options){const c=context(options);let lang=localStorage.getItem('myengga-admin-language')||'ko';const t=k=>lt(k,lang);let generation=0,mode='month',when=today().slice(0,7),item='',category='',query='',sort='name',view='overview',ledgerPage=0,chartMode='both',chartUpdaters=[],data,previews;
- if(!document.querySelector('[data-liquor-chart-style]')){const style=el('style',chartStyles);style.dataset.liquorChartStyle='';document.head.append(style)}if(!document.querySelector('[data-liquor-css]')){const l=el('link');l.rel='stylesheet';l.href='/liquor-admin.css?v=20261229-toolbar';l.dataset.liquorCss='';document.head.append(l)}c.box.classList.add('liquor-workspace');
+ if(!document.querySelector('[data-liquor-chart-style]')){const style=el('style',chartStyles);style.dataset.liquorChartStyle='';document.head.append(style)}if(!document.querySelector('[data-liquor-css]')){const l=el('link');l.rel='stylesheet';l.href='/liquor-admin.css?v=20261229-thumbnails';l.dataset.liquorCss='';document.head.append(l)}c.box.classList.add('liquor-workspace');
  const actorLabel=id=>id==='owner-approved-source-import'?t('adminImport'):id==='myengga-site-admin'?t('admin'):id||'—';
  const name=p=>p.name?.[lang]||p.name?.ko||p.body?.name?.[lang]||p.body?.name?.ko||p.id;
  function productName(p){const wrap=el('span',undefined,'liquor-name-wrap');wrap.append(previews.bind(btn(name(p),()=>selectHistory(p.id),'liquor-name-button'),p),previews.photoButton(p));return wrap}
