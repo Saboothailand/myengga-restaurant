@@ -1,4 +1,6 @@
 const words={
+photoPreview:['사진 보기','View photo','ดูรูป'],representativePhoto:['대표 제품 사진 · 실제 취급 브랜드·용량은 확인해 주세요.','Reference packaging; confirm the stocked brand and size.','รูปอ้างอิง โปรดตรวจสอบยี่ห้อและขนาดที่ใช้จริง'],photoMissing:['등록된 제품 사진이 없습니다.','No product photo registered.','ยังไม่มีรูปสินค้า'],
+viewGroup:['조회 화면','Views','หน้ารายงาน'],fileGroup:['파일 저장','Save files','บันทึกไฟล์'],printGroup:['인쇄','Print','พิมพ์'],
 barChart:['막대 그래프','Bar chart','กราฟแท่ง'],pieChart:['원형 그래프','Pie chart','กราฟวงกลม'],bothCharts:['두 그래프 함께 보기','Show both charts','ดูทั้งสองกราฟ'],salesStatistics:['주류 판매 통계 보고서','Liquor sales statistics','รายงานสถิติยอดขายเครื่องดื่ม'],chartOther:['그 외 주류','Other drinks','เครื่องดื่มอื่น'],chartGrouping:['상위 10개와 나머지 합계 · 전체 판매량 기준','Top 10 plus the remaining total · share of all sales','10 อันดับแรกและยอดอื่น ๆ · สัดส่วนจากยอดขายทั้งหมด'],
 applySort:['정렬 적용','Apply sort','ใช้การเรียง'],registered:['재고 등록 품목','Stock recorded','รายการที่ตั้งสต็อกแล้ว'],partialStock:['등록된 품목의 재고만 합산','Only recorded stock is included','รวมเฉพาะสต็อกที่บันทึกแล้ว'],
 admin:['관리자','Administrator','ผู้ดูแล'],adminImport:['관리자 · 원본 자료 등록','Administrator · source import','ผู้ดูแล · นำเข้าข้อมูลต้นฉบับ'],
