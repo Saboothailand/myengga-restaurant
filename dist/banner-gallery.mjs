@@ -1,5 +1,7 @@
+import {openGalleryShare} from './gallery-share-dialog.mjs?v=20261229-sharing';
 import {galleryShareURL} from './banner-gallery-share.mjs';
 const config=window.__MG_GALLERY,t=config.copy,$=id=>document.getElementById(id);
+document.addEventListener('click',e=>{const button=e.target.closest('[data-gallery-share]');if(button)openGalleryShare({id:button.dataset.galleryShare,language:config.language})});
 if(config.id){
  const status=$('gallery-share-status'),caption=$('gallery-caption');let files=null;
  const notice=text=>status.textContent=text;

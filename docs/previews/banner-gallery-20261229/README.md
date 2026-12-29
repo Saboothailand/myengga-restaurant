@@ -14,3 +14,10 @@
 - Each post accepts 1–5 gallery images; unique inline body photos also count toward the five-photo total. The same photo used in body and gallery counts once. File selection, M31 upload and submit checks provide client feedback; the server rechecks sanitized body image sources plus gallery images. Existing posts are never silently trimmed.
 - Existing M31 rich-text editor is retained and visibly labelled, with body instructions and accessible editor group. Browser verified the M31 mount, editable body and 24 toolbar controls (formatting, links, image/table tools). Vendor editor originals are untouched.
 - Six gallery/social tests pass, including five accepted, sixth gallery rejected, sixth inline rejected, duplicate same-image allowed and rich text retained. Deployment dry run passes. No DB migration or operating-data edits.
+
+## Direct list and detail sharing
+
+- Public list cards and detail-page heading now have explicit “공유하기” buttons. Both open the same in-page share dialog instead of navigating to lower-page controls. Existing detail sharing tools remain available.
+- Published admin cards and published-post editing screens use the same dialog, with a separate public detail link. The dialog fetches the saved public post; archived/draft content remains inaccessible through the public API.
+- The dialog contains photo previews, editable caption, four platform links, caption/link copy, photo downloads and prepared native file sharing. It aborts pending loads on close, handles load/download errors, and preserves focus through native dialog behavior. No automatic external posting or new authentication is introduced.
+- Local browser verification covered public list/detail and admin list/detail entry points, actual copy and photo download, 390px dialog bounds and 48px targets. Existing six gallery/social tests and deployment dry run pass; SSR assertions now check a share button per public card and detail entry point. No database changes.
