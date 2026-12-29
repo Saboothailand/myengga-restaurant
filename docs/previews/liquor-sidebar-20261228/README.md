@@ -59,3 +59,10 @@ Final owner adjustment: Query filters and sort/apply controls are separate. Stoc
 - Stock warnings are shown only within inventory/liquor; customer records no longer inherit the stock notice. Checklists remain scoped to their own page.
 - Customer creation/detail/list include optional country and gender plus nonnegative integer mileage. Points are manually managed; no automatic earning, redemption or cash conversion is implied. Point changes require a reason and optimistic revision check, and existing GMP audit versions retain before/after values. Reservation updates preserve these fields. Existing JSON records are extended; no schema migration, credentials or production record edits.
 - Browser verified three labelled rows, actual pointer hover/shadow and product image load, customer add fields, hidden stock warning, 390px photo button and chart preview bindings. Tests: 36 relevant cases pass, including new profile validation/preservation/reason/revision checks. Deployment dry run and diff checks pass. Screenshots and source operational quantities remain outside Git.
+
+## Image-only previews and sales comparison follow-up
+
+- Removed preview bindings from product names and chart labels. Product-name clicks still open history. Only the fixed product thumbnail opens the photo preview (hover, focus or click).
+- Sales quantities in stock/monthly lists and mobile cards show green up/red down/neutral unchanged badges and percentage change; stock cards/list also show daily average. The comparison is the immediately preceding period with the identical calendar-day count, visibly labelled with dates.
+- Coverage requires recorded source rows (including explicit zeros) or an initialized manual ledger. Missing prior/current coverage remains unknown rather than being treated as zero; a zero baseline never creates an infinite percentage. Voided entries are excluded. No records or schema were changed.
+- Browser verified daily increase/decrease/flat against the supplied December source, missing monthly comparison, no popup on name hover and a popup on thumbnail hover. Relevant 14 tests and deployment dry run pass.
