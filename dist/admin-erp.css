@@ -112,9 +112,9 @@ body.admin-erp .pos-dialog form>label:has(textarea){grid-column:1/-1}
 body.admin-erp :is(button,a[href],summary,[role=button]):not(.invoice-paper *){transition:background-color .16s,border-color .16s,box-shadow .16s,filter .16s;cursor:pointer}
 body.admin-erp :is(button,a[href],summary,[role=button]):not(.invoice-paper *):focus-visible{outline:3px solid var(--erp-accent);outline-offset:3px}
 @media(hover:hover) and (pointer:fine){
- body.admin-erp :is(button,a[href],summary,[role=button]):not(:disabled):not([aria-disabled=true]):not(.invoice-paper *):hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--erp-accent) 25%,transparent)!important;filter:brightness(.95)}
- body.admin-erp :is(button,a[href],summary,[role=button]):not(:disabled):not([aria-disabled=true]):not(.primary):not(.active):not([aria-current=page]):not([aria-pressed=true]):not(.button):not(.invoice-paper *):hover{background:var(--erp-selected)!important;border-color:var(--erp-accent)!important;color:var(--erp-text)!important}
- html[data-theme=black] body.admin-erp :is(button,a[href],summary,[role=button]):not(:disabled):not([aria-disabled=true]):not(.invoice-paper *):hover{filter:brightness(1.15)}
+ body.admin-erp :is(button,a[href],summary,[role=button]):not(:disabled):not([aria-disabled=true]):not(.invoice-paper *):not(.liquor-name-button):hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--erp-accent) 25%,transparent)!important;filter:brightness(.95)}
+ body.admin-erp :is(button,a[href],summary,[role=button]):not(:disabled):not([aria-disabled=true]):not(.primary):not(.active):not([aria-current=page]):not([aria-pressed=true]):not(.button):not(.invoice-paper *):not(.liquor-name-button):hover{background:var(--erp-selected)!important;border-color:var(--erp-accent)!important;color:var(--erp-text)!important}
+ html[data-theme=black] body.admin-erp :is(button,a[href],summary,[role=button]):not(:disabled):not([aria-disabled=true]):not(.invoice-paper *):not(.liquor-name-button):hover{filter:brightness(1.15)}
 }
 body.admin-erp :is(button,[role=button])[aria-disabled=true]{cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){body.admin-erp :is(button,a[href],summary,[role=button]){transition:none}}
