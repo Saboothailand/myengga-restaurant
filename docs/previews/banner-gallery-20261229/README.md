@@ -7,3 +7,10 @@
 - Browser checks: all seven images loaded, actual image download, copy success, sharing destination URLs inspected without submitting external posts; 390px document width within viewport and 46px platform targets. Screenshot stored outside Git at /tmp/myeongga-promotional-gallery.jpg.
 - Tests: 5 gallery/social tests pass, covering auth/company isolation, 20/page, sanitation, revisions/archive, idempotent library registration preserving edits, restricted asset allowlist, three languages, share URL encoding and unsafe target rejection. Deployment dry run passed. Native OS sharing and external account publication were not exercised.
 - Existing production public gallery was empty before this request. Production registration dry run: seven new posts, zero overwritten, 21 audited statements. The import script supports explicit --apply after deployment and is safe to re-run.
+
+## Naming, five-image cap and M31 editor follow-up
+
+- Korean public/admin/footer/title labels now consistently read “홍보배너 갤러리”. URLs and existing posts are unchanged.
+- Each post accepts 1–5 gallery images; unique inline body photos also count toward the five-photo total. The same photo used in body and gallery counts once. File selection, M31 upload and submit checks provide client feedback; the server rechecks sanitized body image sources plus gallery images. Existing posts are never silently trimmed.
+- Existing M31 rich-text editor is retained and visibly labelled, with body instructions and accessible editor group. Browser verified the M31 mount, editable body and 24 toolbar controls (formatting, links, image/table tools). Vendor editor originals are untouched.
+- Six gallery/social tests pass, including five accepted, sixth gallery rejected, sixth inline rejected, duplicate same-image allowed and rich text retained. Deployment dry run passes. No DB migration or operating-data edits.

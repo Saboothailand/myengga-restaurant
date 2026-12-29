@@ -1,5 +1,5 @@
 const copy={
- ko:{brand:'명가',identity:'방콕 코리아타운 숯불구이·한식당',suffix:'방콕 한식당',pages:{menu:'메뉴·가격',magazine:'이야기·소식','menu-book':'메뉴북',privacy:'개인정보·쿠키 정책',contact:'위치·예약 안내',terms:'사이트·예약 이용 안내','banner-gallery':'홍보 배너 갤러리'}},
+ ko:{brand:'명가',identity:'방콕 코리아타운 숯불구이·한식당',suffix:'방콕 한식당',pages:{menu:'메뉴·가격',magazine:'이야기·소식','menu-book':'메뉴북',privacy:'개인정보·쿠키 정책',contact:'위치·예약 안내',terms:'사이트·예약 이용 안내','banner-gallery':'홍보배너 갤러리'}},
  en:{brand:'Myeongga',identity:'Korean BBQ Restaurant in Bangkok Koreatown',suffix:'Korean Restaurant in Bangkok',pages:{menu:'Menu & Prices',magazine:'Stories & News','menu-book':'Menu Book',privacy:'Privacy & Cookies',contact:'Location & Reservations',terms:'Website & Reservation Terms','banner-gallery':'Promotional Banner Gallery'}},
  th:{brand:'มยองกา',identity:'ร้านอาหารเกาหลีและปิ้งย่าง โคเรียนทาวน์ กรุงเทพฯ',suffix:'ร้านอาหารเกาหลี กรุงเทพฯ',pages:{menu:'เมนูและราคา',magazine:'เรื่องราวและข่าวสาร','menu-book':'หนังสือเมนู',privacy:'ความเป็นส่วนตัวและคุกกี้',contact:'ที่ตั้งและการจอง',terms:'เงื่อนไขเว็บไซต์และการจอง','banner-gallery':'แกลเลอรีสื่อประชาสัมพันธ์'}}
 };

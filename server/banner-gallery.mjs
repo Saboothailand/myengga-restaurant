@@ -24,10 +24,10 @@ export async function galleryPost(env,id,includePrivate=false){need(idPattern.te
 async function validatePost(env,value){
  need(value&&typeof value.title==='string'&&value.title.trim()&&value.title.length<=200,400,'제목을 입력해 주세요.');
  need(typeof value.html==='string'&&value.html.length<=100000,400,'본문은 100,000자 이하로 입력해 주세요.');need(['draft','published','archived'].includes(value.status),400,'게시 상태를 확인해 주세요.');
- need(Array.isArray(value.images)&&value.images.length>=1&&value.images.length<=20,400,'이미지는 1~20개를 등록해 주세요.');
+ need(Array.isArray(value.images)&&value.images.length>=1&&value.images.length<=5,400,'이미지는 1~5개를 등록해 주세요.');
  const seen=new Set(),images=[];
  for(const img of value.images){const library=img&&galleryLibrary.find(x=>x.image===img.url);need(img&&(galleryImagePath(img.url)||library)&&!seen.has(img.url),400,'업로드한 이미지를 선택해 주세요.');seen.add(img.url);need(typeof img.alt==='string'&&img.alt.length<=300,400,'이미지 설명은 300자 이하로 입력해 주세요.');need(Number.isInteger(img.width)&&img.width>0&&img.width<=50000&&Number.isInteger(img.height)&&img.height>0&&img.height<=50000,400,'이미지 크기를 확인해 주세요.');if(library)need((await env.ASSETS.fetch(new Request('https://assets.local'+img.url))).ok,400,'홍보 이미지를 찾을 수 없습니다.');else need(await env.MEDIA.get(img.url.slice(7)),400,'이미지를 다시 업로드해 주세요.');images.push({url:img.url,alt:img.alt,width:img.width,height:img.height});}
- const html=cleanGalleryHTML(value.html);return {title:value.title.trim(),html,text:galleryPlainText(html),images,status:value.status};
+ const html=cleanGalleryHTML(value.html),allImages=new Set([...images.map(i=>i.url),...[...html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m=>m[1])]);need(allImages.size<=5,400,'본문 이미지를 포함해 게시물당 사진은 최대 5개입니다.');return {title:value.title.trim(),html,text:galleryPlainText(html),images,status:value.status};
 }
 export async function bannerGalleryAPI(req,env){
  const u=new URL(req.url),match=u.pathname.match(/^\/api\/(admin\/)?banner-gallery(?:\/([^/]+))?$/);if(!match)return null;
@@ -35,5 +35,5 @@ export async function bannerGalleryAPI(req,env){
  if(req.method==='GET')return json(id?await galleryPost(env,id,isAdmin):await galleryList(env,galleryPageNumber(u.searchParams.get('page')),isAdmin));
  need(req.method===(id?'PUT':'POST'),405);const input=await body(req,120000);if(!id&&input.action==='add-library')return json(await addGalleryLibrary(env,who.user_id));need(Number.isInteger(input.revision)&&input.revision>=0,400,'버전을 확인해 주세요.');
  const previous=id?await galleryPost(env,id,true):null;need(input.revision===(previous?.revision||0),409,'다른 창에서 수정됐습니다. 새로 불러온 뒤 저장해 주세요.');
- const value=await validatePost(env,input.body);const result=await dal.saveLocal(env,who.user_id,kind,id||crypto.randomUUID(),value,previous,value.status==='archived'?'배너 갤러리 보관':previous?.body.status==='archived'?'배너 갤러리 복원':'배너 갤러리 저장');return json(result,previous?200:201);
+ const value=await validatePost(env,input.body);const result=await dal.saveLocal(env,who.user_id,kind,id||crypto.randomUUID(),value,previous,value.status==='archived'?'홍보배너 갤러리 보관':previous?.body.status==='archived'?'홍보배너 갤러리 복원':'홍보배너 갤러리 저장');return json(result,previous?200:201);
 }
