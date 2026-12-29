@@ -5,6 +5,7 @@ import {reservationDriveScript} from './reservation-drive-script.mjs';
 
 const configId='reservation-drive-connection';
 export const calendarStatusId='reservation-google-calendar-status';
+export const reservationCalendarEnabled=env=>env.RESERVATION_GOOGLE_CALENDAR_ENABLED!=='false';
 
 const receiptKind='reservation_drive_archive';
 const receiptId=id=>'reservation-drive:'+id;
@@ -17,20 +18,21 @@ const isActive=row=>row?.status==='confirmed'&&JSON.parse(row.body).visitStatus!
 export async function reservationDriveSettings(req,env,who){
  const folder=env.RESERVATION_DRIVE_FOLDER_ID;
  const previous=await config(env);
+ const calendarAvailable=reservationCalendarEnabled(env);
  if(req.method==='GET'){
   const last=await env.DB.prepare("SELECT updated_at FROM pos_records WHERE company_id=? AND site_id=? AND kind=? AND deleted_at IS NULL ORDER BY updated_at DESC LIMIT 1")
    .bind(records.company(env),records.site,receiptKind).first();
-  return json({available:driveId(folder),configured:!!previous,folder:driveId(folder)?folder:null,lastSaved:last?.updated_at||null,calendarEnabled:previous?.body.calendar===true,calendar:(await records.get(env,calendarStatusId,'policy'))?.body||null});
+  return json({available:driveId(folder),configured:!!previous,folder:driveId(folder)?folder:null,lastSaved:last?.updated_at||null,calendarAvailable,calendarEnabled:calendarAvailable&&previous?.body.calendar===true,calendar:calendarAvailable?(await records.get(env,calendarStatusId,'policy'))?.body||null:null});
  }
  need(req.method==='POST',405);
  need(driveId(folder),503,'예약관리 Google Drive 폴더가 연결되지 않았습니다.');
  const input=await body(req,1024);
  need(!previous||input.replace===true,409,'이미 예약 PDF 자동 저장이 설정되어 있습니다.');
  const key=token();
- await records.saveLocal(env,who.user_id,'policy',configId,{keyHash:await digest(key),calendar:true},previous,'예약 PDF Drive 연동 키 발급');
+ await records.saveLocal(env,who.user_id,'policy',configId,{keyHash:await digest(key),calendar:calendarAvailable},previous,'예약 PDF Drive 연동 키 발급');
  // Google Apps Script calls the public production origin with a dedicated, revocable key.
  const origin=env.PUBLIC_ORIGIN||new URL(req.url).origin;
- return json({script:reservationDriveScript({origin,folder,key})});
+ return json({script:reservationDriveScript({origin,folder,key,calendar:calendarAvailable})});
 }
 
 export async function authorizeReservationIntegration(req,env,mode){

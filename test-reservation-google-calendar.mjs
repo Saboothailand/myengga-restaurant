@@ -40,6 +40,12 @@ test('the calendar feed follows admin add, time change, confirmation, no-show an
  assert.equal(Date.parse(changed.end)-Date.parse(changed.start),90*60000);
  assert.equal(changed.title,'[확정] 19:15 김민수 4명 · 독립룸');
  assert.equal(changed.color,'GREEN');
+ const disabledEnv={...f.env,RESERVATION_GOOGLE_CALENDAR_ENABLED:'false'};
+ const disabledFeed=await (await call(calendar,{bearer:key,env:disabledEnv})).json();
+ assert.equal(disabledFeed.disabled,true);
+ assert.deepEqual(disabledFeed.events,[]);
+ const drive=await (await call('/api/integrations/reservation-drive',{bearer:key,env:disabledEnv})).json();
+ assert.deepEqual(drive.items.map(item=>item.id),[id]);
  assert.equal((await call(admin,{body:{id,action:'no_show'}})).status,200);
  assert.equal((await feed())[0].color,'RED');
  assert.equal((await call(admin,{body:{id,action:'cancel'}})).status,200);
@@ -49,6 +55,13 @@ test('the calendar feed follows admin add, time change, confirmation, no-show an
  const status=(await (await call(settings)).json()).calendar;
  assert.ok(status.lastSynced);
  assert.equal(status.lastError,'write');
+ assert.deepEqual(await (await call(calendar,{bearer:key,body:{},env:disabledEnv})).json(),{ok:true,disabled:true});
+ assert.deepEqual((await (await call(settings)).json()).calendar,status);
+ const disabledSettings=await (await call(settings,{env:disabledEnv})).json();
+ assert.equal(disabledSettings.calendarAvailable,false);
+ assert.equal(disabledSettings.calendarEnabled,false);
+ const {script}=await (await call(settings,{body:{replace:true},env:disabledEnv})).json();
+ assert.doesNotMatch(script,/CalendarApp|reservation-calendar/);
 });
 
 test('Apps Script creates a separate calendar, updates a booking in place, removes cancelled events, and isolates PDF sync',()=>{

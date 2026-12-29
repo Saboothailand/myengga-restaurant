@@ -2,7 +2,7 @@ import {bookingRestaurantName,defaultBookingRestaurant} from '../dist/reservatio
 import * as bookings from './dal.mjs';
 import * as records from './pos-dal.mjs';
 import {body,json,need} from './security.mjs';
-import {authorizeReservationIntegration,calendarStatusId} from './reservation-drive.mjs';
+import {authorizeReservationIntegration,calendarStatusId,reservationCalendarEnabled} from './reservation-drive.mjs';
 import {bangkokToday,bookingTimezone,reservationDateRange} from '../dist/reservation-calendar.mjs';
 
 const states={pending:['대기','YELLOW'],confirmed:['확정','GREEN'],no_show:['노쇼','RED']};
@@ -35,6 +35,7 @@ export async function reservationGoogleCalendar(req,env){
  if(req.method==='POST'){
   const {error=null}=await body(req,256);
   need([null,'source','calendar','write'].includes(error),400);
+  if(!reservationCalendarEnabled(env))return json({ok:true,disabled:true});
   const now=new Date().toISOString();
   await env.DB.prepare(`
    INSERT INTO pos_records(company_id,site_id,id,kind,body,created_at,updated_at)
@@ -51,6 +52,9 @@ export async function reservationGoogleCalendar(req,env){
  const today=bangkokToday(),from=params.get('from')||today,after=params.get('after')||'';
  try{reservationDateRange(from,'day')}catch{need(false,400,'캘린더 날짜를 확인해 주세요.')}
  need(from<=today&&/^[0-9a-f-]{0,60}$/i.test(after),400);
+ // The installed Drive trigger also polls this feed. An empty snapshot stops
+ // reservation exports and lets that trigger remove only its managed events.
+ if(!reservationCalendarEnabled(env))return json({today,from,timezone:bookingTimezone,events:[],next:null,disabled:true});
  const {results=[]}=await env.DB.prepare(`
   SELECT id,body,status FROM reservations WHERE site_id=? AND deleted_at IS NULL
   AND status IN ('pending','confirmed') AND json_extract(body,'$.date')>=? AND id>?

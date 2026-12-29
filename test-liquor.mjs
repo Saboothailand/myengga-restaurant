@@ -9,6 +9,31 @@ test('backdated stock, leap dates, item filtering and historical balances remain
 test('concurrent outgoing movements never oversell and companies do not share liquor data',async()=>{const f=await fixture();try{await save(f,entry('opening',5));const attempts=await Promise.allSettled([save(f,entry('sale',4)),save(f,entry('sale',4))]);assert.equal(attempts.filter(r=>r.status==='fulfilled').length,1);assert.equal(liquorReport(await liquorState(f.env),date,date).rows.find(r=>r.id===id).currentMilli,1000);const other=await liquorState({...f.env,COMPANY_ID:'other'});assert.equal(other.entries.length,0);await assert.rejects(()=>save(f,{action:'item',id,revision:0,name:{ko:'참이슬',en:'',th:''},category:'soju',unit:'can',minimum:0,active:true}),e=>e.status===409)}finally{f.close()}});
 test('unauthenticated and ordinary staff callers cannot read the liquor administration API',async()=>{const f=await fixture();try{for(const cookie of ['',f.dc+'; '+f.sc]){const r=await worker.fetch(new Request('https://fixture.example/api/admin/liquor',{headers:{Cookie:cookie}}),f.env,{});assert.equal(r.status,401)}await assert.rejects(()=>liquorAPI(req(entry('opening',1)),f.env,null),e=>e.status===401)}finally{f.close()}});
 import {liquorSheets,liquorWorkbook} from './dist/liquor-export.mjs';
+import {saveLocal} from './server/pos-dal.mjs';
+test('liquor codes stay attached to products through search, edits and new registrations',async t=>{
+ const f=await fixture();
+ t.after(()=>f.close());
+ const legacy={name:{ko:'기존 주류',en:'Legacy drink',th:''},category:'other',unit:'bottle',minimum:0,active:true};
+ const previous=await saveLocal(f.env,who.user_id,'liquor_item','liquor-legacy',legacy,null,'Fixture');
+ const before=await liquorState(f.env);
+ assert.equal(before.products.find(p=>p.id===id).body.code,'LQ-0001');
+ assert.equal(before.products.find(p=>p.id===previous.id).body.code,'LQ-0023');
+ const updated=await save(f,{...legacy,action:'item',id:previous.id,revision:previous.revision,name:{...legacy.name,ko:'이름 변경'}});
+ assert.equal(updated.body.code,'LQ-0023');
+ const input={...legacy,action:'item',name:{...legacy.name,ko:'신규 주류'}};
+ const attempts=await Promise.allSettled([save(f,input),save(f,input)]);
+ assert.ok(attempts.some(r=>r.status==='fulfilled'));
+ for(const attempt of attempts)if(attempt.status==='rejected'){
+  assert.equal(attempt.reason.status,409);
+  await save(f,input);
+ }
+ const state=await liquorState(f.env),codes=state.products.map(p=>p.body.code);
+ assert.equal(codes.length,new Set(codes).size);
+ assert.ok(codes.includes('LQ-0024')&&codes.includes('LQ-0025'));
+ assert.ok(codes.every(code=>/^LQ-\d{4}$/.test(code)));
+ const r=liquorReport(state,date,date,'',date,{q:'lq-0023',sort:'sales'});
+ assert.deepEqual(r.rows.map(({id,code})=>[id,code]),[[previous.id,'LQ-0023']]);
+});
 function source(){return {action:'import-source',year:2024,month:1,sourceName:'fixture-source.pdf',sha256:'a'.repeat(64),statedTotal:0,statedSummaryTotal:0,rows:Array.from({length:31},(_,i)=>({day:i+1,values:Array.from({length:22},(_,j)=>j===0?i+1:j===8?2:0),statedTotal:0}))}}
 test('original sales preserve every day, reconcile totals and do not invent or deduct unknown stock',async()=>{const f=await fixture();try{const input=source(),a=await save(f,input);assert.equal(a.body.calculatedTotal,558);await save(f,input);let state=await liquorState(f.env);assert.equal(state.sources.length,1);assert.equal(state.entries.filter(e=>e.body.stockEffect===false).length,62);let r=liquorReport(state,'2024-01-01','2024-01-31');assert.equal(r.saleMilli,558000);assert.equal(r.rows.find(p=>p.id===id).currentMilli,null);assert.equal(r.sources[0].dailyDiscrepancies.length,31);await save(f,entry('opening',10,{date:'2024-01-01'}));await save(f,entry('sale',2,{date:'2024-01-02'}));r=liquorReport(await liquorState(f.env),'2024-01-01','2024-01-31',id);assert.equal(r.rows[0].currentMilli,8000);const manual=r.entries.find(e=>e.body.stockEffect!==false&&e.body.type==='sale');assert.deepEqual(manual.history,{beforeMilli:10000,afterMilli:8000});const imported=r.entries.find(e=>e.body.stockEffect===false&&e.body.date==='2024-01-03');assert.deepEqual(imported.history,{beforeMilli:8000,afterMilli:8000});await assert.rejects(()=>save(f,{...input,sha256:'b'.repeat(64)}),e=>e.status===409)}finally{f.close()}});
 test('category and name filters drive all report totals, rankings and histories',async()=>{const f=await fixture();try{await save(f,source());const state=await liquorState(f.env),r=liquorReport(state,'2024-01-01','2024-01-31','',date,{category:'beer',sort:'sales'});assert.equal(r.saleMilli,62000);assert.ok(r.rows.every(p=>p.category==='beer'));assert.ok(r.entries.every(e=>e.body.itemId==='liquor-cass'));assert.equal(r.rows[0].id,'liquor-cass');const name=liquorReport(state,'2024-01-01','2024-01-31','',date,{q:'참이슬'});assert.equal(name.rows.length,1);assert.equal(name.saleMilli,496000);assert.equal(name.dayCount,31);assert.equal(name.ranks[0].share,100)}finally{f.close()}});

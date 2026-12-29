@@ -1,13 +1,13 @@
-export function reservationDriveScript({origin,folder,key}){
+export function reservationDriveScript({origin,folder,key,calendar=true}){
  return `// Myeong Ga reservation confirmations. Keep this script private.
 const ARCHIVE_URL = ${JSON.stringify(origin+'/api/integrations/reservation-drive')};
 const ARCHIVE_FOLDER = ${JSON.stringify(folder)};
 const ARCHIVE_KEY = ${JSON.stringify(key)};
-const CALENDAR_URL = ${JSON.stringify(origin+'/api/integrations/reservation-calendar')};
+${calendar?`const CALENDAR_URL = ${JSON.stringify(origin+'/api/integrations/reservation-calendar')};
 const ADMIN_LINK = ${JSON.stringify(origin+'/admin?')};
 const CALENDAR_NAME = '명가 예약';
 const CALENDAR_MARKER = 'Myeong Ga · reservation calendar · ' + ADMIN_LINK;
-const CALENDAR_TAG = 'myeonggaReservation';
+const CALENDAR_TAG = 'myeonggaReservation';`:''}
 
 function setupReservationArchive() {
   if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'syncReservationArchive')) {
@@ -52,7 +52,7 @@ function syncReservationArchive() {
   try {
     const failures = [];
     try { syncDrivePDFs_(); } catch (error) { failures.push('Drive PDF sync failed.'); }
-    try { syncGoogleCalendar_(); } catch (error) { failures.push('Google Calendar sync failed.'); }
+    ${calendar?"try { syncGoogleCalendar_(); } catch (error) { failures.push('Google Calendar sync failed.'); }":''}
     if (failures.length) throw new Error(failures.join(' '));
   } finally {
     lock.releaseLock();
@@ -82,7 +82,7 @@ function syncDrivePDFs_() {
   }
   if (failures) throw new Error(failures + ' reservation PDF uploads remain pending and will retry.');
 }
-
+`+(calendar?`
 function ownedReservationCalendar_(properties) {
   const primary = CalendarApp.getDefaultCalendar().getId();
   const saved = properties.getProperty('myeonggaCalendarId');
@@ -179,5 +179,5 @@ function syncGoogleCalendar_() {
   requestSync_(CALENDAR_URL,{});
 }
 
-`;
+`:'');
 }

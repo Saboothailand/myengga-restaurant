@@ -28,6 +28,10 @@ export async function mountReservationDrive(host,api){
    status.append(when);
   }else status.textContent=settings.configured?'설치 코드를 발급했습니다. 첫 자동 저장을 기다리는 중입니다.':'Google Apps Script를 처음 한 번 연결하세요.';
   const sync=settings.calendar;
+  if(settings.calendarAvailable===false){
+   calendar.textContent='Google 캘린더 예약 전송 중지';
+   return;
+  }
   calendar.replaceChildren(make('strong','Google 캘린더 최근 반영'),document.createTextNode(' '));
   if(sync?.lastSynced){
    const when=make('time',new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bangkok'}).format(new Date(sync.lastSynced)));
@@ -42,7 +46,7 @@ export async function mountReservationDrive(host,api){
   activate.disabled=true;
   try{
    const result=await api(endpoint,{method:'POST',body:JSON.stringify({replace:settings.configured})});
-   settings.configured=true;settings.calendarEnabled=true;
+   settings.configured=true;settings.calendarEnabled=settings.calendarAvailable!==false;
    activate.textContent='설치 코드 다시 발급';
    renderStatus();
    const script=result.script;
@@ -77,7 +81,8 @@ export async function mountReservationDrive(host,api){
    });
    const codeActions=make('div',null,'actions');
    codeActions.append(copy,button('코드 전체 선택',selectCode),download);
-   instructions.replaceChildren(make('p','아래 코드를 Google Apps Script의 Code.gs 전체에 붙여넣고 저장하세요. setupReservationArchive를 실행한 뒤 Google Drive와 캘린더 권한을 허용하세요.'),code,codeActions,feedback);
+   const permissions=settings.calendarEnabled?'Google Drive와 캘린더':'Google Drive';
+   instructions.replaceChildren(make('p','아래 코드를 Google Apps Script의 Code.gs 전체에 붙여넣고 저장하세요. setupReservationArchive를 실행한 뒤 '+permissions+' 권한을 허용하세요.'),code,codeActions,feedback);
   }catch(error){status.textContent=error.message}
   finally{activate.disabled=false}
  });
@@ -89,6 +94,6 @@ export async function mountReservationDrive(host,api){
  });
  actions.append(folder,appsScript,activate);
  panel.append(actions);
- panel.append(make('p','캘린더는 명가 예약에만 반영됩니다. 예약 변경은 명가 관리자에서 해 주세요.','muted'));
+ if(settings.calendarAvailable!==false)panel.append(make('p','캘린더는 명가 예약에만 반영됩니다. 예약 변경은 명가 관리자에서 해 주세요.','muted'));
  panel.append(make('p','설치 후 Google Drive에 예약 방문일의 연도와 월을 기준으로 확정 PDF가 저장됩니다. 약 5분 간격으로 처리합니다.','muted'));
 }
