@@ -29,3 +29,9 @@
 - Fixed the actual admin.js cache version in admin.html so current gallery buttons load instead of cached older labels.
 - Verification: 7 gallery tests passed (including unauthenticated visibility, company isolation, search, pagination, sitemap, five-photo limit and revision preservation). Deployment dry run passed. Local browser: Korean search for 갈비 returned 2 posts; list sharing opened the four-platform dialog; main navigation contained the gallery; 390px search had no horizontal overflow; Thai 1440px navigation fit. No external social post was sent.
 - No DB migration, production record change, environment variable or account permission change.
+
+## Magazine-style administrator board
+- Replaced tall three-column admin cards with magazine rows: original-ratio photo on the left, title/status/date/photo count and short caption on the right. Action buttons align at the bottom of the content area.
+- Photo/title/detail controls open a single read-only post. Photos appear above its title and body. Only its edit button opens the separate M31 form; list/detail/form are mutually exclusive.
+- Moved image management above the text editor in the edit form. Existing five-image validation, versioned saving, confirmation and dirty-state protection remain.
+- Verified local browser: seven rows, image left/content right; list contains no editing form; detail shows the selected photo first; edit has one M31 form and no list/detail. Seven gallery tests and deployment dry run passed. No production post was modified during checks.
