@@ -13,3 +13,14 @@
 .gallery-admin-detail{max-width:960px;margin:auto}.gallery-detail-photos{display:grid;gap:18px;margin-bottom:28px}.gallery-detail-photos img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}.gallery-admin-detail .m31-board-body{line-height:1.8;overflow-wrap:anywhere}.gallery-admin-detail .m31-board-body img{max-width:100%;height:auto}
 @media(max-width:600px){.gallery-admin-list>article{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px}.gallery-card-info .gallery-card-title{font-size:16px}.gallery-card-summary{-webkit-line-clamp:2;font-size:13px}.gallery-card-actions>button{flex:1;padding:10px 8px}.gallery-card-meta{font-size:12px}}
 @media(max-width:360px){.gallery-admin-list>article{grid-template-columns:90px minmax(0,1fr);gap:10px}}
+
+.gallery-view-switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0}.gallery-view-switch>span:first-child{font-weight:700;margin-right:6px}.gallery-view-switch>span:last-child{margin-left:auto;font-size:13px;opacity:.7}.gallery-view-switch button{min-height:44px;margin:0}.gallery-view-switch button[aria-pressed=true],.gallery-admin-tools button[aria-current=page]{background:var(--erp-accent,#243b53);border-color:var(--erp-accent,#243b53);color:#fff;opacity:1}
+.gallery-admin-list.gallery-view-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gallery-view-gallery>article{display:flex;flex-direction:column;gap:18px;padding:16px}
+.gallery-view-gallery .gallery-card-info{flex:1;width:100%;margin-top:auto}
+.gallery-view-gallery .gallery-card-photo{height:260px;display:flex;align-items:flex-start;justify-content:center}
+.gallery-view-gallery .gallery-card-photo img{height:100%;width:100%;object-fit:contain;object-position:top;max-height:260px}
+.gallery-view-gallery .gallery-card-title{min-height:3em}
+.gallery-view-gallery .gallery-card-summary{-webkit-line-clamp:2;min-height:3.4em}
+@media(max-width:1000px){.gallery-admin-list.gallery-view-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gallery-admin-list.gallery-view-gallery{grid-template-columns:1fr}.gallery-view-gallery .gallery-card-photo{height:auto;max-height:320px}.gallery-view-gallery .gallery-card-photo img{height:auto;max-height:320px}.gallery-view-switch>span:last-child{flex-basis:100%;margin:4px 0 0}}

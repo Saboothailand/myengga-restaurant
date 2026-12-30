@@ -35,3 +35,8 @@
 - Photo/title/detail controls open a single read-only post. Photos appear above its title and body. Only its edit button opens the separate M31 form; list/detail/form are mutually exclusive.
 - Moved image management above the text editor in the edit form. Existing five-image validation, versioned saving, confirmation and dirty-state protection remain.
 - Verified local browser: seven rows, image left/content right; list contains no editing form; detail shows the selected photo first; edit has one M31 form and no list/detail. Seven gallery tests and deployment dry run passed. No production post was modified during checks.
+
+## Gallery / magazine view selection
+- Added an accessible view switch above the admin list. Gallery uses responsive image cards; magazine retains photo-left/content-right rows. Both use the same 20-per-page API and separate detail/edit flow.
+- Browser remembers the selected layout. Changing layout preserves current page without another fetch. Numbered pagination (up to five nearby pages), previous/next and total count are displayed.
+- Local UI verified gallery switch produces three columns at desktop width, seven existing posts remain, and selection survives reload. Existing pagination fixture and all seven gallery tests passed. No production records added for testing.
