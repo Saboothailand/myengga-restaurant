@@ -353,7 +353,7 @@ async function fiscalCategory(category){
  if(tab===category)await mountFiscalBoard({host:edit,api,status,category,isCurrent:()=>tab===category});
 }
 let galleryView=null;
-async function bannergallery(){const {renderBannerGallery}=await import('./banner-gallery-admin.mjs?v=20261230-view-modes');if(tab!=='bannergallery')return;galleryView=await renderBannerGallery({root:edit,api});if(tab!=='bannergallery'){galleryView?.destroy();galleryView=null}}
+async function bannergallery(){const {renderBannerGallery}=await import('./banner-gallery-admin.mjs?v=20261230-bottom-alignment');if(tab!=='bannergallery')return;galleryView=await renderBannerGallery({root:edit,api});if(tab!=='bannergallery'){galleryView?.destroy();galleryView=null}}
 async function liquor(){const {mountLiquor}=await import('./liquor-admin.mjs?v=20261229-item-codes');return mountLiquor({host:edit,api,status,isCurrent:()=>tab==='liquor'})}
 async function businessCards(){
  const {mountBusinessCards}=await import('./business-cards-admin.mjs?v=20261229-business-cards');

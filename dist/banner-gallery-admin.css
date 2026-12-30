@@ -24,3 +24,15 @@
 .gallery-view-gallery .gallery-card-summary{-webkit-line-clamp:2;min-height:3.4em}
 @media(max-width:1000px){.gallery-admin-list.gallery-view-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.gallery-admin-list.gallery-view-gallery{grid-template-columns:1fr}.gallery-view-gallery .gallery-card-photo{height:auto;max-height:320px}.gallery-view-gallery .gallery-card-photo img{height:auto;max-height:320px}.gallery-view-switch>span:last-child{flex-basis:100%;margin:4px 0 0}}
+
+/* Keep the complete text block at the card bottom; global ERP button
+   sizing must not change the photo slot or stretch the information area. */
+body.admin-erp .banner-gallery-desk .gallery-view-gallery>article{display:flex;flex-direction:column;align-items:stretch}
+body.admin-erp .banner-gallery-desk .gallery-view-gallery .gallery-card-photo{flex:0 0 260px;height:260px!important;min-height:0!important;max-height:none!important;padding:0!important;margin:0!important;border:0;background:transparent;box-sizing:border-box}
+body.admin-erp .banner-gallery-desk .gallery-view-gallery .gallery-card-photo img{width:100%;height:100%;max-height:260px;object-fit:contain;object-position:top}
+body.admin-erp .banner-gallery-desk .gallery-view-gallery .gallery-card-info{flex:0 0 auto;display:grid;grid-template-rows:60px 40px 48px auto;gap:12px;width:100%;margin-top:auto;padding-top:0}
+body.admin-erp .banner-gallery-desk .gallery-view-gallery .gallery-card-title{box-sizing:border-box;width:100%;height:60px!important;min-height:60px!important;max-height:60px!important;margin:0!important;padding:8px 12px!important;font-size:16px;line-height:22px;white-space:normal;text-align:left;justify-content:flex-start;overflow:hidden}
+body.admin-erp .banner-gallery-desk .gallery-view-gallery .gallery-card-meta{margin:0;line-height:20px;align-self:end}
+body.admin-erp .banner-gallery-desk .gallery-view-gallery .gallery-card-summary{margin:0;min-height:0;max-height:48px;line-height:24px;-webkit-line-clamp:2;align-self:end}
+body.admin-erp .banner-gallery-desk .gallery-view-gallery .gallery-card-actions{margin-top:0;padding-top:12px;align-self:end}
+@media(max-width:600px){body.admin-erp .banner-gallery-desk .gallery-view-gallery .gallery-card-photo{flex-basis:auto;height:auto!important;max-height:320px!important}body.admin-erp .banner-gallery-desk .gallery-view-gallery .gallery-card-photo img{height:auto;max-height:320px}body.admin-erp .banner-gallery-desk .gallery-view-gallery .gallery-card-info{grid-template-rows:60px 40px 48px auto}}

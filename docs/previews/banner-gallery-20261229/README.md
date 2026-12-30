@@ -40,3 +40,8 @@
 - Added an accessible view switch above the admin list. Gallery uses responsive image cards; magazine retains photo-left/content-right rows. Both use the same 20-per-page API and separate detail/edit flow.
 - Browser remembers the selected layout. Changing layout preserves current page without another fetch. Numbered pagination (up to five nearby pages), previous/next and total count are displayed.
 - Local UI verified gallery switch produces three columns at desktop width, seven existing posts remain, and selection survives reload. Existing pagination fixture and all seven gallery tests passed. No production records added for testing.
+
+## Complete bottom alignment correction
+- Actual browser inspection found global ERP button sizing overriding photo-slot heights, while flex:1 stretched the information blocks and only pushed actions to the bottom.
+- Scoped gallery overrides now keep the photo slot at 260px on desktop without cropping, prevent the information block from stretching, and align title, metadata, two-line summary and actions on shared row heights. Mobile retains natural photo sizing.
+- Local browser measured the first three cards: all title bottoms 680.09375px, metadata bottoms 732.09375px, summary bottoms 792.09375px and action bottoms 856.09375px. Screenshot confirmed uniform alignment. Deployment dry run passed. No data or API changes.
